@@ -1,6 +1,6 @@
 v1.24
 
-<text>
+<textarea>
 0.000 0.000: 0.004 0.004: U-Boot SPL 2013.01.01 (Jun 22 2015 - 12:02:03)
 2.147 2.143: [    0.000000] Booting Linux on physical CPU 0
 2.158 0.011: [    0.000000] Linux version 3.7.1 (jeroen@black) (gcc version 4.7.2 (GCC) ) #1 Mon Jun 22 01:18:09 CEST 2015
@@ -255,4 +255,4 @@ INIT: Entering runlevel: 5
 19.513 2.926: Starting simple-upnpd
 20.015 0.502: [9;0]21.501 1.486: ccgx login: Stopping Bootlog daemon
 INIT: no more processes left in this runlevel
-</text>
+</textarea>
