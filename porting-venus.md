@@ -4,11 +4,11 @@ As a first step, the [openembedded branches](https://wiki.yoctoproject.org/wiki/
 
 Help is welcome, in case interested send an email, mvader@victronenergy.com.
 
-### Thing you will encounter while building Venus for other hardware
+### Issues while building Venus for other hardware
 1. System expects /data. on CCGX this is partion which is auto created when it can't find it. See meta-ccgx/recipes-bpp3/recipes-core/initscripts/ubiattach.sh.
 2. System expects svscan from daemontools to monitor /service
 
 
-### Changes to Venus which would make this easier and/or better
+### Changes to Venus to better support different hardware
 1. Make the CCGX just mount the data partition (and the build system should then take care of creating it), instead of making it. To make it less machine specific
 
