@@ -1,5 +1,5 @@
     mknod /dev/mtd0 c 90 0
-    
+
     modprobe nandsim first_id_byte=0x2c second_id_byte=0xac third_id_byte=0x00 fourth_id_byte=0x15
     
     (note 8bit instead of 16bit)
