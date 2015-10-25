@@ -4,10 +4,15 @@ As a first step, the [openembedded branches](https://wiki.yoctoproject.org/wiki/
 
 Help is welcome, in case interested send an email, mvader@victronenergy.com.
 
+### Todos / don't forgets
+* Look at all the different busybox mods we did in danny_venus, and reuse them. https://github.com/victronenergy/openembedded-core/commit/6790f4a12d73fd3386222102291dbb08228ed4d6#diff-f3568accacb50d72974104ac105617c6
+* Carefully comb through the rest of all commits in the danny_venus branches of openembedded-core and meta-openembedded* Create data partition, instead of just creating the /data tree in the rootfs
+* Come up with a policy to auto enable VNC Local (?) since there will be no display on raspberrypi2 and/or other singleboard computers
 ### Issues while building Venus for other hardware
 1. System expects /data. On the CCGX, this partition is auto created when can't be mounted. See meta-ccgx/recipes-bpp3/recipes-core/initscripts/ubiattach.sh.
 2. System expects svscan from daemontools to monitor /service
 
+And obviously there is a lot more todo.
 
 ### Changes to Venus to better support different hardware
 1. Make the CCGX just mount the data partition (and the build system should then take care of creating it), instead of making it. To make it less machine specific
