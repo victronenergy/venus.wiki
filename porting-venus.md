@@ -8,6 +8,12 @@ Help is welcome, in case interested send an email, mvader@victronenergy.com.
 * Look at all the different busybox mods we did in danny_venus, and reuse them. https://github.com/victronenergy/openembedded-core/commit/6790f4a12d73fd3386222102291dbb08228ed4d6#diff-f3568accacb50d72974104ac105617c6
 * Carefully comb through the rest of all commits in the danny_venus branches of openembedded-core and meta-openembedded* Create data partition, instead of just creating the /data tree in the rootfs
 * Come up with a policy to auto enable VNC Local (?) since there will be no display on raspberrypi2 and/or other singleboard computers
+* Look into keyboard error with GUI
+
+    QVNCServer created on port 5900
+    Cannot open keyboard input device '/dev/input/by-path/platform-gpio-keys-event': No such file or directory
+    GUI v2.6.4 started (v2.6.4-dirty)
+
 ### Issues while building Venus for other hardware
 1. System expects /data. On the CCGX, this partition is auto created when can't be mounted. See meta-ccgx/recipes-bpp3/recipes-core/initscripts/ubiattach.sh.
 2. System expects svscan from daemontools to monitor /service
