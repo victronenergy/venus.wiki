@@ -5,7 +5,7 @@ As a first step, the [openembedded branches](https://wiki.yoctoproject.org/wiki/
 Help is welcome, in case interested send an email, mvader@victronenergy.com.
 
 ### Issues while building Venus for other hardware
-1. System expects /data. on CCGX this is partion which is auto created when it can't find it. See meta-ccgx/recipes-bpp3/recipes-core/initscripts/ubiattach.sh.
+1. System expects /data. On the CCGX, this partition is auto created when can't be mounted. See meta-ccgx/recipes-bpp3/recipes-core/initscripts/ubiattach.sh.
 2. System expects svscan from daemontools to monitor /service
 
 
