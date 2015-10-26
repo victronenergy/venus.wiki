@@ -5,7 +5,7 @@ As a first step, the [openembedded branches](https://wiki.yoctoproject.org/wiki/
 Help is welcome, in case interested send an email, mvader@victronenergy.com.
 
 #### Status 16 Oct 2015
-Latest image for the rpi2 is here: https://www.dropbox.com/s/yxju0bvu917d86i/venus-full-image-raspberrypi2-20151026203521.rootfs.rpi-sdimg?dl=0
+Download the latest image for the rpi2 is [here](https://www.dropbox.com/s/yxju0bvu917d86i/venus-full-image-raspberrypi2-20151026203521.rootfs.rpi-sdimg?dl=0)
 
 Install it on an sdcard with win32 disk imager or a similar tool (dd for linux).
 
