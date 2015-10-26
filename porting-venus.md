@@ -15,7 +15,8 @@ Details:
 - remote console (= VNC over websockets) is enabled, without password: navigate to the ip address in your webbrowser
 - ssh is by default disabled: enable remote support in Settings -> General to start sshd
 - root password is empty
-- vrmlogger works
+- packages that work: vrmlogger, dbus_systemcalc, localsettings, dbus-vebus-to-pvinverter, websockify-c, 
+- dbus_fronius probably works, but not tested yet 
 - dbus-qwacs (wireless ac sensors) seems to work as well
 - all other packages has not been looked at yet
 
