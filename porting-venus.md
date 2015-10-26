@@ -21,10 +21,12 @@ Details:
 
 #### Compiling for raspberry pi2
 Note, this needs access to several private repos at Victron Energy
+
 1. checkout venus from github.com/victronenergy
 2. fetch all the repos, see make fetch-all or similar in Makefile
 3. checkout the fido_venus branch on all repos
 4. do:
+
     export MACHINE=raspberry2
     make bb
     bitbake -k venus-full-image
