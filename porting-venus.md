@@ -19,6 +19,18 @@ Details:
 - dbus-qwacs (wireless ac sensors) seems to work as well
 - all other packages has not been looked at yet
 
+#### Compiling for raspberry pi2
+Note, this needs access to several private repos at Victron Energy
+1. checkout venus from github.com/victronenergy
+2. fetch all the repos, see make fetch-all or similar in Makefile
+3. checkout the fido_venus branch on all repos
+4. do:
+    export MACHINE=raspberry2
+    make bb
+    bitbake -k venus-full-image
+
+(the -k is there to make it continue with other packages when one package fails to build)
+
 #### Todos / don't forgets
 * Look at all the different busybox mods we did in danny_venus, and reuse them. https://github.com/victronenergy/openembedded-core/commit/6790f4a12d73fd3386222102291dbb08228ed4d6#diff-f3568accacb50d72974104ac105617c6
 * Carefully comb through the rest of all commits in the danny_venus branches of openembedded-core and meta-openembedded* Create data partition, instead of just creating the /data tree in the rootfs
