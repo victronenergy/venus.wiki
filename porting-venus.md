@@ -12,7 +12,7 @@ Install it on an sdcard with win32 disk imager or a similar tool (dd for linux).
 Details:
 - it boots
 - gui works
-- Remote Console (= VNC over websockets) is enabled, without password: navigate to the ip address in your webbrowser
+- remote console (= VNC over websockets) is enabled, without password: navigate to the ip address in your webbrowser
 - ssh is by default disabled: enable remote support in Settings -> General to start sshd
 - root password is empty
 - vrmlogger works
