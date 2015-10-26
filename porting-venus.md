@@ -26,11 +26,11 @@ Note, this needs access to several private repos at Victron Energy
 1. checkout venus from github.com/victronenergy
 2. fetch all the repos, see make fetch-all or similar in Makefile
 3. checkout the fido_venus branch on all repos
-4. do:
+4. then:
 
-    export MACHINE=raspberry2
+    export MACHINE=raspberrypi2
     make bb
-    bitbake -k venus-full-image
+    bitbake -k venus-full-image`
 
 (the -k is there to make it continue with other packages when one package fails to build)
 
