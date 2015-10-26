@@ -1,4 +1,4 @@
-Slowly but surely, ideas of making the CCGX functionality available for lower cost and readily available hardware, such as a raspberrypi2 or beaglebone black, are becoming more serious.
+Slowly but surely, ideas of making the CCGX functionality available for lower cost and readily available hardware, such as a raspberrypi2 or beaglebone black, are becoming more serious. From a hardware perspective, the raspberrypi2 and the beaglebone black are the current best looking candidates. No decision has been made yet. Probably a shield will be made that has a power supply, mk3, VE.Can port and a few VE.Direct ports.
 
 As a first step, the [openembedded branches](https://wiki.yoctoproject.org/wiki/Releases) used are updated from Danny to the more recent Fido. Still work in progress, see commits in the different fido_venus branches: [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/tree/fido_venus), [meta-victronenergy-overlay](https://github.com/victronenergy/meta-victronenergy-overlay/tree/fido_venus) and [openembedded-core](https://github.com/victronenergy/openembedded-core/tree/fido_venus).
 
