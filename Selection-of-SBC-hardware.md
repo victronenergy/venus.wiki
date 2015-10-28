@@ -16,13 +16,12 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 
 **Comparison table**
 
-|BeagleBone Black|
-|------------------------|
+|BeagleBone Black|RPI 2+|
+|------------------------|-----|
 |1USB (Hub needed $2.50?)|4USB  (Internal hub, LAN9514)|
 |Onboard storage 4GB flash. eMMC flash is as fast as class 10 SD cards. Also microSD|No, only SD card.|
 |Onboard CAN bus, 4 UARTS|1 uart Raspbian supports MCP2515 ($1.40@ 100pcs)100Mbit LAN| 
 |CAN needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs) 100Mbit LAN| 
-
 |100Mbit LAN|100Mbit LAN|
 |65 GPIO|
 |Open source hardware|
