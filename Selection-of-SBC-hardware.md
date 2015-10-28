@@ -34,3 +34,21 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system|Will corrupt SD card in case of power failure. Needs to be solved in File system| 
 |2 PRU’s (µC's for real time applications)| none| 
 |datasheet available| No datasheet for the broadcomm BCM2836 |
+
+**Future proof?**
+AM3359 EOL?
+BeagleBone Black at this point has no processor future due to TI's dead end road map.
+We are working on the BeagleBoard-X15 which is the next product to come out. Due to the form factor of the BBB, it cannot support the AM5728 processor. The BBB is just too small, but it does fit in the Altoids box.
+Gerald
+
+The AM335x was introduced 2010, so until >2020. Device status is “active”
+It is unclear if TI still actively pushes support for the Sitara chips.
+
+**Other issues**
+Beaglebone USB hotplugging: didn’t work  in 2013, not 100% if it does now. 
+
+**Any other SBC’s? **
+Pandaboard, UDOO, MinnowBoard, BeagleBoard-X15, all too expensive >$75, Or (appear to) lack maturity, such as the Banana Pi,/Pro.
+ 
+
+
