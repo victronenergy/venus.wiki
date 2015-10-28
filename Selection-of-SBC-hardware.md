@@ -20,7 +20,7 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |------------------------|-----|
 |1USB (Hub needed $2.50?)|4USB  (Internal hub, LAN9514)|
 |Onboard storage 4GB flash. eMMC flash is as fast as class 10 SD cards. Also microSD|No, only SD card.|
-|CAN on SOC. Performance should be way better that an external SPI CAN. Needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs)| 
+|4 freely available UARTS and 1 for console. CAN bus on SOC. Performance should be way better that an external SPI CAN. Needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs)| 
 |100Mbit LAN|100Mbit LAN|
 |65 GPIO|40GPIO|
 |Open source hardware|Proprietary hardware, even the Broadcomm SOC|
