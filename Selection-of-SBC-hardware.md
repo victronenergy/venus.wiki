@@ -20,7 +20,7 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |------------------------|-----|
 |1USB (Hub needed $2.50?)|4USB  (Internal hub, LAN9514)|
 |Onboard storage 4GB flash. eMMC flash is as fast as class 10 SD cards. Also microSD|No, only SD card.|
-|CAN on SOC. Performance should be way better that an external SSPI CAN. Needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs) 100Mbit LAN| 
+|CAN on SOC. Performance should be way better that an external SPI CAN. Needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs) 100Mbit LAN| 
 |100Mbit LAN|100Mbit LAN|
 |65 GPIO|40GPIO|
 |Open source hardware|Proprietary hardware, even the Broadcomm SOC|
@@ -32,5 +32,5 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |$55| $42|
 |VE.bus via MKIII (like CCGX)|VE.bus via MKIII (like CCGX)| 
 |Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system|Will corrupt SD card in case of power failure. Needs to be solved in File system| 
-|2 PRU’s | | 
+|2 PRU’s | ??| 
 |datasheet available| No datasheet for the broadcomm BCM2836 |
