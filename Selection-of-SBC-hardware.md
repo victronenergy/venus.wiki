@@ -20,7 +20,7 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |------------------------|-----|
 |1USB (Hub needed $2.50?)|4USB  (Internal hub, LAN9514)|
 |Onboard storage 4GB flash. eMMC flash is as fast as class 10 SD cards. Also microSD|No, only SD card.|
-|CAN on SOC. Performance should be way better that an external SPI CAN. Needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs) 100Mbit LAN| 
+|CAN on SOC. Performance should be way better that an external SPI CAN. Needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs)| 
 |100Mbit LAN|100Mbit LAN|
 |65 GPIO|40GPIO|
 |Open source hardware|Proprietary hardware, even the Broadcomm SOC|
@@ -37,6 +37,9 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 
 **Future proof?**
 AM3359 EOL?
+
+From the forum:
+> 
 BeagleBone Black at this point has no processor future due to TI's dead end road map.
 We are working on the BeagleBoard-X15 which is the next product to come out. Due to the form factor of the BBB, it cannot support the AM5728 processor. The BBB is just too small, but it does fit in the Altoids box.
 Gerald
@@ -46,10 +49,12 @@ The AM335x was introduced 2010, so until >2020. Device status is “active”
 _It is unclear_ if TI still actively pushes support for the Sitara chips.
 
 **Other issues**
+
 Beaglebone USB hotplugging: didn’t work  in 2013, not 100% if it does now. 
 The BeagleBone has a seperate connector (J1) for the debugger console. And UART3 wich is TX only. So UARTS 1,2,4,5 can be used all 4, which is great: 3x VE.Direct and 1x VE.Bus,  
 
-**Any other SBC’s? **
+**Any other SBC’s?**
+
 Pandaboard, UDOO, MinnowBoard, BeagleBoard-X15, all too expensive >$75, Or (appear to) lack maturity, such as the Banana Pi,/Pro.
 
 
