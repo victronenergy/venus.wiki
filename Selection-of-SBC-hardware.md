@@ -23,14 +23,15 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |Onboard CAN bus, 4 UARTS|1 uart Raspbian supports MCP2515 ($1.40@ 100pcs)100Mbit LAN| 
 |CAN needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs) 100Mbit LAN| 
 |100Mbit LAN|100Mbit LAN|
-|65 GPIO|
-|Open source hardware|
-|Lower when idle (300...500mA)
-|0.25mln pcs sold
-|512MB RAM
-|100 “capes” available (DCAN, RS485, USB.) Not all open source.
-|(touch) LCD Addon available
-|$55.00
-|VE.bus via MKIII (like CCGX)
-|Internal PMIC can handle safe shutdown in case of power failure. Battery or cap needed. (lithium coin cell?) Boot from RAMdisk?|
-|2 PRU’s 
+|65 GPIO|40GPIO|
+|Open source hardware|Proprietary hardware, even the Broadcomm SOC|
+|Lower when idle (300...500mA)|Comparable at load (500mA). Model A only 150mA| 
+|0.25mln pcs sold| 6mln pcs sold (all models)|
+|512MB RAM| 1GB RAM| 
+|over 100 “capes” available (DCAN, RS485, USB.) Not all open source.| Only a few pretty useless add-on “Hats”| 
+|(touch) LCD Addon available"| (touch) LCD Addon available"| 
+|$55| $42|
+|VE.bus via MKIII (like CCGX)|VE.bus via MKIII (like CCGX)| 
+|Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system|Will corrupt SD card in case of power failure. Needs to be solved in File system| 
+|2 PRU’s | | 
+|datasheet available| No datasheet for the broadcomm processor| 
