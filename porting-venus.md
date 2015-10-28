@@ -1,6 +1,16 @@
-Slowly but surely, ideas of making the CCGX functionality available for lower cost and readily available hardware, such as a raspberrypi2 or beaglebone black, are becoming more serious. From a hardware perspective, the raspberrypi2 and the beagle bone black (bbb) are the current best looking candidates, with the bbb being the favorite. A comparison is [[here|Selection-of-SBC-hardware]]. A cape aka shield aka hat will be made that has a power supply, mk3 ic (for VE.Bus ports), VE.Can port and a few VE.Direct ports. And, plenty IO, since raspberrypi2 and bbb simply have all that io available!
+Slowly but surely, ideas of making the CCGX functionality available for lower cost and readily available hardware, such as a raspberrypi2 or beaglebone black, are becoming more serious. From a hardware perspective, the raspberrypi2 and the beagle bone black (bbb) are the current best looking candidates, with the bbb being the favorite. [[Read the comparison|Selection-of-SBC-hardware]] for more information. A cape aka shield aka hat will be made that has a power supply, mk3 ic (for VE.Bus ports), VE.Can port and a few VE.Direct ports. And, plenty IO, since raspberrypi2 and bbb simply have all that io available!
 
 As a first step, the [openembedded branches](https://wiki.yoctoproject.org/wiki/Releases) used are updated from Danny to the more recent Fido. Still work in progress, see commits in the different fido_venus branches: [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/tree/fido_venus), [meta-victronenergy-overlay](https://github.com/victronenergy/meta-victronenergy-overlay/tree/fido_venus) and [openembedded-core](https://github.com/victronenergy/openembedded-core/tree/fido_venus).
+
+This is currently primarily being done on the raspberrypi2, and checked on the ccgx now and then. We'll probably switch from the raspberrypi2 to the Beagle Bone Black as soon as that hardware comes in.
+
+Finding the (probably) right meta for the raspberrypi2 was easy, as the only active repo I could find is this one: <https://github.com/agherzan/meta-raspberrypi>. For the bbb there are more options:
+
+1. <http://git.yoctoproject.org/cgit/cgit.cgi/meta-yocto/?h=fido> (more info [here](https://www.yoctoproject.org/downloads/bsps/fido18/beaglebone)
+2. <https://github.com/jumpnow/meta-bbb> (not sure yet what this is, sure is active! see [blogs](http://www.jumpnowtek.com/yocto/BeagleBone-Systems-with-Yocto.html))
+3. <http://git.yoctoproject.org/cgit/cgit.cgi/meta-ti/>
+
+And there are many more lingering around on the web.
 
 Help is welcome, in case interested send an email, mvader@victronenergy.com.
 
@@ -18,6 +28,7 @@ Details:
 - packages that work: vrmlogger, dbus_systemcalc, localsettings, dbus-vebus-to-pvinverter, websockify-c, 
 - dbus_fronius probably works, but not tested yet 
 - dbus-qwacs (wireless ac sensors) seems to work as well
+- inserting the ve.direct to usb interface into one of the usb slots does not result in a ttyUSB being added in /dev.
 - all other packages has not been looked at yet
 
 #### Compiling for raspberry pi2
@@ -29,11 +40,9 @@ Note, this needs access to several private repos at Victron Energy
 
 And then:
 
-
     export MACHINE=raspberrypi2
     make bb
     bitbake -k venus-full-image
-
 
 (the -k is there to make it continue with other packages when one package fails to build)
 
@@ -55,4 +64,3 @@ And obviously there is a lot more todo.
 
 #### Changes to Venus to better support different hardware
 1. Make the CCGX just mount the data partition (and the build system should then take care of creating it), instead of making it. To make it less machine specific
-
