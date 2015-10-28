@@ -42,13 +42,17 @@ We are working on the BeagleBoard-X15 which is the next product to come out. Due
 Gerald
 
 The AM335x was introduced 2010, so until >2020. Device status is “active”
-It is unclear if TI still actively pushes support for the Sitara chips.
+
+_It is unclear_ if TI still actively pushes support for the Sitara chips.
 
 **Other issues**
 Beaglebone USB hotplugging: didn’t work  in 2013, not 100% if it does now. 
+The BeagleBone has a seperate connector (J1) for the debugger console. And UART3 wich is TX only. So UARTS 1,2,4,5 can be used all 4, which is great: 3x VE.Direct and 1x VE.Bus,  
 
 **Any other SBC’s? **
 Pandaboard, UDOO, MinnowBoard, BeagleBoard-X15, all too expensive >$75, Or (appear to) lack maturity, such as the Banana Pi,/Pro.
+
+
  
 
 
