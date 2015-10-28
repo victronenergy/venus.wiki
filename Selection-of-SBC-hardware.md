@@ -32,5 +32,5 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |$55| $42|
 |VE.bus via MKIII (like CCGX)|VE.bus via MKIII (like CCGX)| 
 |Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system|Will corrupt SD card in case of power failure. Needs to be solved in File system| 
-|2 PRU’s | ??| 
+|2 PRU’s (µC's for real time applications)| none| 
 |datasheet available| No datasheet for the broadcomm BCM2836 |
