@@ -27,10 +27,13 @@ tmpfs                   120.3M         0    120.3M   0% /media/ram
 * The two USB wifi dongles sold by Victron work: `ModMyPi USB 11N nano` and `Startech USB300WN2X2D`
 * Applications as defined in the Victron metas compile and work
 * There are no 3D or other advanced graphics related requirements. Would be nice if the onboard hdmi connector works. And would also be nice if (at least one) of the available capes with an LCD screen works.
-* GPIO / ADC (does the BBB have that?) working and available to application software
+* GPIO working and available to application software
 * All hardware on the Victron cape works. Exact specs to be defined, and development yet to be started. Besides a power supply, uarts, a canbus transceiver and needing some gpio to reset a microprocessor on that cape, it will probably have:
   * extra usb ports (to be used by users for gps dongles, more serial ports, etc)
   * rtc
+
+Nice to have:
+* ADC working and available to application software
 
 Related notes:
 * CCGX-es in the field auto update themselves using opkg. This will soon be changed into a image based updating system. 
