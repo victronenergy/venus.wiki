@@ -24,10 +24,13 @@ tmpfs                   120.3M         0    120.3M   0% /media/ram
 * Four UARTS working. One of them will probably console, and thus also reserved as console and not used to connect to a Victron product?
 * Inserting a (our?) USB to serial converter results in /dev/ttyUSBxx creation
 * Inserting a USB stick / sdcard results in it being auto-mounted, plus notification on the dbus
+* The two USB wifi dongles sold by Victron work: `ModMyPi USB 11N nano` and `Startech USB300WN2X2D`
 * Applications as defined in the Victron metas compile and work
-* There are no 3D or other advanced graphics related requirements
-* GPIO / ADC (does the BBB have that?) working and available to sw running on linux
-* RTC (does the BBB have an onboard RTC? If not we'll add it and the battery to the cape)
+* There are no 3D or other advanced graphics related requirements. Would be nice if the onboard hdmi connector works. And would also be nice if (at least one) of the available capes with an LCD screen works.
+* GPIO / ADC (does the BBB have that?) working and available to application software
+* All hardware on the Victron cape works. Exact specs to be defined, and development yet to be started. Besides a power supply, uarts, a canbus transceiver and needing some gpio to reset a microprocessor on that cape, it will probably have:
+  * extra usb ports (to be used by users for gps dongles, more serial ports, etc)
+  * rtc
 
 Related notes:
 * CCGX-es in the field auto update themselves using opkg. This will soon be changed into a image based updating system. 
