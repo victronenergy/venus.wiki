@@ -11,7 +11,7 @@ And from that moment onwards we can continue to develop all applications with ze
 ### Requirements ###
 * At least one of the canbusses should be working. Both working is even better. Preferably using socketcan, since we use the same driver on the CCGX.
 * (after installation during production) run from BBB internal eMMC
-* have a data partition for all data. 30MB is sufficient. Current partition layout on CCGX is:
+* have a data partition for all user settings. 30MB is sufficient. Current partition layout on CCGX is:
 ````
 root@ccgx:~# df -h
 Filesystem                Size      Used Available Use% Mounted on
