@@ -39,5 +39,5 @@ Nice to have:
 * ADC working and available to application software
 
 Related notes:
-* CCGX-es in the field auto update themselves using opkg. This will soon be changed into a image based updating system. 
+* CCGX-es in the field auto update themselves using opkg. This will soon be changed into a image based updating system. They can also be updated using a USB-stick and or sdcard. See www.victronenergy.com/live -> updating ccgx
 * While working on this, CCGX development continues too. Best is to do and finish above work as soon as possible, to avoid having two sets of everything.
