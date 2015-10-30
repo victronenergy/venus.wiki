@@ -1,4 +1,7 @@
+Status: Draft
+
 CCGX: Color Control GX
+
 BBB: Beagle Bone Black
 
 ### Introduction ###
