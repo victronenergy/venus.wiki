@@ -12,7 +12,7 @@ In an ideal world, this is a one time effort: creating fido_venus or jethro_venu
 And from that moment onwards we can continue to develop all applications with zero extra effort need to make it work on both systems.
 
 ### Requirements ###
-* At least one of the canbusses should be working. Both working is even better. Preferably using socketcan, since we use the same driver on the CCGX.
+* At least one of the canbusses should be working. Both working is even better. Preferably using the same driver on the CCGX (socketcan?)
 * (after installation during production) run from BBB internal eMMC
 * have a data partition for all user settings. 30MB is sufficient. Current partition layout on CCGX is:
 ````
