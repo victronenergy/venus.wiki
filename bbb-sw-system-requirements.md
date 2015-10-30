@@ -24,7 +24,7 @@ tmpfs                   120.3M    264.0K    120.0M   0% /var/volatile
 tmpfs                   120.3M         0    120.3M   0% /media/ram
 /dev/ubi1_0             173.4M      8.1M    160.5M   5% /data
 ````
-* Four UARTS working. One of them will probably console, and thus also reserved as console and not used to connect to a Victron product?
+* Four UARTS working. One of them (uart0?) will probably be the console, and thus also reserved as console and not used to connect to a Victron product?
 * Inserting a (our?) USB to serial converter results in /dev/ttyUSBxx creation
 * Inserting a USB stick / sdcard results in it being auto-mounted, plus notification on the dbus
 * The two USB wifi dongles sold by Victron work: `ModMyPi USB 11N nano` and `Startech USB300WN2X2D`
