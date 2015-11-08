@@ -14,6 +14,9 @@ And there are many more lingering around on the web.
 
 Help is welcome, in case interested send an email, mvader@victronenergy.com.
 
+#### Status 8 Nov 2015
+Development is now focused on BBB, no longer on raspberrypi2. New mailinglist was created, see here: https://groups.google.com/forum/#!forum/victron-dev-venus. 
+
 #### Status 16 Oct 2015
 Download the latest image for the rpi2 [here](https://www.dropbox.com/s/yxju0bvu917d86i/venus-full-image-raspberrypi2-20151026203521.rootfs.rpi-sdimg?dl=0).
 
