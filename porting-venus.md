@@ -6,7 +6,7 @@ As a first step, the [openembedded branches](https://wiki.yoctoproject.org/wiki/
 
 Finding the (probably) right meta for the raspberrypi2 was easy, as the only active repo I could find is this one: <https://github.com/agherzan/meta-raspberrypi>. For the bbb there are more options to be considered:
 
-1. <http://git.yoctoproject.org/cgit/cgit.cgi/meta-yocto/?h=fido> (more info [here](https://www.yoctoproject.org/downloads/bsps/fido18/beaglebone)
+1. <http://git.yoctoproject.org/cgit/cgit.cgi/meta-yocto/?h=jethro> (more info [here](https://www.yoctoproject.org/downloads/bsps/fido18/beaglebone)
 2. <https://github.com/jumpnow/meta-bbb> (not sure yet what this is, sure is active! see [blogs](http://www.jumpnowtek.com/yocto/BeagleBone-Systems-with-Yocto.html))
 3. <http://git.yoctoproject.org/cgit/cgit.cgi/meta-ti/>
 
