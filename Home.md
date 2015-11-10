@@ -4,4 +4,6 @@ Welcome to the venus wiki!
 
 [[ ccgx boot ]]
 
+[[ running fido on a ccgx ]]
+
 [[ updating ]]
