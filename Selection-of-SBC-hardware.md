@@ -30,7 +30,7 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |over 100 “capes” available (DCAN, RS485, USB.) Not all open source.| Only a few pretty useless add-on “Hats”| 
 |(touch) LCD Addon available"| (touch) LCD Addon available"| 
 |$55| $42|
-|VE.bus via MKIII (like CCGX)|VE.bus via MKIII (like CCGX)| 
+|VE.bus via MKIII (like CCGX) (Needs UART)|VE.bus via MKIII (like CCGX)| 
 |Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system|Will corrupt SD card in case of power failure. Needs to be solved in File system| 
 |2 PRU’s (µC's for real time applications)| none| 
 |datasheet available| No datasheet for the broadcomm BCM2836 |
