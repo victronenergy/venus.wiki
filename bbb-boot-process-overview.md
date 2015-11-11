@@ -26,7 +26,7 @@ By default, the first boot device is the eMMC (MMC1).
 
 Holding down the S2 'boot' switch on the BBB when powering (or temporarily grounding P8.43) tells the ROM that the SD card (MMC0) should be the first boot device.
 
-If no MLO is found on the eMMC (MMC1), the ROM will try the SD card (MMC0) automatically.
+If no MLO is found on the eMMC, the ROM will try the SD card automatically.
 
 The MLO always loads the u-boot.img from the same device it's running from.
 
@@ -40,10 +40,15 @@ There is no `initrd` used with the Venus BBB builds. U-boot goes directly to the
 
 By default, the BBB u-boot always looks for a kernel and DTS from the SD card (MMC0) before the eMMC (MMC1) regardless of the boot device that MLO and u-boot.img loaded from. 
 
-This is a relatively new 'feature' in u-boot. 
+This is a new 'feature' in u-boot. 
 
 This feature does allows for testing new kernels and rootfs systems without having to install onto the eMMC.
 
 On the downside, every eMMC boot is now slowed slightly as u-boot looks for a kernel and DTS on the SD card, fails when there is no card present or it can't find a zImage or dts, and then tries again from the eMMC.
 
 Disabling this behavior requires a rebuild of u-boot.
+
+### References
+
+1. AM335x Sitara Processors TRM (spruh73l) Section 26.1.7.5
+2. BeagleBone Black System Reference Manual Rev C.1 Section 6.7
