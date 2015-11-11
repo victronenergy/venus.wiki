@@ -127,9 +127,9 @@ The eMMC install requires the same three files from the OE build
 
 And all of the *emmc* prefixed files from the scripts directory.
 
-The eMMC looks like an SD card to the running system so the same scripts as before, slightly modified, can be used.
+The eMMC looks like an SD card to the running system so the same scripts used for the SD card installation can be reused for the eMMC. The *emmc* prefixed scripts are those same scripts slightly modified for use on the BBB.
 
-The `copy_emmc_install.sh` script copies the required files to the SD card under `/home/root/emmc`.
+The `copy_emmc_install.sh` script copies the required files from the workstation to the SD card under `/home/root/emmc`.
 
 The `copy_emmc_install.sh` script takes two arguments, the SD card location and the image name.
 
@@ -146,7 +146,7 @@ After booting from the SD card, install the system on the eMMC by running the `e
     # cd emmc
     # ./emmc_install.sh minimal
 
-`emmc_install.sh` is a simple wrapper for  `emmc_mkXparts.sh`, `emmc_copy_boot.sh` and `emmc_copy_root.sh`.
+`emmc_install.sh` is a simple wrapper for  `emmc_mkXparts.sh`, `emmc_copy_boot.sh` and `emmc_copy_rootfs.sh`.
 
 The `emmc_install.sh` should run quickly, less then 30 seconds with the minimal-image.
 
