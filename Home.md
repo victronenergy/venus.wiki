@@ -1,9 +1,22 @@
-Welcome to the venus wiki! 
+Venus is a the Victron Energy Unix like distro with a linux kernel. Make sure to read the [readme](https://github.com/victronenergy/venus/blob/master/README) of this repo.
 
-[[ porting venus ]]
+There is also a [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). And more general Victron Energy open source information on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
-[[ ccgx boot ]]
+#### General
+* [[ repos, metas, branches and layers ]]
 
-[[ running fido on a ccgx ]]
+#### Color Control GX
+* [[ ccgx boot ]]
+* [[ running fido on a ccgx ]]
+* [[ mounting an ubi image ]]
 
-[[ updating ]]
+And there is more [CCGX Information on Victron Live](http://www.victronenergy.com/live/open_source:start#color_control_gx) .
+
+#### Beagle bone black
+* [[ porting venus ]]
+* [[ bbb vs raspberrypi2 ]]
+* [[ bbb sw system requirements ]]
+* [[ building the bbb minimal image ]]
+* [[ bbb boot process overview ]]
+* [[ bbb install scripts ]]
+* [[ bbb notes ]]
