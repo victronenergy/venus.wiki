@@ -1,5 +1,3 @@
-# Repos, metas, branches and layers
-
 Repos we have that contain metas:
 * meta-victronenergy: public Victron packages
 * meta-victronenergy-private: private Victron packages
