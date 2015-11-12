@@ -1,1 +1,0 @@
-[[ mounting an ubi image ]]
