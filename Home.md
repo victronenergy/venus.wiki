@@ -1,4 +1,4 @@
-Venus is a the Victron Energy Unix like distro with a linux kernel. Make sure to read the [readme](https://github.com/victronenergy/venus/blob/master/README) of this repo.
+Venus is a the Victron Energy Unix like distro with a linux kernel. Make sure to read the [readme](https://github.com/victronenergy/venus/blob/master/README).
 
 There is also a [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). And more general Victron Energy open source information on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
