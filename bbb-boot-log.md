@@ -228,19 +228,16 @@
 
 	Victron Energy v1.30~19 venus /dev/ttyO0
 
-
 	venus login: root
 
 	root@venus:~# uname -a
 	Linux venus 4.1.13-venus #1 Fri Nov 13 12:55:16 EST 2015 armv7l GNU/Linux
-
 
 	root@venus:~# free
 				 total         used         free       shared      buffers
 	Mem:        504420        19212       485208          260         1568
 	-/+ buffers:              17644       486776
 	Swap:            0            0            0
-
 
 	root@venus:~# lsmod
 		Not tainted
@@ -249,7 +246,6 @@
 	c_can_platform 6851 0 - Live 0xbf015000
 	c_can 9555 1 c_can_platform, Live 0xbf00e000
 	can_dev 12145 1 c_can, Live 0xbf000000
-
 
 	root@venus:~# ifconfig -a
 	can0      Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
@@ -286,13 +282,32 @@
 			  RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
 
 
-
 	root@venus:~# ls -l /dev/i2c*
 	crw-------    1 root     root       89,   0 Jan  1  1970 /dev/i2c-0
-
 
 	root@venus:~# ls -l /dev/ttyO*
 	crw-------    1 root     tty       252,   0 Nov 13 18:40 /dev/ttyO0
 	crw-rw----    1 root     dialout   252,   2 Jan  1  1970 /dev/ttyO2
 	crw-rw----    1 root     dialout   252,   4 Jan  1  1970 /dev/ttyO4
 	crw-rw----    1 root     dialout   252,   5 Jan  1  1970 /dev/ttyO5
+
+    root@venus:~# df -h
+    Filesystem                Size      Used Available Use% Mounted on
+    /dev/root               487.9M     26.2M    425.9M   6% /
+    devtmpfs                238.2M         0    238.2M   0% /dev
+    tmpfs                   246.3M    160.0K    246.1M   0% /run
+    tmpfs                   246.3M    100.0K    246.2M   0% /var/volatile
+
+    root@venus:~# fdisk -l /dev/mmcblk0
+    Disk /dev/mmcblk0: 3.7 GiB, 3925868544 bytes, 7667712 sectors
+    Units: sectors of 1 * 512 = 512 bytes
+    Sector size (logical/physical): 512 bytes / 512 bytes
+    I/O size (minimum/optimal): 512 bytes / 512 bytes
+    Disklabel type: dos
+    Disk identifier: 0xe3ca9561
+
+    Device         Boot   Start     End Sectors  Size Id Type
+    /dev/mmcblk0p1 *        128  131071  130944   64M  c W95 FAT32 (LBA)
+    /dev/mmcblk0p2       131072 1179647 1048576  512M 83 Linux
+    /dev/mmcblk0p3      1179648 2228223 1048576  512M 83 Linux
+    /dev/mmcblk0p4      2228224 7667711 5439488  2.6G 83 Linux
