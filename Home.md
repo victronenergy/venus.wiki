@@ -18,5 +18,6 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
 * [[ bbb sw system requirements ]]
 * [[ building the bbb minimal image ]]
 * [[ bbb boot process overview ]]
+* [[ bbb boot log ]]
 * [[ bbb install scripts ]]
 * [[ bbb notes ]]
