@@ -21,7 +21,7 @@ Access the ADC pins through the sysfs *iio* interface
     in_voltage0_raw  in_voltage4_raw  of_node          uevent
     in_voltage1_raw  in_voltage5_raw  power
 
-Here's a simple script to reading the ADC values
+Here's a simple script to read the ADC values
 
     #!/bin/sh
     
