@@ -4,7 +4,7 @@ The Linux kernel version is `4.1.13` and the u-boot version is `2015.07`.
 
 The port to the `[jethro]` branch of `openembedded-core` is ongoing and `meta-victronenergy` and `meta-victronenergy-overlay` work is not complete.
 
-A temporary recipe for testing the BBB has been added to `meta-victronenergy` called `minimal-image.bb`.
+A temporary recipe for testing the BBB has been added to `meta-victronenergy` called `bbb-test-image.bb`.
 
 The normal venus `bblayers.conf` and `local.conf` need some modifications to avoid the porting issues.
  
@@ -28,6 +28,6 @@ Add this line to `build/conf/local.conf` to skip over a problem with the *initsc
 
     BBMASK = "meta-victronenergy/recipes-core/initscripts"
 
-With those changes the `minimal-image` should build using the command
+With those changes the `bbb-test-image` should build using the command
 
-    $ make minimal-image
+    $ make bbb-test-image
