@@ -41,7 +41,7 @@ All pins floating
     ADC[3]: 1688
     ADC[4]: 1956
     ADC[5]: 3637
-   ADC[6]: 3516
+    ADC[6]: 3516
 
 All pins grounded
 
