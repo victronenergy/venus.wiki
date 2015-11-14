@@ -21,3 +21,4 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
 * [[ bbb boot log ]]
 * [[ bbb install scripts ]]
 * [[ bbb notes ]]
+* [[ bbb adc ]]
