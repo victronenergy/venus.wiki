@@ -12,7 +12,7 @@ There is also a [mailing list](https://groups.google.com/forum/#!forum/victron-d
 
 And there is more [CCGX Information on Victron Live](http://www.victronenergy.com/live/open_source:start#color_control_gx) .
 
-#### Beagle bone black
+#### BeagleBone Black
 * [[ porting venus ]]
 * [[ bbb vs raspberrypi2 ]]
 * [[ bbb sw system requirements ]]
