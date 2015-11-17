@@ -1,8 +1,8 @@
 # UARTS
-* Console		UART0 
-* VE.Direct1 	UART2
-* VE.Direct2	UART4
-* VE.Bus		UART5 (with MKIII µC)
+* Console    UART0 
+* VE.Direct1    UART2
+* VE.Direct2    UART4
+* VE.Bus    UART5 (with MKIII µC)
 		(UART3 (TX only) conflicts with SPI_1 CS1)
 
 # CAN
