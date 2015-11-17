@@ -23,8 +23,8 @@ There’s only 1 USB port on the BBB.
 Use an external 3rd party USB hub. Users that need only 1 port don’t need the HUB. Could be powered from out cape, if it our cape’s DC/DC converter is sufficiently powerful. (So e.g.  5V 2.5A)
 Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth. 
 
-Pulse counter
-* 5…10 pulse counting GPIO inputs if possible. 
+### Pulse counter
+* 5 to 10 pulse counting GPIO inputs if possible. 
 * Pump counter For e.g. solar water pumps in Africa
 * S0 counter: for kWh, Heating, gas and water metering. 
 * S0 is standardized acc. EN 62053-31
@@ -32,9 +32,10 @@ Pulse counter
 
 
 ### Tank monitor
+* an input for 1 to 3 tank level sensors, e.g. fresh water, waste water, fuel.
 
 ### PSU
-8-70V to 5V power input. Output 5V 500mA up to 2500mA, depending on posibilities
+8-70V power input. Output 5V 500mA up to 2500mA, depending on posibilities
 
 ### Relay
 * 1 user programmable relay, like in the CCGX. 
