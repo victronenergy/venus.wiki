@@ -18,13 +18,30 @@
 * (I2C is not available, conflicts with either CAN0, CAN1, or UART2) 
 * No ON-chip NVRAM needed.
 
-# USB 
+### USB 
 There’s only 1 USB port on the BBB. 
 Use an external 3rd party USB hub. Users that need only 1 port don’t need the HUB. Could be powered from out cape, if it our cape’s DC/DC converter is sufficiently powerful. (So e.g.  5V 2.5A)
 Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth. 
 
+Pulse counter
+* 5…10 pulse counting GPIO inputs if possible. 
+* Pump counter For e.g. solar water pumps in Africa
+* S0 counter: for kWh, Heating, gas and water metering. 
+* S0 is standardized acc. EN 62053-31
+* Minimum pulse/pause length is 30ms, so the maximum pulse frequency at 50% duty is about 17Hz
 
 
- 
+### Tank monitor
+
+### PSU
+8-70V to 5V power input. Output 5V 500mA up to 2500mA, depending on posibilities
+
+### Relay
+* 1 user programmable relay, like in the CCGX. 
+* Maybe (space for) a second relay.
+
+### LCD
+A small LCD, such as a 16x2 matrix or a 3310 style display, is nice to have if I/O allows. Normally the BBB will run headless but a small display might be connected to indicate the LAN IP address and/or warnings/errors.
+
 
 
