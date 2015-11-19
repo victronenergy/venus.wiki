@@ -35,7 +35,10 @@ Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth.
 * an input for 1 to 3 tank level sensors, e.g. fresh water, waste water, fuel.
 
 ### PSU
-8-70V power input. Output 5V 500mA up to 2500mA, depending on posibilities
+8-70V power input. Output 5V 1500mA up to 2500mA, depending on posibilities
+The BBB needs 1A for the board only + 500mA for the USB port.
+To power an external HUB + USB devices an extra 500mA...1A is required. 
+
 
 ### Relay
 * 1 user programmable relay, like in the CCGX. 
@@ -43,6 +46,8 @@ Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth.
 
 ### LCD
 A small LCD, such as a 16x2 matrix or a 3310 style display, is nice to have if I/O allows. Normally the BBB will run headless but a small display might be connected to indicate the LAN IP address and/or warnings/errors.
+
+
 
 
 
