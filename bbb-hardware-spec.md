@@ -53,6 +53,7 @@ Tank sensors (3x, fresch water, waste water, fuel)
 Universal 0..10V sensor input
 Temperature (3x, using external LM35 sensors)
 
-
+### BBB hardware variants
+Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper
 
 
