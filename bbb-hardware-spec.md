@@ -47,6 +47,11 @@ To power an external HUB + USB devices an extra 500mA...1A is required.
 ### LCD
 A small LCD, such as a 16x2 matrix or a 3310 style display, is nice to have if I/O allows. Normally the BBB will run headless but a small display might be connected to indicate the LAN IP address and/or warnings/errors.
 
+### Analog Inputs
+Power supply voltage (to be able to monitor the BBB's PSU)
+Tank sensors (3x, fresch water, waste water, fuel)
+Universal 0..10V sensor input
+Temperature (3x, using external LM35 sensors)
 
 
 
