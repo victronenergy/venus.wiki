@@ -52,7 +52,10 @@ Power supply voltage (to be able to monitor the BBB's PSU)
 Tank sensors (3x, fresch water, waste water, fuel)
 Universal 0..10V sensor input
 Temperature (3x, using external LM35 sensors)
-Input protection: the ADC full scale is at 1.8V. The ESD diodes will clamp the inputs to the ADC power supply, max 25mA. Clamping will lift the ADC supply above the 2.1V maximum rating. An ADC supply voltage clamp combined with ADC input current  limiting will make robust inputs. 
+
+--> battery voltages and currents cannot be measured with the BBB. If needed, a BMV can be connected using VE. Direct.
+
+Input protection: the ADC full scale is at 1.8V. The µP ESD diodes will clamp the inputs to the ADC power supply, max 2.1V. Maximum clamping current must be <25mA. 
 
 
 ### BBB hardware variants
