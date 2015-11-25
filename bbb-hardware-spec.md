@@ -43,13 +43,14 @@ To power an external HUB + USB devices an extra 500mA...1A is required.
 ### Relay
 * 1 user programmable relay, like in the CCGX. 
 * Maybe (space for) a second relay.
+* Must maintain position during reboot (For example when updating), but must drop when power fails (to avoid unwanted generator starts when power returns)
 
 ### LCD
 A small LCD, such as a 16x2 matrix or a 3310 style display, is nice to have if I/O allows. Normally the BBB will run headless but a small display might be connected to indicate the LAN IP address and/or warnings/errors.
 
 ### Analog Inputs
 Power supply voltage (to be able to monitor the BBB's PSU)
-Tank sensors (3x, fresch water, waste water, fuel)
+Tank sensors (3x, fresh water, waste water, fuel)
 Universal 0..10V sensor input
 Temperature (3x, using external LM35 sensors)
 
@@ -57,6 +58,11 @@ Temperature (3x, using external LM35 sensors)
 
 Input protection: the ADC full scale is at 1.8V. The µP ESD diodes will clamp the inputs to the ADC power supply, max 2.1V. Maximum clamping current must be <25mA. 
 
+### Buzzer
+Depending on cost and space, a buzzer may be included.
+
+### Cape size
+The board would ideally be the same size as the BBB. 
 
 ### BBB hardware variants
 Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper
