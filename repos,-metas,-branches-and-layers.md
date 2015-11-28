@@ -17,7 +17,7 @@ Other Venus related repos:
 Naming is based on Poky/OpenEmbedded releases.
 
 * danny_venus: CCGX builds
-* fido_venus: recent and now abondened attempt of upgrading upwards from danny. Needs to be checked against jethro-venus and then deleted.
+* fido_venus: recent and now abandoned attempt of upgrading upwards from danny. Needs to be checked against jethro-venus and then deleted.
 * jethro_venus: work in progress
 * danny_venus_v1.40 and danny_venus_v1.40_todo: 
 
