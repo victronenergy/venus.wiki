@@ -40,7 +40,8 @@ The BBB needs 1A for the board only + 500mA for the USB port.
 To power an external HUB + USB devices an extra 500mA...1A is required. 
 
 The BBB needs a 4.3...5.8V supply on the barrel connector. (=VDD_5V on the expansion headers). 
-The power input is 20V tolerant, but the voltage needs to be within range 
+Rise time from 100mV to 4.3V needs to be <50ms.
+The power input is 20V tolerant, but the BBB is not powered outside the VDD range.
 
 
 ### Relay
