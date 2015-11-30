@@ -24,7 +24,7 @@ Use an external 3rd party USB hub. Users that need only 1 port don’t need the 
 Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth. 
 
 ### Pulse counter
-* 5 to 10 pulse counting GPIO inputs if possible. 
+* 5 pulse counting GPIO inputs. 
 * Pump counter For e.g. solar water pumps in Africa
 * S0 counter: for kWh, Heating, gas and water metering. 
 * S0 is standardized acc. EN 62053-31
