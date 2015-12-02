@@ -70,5 +70,7 @@ The board would ideally be the same size as the BBB.
 
 ### BBB hardware variants
 Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper
+The BB Green has 2 Grove connectors: one is on UART2, so takes out a VE.Direct port if wanted. 
+The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
 
 
