@@ -14,7 +14,7 @@
 
 |RTC||
 |----|---|
-|Maxim DS1347| 	SPI_1| 
+|Microchip MCP79510| 	SPI_1| 
 * (I2C is not available, conflicts with either CAN0, CAN1, or UART2) 
 * No ON-chip NVRAM needed.
 
