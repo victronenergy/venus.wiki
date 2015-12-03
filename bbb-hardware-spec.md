@@ -9,7 +9,7 @@
 |CAN bus||
 |----|---|
 |VE.Can|CAN1|
-|CAN-BUS| CAN0 (To communicate with the LG Chem battery)|
+|CAN-BUS| CAN0 (To communicate with the LG Chem battery for example)|
 (Bus driver: SN65HVD1050 (MPPT, CCGX...))
 
 |RTC||
