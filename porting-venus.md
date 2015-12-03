@@ -2,17 +2,10 @@ It would be awesome to have a lower cost [Color Control GX](http://www.victronen
 
 Slowly but surely, ideas of making all the CCGX functionality available on such hardware are becoming more serious. From a hardware perspective, the raspberrypi2 and the beagle bone black (bbb) were in the shortlist, and the bbb was selected. [[Read the comparison|bbb vs raspberrypi2]] for more information. A cape will be made that has a power supply, mk3 ic (for VE.Bus ports), VE.Can port and a few VE.Direct ports. And plenty IO, since raspberrypi2 and bbb simply have all that io available!
 
-As a first step, the [openembedded branches](https://wiki.yoctoproject.org/wiki/Releases) used are updated from Danny (still used for ccgx) to the more recent Jethro. Work in progress, see commits in the different jethro_venus branches: [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/tree/jethro_venus), [meta-victronenergy-overlay](https://github.com/victronenergy/meta-victronenergy-overlay/tree/jethro_venus) and [openembedded-core](https://github.com/victronenergy/openembedded-core/tree/jethro_venus). Full list of software requirements are here: [[bbb sw system requirements]].
-
-Finding the (probably) right meta for the raspberrypi2 was easy, as the only active repo I could find is this one: <https://github.com/agherzan/meta-raspberrypi>. For the bbb there are more options to be considered:
-
-1. <http://git.yoctoproject.org/cgit/cgit.cgi/meta-yocto/?h=jethro> (more info [here](https://www.yoctoproject.org/downloads/bsps/fido18/beaglebone)
-2. <https://github.com/jumpnow/meta-bbb> 
-3. <http://git.yoctoproject.org/cgit/cgit.cgi/meta-ti/>
-
-And there are many more lingering around on the web.
-
 Help is welcome, in case interested send an email, mvader@victronenergy.com.
+
+#### Status 2 Dec 2015
+Hardware spec is well underway, see [[bbb hardware spec]]. And even lower cost can be achieved than thought previously: BeagleBone Green, USD 39 instead of 55.
 
 #### Status 8 Nov 2015
 Development is now focused on BBB, no longer on raspberrypi2. New mailinglist was created, see here: https://groups.google.com/forum/#!forum/victron-dev-venus. 
@@ -48,6 +41,17 @@ And then:
     bitbake -k venus-full-image
 
 (the -k is there to make it continue with other packages when one package fails to build)
+
+#### Initial software / platform investigations
+As a first step, the [openembedded branches](https://wiki.yoctoproject.org/wiki/Releases) used are updated from Danny (still used for ccgx) to the more recent Jethro. Work in progress, see commits in the different jethro_venus branches: [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/tree/jethro_venus), [meta-victronenergy-overlay](https://github.com/victronenergy/meta-victronenergy-overlay/tree/jethro_venus) and [openembedded-core](https://github.com/victronenergy/openembedded-core/tree/jethro_venus). Full list of software requirements are here: [[bbb sw system requirements]].
+
+Finding the (probably) right meta for the raspberrypi2 was easy, as the only active repo I could find is this one: <https://github.com/agherzan/meta-raspberrypi>. For the bbb there are more options to be considered:
+
+1. <http://git.yoctoproject.org/cgit/cgit.cgi/meta-yocto/?h=jethro> (more info [here](https://www.yoctoproject.org/downloads/bsps/fido18/beaglebone)
+2. <https://github.com/jumpnow/meta-bbb> 
+3. <http://git.yoctoproject.org/cgit/cgit.cgi/meta-ti/>
+
+And there are many more lingering around on the web.
 
 #### Todos / don't forgets
 * Look at all the different busybox mods we did in danny_venus, and reuse them. https://github.com/victronenergy/openembedded-core/commit/6790f4a12d73fd3386222102291dbb08228ed4d6#diff-f3568accacb50d72974104ac105617c6
