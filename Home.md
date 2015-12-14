@@ -9,7 +9,7 @@ There is also a [mailing list](https://groups.google.com/forum/#!forum/victron-d
 * [[ ccgx boot ]]
 * [[ running fido on a ccgx ]]
 * [[ mounting an ubi image ]]
-* [[ special button functions ]]
+* [[ ccgx special button functions ]]
 
 And there is more [CCGX Information on Victron Live](http://www.victronenergy.com/live/open_source:start#color_control_gx) .
 
