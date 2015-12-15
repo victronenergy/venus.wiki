@@ -31,7 +31,7 @@ Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth.
 * Minimum pulse/pause length is 30ms, so the maximum pulse frequency at 50% duty is about 17Hz
 
 
-### Tank monitor
+### Tank monitors
 * an input for 1 to 3 tank level sensors, e.g. fresh water, waste water, fuel.
 
 ### PSU
