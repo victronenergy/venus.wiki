@@ -23,7 +23,7 @@ There’s only 1 USB port on the BBB.
 Use an external 3rd party USB hub. Users that need only 1 port don’t need the HUB. Could be powered from out cape, if it our cape’s DC/DC converter is sufficiently powerful. (So e.g.  5V 2.5A)
 Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth. 
 
-### Pulse counter
+### Pulse counters
 * 5 pulse counting GPIO inputs. 
 * Pump counter For e.g. solar water pumps in Africa
 * S0 counter: for kWh, Heating, gas and water metering. 
