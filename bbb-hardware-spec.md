@@ -68,12 +68,10 @@ The power input is 20V tolerant, but the BBB is not powered outside the VDD rang
 An LCD will not be inluded: the system will only run headless.
 
 ### Analog Inputs
-Power supply voltage (to be able to monitor the BBB's PSU)
+Battery voltage (1x 0....70V)
 Tank sensors (3x, fresh water, waste water, fuel)
 Universal 0..10V sensor input
 Temperature (3x, using external LM35 sensors)
-
---> battery voltages and currents cannot be measured with the BBB. If needed, a BMV can be connected using VE. Direct.
 
 Input protection: the ADC full scale is at 1.8V. The µP ESD diodes will clamp the inputs to the ADC power supply, max 2.1V. Maximum clamping current must be <25mA. 
 
