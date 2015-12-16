@@ -12,6 +12,21 @@
 |CAN-BUS| CAN0 (To communicate with the LG Chem battery for example)|
 (Bus driver: SN65HVD1050 (recommend a 3.3V driver instead) (MPPT, CCGX...))
 
+VE.Can bus must/will be isolated, including the power supply for the transceiver. 
+An alternative to the ADµM isolators must be found because they are $5,32 each 
+Using the ISO1050 with a separate dc/dc will probably be most economic.
+BBB will not power any other nodes, other than its own transceiver
+
+
+### VE.Bus / MKIII
+Galvanic isolation.
+VE.Bus Panel detect connected to VE.Bus GND
+VE.Bus standby/wake_up driven by BBB through optocoupler
+MKIII PIC microcontroller powered from BBB cape
+MKIII RST driven by BBB
+MKIII BRK driven by BBB (Provisional, expected not to be needed in future)
+
+
 |RTC||
 |----|---|
 |Microchip MCP79510| 	SPI_1| 
@@ -50,7 +65,7 @@ The power input is 20V tolerant, but the BBB is not powered outside the VDD rang
 * Must maintain position during reboot (For example when updating), but must drop when power fails (to avoid unwanted generator starts when power returns)
 
 ### LCD
-A small LCD, such as a 16x2 matrix or a 3310 style display, is nice to have if I/O allows. Normally the BBB will run headless but a small display might be connected to indicate the LAN IP address and/or warnings/errors.
+An LCD will not be inluded: the system will only run headless.
 
 ### Analog Inputs
 Power supply voltage (to be able to monitor the BBB's PSU)
@@ -67,6 +82,14 @@ Depending on cost and space, a buzzer may be included.
 
 ### Cape size
 The board would ideally be the same size as the BBB. 
+
+## Enclosure
+The BBB control will be housed in a plastic box with sufficient room for cabling.
+Housing style will be like our current plastic housings, but with a junction-box base. See picture below. Sizes will match requirements off course.
+Connections will be made on the bottom side only through cable gland holes. This will provide at least IP64.   
+
+###Buttons on cape
+Not needed, except for reset which doesn’t take up a GPIO.
 
 ### BBB hardware variants
 Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper
