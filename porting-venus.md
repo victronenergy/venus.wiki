@@ -1,6 +1,6 @@
 It would be awesome to have a lower cost [Color Control GX](http://www.victronenergy.com/panel-systems-remote-monitoring/color-control). And one way to do it is work on low cost, readily available hardware such as the raspberrypi2 or beagle bone black. With the new Remote Console function coming in CCGX v1.30, the onboard LCD and buttons are no longer necessary. Leaving them out seriously drops the cost as well. 
 
-Slowly but surely, ideas of making all the CCGX functionality available on such hardware are becoming more serious. From a hardware perspective, the raspberrypi2 and the beagle bone black (bbb) were in the shortlist, and the bbb was selected. [[Read the comparison|bbb vs raspberrypi2]] for more information. A cape will be made that has a power supply, mk3 ic (for VE.Bus ports), VE.Can port and a few VE.Direct ports. And plenty IO, since raspberrypi2 and bbb simply have all that io available!
+Slowly but surely, ideas of making all the CCGX functionality available on such hardware are becoming more serious. From a hardware perspective, the raspberrypi2 and the beagle bone black (bbb) were in the shortlist, and the bbb was selected. [[Read the comparison|bbb vs raspberrypi2]] for more information. A cape (= base pcb) will be made that has a power supply, mk3 ic (for VE.Bus ports), VE.Can port and a few VE.Direct ports. And plenty IO, since the bbb simply has all that io available!
 
 Help is welcome, in case interested send an email, mvader@victronenergy.com.
 
