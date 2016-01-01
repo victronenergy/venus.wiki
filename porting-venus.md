@@ -2,7 +2,10 @@ It would be awesome to have a lower cost [Color Control GX](http://www.victronen
 
 Slowly but surely, ideas of making all the CCGX functionality available on such hardware are becoming more serious. From a hardware perspective, the raspberrypi2 and the beagle bone black (bbb) were in the shortlist, and the bbb was selected. [[Read the comparison|bbb vs raspberrypi2]] for more information. A cape (= base pcb) will be made that has a power supply, mk3 ic (for VE.Bus ports), VE.Can port and a few VE.Direct ports. And plenty IO, since the bbb simply has all that io available!
 
-Help is welcome, in case interested send an email, mvader@victronenergy.com.
+#### Help is welcome!
+Just downloading and running a test image for the bbb/bbg, and letting us know what issues you see is already very valuable help. Find the latest test image on the [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). That list is also the place to post your findings. 
+
+More active help is welcome too ofcourse, contact us on that same mailing list, or send an email to mvader@victronenergy.com.
 
 #### Status 2 Dec 2015
 Hardware spec is well underway, see [[bbb hardware spec]]. And even lower cost can be achieved than thought previously: BeagleBone Green, USD 39 instead of 55.
