@@ -27,11 +27,8 @@ MKIII RST driven by BBB
 MKIII BRK driven by BBB (Provisional, expected not to be needed in future)
 
 
-|RTC||
-|----|---|
-|Microchip MCP79510| 	SPI_1| 
-* (I2C is not available, conflicts with either CAN0, CAN1, or UART2) 
-* No ON-chip NVRAM needed.
+###RTC
+NXP PCF2129 on I2C1 , accurate and low cost.
 
 ### USB 
 There’s only 1 USB port on the BBB. 
@@ -50,18 +47,18 @@ Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth.
 * an input for 1 to 3 tank level sensors, e.g. fresh water, waste water, fuel.
 
 ### PSU
-8-70V power input. Output 5V 1500mA up to 2500mA, depending on posibilities
+8-70V power input. Output 5V 2500mA.
 The BBB needs 1A for the board only + 500mA for the USB port.
 To power an external HUB + USB devices an extra 500mA...1A is required. 
 
-The BBB needs a 4.3...5.8V supply on the barrel connector. (=VDD_5V on the expansion headers). 
+The BBB needs a 4.3...5.8V supply on the barrel connector, or the header. (=VDD_5V on the expansion headers). 
 Rise time from 100mV to 4.3V needs to be <50ms.
-The power input is 20V tolerant, but the BBB is not powered outside the VDD range.
+The power input is 20V tolerant, but the BBB's SOC is not powered outside the VDD range.
 
 
 ### Relay
 * 1 user programmable relay, like in the CCGX. 
-* Maybe (space for) a second relay.
+* Space for a second relay.
 * Must maintain position during reboot (For example when updating), but must drop when power fails (to avoid unwanted generator starts when power returns)
 
 ### LCD
