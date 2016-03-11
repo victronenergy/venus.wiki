@@ -7,6 +7,10 @@ Just downloading and running a test image for the bbb/bbg, and letting us know w
 
 More active help is welcome too ofcourse, contact us on that same mailing list, or send an email to mvader@victronenergy.com.
 
+#### Status 11 Mar 2016
+Hardware design is well underwah, see the mailinglist: 
+https://groups.google.com/forum/#!forum/victron-dev-venus. 
+
 #### Status 2 Dec 2015
 Hardware spec is well underway, see [[bbb hardware spec]]. And even lower cost can be achieved than thought previously: BeagleBone Green, USD 39 instead of 55.
 
