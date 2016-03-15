@@ -8,10 +8,10 @@
 |UART3 (=TX only)|conflicts with SPI_1 CS1|(NOT USED)|
 
 ###CAN bus
-|CAN Bus|Port|isolation?|
+|CAN Bus|Port|isolation|
 |----|---|-----|
-|VE.Can|CAN1|Galv. Isolated|
-|CAN-BUS| CAN0 (3rd party devices: e.g. LG Chem battery)|NON-isolated|
+|VE.Can|CAN1|YES|
+|CAN-BUS| CAN0 (3rd party devices: e.g. LG Chem battery)|NO|
 (Bus driver: SN65HVD1050 (recommend a 3.3V driver instead) (MPPT, CCGX...))
 
 VE.Can bus must/will be isolated, including the power supply for the transceiver. 
