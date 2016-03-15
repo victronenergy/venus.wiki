@@ -1,4 +1,5 @@
-|UARTS||
+###UARTS
+|Function|Port|
 |-------| -------|
 |Debugging Console|UART0|
 |VE.Direct1|UART2|
@@ -6,8 +7,9 @@
 |VE.Bus|UART5 (with MKIII µC)|
 |UART3 (=TX only)|conflicts with SPI_1 CS1|
 
-|CAN bus|||
-|----|---||
+###CAN bus
+|CAN Bus|Port|isolated?|
+|----|---|-----|
 |VE.Can|CAN1|Galv. Isolated|
 |CAN-BUS| CAN0 (3rd party devices: e.g. LG Chem battery)|NON-isolated|
 (Bus driver: SN65HVD1050 (recommend a 3.3V driver instead) (MPPT, CCGX...))
