@@ -30,7 +30,7 @@ MKIII BRK driven by BBB (Provisional, expected not to be needed in future)
 
 
 ###RTC
-NXP PCF2129 on I2C1 , accurate and low cost.
+PCF85263AT on I2C1.
 
 ### USB 
 There’s only 1 USB port on the BBB. 
@@ -47,7 +47,7 @@ Use an external 3rd party USB hub. Users that need only 1 port don’t need the 
 
 ### Tank monitor inputs
 * 3 tank level sensors, e.g. fresh water, black water, fuel.
-* connects to standard tank senders, 0...300Ohm
+* connects to standard tank senders, 0...300
 
 ### Battery Voltage
 * 1 input, 0...70V
