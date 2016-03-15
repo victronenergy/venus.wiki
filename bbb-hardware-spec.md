@@ -1,14 +1,14 @@
 ###UARTS
-|Function|Port|
-|-------| -------|
-|Debugging Console|UART0|
-|VE.Direct1|UART2|
-|VE.Direct2|UART4|
-|VE.Bus|UART5 (with MKIII µC)|
-|UART3 (=TX only)|conflicts with SPI_1 CS1|
+|Function|Port|Isolation|
+|-------| -------|---|
+|Debugging Console|UART0|NO|
+|VE.Direct1|UART2|YES|
+|VE.Direct2|UART4|YES|
+|VE.Bus|UART5 (with MKIII µC)|YES|
+|UART3 (=TX only)|conflicts with SPI_1 CS1|(NOT USED)|
 
 ###CAN bus
-|CAN Bus|Port|isolated?|
+|CAN Bus|Port|isolation?|
 |----|---|-----|
 |VE.Can|CAN1|Galv. Isolated|
 |CAN-BUS| CAN0 (3rd party devices: e.g. LG Chem battery)|NON-isolated|
