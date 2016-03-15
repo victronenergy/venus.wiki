@@ -6,10 +6,10 @@
 |VE.Bus|UART5 (with MKIII µC)|
 |UART3 (=TX only)|conflicts with SPI_1 CS1|
 
-|CAN bus||
-|----|---|
-|VE.Can|CAN1|
-|CAN-BUS| CAN0 (To communicate with the LG Chem battery for example)|
+|CAN bus|||
+|----|---||
+|VE.Can|CAN1|Galv. Isolated|
+|CAN-BUS| CAN0 (3rd party devices: e.g. LG Chem battery)|NON-isolated|
 (Bus driver: SN65HVD1050 (recommend a 3.3V driver instead) (MPPT, CCGX...))
 
 VE.Can bus must/will be isolated, including the power supply for the transceiver. 
@@ -32,11 +32,11 @@ NXP PCF2129 on I2C1 , accurate and low cost.
 
 ### USB 
 There’s only 1 USB port on the BBB. 
-Use an external 3rd party USB hub. Users that need only 1 port don’t need the HUB. Could be powered from out cape, if it our cape’s DC/DC converter is sufficiently powerful. (So e.g.  5V 2.5A)
-Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth. 
+Use an external 3rd party USB hub. Users that need only 1 port don’t need the HUB. Hub can be powered from the Cape. 
+
 
 ### Pulse counters
-* 5 pulse counting GPIO inputs. 
+5 pulse counting GPIO inputs. 
 * Pump counter For e.g. solar water pumps in Africa
 * S0 counter: for kWh, Heating, gas and water metering. 
 * S0 is standardized acc. EN 62053-31
@@ -44,7 +44,15 @@ Power needed for e.g. 3G modem, MKIII, GPS, Wifi, Bluetooth.
 
 
 ### Tank monitor inputs
-* an input for 1 to 3 tank level sensors, e.g. fresh water, waste water, fuel.
+* 3 tank level sensors, e.g. fresh water, black water, fuel.
+* connects to standard tank senders, 0...300Ohm
+
+### Battery Voltage
+* 1 input, 0...70V
+
+### Temperature Measurement
+* 3 inputs
+* LM335Z sensors (the exact same sensors that the Multi's use)
 
 ### PSU
 8-70V power input. Output 5V 2500mA.
@@ -57,20 +65,12 @@ The power input is 20V tolerant, but the BBB's SOC is not powered outside the VD
 
 
 ### Relay
-* 1 user programmable relay, like in the CCGX. 
+* 1 user programmable relay. 
 * Space for a second relay.
 * Must maintain position during reboot (For example when updating), but must drop when power fails (to avoid unwanted generator starts when power returns)
 
 ### LCD
 An LCD will not be inluded: the system will only run headless.
-
-### Analog Inputs
-Battery voltage (1x 0....70V)
-Tank sensors (3x, fresh water, waste water, fuel)
-Universal 0..10V sensor input
-Temperature (3x, using external LM35 sensors)
-
-Input protection: the ADC full scale is at 1.8V. The µP ESD diodes will clamp the inputs to the ADC power supply, max 2.1V. Maximum clamping current must be <25mA. 
 
 ### Buzzer
 Depending on cost and space, a buzzer may be included.
