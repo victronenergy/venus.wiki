@@ -94,6 +94,6 @@ The BB Green has 2 Grove connectors: one is on UART2, so takes out a VE.Direct p
 The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
 
 ### To do/ Not to forget:
-*PWM output: e.g. to allow power control of a water heater to exactly match supply and demand 
-*Bluetooth
-*housing
+* PWM output: e.g. to allow power control of a water heater to exactly match supply and demand 
+* Bluetooth
+* housing
