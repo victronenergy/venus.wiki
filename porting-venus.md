@@ -7,6 +7,9 @@ Just downloading and running a test image for the bbb/bbg, and letting us know w
 
 More active help is welcome too ofcourse, contact us on that same mailing list, or send an email to mvader@victronenergy.com.
 
+#### Status 14 April 2016
+First proto boards of the cape have been ordered and expected to arrive in a few weeks.
+
 #### Status 11 Mar 2016
 Hardware design is well underway, schematics are done and pcb layout has started. See the mailinglist: 
 https://groups.google.com/forum/#!forum/victron-dev-venus. 
