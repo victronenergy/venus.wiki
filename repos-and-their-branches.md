@@ -3,11 +3,11 @@ The main repro is venus:
 * [venus](https://github.com/victronenergy/venus): checkout, build and convenience scripts. It includes scripts to clone below mentioned repros into ./sources/
 
 Repros that contain Victron conf files, recipes and bbappend files:
-* [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy): public Victron packages
-* [meta-victronenergy-private](https://git.victronenergy.com/ccgx/meta-victronenergy-private): private Victron packages
+* [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy): publicly hosted Victron packages
+* [meta-victronenergy-private](https://git.victronenergy.com/ccgx/meta-victronenergy-private): privately hosted Victron packages
 * [meta-ccgx](https://git.victronenergy.com/ccgx/meta-ccgx): an old repo, needs to be cleaned out and contents divided over the other repos
 
-Cloned repos. Note that these repos should only contain commits coming from upstream. Only by exception there can be some commits from us because there is no way to put them somewhere in meta-victronenergy. 
+Cloned repos. Note that these repos should only contain commits coming from upstream. Only by exception there can be some commits from us because there is no way to put them somewhere in meta-victronenergy.
 * [openembedded-core](https://github.com/victronenergy/openembedded-core): clone from openembedded/openembedded-core.
 * [meta-openembedded](https://github.com/victronenergy/meta-openembedded): clone from openembedded/meta-openembedded. 
 * [meta-fsl-arm](https://github.com/victronenergy/meta-fsl-arm): clone from Freescale/meta-fsl-arm. 
