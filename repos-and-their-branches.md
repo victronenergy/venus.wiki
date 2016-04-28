@@ -2,7 +2,7 @@
 The main repro is venus:
 * [venus](https://github.com/victronenergy/venus): checkout, build and convenience scripts. It includes scripts to clone below mentioned repros into ./sources/
 
-Repros contain Victron conf files, recipes and bbappend files:
+Repros that contain Victron conf files, recipes and bbappend files:
 * [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy): public Victron packages
 * [meta-victronenergy-private](https://git.victronenergy.com/ccgx/meta-victronenergy-private): private Victron packages
 * [meta-ccgx](https://git.victronenergy.com/ccgx/meta-ccgx): an old repo, needs to be cleaned out and contents divided over the other repos
