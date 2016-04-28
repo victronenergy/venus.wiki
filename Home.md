@@ -3,7 +3,7 @@ Venus is a the Victron Energy Unix like distro with a linux kernel. Make sure to
 There is also a [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). And more CCGX / Venus information as well as general Victron Energy open source information on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
 #### General
-* [[ repos, metas, branches and layers ]]
+* [[ repos and their branches ]]
 
 #### Color Control GX
 * [[ ccgx boot ]]
