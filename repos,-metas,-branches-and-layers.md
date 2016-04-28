@@ -1,5 +1,5 @@
 ### Repos
-The main repro is the venus repro:
+The main repro is venus:
 * [venus](https://github.com/victronenergy/venus): checkout, build and convenience scripts. It includes scripts to clone below mentioned repros into ./sources/
 
 Repros contain Victron conf files, recipes and bbappend files:
