@@ -1,11 +1,11 @@
 ###UARTS
-|Function|Port|Isolation|
-|-------| -------|---|
-|Debugging Console|UART0|NO|
-|VE.Direct1|UART2|YES|
-|VE.Direct2|UART4|YES|
-|VE.Bus|UART5 (with MKIII µC)|YES|
-|UART3 (=TX only)|conflicts with SPI_1 CS1|(NOT USED)|
+|Function|Port|Isolation|tty|
+|-------| -------|---|---|
+|Debugging Console|UART0|NO|/dev/ttyO0|
+|VE.Direct1|UART2|YES|/dev/ttyO2|
+|VE.Direct2|UART4|YES|/dev/ttyO4|
+|VE.Bus|UART5 (with MKIII µC)|YES|/dev/ttyO5|
+|UART3 (=TX only)|conflicts with SPI_1 CS1|(NOT USED)| |
 
 ###CAN bus
 |CAN Bus|Port|isolation|
