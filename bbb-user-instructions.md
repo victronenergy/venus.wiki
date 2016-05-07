@@ -18,7 +18,7 @@ See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
 This will require some handwork on the commandline. Insert the MK2-USB, lookup what tty port it is, and start the mk2-dbus driver with the right commandline parameters. See the `running` section in the [[mk2-dbus instructins]]. Note that this hasn't been test yet! If you do get it to work, please send a brief note on the venus-dev mailing list, thank you.
 
-#### Connecting to a VE.Direct product (BMV, VE.Direct MPPT Solar Charger, etc)
+#### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
 Use a VE.Direct USB cable. Should just work, without fiddling on the command line. Hasn't been tested yet though, in case you do get it to work, please send a brief note on the venus-dev mailing list, thank you.
 
 #### Connect to a VE.Can product
