@@ -1,6 +1,6 @@
 # vebus interface
 
-This page belongs to the [[bbb instructions]]
+This page belongs to the [[bbb user instructions]]
 
 ## Intro
 vebus_interface is essentially a wrapper around the mk2 code in the velib
