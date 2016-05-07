@@ -15,6 +15,9 @@ To get access to the bbb via ssh, enable the Remote support function. Find it un
 #### Connect via WiFi
 See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
 
+#### Connecting to a VE.Bus product (Multi, Quattro, etc)
+This will require some handwork on the commandline. Insert the MK2-USB, lookup what tty port it is, and start the mk2-dbus driver with the right commandline parameters.
+
 #### More info:
 * The software running on the BBB is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
 * [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
