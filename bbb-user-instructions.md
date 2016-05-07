@@ -26,6 +26,9 @@ Use a VE.Direct USB cable. Should just work, without fiddling on the command lin
 #### Connect to a VE.Can product
 Not quite sure if this would work, since canbus doesn't seem to be configured properly yet.
 
+#### Connect to a product via Ethernet (Energy meter, Fronius Inverter, etc)
+Should just work. In case it does, please send a brief note on the venus-dev mailinglist.
+
 #### More info:
 * The software running on the BBB is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
 * [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
