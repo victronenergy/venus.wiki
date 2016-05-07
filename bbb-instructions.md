@@ -1,0 +1,21 @@
+#### Intro
+The image is a live image, meaning that it runs from the sdcard, and doesn't touch any data installed on the embedded emmc storage on the beagle bone. 
+
+#### Getting started:
+1. burn the image file on an sdcard. On windows, use win32diskimager for that
+2. insert the sdcard in the bbb
+3. hold down the BOOT button while powering the bbb, to force it to boot from the sdcard. See [here](https://johnroach.info/wp-content/uploads/2014/05/718754168_762.jpg) for locations of all the buttons.
+4. connect to your local router, using an ethernet cable
+5. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
+6. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you should see the Remote Console page loading, and will be able to browse the menus.
+
+#### Enabling ssh
+To get access to the bbb via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password yet, just login with username root. To set a root password, follow instructions (here)[https://www.victronenergy.com/live/ccgx:root_access].
+
+#### Connect via WiFi
+See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
+
+#### More info:
+* The software running on the BBB is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
+* [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
+* For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Note that the bbb image is a test release, do not contact our service department or sales managers with question about it.
