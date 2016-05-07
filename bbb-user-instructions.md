@@ -9,7 +9,7 @@ For any questions or issues, contact us on the venus dev mailing list. Note that
 3. hold down the BOOT button while powering the bbb, to force it to boot from the sdcard. See [here](https://johnroach.info/wp-content/uploads/2014/05/718754168_762.jpg) for locations of all the buttons.
 4. connect to your local router, using an ethernet cable
 5. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
-6. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you should see the Remote Console page loading, and will be able to browse the menus.
+6. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
 
 #### Enabling ssh
 To get access to the bbb via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password yet, just login with username root. To set a root password, follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
