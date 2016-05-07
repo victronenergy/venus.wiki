@@ -1,5 +1,5 @@
 #### Intro
-The image is a live image, meaning that it runs from the sdcard, and doesn't touch any data installed on the embedded emmc storage on the beagle bone. 
+The currently available image is a live image, meaning that it runs from the sdcard, and doesn't touch any data installed on the embedded emmc storage on the beagle bone. 
 
 For any questions or issues, contact us on the venus dev mailing list. Note that the bbb image is a test release, do not contact our service department or sales managers with question about it.
 
