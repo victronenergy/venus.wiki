@@ -10,7 +10,7 @@ The image is a live image, meaning that it runs from the sdcard, and doesn't tou
 6. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you should see the Remote Console page loading, and will be able to browse the menus.
 
 #### Enabling ssh
-To get access to the bbb via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password yet, just login with username root. To set a root password, follow instructions (here)[https://www.victronenergy.com/live/ccgx:root_access].
+To get access to the bbb via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password yet, just login with username root. To set a root password, follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
 
 #### Connect via WiFi
 See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
