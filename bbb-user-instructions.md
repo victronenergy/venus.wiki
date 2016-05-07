@@ -18,7 +18,7 @@ To get access to the bbb via ssh, enable the Remote support function. Find it un
 See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
 
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
-Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB needs to be used. This will require some handwork on the commandline. Insert the MK2-USB, lookup what tty port it is, and start the mk2-dbus driver with the right commandline parameters. See the `running` section in the [[mk2-dbus instructins]]. Note that this hasn't been tested yet! If you do get it to work, please send a brief note on the venus-dev mailing list, thank you.
+Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB needs to be used. This will require some handwork on the commandline. Insert the MK2-USB, lookup what tty port it is, and start the mk2-dbus driver with the right commandline parameters. See the `running` section in the [[mk2-dbus readme]]. Note that this hasn't been tested yet! If you do get it to work, please send a brief note on the venus-dev mailing list, thank you.
 
 #### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
 Use a VE.Direct USB cable. Should just work, without fiddling on the command line. Hasn't been tested yet though, in case you do get it to work, please send a brief note on the venus-dev mailing list, thank you.
