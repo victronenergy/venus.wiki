@@ -1,4 +1,4 @@
-TI gpio driver is [here](http://processors.wiki.ti.com/index.php/Linux_PSP_GPIO_Driver_Guide)
+TI gpio driver documentation is [here](http://processors.wiki.ti.com/index.php/Linux_PSP_GPIO_Driver_Guide)
 
 io access is implemented in the kernel as sysfs control: /sys/class/gpio
 
