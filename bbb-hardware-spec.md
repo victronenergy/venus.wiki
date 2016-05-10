@@ -21,12 +21,12 @@ BBB will not power any other nodes, other than its own transceiver
 
 
 ### VE.Bus / MK3
-Galvanic isolation.
-VE.Bus Panel detect connected to VE.Bus GND
-VE.Bus standby/wake_up driven by BBB through optocoupler
-MK3 PIC microcontroller powered from BBB cape
-MK3 RST driven by BBB
-MK3 BRK driven by BBB (Provisional, expected not to be needed in future)
+* Galvanic isolation.
+* VE.Bus Panel detect connected to VE.Bus GND
+* VE.Bus standby/wake_up driven by BBB through optocoupler
+* MK3 PIC microcontroller powered from BBB cape
+* MK3 RST driven by BBB
+* MK3 BRK driven by BBB (Provisional, expected not to be needed in future)
 
 
 ###RTC
