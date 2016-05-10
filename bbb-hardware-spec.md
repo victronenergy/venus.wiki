@@ -20,13 +20,13 @@ Using the ISO1050 with a separate dc/dc will probably be most economic.
 BBB will not power any other nodes, other than its own transceiver
 
 
-### VE.Bus / MKIII
+### VE.Bus / MK3
 Galvanic isolation.
 VE.Bus Panel detect connected to VE.Bus GND
 VE.Bus standby/wake_up driven by BBB through optocoupler
-MKIII PIC microcontroller powered from BBB cape
-MKIII RST driven by BBB
-MKIII BRK driven by BBB (Provisional, expected not to be needed in future)
+MK3 PIC microcontroller powered from BBB cape
+MK3 RST driven by BBB
+MK3 BRK driven by BBB (Provisional, expected not to be needed in future)
 
 
 ###RTC
