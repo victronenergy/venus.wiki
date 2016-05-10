@@ -2,3 +2,51 @@ the bbb has two canbus ports
 
 The TI AM335x dcan driver guide is [here](http://processors.wiki.ti.com/index.php/AM335X_DCAN_Driver_Guide).
 
+According to that manual, can0 in linux is not hard mapped to can0 or can1 on the AM3558. Which one is can0 and which one is can1 depends on the order of starting the driver.
+
+Example output enabling and seeing if canbus is up:
+```
+root@beaglebone:~# ip link set can0 up type can bitrate 250000
+[ 3528.918254] c_can_platform 481cc000.can can0: setting BTR=1c05 BRPE=0000
+[ 3528.925567] IPv6: ADDRCONF(NETDEV_CHANGE): can0: link becomes ready
+root@beaglebone:~# ifconfig
+can0      Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
+          UP RUNNING NOARP  MTU:16  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:10
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+          Interrupt:162
+
+eth0      Link encap:Ethernet  HWaddr EC:24:B8:9E:18:DF
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+          Interrupt:173
+
+lo        Link encap:Local Loopback
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:11371 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:11371 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:978944 (956.0 KiB)  TX bytes:978944 (956.0 KiB)
+```
+
+Run candump to see if there is any traffic on the canbus. Line 3 and further down in below example is data streaming in:
+```
+root@ccgx:~# candump can0
+interface = can0, family = 29, type = 3, proto = 1
+<0x1cefff24> [8] 66 99 db ed 8c 0a 00 00
+<0x1cefff24> [8] 66 99 db ed 82 0a 00 00
+<0x19f30624> [8] a9 00 00 fc ff ff ff ff
+<0x19f21424> [8] 00 4f 14 00 00 ff ff a9
+<0x19f21424> [8] 01 50 13 00 00 ff ff a9
+<0x19f21224> [8] 80 09 a9 00 00 ff ff ff
+<0x19f21224> [8] 81 ff ff ff ff ff ff ff
+<0x19f21224> [8] 00 09 a9 01 03 ff ff ff
+<0x19f21224> [8] 01 ff ff ff ff ff ff ff
+```
