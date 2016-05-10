@@ -7,7 +7,6 @@ According to that manual, can0 in linux is not hard mapped to can0 or can1 on th
 When all is configured correctly, listing all available network devices will include the canbus ports:
 ```
 root@beaglebone:~# ip link show
-root@beaglebone:~# ip link show
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
 2: can0: <NOARP,ECHO> mtu 16 qdisc noop state DOWN mode DEFAULT group default qlen 10
