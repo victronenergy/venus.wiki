@@ -4,7 +4,23 @@ The TI AM335x dcan driver guide is [here](http://processors.wiki.ti.com/index.ph
 
 According to that manual, can0 in linux is not hard mapped to can0 or can1 on the AM3558. Which one is can0 and which one is can1 depends on the order of starting the driver.
 
-Example output enabling and seeing if canbus is up:
+When all is configured correctly, listing all available network devices will include the canbus ports:
+```
+root@beaglebone:~# ip link show
+root@beaglebone:~# ip link show
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: can0: <NOARP,ECHO> mtu 16 qdisc noop state DOWN mode DEFAULT group default qlen 10
+    link/can
+3: can1: <NOARP,ECHO> mtu 16 qdisc noop state DOWN mode DEFAULT group default qlen 10
+    link/can
+4: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN mode DEFAULT group default
+    link/sit 0.0.0.0 brd 0.0.0.0
+5: eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 1000
+    link/ether ec:24:b8:9e:18:df brd ff:ff:ff:ff:ff:ff
+```
+
+Log of enabling the can0 interface, setting it to 250kbit:
 ```
 root@beaglebone:~# ip link set can0 up type can bitrate 250000
 [ 3528.918254] c_can_platform 481cc000.can can0: setting BTR=1c05 BRPE=0000
