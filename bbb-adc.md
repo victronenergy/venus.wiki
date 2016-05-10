@@ -1,4 +1,6 @@
-The BBB has 7 ADC pins available for use with the Venus builds. TI ADC Kernel documentation is [here](http://processors.wiki.ti.com/index.php/Linux_Core_ADC_User%27s_Guide).
+The BBB has 7 ADC pins available for use with the Venus builds. 
+
+TI ADC Kernel documentation is [here](http://processors.wiki.ti.com/index.php/Linux_Core_ADC_User%27s_Guide).
 
 The BBB ADC's are 12-bit (0-4095) and have a input range of 0 - 1.8V
 
