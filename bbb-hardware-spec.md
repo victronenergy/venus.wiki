@@ -1,12 +1,3 @@
-###UARTS
-|Function|Port|Isolation|tty|
-|-------| -------|---|---|
-|Debugging Console|UART0|NO|/dev/ttyO0|
-|VE.Direct1|UART2|YES|/dev/ttyO2|
-|VE.Direct2|UART4|YES|/dev/ttyO4|
-|VE.Bus|UART5 (with MK3 µC)|YES|/dev/ttyO5|
-|UART3 (=TX only)|conflicts with SPI_1 CS1|(NOT USED)| |
-
 ###CAN bus
 |CAN Bus|Port|isolation|
 |----|---|-----|
@@ -20,8 +11,18 @@ Using the ISO1050 with a separate dc/dc will probably be most economic.
 BBB will not power any other nodes, other than its own transceiver
 
 
-### VE.Bus / MK3
-* Galvanic isolation.
+###UARTS
+|Function|Port|Isolation|tty|
+|-------| -------|---|---|
+|Debugging Console|UART0|NO|/dev/ttyO0|
+|VE.Direct1|UART2|YES|/dev/ttyO2|
+|VE.Direct2|UART4|YES|/dev/ttyO4|
+|VE.Bus|UART5 (with MK3 µC)|YES|/dev/ttyO5|
+|UART3 (=TX only)|conflicts with SPI_1 CS1|(NOT USED)| |
+
+
+#### VE.Bus UART details
+* Galvanic isolation between BBB and MK3. No isolation between MK3 and VE.Bus, only an RS485 transceiver
 * VE.Bus Panel detect connected to VE.Bus GND
 * VE.Bus standby/wake_up driven by BBB through optocoupler
 * MK3 PIC microcontroller powered from BBB cape
