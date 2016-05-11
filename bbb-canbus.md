@@ -77,3 +77,19 @@ interface = can0, family = 29, type = 3, proto = 1
 <0x19f21224> [8] 00 09 a9 01 03 ff ff ff
 <0x19f21224> [8] 01 ff ff ff ff ff ff ff
 ```
+
+To check that canbus actually works (both tx and rx) use vup (requires a victron canbus device to be connected):
+```
+# vup -c socketcan:can1
+Querying devices
+| NAD  | man | serial              | boot   | bmode| vup| vup#| id   | description                      | version  |
+| 0x00 | 161 | 0033680             | x      | x    | x  | x   | x    | x                                | x        |
+
+To update the first device in the above list, use the following command:
+
+vup -n 0x00 -f new_firmware.vup
+
+For other devices, change the address, as found in the first column (NAD).
+The name of the firmware file depends on the product.
+E.g. skyllai_control_v1.10.vup for updating a Skylla-i Control to version 1.10.
+```
