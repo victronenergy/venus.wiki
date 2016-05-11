@@ -7,7 +7,7 @@ The TI AM335x dcan driver guide is [here](http://processors.wiki.ti.com/index.ph
  * VE.Can is an isolated canbus port, available to the user as the dual VE.Can RJ-45 socket
  * Can aux is not isolated. available to the user with a 3 pole connector. GND, CAN-H and CAN-L
 
-|name       |physical                | linux |
+| name      | physical               | linux |
 |-----------|------------------------|-------|
 | VE.Can TX | P9.26 / GPIO0_14/S1_RX | can1  |
 | VE.Can RX | P9.24 / GPIO0_15/S1_TX |       |
