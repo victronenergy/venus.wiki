@@ -54,7 +54,7 @@ Use an external 3rd party USB hub. Users that need only 1 port don’t need the 
 * 1 input, 0...70V
 
 ### Temperature Measurement
-* 3 inputs
+* 2 inputs
 * LM335Z sensors (the exact same sensors that the Multi's use)
 
 ### PSU
