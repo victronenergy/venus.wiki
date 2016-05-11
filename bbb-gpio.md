@@ -38,11 +38,9 @@ echo 68 > /sys/class/gpio/unexport
 
 ## Pulse counting
 
-The pulse inputs are not connected to actual pulse counters on the bbb / AM3558. They are connected to 
+The pulse inputs are not connected to actual pulse counters on the bbb / AM3558. They are connected to general GPIO pins, and need to be polled.
 
-Here's the results from a simple C program accessing the gpio under sysfs. 
-
-I'm actually going through a list of 10 gpio pins (P8.27 - P8.36), but it could be a list of any size. The results are reported per each gpio read.
+Here's the results from a simple C program accessing the gpio under sysfs. Going through a list of 10 gpio pins (P8.27 - P8.36), but it could be a list of any size. The results are reported per each gpio read.
 
 Here it is with no delay between polls. As expected the load is high.
 
