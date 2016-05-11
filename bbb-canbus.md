@@ -4,12 +4,15 @@ The TI AM335x dcan driver guide is [here](http://processors.wiki.ti.com/index.ph
 
 [According to that manual](http://processors.wiki.ti.com/index.php/AM335X_DCAN_Driver_Guide#Support_for_second_D_CAN_instance_.28AM335x.29), can0 in linux is not hard mapped to the physical can0 or can1 on the AM3558. Which one is can0 and which one is can1 depends on the order of registering the instance. I suppose this registering happens at kernel level cq. bootup, so should not be a big issue.
 
+ * VE.Can is an isolated canbus port, available to the user as the dual VE.Can RJ-45 socket
+ * Can aux is not isolated. available to the user with a 3 pole connector. GND, CAN-H and CAN-L
+
 | name      | physical               | linux | remarks                                     |
 |-----------|------------------------|-------|---------------------------------------------|
 | VE.Can TX | P9.26 / GPIO0_14/S1_RX | can1  | Isolated and mapped to VE.Can RJ-45 sockets | 
 | VE.Can RX | P9.24 / GPIO0_15/S1_TX |       |                                             | 
-| can2   TX | P9.20 / GPIO0_12       |       | non isolated (for cost reasons)             |
-| can2   RX | P9.19 / GPIO0_13       | can0  |                                             |
+| can2   TX | P9.20 / GPIO0_12       | can0  |                                             |
+| can2   RX | P9.19 / GPIO0_13       |       |                                             |
 
 Note that both canbus ports have no onboard mounted termination resistors. All our VE.Can products are shipped with a bag with two RJ-45 plugs that contain the termination resistors.
 
