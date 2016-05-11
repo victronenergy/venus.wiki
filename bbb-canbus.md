@@ -8,7 +8,6 @@ The TI AM335x dcan driver guide is [here](http://processors.wiki.ti.com/index.ph
 |-----------|------------------------|-------|---------------------------------|
 | VE.Can RX | P9.24 / GPIO0_15/S1_TX | can0 or can1?  | Isolated and mapped to VE.Can RJ-45 sockets | 
 | VE.Can TX |                        |       |                                 | 
-|           |                        |       |                                 |
 | can2   RX |                        | can0 or can1?  |non isolated (for cost reasons)  |
 | can2   TX |                        |       |                                 |
 
