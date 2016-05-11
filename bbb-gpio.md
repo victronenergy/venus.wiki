@@ -43,7 +43,7 @@ The pulse inputs are not connected to actual pulse counters on the bbb / AM3558.
 Here's the results from a simple C program accessing the gpio under sysfs. Going through a list of 10 gpio pins (P8.27 - P8.36), but it could be a list of any size. The results are reported per each gpio read.
 
 Here it is with no delay between polls. As expected the load is high.
-
+```
 root@bbb:~/poll-gpio# ./poll-gpio
 
 Elapsed   : 160.958 seconds
@@ -52,10 +52,11 @@ Rate      : 6212.81 polls/sec
 
 root@bbb:~/poll-gpio# uptime
  11:49:57 up 18 min,  2 users,  load average: 0.96, 0.48, 0.21
-
+```
 
 Here is the same loop with a 48 ms pause after each 10 reads (e.g. each time through the list).
 
+```
 root@bbb:~/poll-gpio# ./poll-gpio 48
 ^C
 Elapsed   : 338.314 seconds
@@ -64,6 +65,7 @@ Rate      : 201.23 polls/sec
 
 root@bbb:~/poll-gpio# uptime
  12:19:56 up 48 min,  2 users,  load average: 0.00, 0.04, 0.06
+```
 
 200 polls/sec with 10 pins gives the 20 Hz for each pin.
 
