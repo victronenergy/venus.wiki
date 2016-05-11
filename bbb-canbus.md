@@ -1,8 +1,18 @@
-the bbb has two canbus ports
+The bbb has two canbus ports. On the VE Cape both are used
 
 The TI AM335x dcan driver guide is [here](http://processors.wiki.ti.com/index.php/AM335X_DCAN_Driver_Guide).
 
-According to that manual, can0 in linux is not hard mapped to can0 or can1 on the AM3558. Which one is can0 and which one is can1 depends on the order of starting the driver.
+[According to that manual](http://processors.wiki.ti.com/index.php/AM335X_DCAN_Driver_Guide#Support_for_second_D_CAN_instance_.28AM335x.29), can0 in linux is not hard mapped to the physical can0 or can1 on the AM3558. Which one is can0 and which one is can1 depends on the order of registering the instance. I suppose this registering happens at kernel level cq. bootup, so should not be a big issue.
+
+| name      | physical               | linux | remarks                         |
+|-----------|------------------------|-------|---------------------------------|
+| VE.Can RX | P9.24 / GPIO0_15/S1_TX | can0 or can1?  | Isolated and mapped to VE.Can RJ-45 sockets | 
+| VE.Can TX |                        |       |                                 | 
+|           |                        |       |                                 |
+| can2   RX |                        | can0 or can1?  |non isolated (for cost reasons)  |
+| can2   TX |                        |       |                                 |
+
+Note that both canbus ports have no onboard mounted termination resistors. All our VE.Can products are shipped with a bag with two RJ-45 plugs that contain the termination resistors.
 
 When all is configured correctly, listing all available network devices will include the canbus ports:
 ```
