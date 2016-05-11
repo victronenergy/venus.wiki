@@ -31,7 +31,7 @@ BBB will not power any other nodes, other than its own transceiver
 
 
 ###RTC
-PCF85263AT on I2C1.
+PCF85263AT on I2C2.
 
 ### USB 
 There’s only 1 USB port on the BBB. 
