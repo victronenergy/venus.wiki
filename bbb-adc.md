@@ -4,16 +4,16 @@ TI ADC Kernel documentation is [here](http://processors.wiki.ti.com/index.php/Li
 
 The BBB ADC's are 12-bit (0-4095) and have a input range of 0 - 1.8V
 
-The ADC pins come off the P9 header
-
-    P9.33 AIN4
-    P9.34 AGND
-    P9.35 AIN6
-    P9.36 AIN5
-    P9.37 AIN2
-    P9.38 AIN3
-    P9.39 AIN0
-    P9.40 AIN1
+| Description                | Port       |
+|----------------------------|------------|
+| Resistive tank sensor 1    | P9.33 AIN4 | 
+| Resistive tank sensor 2    | P9.35 AIN6 |
+| Resistive tank sensor 3    | P9.37 AIN2 |
+| Resistive tank sensor 3    | P9.36 AIN5 |
+| Generic 0-10V sensor input | P9.39 AIN0 |
+| Temp sensor 1 (LM335)      | P9.38 AIN3 |
+| Temp sensor 2 (LM335)      | P9.40 AIN1 |
+|                            | P9.34 AGND |
 
 Access the ADC pins through the sysfs *iio* interface
 
@@ -98,4 +98,3 @@ ODD pins at 1.5V, EVEN pins grounded
     ADC[4]: 18
     ADC[5]: 3507
     ADC[6]: 22
-
