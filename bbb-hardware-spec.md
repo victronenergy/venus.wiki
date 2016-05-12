@@ -31,7 +31,7 @@ BBB will not power any other nodes, other than its own transceiver
 
 
 ###RTC
-PCF85263AT on I2C2.
+PCF8523T on I2C2.
 
 ### eeprom 
 ... on I2C2. Currently not populated. Could be used to identify cape type and version.
