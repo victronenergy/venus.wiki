@@ -5,4 +5,4 @@
 [venus-image-beaglebone-20160519232319.rootfs.wic.img](https://www.dropbox.com/s/yjwrdp1pzfh12xq/venus-image-beaglebone-20160519232319.rootfs.wic.img?dl=0)
 
 - based on Venus v1.40~12
-- adds all kernel modules. Fixas VE.Direct USB not working, and probably a whole lot of other things too that I haven't tested yet. Such as ADC support, wlan drivers and more. 
+- adds all kernel modules. Fixes VE.Direct USB not working, and probably a whole lot of other things too that I haven't tested yet. Such as ADC support, wlan drivers and more. 
