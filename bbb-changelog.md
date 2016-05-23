@@ -4,6 +4,7 @@
 - Add crda package. Removes the annoying repeated calling crda messages after powerup. Crda provides a Central Regulatory Domain Agent (CRDA) to be used by the Linux kernel cf80211 wireless subsystem to query and apply the regulatory domain settings wireless devices may operate within for a given location. 
 - Add data partition and mount as /data
 - Link /var/log to /data/log, instead of the -default- /var/volatile
+- Change hiawatha and php log location from /var/log/ to /var/volatile/log. Less work than adding logrotation for those, and not really interesting anyway.
 - Put all tty port numbers in /etc/venus, and make serialstarter and vecan-dbus use them instead of hardcoding. No functional changes
 
 ### 20160519232319 - 2016-05-20
