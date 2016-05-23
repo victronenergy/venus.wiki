@@ -12,6 +12,35 @@ How to use these images? See the [[bbb user instructions]].
 - Change hiawatha and php log location from /var/log/ to /var/volatile/log. Less work than adding logrotation for those, and not really interesting anyway.
 - Use venus syslog conf file, and make it log to /var/log/messages. No functional changes.
 
+Build Configuration:
+```
+BB_VERSION        = "1.28.0"
+BUILD_SYS         = "i686-linux"
+NATIVELSBSTRING   = "Ubuntu-14.04"
+TARGET_SYS        = "arm-ve-linux-gnueabi"
+MACHINE           = "beaglebone"
+DISTRO            = "venus"
+DISTRO_VERSION    = "v1.40~12"
+TUNE_FEATURES     = "arm armv7a vfp neon callconvention-hard cortexa8"
+TARGET_FPU        = "vfp-neon"
+meta-ccgx         = "WIP-bbb2:fff25b29a43cf759b23ea4b3a60bfb53bbfb6476"
+meta-multimedia   
+meta-networking   
+meta-oe           
+meta-python       
+meta-webserver    = "jethro_venus:c305ac5d2f5285d5eec8952a4ca7f3b4f89aed96"
+meta-qt5          = "jehtro_venus:76eea1857a0797bea838b3e716e0156c983eb081"
+meta-swupdate     = "master:58066092720eb7d55e797bd8e9a54bba56d9ef16"
+meta-alternatives 
+meta-backports    
+meta-bsp          
+meta-third-party  
+meta-venus        
+meta-ve-software  = "WIP-bbb2:f3a3033f432a0cb8f93a73db41ca637930ee7601"
+meta-victronenergy-private = "WIP-bbb2:b7752b7b9cff082d02f69e2c27b3a3e6864886ee"
+meta              = "jethro_venus_mountall:6ab84e66a0c4a066f12c23fa02202b07044e9281"
+```
+
 ### v1.40~12 - 20160519232319 - 2016-05-20
 [venus-image-beaglebone-20160519232319.rootfs.wic.img](https://www.dropbox.com/s/yjwrdp1pzfh12xq/venus-image-beaglebone-20160519232319.rootfs.wic.img?dl=0)
 
