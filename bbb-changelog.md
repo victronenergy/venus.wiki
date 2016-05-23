@@ -3,6 +3,7 @@
 - Changed gui run scripts to keep one run script both for headless and head full devices. No functional changes.
 - Add crda package. Removes the annoying repeated calling crda messages after powerup. Crda provides a Central Regulatory Domain Agent (CRDA) to be used by the Linux kernel cf80211 wireless subsystem to query and apply the regulatory domain settings wireless devices may operate within for a given location. 
 - Add data partition and mount as /data
+- Link /var/log to /data/log, instead of the -default- /var/volatile
 - Put all tty port numbers in /etc/venus, and make serialstarter and vecan-dbus use them instead of hardcoding. No functional changes
 
 ### 20160519232319 - 2016-05-20
