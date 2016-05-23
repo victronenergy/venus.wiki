@@ -13,7 +13,7 @@ For any questions or issues, contact us on the venus dev mailing list. Note that
 7. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
 8. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
 
-#### Enabling ssh
+#### Enabling ssh (developer feature)
 To get access to the bbb via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password yet, just login with username root. To set a root password, follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
 
 #### Connect via WiFi
