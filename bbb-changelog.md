@@ -6,6 +6,7 @@
 - Add data partition and mount as /data
 - Link /var/log to /data/log, instead of the -default- /var/volatile
 - Change hiawatha and php log location from /var/log/ to /var/volatile/log. Less work than adding logrotation for those, and not really interesting anyway.
+- Use venus syslog conf file, and make it log to /var/log/messages. No functional changes.
 
 ### 20160519232319 - 2016-05-20
 [venus-image-beaglebone-20160519232319.rootfs.wic.img](https://www.dropbox.com/s/yjwrdp1pzfh12xq/venus-image-beaglebone-20160519232319.rootfs.wic.img?dl=0)
