@@ -15,7 +15,7 @@ The gui is the application that looks at the setting, and enables and starts veg
 ## Wiring
 VE.Direct Port 1 is an isolated port. To make it work, the isolated side needs to be powered externally with anything between 3 to 5V. Normally, when used as a VE.Direct port, it is powered by the connected VE.Direct device.
 
-When powered with 3v3, the RX and TX pins are 3v3 too. When powered with 5V, the RX and TX pins are 5V.
+When powered with 3V3, the RX and TX pins are 3V3 too. When powered with 5V, the RX and TX pins are 5V.
 
 ### Pin functions 
 
