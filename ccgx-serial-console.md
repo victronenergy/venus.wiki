@@ -5,7 +5,9 @@ During boot-up, the kernel writes all its data to the serial console. As it norm
 - (default) The port is used as a normal VE.Direct port. serialstarter.sh runs all VE.Direct applications against that port until one sticks: a (crude) plug-and-play implementation.
 - vegetty is started for that port. 
 
-## Enabling the serial console / disabling its VE.Direct function
+In case interested in the CCGX serial console, I assume you are also interested in its [[ccgx special button functions|special button functions]].
+
+## Enabling the serial console (== disabling its VE.Direct function)
 You need to enable the `Serial Console on VE.Direct Port 1` option on the CCGX menu. That function is hidden, to get it, first set the access level to Superuser, as described [here](https://www.victronenergy.com/live/ccgx:root_access).
 
 The gui is the application that looks at the setting, and enables and starts vegetty as a daemon service when required.
