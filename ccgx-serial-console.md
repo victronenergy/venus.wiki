@@ -17,7 +17,7 @@ When powered with 3v3, the RX and TX pins are 3v3 too. When powered with 5V, the
 
 ### Pin functions 
 
-pin 1 is the one on the left-hand side, when having the slot at the top like on this image):
+pin 1 is the one on the left-hand side, when having the keying slot at the top like on this image):
 
 ![](http://nl.farnell.com/productimages/standard/en_GB/949243705-40.jpg)
 
