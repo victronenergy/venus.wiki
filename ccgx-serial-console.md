@@ -1,6 +1,6 @@
 The serial console (ttyO0) of the ccgx is available on the VE.Direct port 1 at the back of the device. It has a double function: it can be used to access the serial console (u-boot/kernel development), and can also be used to connect a VE.Direct product (default). This double function wasn't the best decision in hindsight. But it is what it is.
 
-During boot-up, u-boot and the kernel output all their data to the serial console. As they normally do. Once initialization is completed, there are two options:
+During boot-up, u-boot and the kernel write all their data to the serial console. As they normally do. Once initialization is completed, there are two options:
 
 - (default) The port is used as a normal VE.Direct port. serialstarter.sh runs all VE.Direct applications against that port until one sticks: a (crude) plug-and-play implementation.
 - vegetty is started for that port. 
