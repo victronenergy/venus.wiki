@@ -6,10 +6,10 @@ There is also a [mailing list](https://groups.google.com/forum/#!forum/victron-d
 * [[ repos and their branches ]]
 
 #### Color Control GX
-* [[ ccgx boot ]]
-* [[ running fido on a ccgx ]]
-* [[ mounting an ubi image ]]
 * [[ ccgx special button functions ]]
+* [[ ccgx serial console ]]
+* [[ ccgx boot log ]]
+* [[ mounting an ubi image ]]
 
 And there is more [CCGX Information on Victron Live](http://www.victronenergy.com/live/open_source:start#color_control_gx) .
 
