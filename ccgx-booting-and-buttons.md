@@ -15,9 +15,9 @@ U-boot and SPL/MLO source code is [here](https://github.com/victronenergy/u-boot
 User instructions to update ccgx firmware using an SD-card or USB stick are here:
 http://www.victronenergy.com/live/ccgx:firmware_updating
 
-In case you have bricked the device, by putting a broken u-boot on the NAND, there is still a way to force it to . Use a screwdriver to short some pin on the technexxion cpu-board.
+In case you have bricked the device, by putting a broken u-boot on the NAND, there is still a way to force it to boot from sdcard. Use a screwdriver to short some pin on the technexxion cpu-board (TODO: add info)
 
-Put differently: to work on boot loaders, it is better to use a standard technexxion cpu-board, since that will always check the sdcard. And once ready start testing your work on a CCGX.
+Worded a bit differently: to work on boot loaders, it is better to use a standard technexxion cpu-board, since that can be easily made to always check the sdcard. And once ready and confident, move over to a CCGX.
 
 ## Programming at the factory
 We receive the boards with a completely empty NAND. The CPU will then look for MLO at a special sector on the sdcard, and start that. And that sdcard is what we provide to our factory.
