@@ -16,7 +16,7 @@ Venus can be built for different hardware. The different machines conf files are
 * [[ repos and their branches ]] <- includes info about the Yocto versions Jethro and Danny
 
 #### Color Control GX
-* [[ ccgx special button functions ]]
+* [[ ccgx booting and buttons ]]
 * [[ ccgx serial console ]]
 * [[ ccgx boot log ]]
 * [[ mounting an ubi image ]]
