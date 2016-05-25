@@ -4,7 +4,7 @@ Venus is a the Victron Energy Unix like distro with a linux kernel. Make sure to
 There is also a [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). And more CCGX / Venus information as well as general Victron Energy open source information on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
 #### General
-Venus can be build for different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). They are:
+Venus can be built for different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). They are:
 
 * achilles -> iMX based, and custom Victron board. Work in progress.
 * beaglebone -> Beagleboneblack -or other compatible board such as beaglebone green- with the VE BBB Cape. See below. Work in progress.
