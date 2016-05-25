@@ -4,6 +4,8 @@ During a normal boot-up, only SPL/MLO writes one line of data to the serial cons
 
     U-Boot SPL 2013.01.01 (Feb 18 2015 - 09:13:12)
 
+The kernel boot messages are not available on the serial console, as it normally expects a VE.Direct device to be connected.
+
 Once initialization is completed, there are two options:
 
 - (default) The port is used as a normal VE.Direct port. serialstarter.sh runs all VE.Direct applications against that port until one sticks: a (crude) plug-and-play implementation.
