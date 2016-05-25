@@ -1,3 +1,5 @@
+(note that this page is out-dated!)
+
 BeagleBone Black support has been added to the `[jethro_venus]` branch of `venus`.
 
 The Linux kernel version is `4.1.13` and the u-boot version is `2015.07`.
