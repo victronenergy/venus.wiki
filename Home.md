@@ -10,7 +10,7 @@ Venus can be built for different hardware. The different machines conf files are
 |------------|------------------|-------|
 | achilles   | work_in_progress | iMX based, and custom Victron board. Work in progress. |
 | beaglebone | work_in_progress | Beagleboneblack -or other compatible board such as beaglebone green- with the VE BBB Cape. See below.
-| bpp3       | in use           | machine conf file currently used to build for the Color Control GX. As still being sold and installed by many customers. Info on its CPU hardware [here](https://www.victronenergy.com/live/open_source:ccgx:start) |
+| bpp3       | in use           | machine conf file currently used to build for the Color Control GX. As still being sold and installed by many customers. Info on its CPU hardware [here].(https://www.victronenergy.com/live/open_source:ccgx:start) |
 | ccgx       | work_in_progress | a conf file also meant for the Color Control GX. Uses the same tune file as the beaglebone.  |
 
 * [[ repos and their branches ]] <- includes info about the Yocto versions Jethro and Danny
