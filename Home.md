@@ -1,11 +1,17 @@
+#### Introduction
 Venus is a the Victron Energy Unix like distro with a linux kernel. Make sure to read the [readme](https://github.com/victronenergy/venus/blob/master/README).
 
 There is also a [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). And more CCGX / Venus information as well as general Victron Energy open source information on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
 #### General
-The different machines we support can be found meta-victronenergy/
+Venus can be build for different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). They are:
 
-* [[ repos and their branches ]]
+* achilles -> iMX based, and custom Victron board. Work in progress.
+* beaglebone -> Beagleboneblack -or other compatible board such as beaglebone green- with the VE BBB Cape. See below. Work in progress.
+* bpp3 -> machine conf file currently used to build for the Color Control GX. As still being sold and installed by many customers
+* ccgx -> a conf file also meant for the Color Control GX. Uses the same tune file as the beaglebone. Work in progress
+
+* [[ repos and their branches ]] <- includes info about the Yocto versions Jethro and Danny
 
 #### Color Control GX
 * [[ ccgx special button functions ]]
