@@ -11,7 +11,7 @@ Once initialization is completed, there are two options:
 - (default) The port is used as a normal VE.Direct port. serialstarter.sh runs all VE.Direct applications against that port until one sticks: a (crude) plug-and-play implementation.
 - vegetty is started for that port. 
 
-In case interested in the CCGX serial console, I assume you are also interested in its [[special button functions|ccgx special button functions]].
+In case interested in the CCGX serial console, I assume you are also interested in its [[special button functions|ccgx booting and buttons]].
 
 ## Enabling the serial console
 You need to enable the `Serial Console on VE.Direct Port 1` option on the CCGX menu. That function is hidden, to get it, first set the access level to Superuser, as described [here](https://www.victronenergy.com/live/ccgx:root_access).
