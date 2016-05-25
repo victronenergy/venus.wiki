@@ -1,6 +1,8 @@
 
 ## Normal boot order
-MLO -> Linux  (yes, it skips u-boot)
+MLO -> Linux 
+
+(yes, it skips u-boot)
 
 ## Buttons that modify the boot process
 - When pressing the two top buttons, the CCGX will be reset. This is a pure hardware function.
