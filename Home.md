@@ -37,3 +37,4 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
 * [[ bbb install scripts ]]
 * [[ bbb notes ]]
 * [[ bbb adc ]]
+* and many more pages, see pages on the right
