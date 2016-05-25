@@ -7,8 +7,8 @@ So, to get into u-boot, hold the two left buttons, and then momentarily press th
 User instructions to update ccgx firmware using an SD-card or USB stick are here:
 http://www.victronenergy.com/live/ccgx:firmware_updating
 
-# Normal boot order
+### Normal boot order
 MLO -> Linux (yes, u-boot is skipped)
 
-# Programming the factory
+### Programming the factory
 We receive the boards with a completely empty NAND. The CPU will then look for MLO at a special sector on the sdcard, and start that. And that sdcard is what we provide to our factory.
