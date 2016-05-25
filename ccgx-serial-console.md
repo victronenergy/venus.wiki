@@ -1,6 +1,10 @@
 The serial console (ttyO0) of the ccgx is available on the VE.Direct port 1 at the back of the device. It has a double function: it can be used to access the serial console, and can also be used to connect a VE.Direct product. This double function wasn't the best decision in hindsight. But it is what it is.
 
-During boot-up, the kernel writes all its data to the serial console. As it normally does. Once initialization is completed, there are two options:
+During a normal boot-up, only SPL/MLO writes one line of data to the serial console:
+
+    U-Boot SPL 2013.01.01 (Feb 18 2015 - 09:13:12)
+
+Once initialization is completed, there are two options:
 
 - (default) The port is used as a normal VE.Direct port. serialstarter.sh runs all VE.Direct applications against that port until one sticks: a (crude) plug-and-play implementation.
 - vegetty is started for that port. 
