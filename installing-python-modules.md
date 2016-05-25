@@ -1,4 +1,4 @@
-# Installing additional python modules (ccgx v1.19+)
+# Installing additional python modules
 
 There seems to be an almost unlimited supply of python modules floating around on the web, of which only a small fraction is installed / available in Venus. While more modules can be added to it, it is often easier to build them first on the target to check if they are useful at all. Below instructions install setuptools and pip which seems commonly used by python modules. Be patient when a modules actually needs to be compiled!
 
