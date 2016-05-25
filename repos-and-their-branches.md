@@ -15,8 +15,8 @@ Cloned repos. Note that these repos should only contain commits coming from upst
 Lists of used repos and their branches is in [meta-venus/configs](https://github.com/victronenergy/venus/tree/master/configs).
 
 ### Branches
-In most of above repos the main branch is master. Anything you'll find in other branches is either work in progress or work pending to be included in master. 
+In most of above repos the main branch is master. Anything you'll find in other branches is either work in progress, abandoned work, or work pending to be included in master. 
 
-Only the cloned repos, like openembedded-core and meta-openembedded, have a danny_venus and jethro_venus branch.
+Only the cloned repos, like openembedded-core and meta-openembedded, have a branch per Yocto version: danny_venus and jethro_venus.
 
 Danny and Jethro are versions of the Yocto Project. See their [versions page](https://wiki.yoctoproject.org/wiki/Releases) for more info. Danny is the Yocto version currently used for CCGX builds. Jethro is the version that is planned to be used for the BBB builds. Which means that eventually we'll also move the CCGX to Jethro. But that will need to be extensively tested first. 
