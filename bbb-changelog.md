@@ -2,7 +2,7 @@
 
 How to use these images on the Beaglebone Black? See the [[bbb user instructions]].
 
-Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting]].
+Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
 
 ### v1.40~12 - 20160523200828 - 2016-05-23
 [venus-image-beaglebone-20160523200828.rootfs.wic.zip](https://www.dropbox.com/s/zbon9xocd61l2nv/venus-image-beaglebone-20160523200828.rootfs.wic.zip?dl=0)
