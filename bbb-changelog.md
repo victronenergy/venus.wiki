@@ -4,7 +4,7 @@ How to use these images on the Beaglebone Black? See the [[bbb user instructions
 
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
 
-### next build (v1.40 + bbb changes)
+### v1.40 - 20160526173423 - 2016-05-26
 - Rebase everything on v1.40: in plain English this means that this version is based on the official release of Venus v1.40 (see blogpost here). 
 - Add redis, python-pip, minicom and python-paho-mqtt as opkg install-able packages
 - All beaglebone branches have been squashed and cleaned up. Now working on the WIP-bbb3 branches. No functional changes.
