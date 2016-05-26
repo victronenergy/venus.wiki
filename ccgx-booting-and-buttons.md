@@ -6,7 +6,7 @@ MLO -> Linux
 ## Buttons that modify the boot process
 - When pressing the two top buttons, the CCGX will be reset. This is a pure hardware function.
 - When holding the left button of the five-button-central-pad while booting, MLO on NAND will start u-boot (in NAND) instead of its normal action: start the linux kernel. U-boot then looks for a .src script on either the sdcard or an USB-stick. When found, it executes that script. This is the mechanism typically used for firmware updating and recovery, also by customers.
-- Holding both the left button of the five-button-central-pad, and the top left button, also start u-boot. And then causes u-boot to stop and stay available: it won't start a .scr script, or continue normal boot in case no .scr script is found.
+- Holding both the left button of the five-button-central-pad, and the top left button, also start u-boot. And then causes u-boot to stop and stay available: it won't start a .scr script, or continue normal boot in case no .scr script is found. This this for developers and experienced users. You can severely damage the boot process! 
 
 So, to get into u-boot, hold the two left buttons, and then momentarily press the top right button.
 
