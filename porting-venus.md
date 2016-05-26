@@ -8,9 +8,9 @@ Just downloading and running a test image for the bbb/bbg, and letting us know w
 More active help is welcome too ofcourse, contact us on that same mailing list, or send an email to mvader@victronenergy.com.
 
 #### Status 26 May 2016
-- Sw: making Venus work on a CCGX is getting shaped up, see status in the [[bbb changelog]]. 
-- Hw-cape: checking the first version of the VE cape is almost finished. We plan to order the next (final?) version early June.
-- Hw-bbb: Sancloud quoted a custom BBB with 2 USB ports instead of one, and Wifi + Bluetooth 4.0. Samples being made.
+- Sw -> making Venus work on a CCGX is getting shaped up, see status in the [[bbb changelog]]. 
+- Hw-cape -> checking the first version of the VE cape is almost finished. We plan to order the next (final?) version early June.
+- Hw-bbb -> Sancloud quoted a custom BBB with 2 USB ports instead of one, and Wifi + Bluetooth 4.0. Samples being made.
 
 #### Status 14 April 2016
 First proto boards of the cape have been ordered and expected to arrive in a few weeks.
