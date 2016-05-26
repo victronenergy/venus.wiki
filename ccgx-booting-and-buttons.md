@@ -1,7 +1,7 @@
 ## Normal boot order
 MLO -> Linux 
 
-(yes, it skips u-boot. Also known as Falcon mode)
+It skips u-boot. Also known as Falcon mode [see http://www.denx.de/wiki/pub/U-Boot/MiniSummitELCE2013/2013-ELCE-U-Boot-Falcon-Boot.pdf]
 
 ## Buttons that modify the boot process
 - When pressing the two top buttons, the CCGX will be reset. This is a pure hardware function.
