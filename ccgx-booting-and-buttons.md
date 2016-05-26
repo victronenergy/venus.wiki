@@ -1,7 +1,7 @@
 ## Normal boot order
 MLO -> Linux 
 
-- It skips u-boot. Also known as Falcon mode [see http://www.denx.de/wiki/pub/U-Boot/MiniSummitELCE2013/2013-ELCE-U-Boot-Falcon-Boot.pdf]
+- It skips u-boot. Also known as Falcon mode [see e.g. http://www.denx.de/wiki/pub/U-Boot/MiniSummitELCE2013/2013-ELCE-U-Boot-Falcon-Boot.pdf]
 - Linux doesn't depend on u-boot, no atags, dtb etc are passed. Linux can be replaced without any modification to u-boot or its env.
 
 ## Buttons that modify the boot process
