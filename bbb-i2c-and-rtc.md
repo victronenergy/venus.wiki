@@ -12,107 +12,87 @@ There are two places where the pinmux for the chip need to be initialised
 Configuring of the i2c channel is done in the board.h file.   
 
 The following patch needs to be applied:
-
-`--- git/board/ti/beagle/beagle_orig.h	2016-05-27 11:32:32.857965031 -0700`
-
-`+++ git/board/ti/beagle/beagle.h	2016-05-24 14:18:57.223463477 -0700`
-
-`@@ -246,8 +246,8 @@`
-
-`MUX_VAL(CP(HSUSB0_DATA7),	(IEN  | PTD | DIS | M0)) /*HSUSB0_DATA7*/\`
-
-`MUX_VAL(CP(I2C1_SCL),		(IEN  | PTU | EN  | M0)) /*I2C1_SCL*/\`
-
-`MUX_VAL(CP(I2C1_SDA),		(IEN  | PTU | EN  | M0)) /*I2C1_SDA*/\`
-
-`-	MUX_VAL(CP(I2C2_SCL),		(IEN  | PTU | EN  | M0)) /*I2C2_SCL*/\`
-
-`-	MUX_VAL(CP(I2C2_SDA),		(IEN  | PTU | EN  | M0)) /*I2C2_SDA*/\`
-
-`+	MUX_VAL(CP(I2C2_SCL),		(IEN  | PTU | EN  | M2)) /*I2C2_SCL*/\`
-
-`+	MUX_VAL(CP(I2C2_SDA),		(IEN  | PTU | EN  | M2)) /*I2C2_SDA*/\`
-
-`MUX_VAL(CP(I2C3_SCL),		(IEN  | PTU | EN  | M0)) /*I2C3_SCL*/\`
-
-`MUX_VAL(CP(I2C3_SDA),		(IEN  | PTU | EN  | M0)) /*I2C3_SDA*/\`
-
-`MUX_VAL(CP('I2C4_SCL),		(IEN  | PTU | EN  | M0)) /*I2C4_SCL*/\`
+```
+--- git/board/ti/beagle/beagle_orig.h	2016-05-27 11:32:32.857965031 -0700
++++ git/board/ti/beagle/beagle.h	2016-05-24 14:18:57.223463477 -0700
+@@ -246,8 +246,8 @@
+ 	MUX_VAL(CP(HSUSB0_DATA7),	(IEN  | PTD | DIS | M0)) /*HSUSB0_DATA7*/\
+ 	MUX_VAL(CP(I2C1_SCL),		(IEN  | PTU | EN  | M0)) /*I2C1_SCL*/\
+ 	MUX_VAL(CP(I2C1_SDA),		(IEN  | PTU | EN  | M0)) /*I2C1_SDA*/\
+-	MUX_VAL(CP(I2C2_SCL),		(IEN  | PTU | EN  | M0)) /*I2C2_SCL*/\
+-	MUX_VAL(CP(I2C2_SDA),		(IEN  | PTU | EN  | M0)) /*I2C2_SDA*/\
++	MUX_VAL(CP(I2C2_SCL),		(IEN  | PTU | EN  | M2)) /*I2C2_SCL*/\
++	MUX_VAL(CP(I2C2_SDA),		(IEN  | PTU | EN  | M2)) /*I2C2_SDA*/\
+ 	MUX_VAL(CP(I2C3_SCL),		(IEN  | PTU | EN  | M0)) /*I2C3_SCL*/\
+ 	MUX_VAL(CP(I2C3_SDA),		(IEN  | PTU | EN  | M0)) /*I2C3_SDA*/\
+ 	MUX_VAL(CP(I2C4_SCL),		(IEN  | PTU | EN  | M0)) /*I2C4_SCL*/\
+```
+## kernel config
+The PCF8523 needs enabling in the kernel config, this can be done by using the method appropriate for the build system used to run the kernel menuconfig.  The CONFIG_RTC_DRV_PCF8523 option needs enabling to facilitate the correct driver to be built. 
 
 ## kernel device tree
 Enable desired i2c channel in dts overlay:
 The kernel uses a device tree binary blob to configure the desired i/o and makes it easier to make configuration changes during development.  For the AM335x the dts files are stored in arch/arm/boot/dts folder.
 
 bbb-venus.dts needs patching with:
-
-`--- arch/arm/boot/dts/bbb-venus_orig.dts	2016-05-27 11:38:34.848079637 -0700`
-
-`+++ arch/arm/boot/dts/bbb-venus.dts	2016-05-27 05:05:48.113294888 -0700`
-
-`@@ -22,6 +22,16 @@`
-
- 	`compatible = "ti,am335x-bone-black", "ti,am33xx";`
-
- `};`
-
+```
+--- arch/arm/boot/dts/bbb-venus_orig.dts	2016-05-27 11:38:34.848079637 -0700
++++ arch/arm/boot/dts/bbb-venus.dts	2016-05-27 05:05:48.113294888 -0700
+@@ -22,6 +22,16 @@
+ 	compatible = "ti,am335x-bone-black", "ti,am33xx";
+ };
  
-`+&am33xx_pinmux {`
++&am33xx_pinmux {
++	pinctrl-names = "default";
++
++	i2c1_pins: pinmux_i2c1_pins {
++		pinctrl-single,pins = <
++			0x158 (PIN_INPUT | MUX_MODE2)	/* spi0_d1.i2c1_sda */
++			0x15C (PIN_INPUT | MUX_MODE2)	/* spi0_cs0.i2c1_scl */
++		>;
++	};
++};
+ &ldo3_reg {
+ 	regulator-min-microvolt = <1800000>;
+ 	regulator-max-microvolt = <1800000>;
+@@ -47,3 +57,15 @@
+ 		ti,adc-channels = <0 1 2 3 4 5 6>;
+ 	};
+ };
++
++&i2c1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c1_pins>;
++	status = "okay";
++	clock-frequency = <400000>;
++
++  	rtc2: pcf8523@68 {
++ 		compatible = "nxp,pcf8523";
++ 		reg = <0x68>;
++ 	};
++};
+```
+## Kernel boot
 
-`+	pinctrl-names = "default";`
-
-`+`
-
-`+	i2c1_pins: pinmux_i2c1_pins {`
-
-`+		pinctrl-single,pins = <`
-
-`+			0x158 (PIN_INPUT | MUX_MODE2)	/* spi0_d1.i2c1_sda */`
-
-`+			0x15C (PIN_INPUT | MUX_MODE2)	/* spi0_cs0.i2c1_scl */`
-
-`+		>;`
-
-`+	};`
-
-`+};`
-
- `&ldo3_reg {`
-
- 	`regulator-min-microvolt = <1800000>;`
-
- 	`regulator-max-microvolt = <1800000>;`
-
-`@@ -47,3 +57,15 @@`
-
- 		`ti,adc-channels = <0 1 2 3 4 5 6>;`
-
- 	`};`
-
- `};`
-
-`+`
-
-`+&i2c1 {`
-
-`+	pinctrl-names = "default";`
-
-`+	pinctrl-0 = <&i2c1_pins>;`
-
-`+	status = "okay";`
-
-`+	clock-frequency = <400000>;`
-
-`+`
-
-`+  	rtc2: pcf8523@68 {`
-
-`+ 		compatible = "nxp,pcf8523";`
-
-`+ 		reg = <0x68>;`
-
-`+ 	};`
-
-`+};`
-
-
+If the system has been configured correctly and u-boot/kernel built during the boot log you should see the rtc chip being identified:
+```
+[    1.717394] rtc-pcf8523 1-0068: rtc core: registered rtc-pcf8523 as rtc0
+[    1.724596] omap_i2c 4802a000.i2c: bus 1 rev0.11 at 400 kHz
+```
 ## Testing the i2c bus
+
+Once the system is up it is possible to use the i2c-tools to scan desired i2c busses:
+```
+root@beaglebone:~# i2cdetect -r -y 1
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+60: -- -- -- -- -- -- -- -- UU -- -- -- -- -- -- --
+70: -- -- -- -- -- -- -- --
+root@beaglebone:~#
+```
+Here you can see that id 0x68 has been identified.  That is the i2c bus ID of the rtc chip.
