@@ -72,14 +72,14 @@ bbb-venus.dts needs patching with:
 + 	};
 +};
 ```
-## Kernel boot
+## kernel boot
 
 If the system has been configured correctly and u-boot/kernel built during the boot log you should see the rtc chip being identified:
 ```
 [    1.717394] rtc-pcf8523 1-0068: rtc core: registered rtc-pcf8523 as rtc0
 [    1.724596] omap_i2c 4802a000.i2c: bus 1 rev0.11 at 400 kHz
 ```
-## Testing the i2c bus
+## testing the i2c bus
 
 Once the system is up it is possible to use the i2c-tools to scan desired i2c busses:
 ```
