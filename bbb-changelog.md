@@ -7,7 +7,7 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 ### v1.40 - 20160526173423 - 2016-05-26
 [venus-image-beaglebone-20160526173423.rootfs.wic.zip](https://www.dropbox.com/s/7d4c9titby7fqv7/venus-image-beaglebone-20160526173423.rootfs.wic.zip?dl=0)
 
-- Rebase everything on v1.40: in plain English this means that this version is based on the official release of Venus v1.40 (see blogpost here). 
+- Rebase everything on v1.40: in plain English this means that this version is based on the official release of Venus v1.40 [see blogpost here](https://www.victronenergy.com/blog/2016/05/26/color-control-gx-v1-40-released/). 
 - Add redis, python-pip, minicom and python-paho-mqtt as opkg install-able packages
 - All beaglebone branches have been squashed and cleaned up. Now working on the WIP-bbb3 branches. No functional changes.
 - Messed around with the package groups again: no longer uses the color-control-old group. No functional changes. One thing to check or test is that nothing has gone missing in the build output.
