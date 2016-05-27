@@ -13,14 +13,6 @@ Configuring of the i2c channel is done in the board.h file.
 
 The following patch needs to be applied:
 
-
-## kernel device tree
-
-Enable desired i2c channel in dts overlay:
-The kernel uses a device tree binary blob to configure the desired i/o and makes it easier to make configuration changes during development.  For the AM335x the dts files are stored in arch/arm/boot/dts folder.
-
-bbb-venus.dts needs patching with:
-
 `--- git/board/ti/beagle/beagle_orig.h	2016-05-27 11:32:32.857965031 -0700`
 
 `+++ git/board/ti/beagle/beagle.h	2016-05-24 14:18:57.223463477 -0700`
@@ -46,6 +38,81 @@ bbb-venus.dts needs patching with:
 `MUX_VAL(CP(I2C3_SDA),		(IEN  | PTU | EN  | M0)) /*I2C3_SDA*/\`
 
 `MUX_VAL(CP('I2C4_SCL),		(IEN  | PTU | EN  | M0)) /*I2C4_SCL*/\`
+
+## kernel device tree
+Enable desired i2c channel in dts overlay:
+The kernel uses a device tree binary blob to configure the desired i/o and makes it easier to make configuration changes during development.  For the AM335x the dts files are stored in arch/arm/boot/dts folder.
+
+bbb-venus.dts needs patching with:
+
+`--- arch/arm/boot/dts/bbb-venus_orig.dts	2016-05-27 11:38:34.848079637 -0700`
+
+`+++ arch/arm/boot/dts/bbb-venus.dts	2016-05-27 05:05:48.113294888 -0700`
+
+`@@ -22,6 +22,16 @@`
+
+ 	`compatible = "ti,am335x-bone-black", "ti,am33xx";`
+
+ `};`
+
+ 
+`+&am33xx_pinmux {`
+
+`+	pinctrl-names = "default";`
+
+`+`
+
+`+	i2c1_pins: pinmux_i2c1_pins {`
+
+`+		pinctrl-single,pins = <`
+
+`+			0x158 (PIN_INPUT | MUX_MODE2)	/* spi0_d1.i2c1_sda */`
+
+`+			0x15C (PIN_INPUT | MUX_MODE2)	/* spi0_cs0.i2c1_scl */`
+
+`+		>;`
+
+`+	};`
+
+`+};`
+
+ `&ldo3_reg {`
+
+ 	`regulator-min-microvolt = <1800000>;`
+
+ 	`regulator-max-microvolt = <1800000>;`
+
+`@@ -47,3 +57,15 @@`
+
+ 		`ti,adc-channels = <0 1 2 3 4 5 6>;`
+
+ 	`};`
+
+ `};`
+
+`+`
+
+`+&i2c1 {`
+
+`+	pinctrl-names = "default";`
+
+`+	pinctrl-0 = <&i2c1_pins>;`
+
+`+	status = "okay";`
+
+`+	clock-frequency = <400000>;`
+
+`+`
+
+`+  	rtc2: pcf8523@68 {`
+
+`+ 		compatible = "nxp,pcf8523";`
+
+`+ 		reg = <0x68>;`
+
+`+ 	};`
+
+`+};`
 
 
 ## Testing the i2c bus
