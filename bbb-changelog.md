@@ -6,6 +6,7 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 
 ### next release
 
+- Moved to WIP-bbb4
 - Add driver for rtc on the cape (PCF8523)
   (TODO also remove rtc-backfill from beaglebone.conf)
 - Add relays gpio pins to /etc/venus (not used yet! Gui is still hardcoded)
