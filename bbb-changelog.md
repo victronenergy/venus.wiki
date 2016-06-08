@@ -5,12 +5,15 @@ How to use these images on the Beaglebone Black? See the [[bbb user instructions
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
 
 ### next release
-
-- Moved to WIP-bbb4
+Todo
 - Add driver for rtc on the cape (PCF8523)
   (TODO also remove rtc-backfill from beaglebone.conf)
+
+Done:
+- Moved to WIP-bbb4 branches
 - Add relays gpio pins to /etc/venus (not used yet! Gui is still hardcoded)
 - Add ofono and gdbserver to image
+- Add buildessential to opkg installable packages. [list of packages](https://github.com/victronenergy/openembedded-core/blob/jethro_venus/meta/recipes-core/packagegroups/packagegroup-core-buildessential.bb)
 - Use empty QWS_KEYBOARD (fixes [issue 32](https://github.com/victronenergy/venus/issues/32))
 
 ### v1.40 - 20160526173423 - 2016-05-26
