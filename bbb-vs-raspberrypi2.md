@@ -57,6 +57,12 @@ The BeagleBone has a seperate connector (J1) for the debugger console. And UART3
 
 Pandaboard, UDOO, MinnowBoard, BeagleBoard-X15, all too expensive >$75, Or (appear to) lack maturity, such as the Banana Pi,/Pro.
 
+2016-06-10: added some more intesting boards:
+  - [vibe](http://www.yantrr.com/products/vibe-iot) and [vibe2](http://www.yantrr.com/vibe2) Indian company making a AM335x Sitara ARM Cortex-A8 processor based board with lots of IO, including 2G /3G (!) etc.
+  - [C.H.I.P.](https://getchip.com/pages/chip) -> Allwinned based 9 USD board including Wifi and BLE.
+  - http://www.phytec.de/produkte/single-board-computer/standard-sbc/
+
+
 
  
 
