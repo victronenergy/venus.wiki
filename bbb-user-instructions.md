@@ -21,10 +21,16 @@ To get access to the bbb via ssh, enable the Remote support function. Find it un
 See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
 
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
-Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB needs to be used. This will require some handwork on the commandline. Insert the MK2-USB and lookup what tty port it is. Then stop the serial starter, to prevent it executing vedirect-dus and other executables against the mk2 /dev/ttyUSBx port. And then start the mk2-dbus driver with the right commandline parameters. See the `running` section in the [[mk2-dbus readme]]. Note that this hasn't been tested yet! If you do get it to work, please send a brief note on the venus-dev mailing list, thank you.
+Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB needs to be used. This will require some handwork on the commandline. Insert the MK2-USB and lookup what tty port it is. Then stop the serial starter, to prevent it executing vedirect-dus and other executables against the mk2 /dev/ttyUSBx port. And then start the mk2-dbus driver with the right commandline parameters. See the `running` section in the [[mk2-dbus readme]]. 
+
+Tested and works.
 
 #### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
-Use a VE.Direct USB cable. Tested and works. One system running has 8 MPPTs and one BMV connected via USB and works fine.
+Use a VE.Direct USB cable. 
+
+Tested and works.
+
+One system running has 8 MPPTs and one BMV connected via USB and works fine.
 
 #### Connect to a VE.Can product
 Not quite sure if this would work, since canbus doesn't seem to be configured properly yet.
