@@ -24,13 +24,13 @@ See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX
 Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB needs to be used. This will require some handwork on the commandline. Insert the MK2-USB and lookup what tty port it is. Then stop the serial starter, to prevent it executing vedirect-dus and other executables against the mk2 /dev/ttyUSBx port. And then start the mk2-dbus driver with the right commandline parameters. See the `running` section in the [[mk2-dbus readme]]. Note that this hasn't been tested yet! If you do get it to work, please send a brief note on the venus-dev mailing list, thank you.
 
 #### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
-Use a VE.Direct USB cable. Should just work, without fiddling on the command line. Hasn't been tested yet though, in case you do get it to work, please send a brief note on the venus-dev mailing list, thank you.
+Use a VE.Direct USB cable. Tested and works. One system running has 8 MPPTs and one BMV connected via USB and works fine.
 
 #### Connect to a VE.Can product
 Not quite sure if this would work, since canbus doesn't seem to be configured properly yet.
 
 #### Connect to a product via Ethernet (Energy meter, Fronius Inverter, etc)
-Should just work. In case it does, please send a brief note on the venus-dev mailinglist.
+Works.
 
 #### More info:
 * The software running on the BBB is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
