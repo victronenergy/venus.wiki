@@ -7,7 +7,7 @@ For any questions or issues, contact us on the venus dev mailing list. Note that
 1. download the latest image from the [[bbb changelog]]
 2. unzip it
 3. get an sdcard, put it in your computer
-4. burn the image file on an sdcard. On windows, use win32diskimager for that
+4. burn the image file (either .wic or .wic.img) on an sdcard. On windows, use win32diskimager.
 5. insert the sdcard in the bbb
 6. hold down the BOOT button while powering the bbb, to force it to boot from the sdcard. See [here](https://johnroach.info/wp-content/uploads/2014/05/718754168_762.jpg) for locations of all the buttons.
 7. connect to your local router, using an ethernet cable
