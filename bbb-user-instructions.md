@@ -1,9 +1,9 @@
-#### Intro
+### Intro
 The currently available image is a live image, meaning that it runs from the sdcard, and doesn't touch any data installed on the embedded emmc storage on the beagle bone. 
 
 For any questions or issues, contact us on the venus dev mailing list. Note that the bbb image is a test release, do not contact our service department or sales managers with question about it.
 
-#### Getting started:
+### Getting started:
 1. download the latest image from the [[bbb changelog]]
 2. unzip it
 3. get an sdcard, put it in your computer
@@ -14,31 +14,30 @@ For any questions or issues, contact us on the venus dev mailing list. Note that
 8. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
 9. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
 
-#### Enabling ssh (developer feature)
+### Generic:
+* The software running on the BBB is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
+* [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
+* For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Note that the bbb image is a test release, do not contact our service department or sales managers with question about it.
+
+### Enabling ssh (developer feature)
 To get access to the bbb via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password yet, just login with username root. To set a root password, follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
 
-#### Connect via WiFi
+### Connect via WiFi
 See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
 
+### Connecting products
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
 Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB needs to be used. This will require some handwork on the commandline. Insert the MK2-USB and lookup what tty port it is. Then stop the serial starter, to prevent it executing vedirect-dus and other executables against the mk2 /dev/ttyUSBx port. And then start the mk2-dbus driver with the right commandline parameters. See the `running` section in the [[mk2-dbus readme]]. 
 
 Tested and works.
 
 #### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
-Use a VE.Direct USB cable. 
-
-Tested and works.
+Tested and works. Use a VE.Direct USB cable as there is no ve-cape yet.
 
 One system running has 8 MPPTs and one BMV connected via USB and works fine.
 
 #### Connect to a VE.Can product
-Not quite sure if this would work, since canbus doesn't seem to be configured properly yet.
+Doesn't work out of the box yet. Can perhaps be made to work by doing a few changes in the image. Note that you need a either a USB-CAN interface, or wire a can transceiver IC to the can controller pins on the bbb, as the ve-cape is not available yet.
 
 #### Connect to a product via Ethernet (Energy meter, Fronius Inverter, etc)
 Works.
-
-#### More info:
-* The software running on the BBB is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
-* [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
-* For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Note that the bbb image is a test release, do not contact our service department or sales managers with question about it.
