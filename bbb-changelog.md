@@ -15,6 +15,7 @@ Done:
 - Add ofono and gdbserver to image
 - Add buildessential to opkg installable packages. [list of packages](https://github.com/victronenergy/openembedded-core/blob/jethro_venus/meta/recipes-core/packagegroups/packagegroup-core-buildessential.bb)
 - Use empty QWS_KEYBOARD (fixes [issue 32](https://github.com/victronenergy/venus/issues/32))
+- Rebased on Venus v1.51
 
 ### v1.40 - 20160526173423 - 2016-05-26
 [venus-image-beaglebone-20160526173423.rootfs.wic.zip](https://www.dropbox.com/s/7d4c9titby7fqv7/venus-image-beaglebone-20160526173423.rootfs.wic.zip?dl=0)
