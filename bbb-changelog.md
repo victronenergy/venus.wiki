@@ -8,7 +8,6 @@ Todo
 - Add driver for rtc on the cape (PCF8523)
   (TODO also remove rtc-backfill from beaglebone.conf)
 
-
 ### next release
 Done:
 - Moved to WIP-bbb4 branches
@@ -18,6 +17,16 @@ Done:
 - Use empty QWS_KEYBOARD (fixes [issue 32](https://github.com/victronenergy/venus/issues/32))
 - Rebased on Venus v1.51
 - Disabled develop, testing and candidate update feeds. release was already disabled. Reason: there is no update feed yet. And updating to the (existing) ccgx update feed can mess things up.
+
+```
+meta-ccgx         = "WIP-bbb4:5d2e51a6948891bc0f61815c9c03b1c26b4c8724"
+meta-openembedded   = "jethro_venus:c305ac5d2f5285d5eec8952a4ca7f3b4f89aed96"
+meta-qt5            = "jehtro_venus:76eea1857a0797bea838b3e716e0156c983eb081"
+meta-swupdate       = "master:58066092720eb7d55e797bd8e9a54bba56d9ef16"
+meta-victronenergy  = "WIP-bbb4:9486e69a24afd57d9a61dfcb0afdcbc4d0f208a9"
+meta-victronenergy-private = "WIP-bbb3:4b13de620eb6a1e5fdc6e0d903ade0e96c96d0cf"
+openembedded-core   = "jethro_venus:97901c0460d61088f4906955bb5fb4f91c568f0b"
+```
 
 ### v1.40 - 20160526173423 - 2016-05-26
 [venus-image-beaglebone-20160526173423.rootfs.wic.zip](https://www.dropbox.com/s/7d4c9titby7fqv7/venus-image-beaglebone-20160526173423.rootfs.wic.zip?dl=0)
