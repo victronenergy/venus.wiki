@@ -19,7 +19,7 @@ Done:
 - Disabled develop, testing and candidate update feeds. release was already disabled. Reason: there is no update feed yet. And updating to the (existing) ccgx update feed can mess things up.
 
 ```
-meta-ccgx         = "WIP-bbb4:5d2e51a6948891bc0f61815c9c03b1c26b4c8724"
+meta-ccgx           = "WIP-bbb4:5d2e51a6948891bc0f61815c9c03b1c26b4c8724"
 meta-openembedded   = "jethro_venus:c305ac5d2f5285d5eec8952a4ca7f3b4f89aed96"
 meta-qt5            = "jehtro_venus:76eea1857a0797bea838b3e716e0156c983eb081"
 meta-swupdate       = "master:58066092720eb7d55e797bd8e9a54bba56d9ef16"
