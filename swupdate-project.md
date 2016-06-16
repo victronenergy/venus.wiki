@@ -25,6 +25,7 @@
 * Fixed bugs during firmware update process: no matter when it is unplugged, it will always recover. Fixes the 'my Color Control GX only shows the blue logo, what should I do?" complaints
 * Updates downloaded via http instead of https
 * Reduced data consumption with approx 7.5MB per month
+* Properly warn user that download and install has started. Also properly warn user that device will reboot in a few seconds.
 
 ## Future work after release
 * Implement downloading only deltas: some installations are on an expensive internet connection: only transferring deltas is a nice to have. A bonus feature: not in the first release! Maybe later. By reducing the data cost of checking for an update we can already gain much.
