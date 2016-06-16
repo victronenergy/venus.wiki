@@ -25,7 +25,7 @@
 ## New features for in the change log:
 * Fixed bugs during firmware update process: no matter when it is unplugged, it will always recover. Fixes the 'my Color Control GX only shows the blue logo, what should I do?" complaints
 * Updates downloaded via http instead of https
-* Reduced data consumption with approx 7.5MB per month
+* Reduced data consumption with approx 7.5MB per month. Actually downloading the update might increase data consumption though, since full image is downloaded now (@Jeroen, you did some research into this a long time ago?)
 * Properly warn user that download and install has started. Also properly warn user that device will reboot in a few seconds.
 
 ## Upgrade from opkg-install to swupdate-install
