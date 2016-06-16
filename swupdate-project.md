@@ -1,0 +1,31 @@
+# sw update project status
+
+## Requirements / status
+* resume https -> should work, needs to be tested though
+* ~~checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation~~ -> done, swupdate only downloads first 1000 bytes of .img file. Where opkg downloaded ~ 250kB every day.
+* ~~use https for the transfer~~ -> done. needs discussion on certificates though with Wiebe
+* there should be feedback to the user that download of a new version has started
+* ~~check for updates frequence and mechanism should stay the same:~~
+  * ~~one user setting: automatic updates on/off.~~
+  * ~~when ON: Check for updates every 24 hour, and install when available.~~
+  * ~~when OFF: Don't check for updates~~
+  * ~~manual check: also a user can trigger a manual check for updates from the gui. When available, install the update. To first only show that there are updates available, and then leave it to the user to continue or not is unnecessary. Either he wants to update, or not.~~
+* ~~log updating progress, on the data partition. Like we do now to /data/log/opkg/~~ done, see /log/swupdate
+* ~~keep the four feeds: develop, testing, candidate, release~~
+* ~~keep the existing package based update / install mechanism intact. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdb, etc etc.~~
+ 
+## New partition layout
+[todo complete this info]
+
+## Documentation to be updated when releasing
+* https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
+* https://www.victronenergy.com/live/ccgx:firmware_updating
+
+## New features for in the change log:
+* Fixed bugs during firmware update process: no matter when it is unplugged, it will always recover. Fixes the 'my Color Control GX only shows the blue logo, what should I do?" complaints
+* Updates downloaded via http instead of https
+* Reduced data consumption with approx 7.5MB per month
+
+## Future work after release
+* Implement downloading only deltas: some installations are on an expensive internet connection: only transferring deltas is a nice to have. A bonus feature: not in the first release! Maybe later. By reducing the data cost of checking for an update we can already gain much.
+
