@@ -12,10 +12,11 @@
   * ~~manual check: also a user can trigger a manual check for updates from the gui. When available, install the update. To first only show that there are updates available, and then leave it to the user to continue or not is unnecessary. Either he wants to update, or not.~~
 * ~~log updating progress, on the data partition. Like we do now to /data/log/opkg/~~ done, see /log/swupdate
 * ~~keep the four feeds: develop, testing, candidate, release~~
-* ~~keep the existing package based update / install mechanism intact. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdb, etc etc.~~
+* ~~keep the existing package based update / install mechanism intact. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdbserver, etc etc.~~
+* contents of the /data partition needs to be saved. /data/log can be excluded when necessary to save space. (@Mans, how is this done?)
  
-## New partition layout
-[todo complete this info]
+## New partition / volume layout
+(@Mans, please complete)
 
 ## Documentation to be updated when releasing
 * https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
@@ -26,6 +27,9 @@
 * Updates downloaded via http instead of https
 * Reduced data consumption with approx 7.5MB per month
 * Properly warn user that download and install has started. Also properly warn user that device will reboot in a few seconds.
+
+## Upgrade from opkg-install to swupdate-install
+Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. And all will be updated without losing settings.
 
 ## Future work after release
 * Implement downloading only deltas: some installations are on an expensive internet connection: only transferring deltas is a nice to have. A bonus feature: not in the first release! Maybe later. By reducing the data cost of checking for an update we can already gain much.
