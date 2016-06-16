@@ -2,7 +2,7 @@
 
 ## Requirements / status
 * resume https -> should work, needs to be tested though
-* ~~checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation~~ -> done, swupdate only downloads first 1000 bytes of .img file. Where opkg update downloaded ~ 250kB. Every day.
+* ~~checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation~~ -> done, swupdate only downloads first 1000 bytes of .swu file. Where opkg update downloaded ~ 250kB. Every day.
 * ~~use https for the transfer~~ -> done
 * there should be feedback to the user that download of a new version has started
 * ~~check for updates frequence and mechanism should stay the same:~~
