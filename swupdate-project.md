@@ -3,7 +3,7 @@
 ## Requirements / status
 * resume https -> should work, needs to be tested though
 * ~~checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation~~ -> done, swupdate only downloads first 1000 bytes of .img file. Where opkg downloaded ~ 250kB every day.
-* ~~use https for the transfer~~ -> done. needs discussion on certificates though with Wiebe
+* ~~use https for the transfer~~ -> done. (todo MVA: ask Wiebe about root certificates)
 * there should be feedback to the user that download of a new version has started
 * ~~check for updates frequence and mechanism should stay the same:~~
   * ~~one user setting: automatic updates on/off.~~
