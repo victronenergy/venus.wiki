@@ -27,6 +27,8 @@
 * Updates downloaded via http instead of https
 * Reduced data consumption with approx 7.5MB per month. Actually downloading the update might increase data consumption though, since full image is downloaded now (@Jeroen, you did some research into this a long time ago?)
 * Properly warn user that download and install has started. Also properly warn user that device will reboot in a few seconds.
+* Don't rely on the gui to check for updates after bootup
+* Don't rely on the gui to link finding out that there are updates available to actually starting the update
 
 ## Upgrade from opkg-install to swupdate-install
 Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. And all will be updated without losing settings.
