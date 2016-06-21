@@ -18,7 +18,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 * contents of the /data partition needs to be saved. /data/log can be excluded when necessary to save space. (@Mans, how is this done?)
  
 ## Update strategy
-There will be two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
+There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
 
 ## New partition / volume layout
 (@Mans, please complete)
