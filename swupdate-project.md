@@ -1,5 +1,7 @@
 # sw update project status
 
+Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
+
 ## Requirements / status
 * resume https -> should work, needs to be tested though
 * ~~checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation~~ -> done, swupdate only downloads first 1000 bytes of .swu file. Where opkg update downloaded ~ 250kB. Every day.
