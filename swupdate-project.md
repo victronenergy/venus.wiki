@@ -17,6 +17,9 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 * ~~keep the existing package based update / install mechanism intact. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdbserver, etc etc.~~
 * contents of the /data partition needs to be saved. /data/log can be excluded when necessary to save space. (@Mans, how is this done?)
  
+## Update strategy
+There will be two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
+
 ## New partition / volume layout
 (@Mans, please complete)
 
