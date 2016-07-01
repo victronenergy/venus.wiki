@@ -7,7 +7,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 * ~~checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation~~ -> done, swupdate only downloads first 1000 bytes of .swu file. Where opkg update downloaded ~ 250kB. Every day.
 * ~~use https for the transfer~~ -> done
 * there should be feedback to the user that download of a new version has started
-* ~~check for updates frequence and mechanism should stay the same:~~
+* ~~check for updates frequency and mechanism should stay the same:~~
   * ~~one user setting: automatic updates on/off.~~
   * ~~when ON: Check for updates every 24 hour, and install when available.~~
   * ~~when OFF: Don't check for updates~~
@@ -16,6 +16,11 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 * ~~keep the four feeds: develop, testing, candidate, release~~
 * ~~keep the existing package based update / install mechanism intact. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdbserver, etc etc.~~
 * contents of the /data partition needs to be saved. /data/log can be excluded when necessary to save space. (@Mans, how is this done?)
+* migrate / move all settings that are still on rootfs to data partition
+  * wifi keys and settings -> Mans will make a patch for this, which we'll deploy old stile (opkg + recovery)
+  * ip settings -> same thing, Mans
+  * gui language -> Wiebe / Jesus
+  * settings related to vecan-dbus (aka mk2-dbus) -> Jeroen
  
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
