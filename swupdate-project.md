@@ -6,7 +6,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 * resume https -> should work, needs to be tested though
 * ~~checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation~~ -> done, swupdate only downloads first 1000 bytes of .swu file. Where opkg update downloaded ~ 250kB. Every day.
 * ~~use https for the transfer~~ -> done
-* update gui [git branch](https://git.victronenergy.com/ccgx/gui/commits/WIP_swupdate)
+* update gui ([git branch](https://git.victronenergy.com/ccgx/gui/commits/WIP_swupdate))
   * there should be feedback to the user that download of a new version has started
   * add option to only check for now updates, but not install/activate them
   * add option to revert to previous version (= other partition)
