@@ -2,8 +2,6 @@
 
 These are the steps I used to install vrmlogger on a Raspberry Pi running Rasbian Jessie.
 
-## Configure the system to download the debian packages
-
 First you have to install an add-on for apt so it can handle https urls:
 
     apt-get install apt-transport-https
