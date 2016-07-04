@@ -47,3 +47,5 @@ This should indicate that the service is down. Bring it up and repeat the previo
     svc -u /etc/service/vedirect-interface
 
 Once it's all up, you should see the com.victronenergy.battery.* service on dbus.
+
+If you have any trouble, contact [me](https://github.com/izak), or send email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
