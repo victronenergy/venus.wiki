@@ -55,28 +55,22 @@ If customers do this manual update before installing the latest version they ris
 
 ## Interaction between swupdate and gui
 
-```
-/tmp/swupdate-status
+##### /tmp/swupdate-status
 A file showing the result of the last action when swupdate is not running, or the current status in case wupdate is running. Note that the file does not exist until swupdate has been started once. And all swupdate executions must be done with the wrapper scripts, which includes check-updates.sh.
 
 Line 1 contains one number:
+```
 -1 = error during checking
 -2 = error during downloading and/or installing
  0 = No new version available
  1 = Checking
  2 = Downloading and installing
  3 = New version available
-
+```
 Line 2 contains the available firmware version. And is empty or not there when there is no newer version available.
-```
 
-```
-/var/run/versions
-First version contains currently running version
-Second line contains (if available) version available on other rootfs. "
-
-File is created after boot by scan-versions.sh
-```
+##### /var/run/versions
+First version contains currently running version. Second line contains (if available) version available on other rootfs. File is created after boot by scan-versions.sh
 
 
 ## Future work after release
