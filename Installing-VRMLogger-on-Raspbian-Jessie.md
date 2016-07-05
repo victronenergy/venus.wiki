@@ -43,7 +43,7 @@ The address following after `link/ether`, with the colons stripped, is the VRM P
 
 ## Further steps and debugging
 
-For ease of use, and because this is what the CCGX documentation recommends, you may want to install dbus-cli. This will hopefully be incorporated into the main repo at some stage, but for now I've made an binary package available to make this simple.
+For ease of use, and because this is what the CCGX documentation recommends, you may want to install dbus-cli. This will hopefully be incorporated into the main repo at some stage, but in the interim I made a binary package to make this simple.
 
     apt-get install python-lxml libxslt1.1
     wget https://github.com/izak/dbus-tools/releases/download/v0.1/dbus-cli_0.1_all.deb
