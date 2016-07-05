@@ -4,13 +4,17 @@ These are the steps I used to install vrmlogger on a Raspberry Pi running Rasbia
 
 ## Preliminary preparation
 
+All the steps below assume that you are `root`. If not, you need to use sudo to become root:
+
+    sudo -i
+
 First you have to install an add-on for apt so it can handle https urls:
 
     apt-get install apt-transport-https
 
-Then configure apt by adding this to a stub in sources.list.d:
+Then configure apt by adding a stub in sources.list.d. Note that this URL will change as new builds are made. To find the most recent version, either browse the [build feeds](https://build-feeds.victronenergy.com/mirrors/venus.git/master) to find the latest version, or ask on the [mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
 
-    echo "deb https://build-feeds.victronenergy.com/mvader/venus.git/WIP-bbb5/5da33a60/build-debian-jessie/deploy/debian-jessie/reprepro jessie main" > /etc/apt/sources.list.d/victronenergy.list
+    echo "deb https://build-feeds.victronenergy.com/mirrors/venus.git/master/5271d4b7/build-raspbian-jessie/deploy/raspbian-jessie/reprepro jessie main" > /etc/apt/sources.list.d/victronenergy.list
 
 Install some Debian packages that's required. vrmlogger depends on these anyway, but I installed them separately.
 
@@ -18,7 +22,7 @@ Install some Debian packages that's required. vrmlogger depends on these anyway,
 
 ## Installing and configuring vrmlogger
 
-Now install vrmlogger and dbus-systemcalc-py:
+Now install vrmlogger and dbus-systemcalc-py. This will also bring in other dependencies:
 
     apt-get install dbus-systemcalc-py vrmlogger
 
@@ -30,7 +34,7 @@ Next, you have to figure out the name of your vedirect device (BMV or MPPT). Deb
 
 Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step.
 
-Finally, start it up.
+Finally, start it up. First check that daemontools is in fact aware of the service and that it is down:
 
     svstat /etc/service/vedirect-interface
 
