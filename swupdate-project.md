@@ -73,5 +73,6 @@ First version contains currently running version. Second line contains (if avail
 
 
 ## Future work after release
+* Have a download progress indication
 * Implement downloading only deltas: some installations are on an expensive internet connection: only transferring deltas is a nice to have. A bonus feature: not in the first release! Maybe later. By reducing the data cost of checking for an update we can already gain much.
 
