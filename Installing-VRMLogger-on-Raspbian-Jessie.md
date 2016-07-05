@@ -2,6 +2,8 @@
 
 These are the steps I used to install vrmlogger on a Raspberry Pi running Rasbian Jessie.
 
+## Preliminary preparation
+
 First you have to install an add-on for apt so it can handle https urls:
 
     apt-get install apt-transport-https
@@ -10,9 +12,11 @@ Then configure apt by adding this to a stub in sources.list.d:
 
     echo "deb https://build-feeds.victronenergy.com/mvader/venus.git/WIP-bbb5/5da33a60/build-debian-jessie/deploy/debian-jessie/reprepro jessie main" > /etc/apt/sources.list.d/victronenergy.list
 
-Install some Debian packages that's required. vrmlogger depends on these anyway, but this is how I did it.
+Install some Debian packages that's required. vrmlogger depends on these anyway, but I installed them separately.
 
     apt-get install python python-dbus python-requests python-gobject libpython2.7-stdlib daemontools-run
+
+## Installing and configuring vrmlogger
 
 Now install vrmlogger and dbus-systemcalc-py:
 
