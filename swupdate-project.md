@@ -62,7 +62,7 @@ Line 1 contains one number:
 ```
 -1 = error during checking
 -2 = error during downloading and/or installing
- 0 = Idle (last check succesfull -> look at second line if there is a newer version)
+ 0 = Idle (last check successful -> look at second line if there is a newer version)
  1 = Checking
  2 = Downloading and installing
 ```
