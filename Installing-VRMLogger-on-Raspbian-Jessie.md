@@ -26,7 +26,7 @@ The next step is to install vedirect-interface or the corresponding mk2 package.
 
     apt-get install vedirect-interface
 
-Next, you have to figure out the name of your vedirect device (mk2 or mppt). Debian, Ubuntu and Raspbian have udev set up to symlink the device as `/dev/serial/by-id/usb-VICTRONENERGY_(etc etc)`.
+Next, you have to figure out the name of your vedirect device (BMV or MPPT). Debian, Ubuntu and Raspbian have udev set up to symlink the device as `/dev/serial/by-id/usb-VICTRONENERGY_(etc etc)`.
 
 Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step.
 
