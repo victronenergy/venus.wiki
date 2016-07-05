@@ -33,6 +33,7 @@ Finally, start it up.
 This should indicate that the service is down. Bring it up and repeat the previous command to ensure it comes up.
 
     svc -u /etc/service/vedirect-interface
+    svstat /etc/service/vedirect-interface
 
 Finally, register on the [VRM site](https://vrm.victronenergy.com/), and then [Add a site](https://vrm.victronenergy.com/site/add). The VRM Portal ID for your Raspberry Pi is the hardware address of the ethernet interface, which you may obtain by running this command:
 
