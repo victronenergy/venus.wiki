@@ -46,6 +46,11 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
 ## Upgrade from opkg-install to swupdate-install
 Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. And all will be updated without losing settings.
 
+If customers do this manual update before installing the latest version they risk
+- losing gui language
+- losing mk2 settings (Multi on/off as well as current limit setpoint)
+- losing ip address settings & wifi password
+
 ## Future work after release
 * Implement downloading only deltas: some installations are on an expensive internet connection: only transferring deltas is a nice to have. A bonus feature: not in the first release! Maybe later. By reducing the data cost of checking for an update we can already gain much.
 
