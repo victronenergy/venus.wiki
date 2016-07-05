@@ -62,10 +62,9 @@ Line 1 contains one number:
 ```
 -1 = error during checking
 -2 = error during downloading and/or installing
- 0 = No new version available
+ 0 = Idle (last check succesfull -> look at second line if there is a newer version)
  1 = Checking
  2 = Downloading and installing
- 3 = New version available
 ```
 Line 2 contains the available firmware version. And is empty or not there when there is no newer version available.
 
