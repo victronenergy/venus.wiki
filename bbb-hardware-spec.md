@@ -54,7 +54,9 @@ Use an external 3rd party USB hub. Users that need only 1 port don’t need the 
 * connects to standard tank senders, 0...300
 
 ### Battery Voltage
-* 1 input, 0...70V
+* ~~1 input, 0...70V~~
+
+Dropped because it won't be accurate since not differential, and no sense wires. Customers can better install a BMV or use battery voltage measured by connected solar charger or something else.
 
 ### Temperature Measurement
 * 2 inputs
