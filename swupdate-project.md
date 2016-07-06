@@ -15,7 +15,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [x] keep the existing package based update / install mechanism intact. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdbserver, etc etc.
 - [x] contents of the /data partition needs to be saved. /data/log can be excluded when necessary to save space. (@Mans, how is this done?)
 - [ ] migrate / move all settings that are still on rootfs to data partition
-  - [x] wifi keys and settings -> Mans will make a patch for this, which we'll deploy old stile (opkg + recovery)
+  - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/connman instead of /var/lib/connman
   - [x] ip settings
   - [x] gui language
   - [ ] settings related to vecan-dbus (aka mk2-dbus) -> Jeroen
