@@ -12,7 +12,7 @@ The BBB ADC's are 12-bit (0-4095) and have a input range of 0 - 1.8V
 | Generic 0-10V sensor input | P9.39 AIN0 |
 | Temp sensor 1 (LM335)      | P9.36 AIN5 |
 | Temp sensor 2 (LM335)      | P9.38 AIN3 |
-| Battery voltage            | P9.40 AIN1 |
+| ~~Battery voltage~~        | ~~P9.40 AIN1~~ |
 |                            | P9.34 AGND |
 
 Access the ADC pins through the sysfs *iio* interface
