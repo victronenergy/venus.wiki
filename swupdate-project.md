@@ -39,6 +39,7 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
 * improve stability (no more blue victron logo screens after a failed update)
   * Don't rely on the gui to check for updates after bootup
   * Don't rely on the gui to link finding out that there are updates available to actually starting the update
+* allow user to switch back to other rootfs
 
 ## Upgrade from opkg-install to swupdate-install
 Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. And all will be updated without losing settings.
