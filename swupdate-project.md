@@ -17,7 +17,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [ ] migrate / move all settings that are still on rootfs to data partition
   - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/connman instead of /var/lib/connman
   - [x] ip settings
-  - [x] gui language
+  - [ ] gui language. Implementation is done. Needs testing and gui\WIP-swupdate needs rebasing first, as well as meta-ccgx\swupdate
   - [ ] settings related to vecan-dbus (aka mk2-dbus) -> Jeroen
 - [ ] after bootup run check-update -auto once (this was previously done by the gui)
  
