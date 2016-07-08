@@ -16,9 +16,8 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [x] keep contents of the /data partition, except /data/log. Done, see [swupdate script](https://github.com/victronenergy/meta-victronenergy/blob/swupdate/meta-venus/recipes-images/venus-install-initramfs/bpp3/swupdate) for details
 - [ ] migrate / move all settings that are still on rootfs to data partition
   - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/connman instead of /var/lib/connman
-  - [x] ip settings
   - [ ] gui language. Implementation is done. Needs testing.
-  - [ ] settings related to vecan-dbus (aka mk2-dbus) -> Jeroen
+  - [ ] vecan-dbus aka mk2-dbus settings -> Jeroen
 - [ ] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
 - [ ] release changes that we do want to release to opkg feeds before abondoning them
   - [x] Websockets security update (implemented, part of v1.70)
