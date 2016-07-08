@@ -19,7 +19,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [ ] gui language. Implementation is done. Needs testing.
   - [ ] vecan-dbus aka mk2-dbus settings -> Jeroen
 - [ ] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
-- [ ] release changes that we do want to release to opkg feeds before abondoning them
+- [ ] release changes that we do want to release to opkg feeds before abandoning them
   - [x] Websockets security update (implemented, part of v1.70)
   - [ ] Disable root password (@jhofstee)
  
