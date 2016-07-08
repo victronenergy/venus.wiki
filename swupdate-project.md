@@ -19,7 +19,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [x] ip settings
   - [ ] gui language. Implementation is done. Needs testing and gui\WIP-swupdate needs rebasing first, as well as meta-ccgx\swupdate
   - [ ] settings related to vecan-dbus (aka mk2-dbus) -> Jeroen
-- [ ] after bootup run check-update -auto once (this was previously done by the gui)
+- [ ] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
  
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
