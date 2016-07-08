@@ -13,7 +13,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [x] log updating progress, on the data partition. Like we do now to /data/log/opkg/. Done, see /log/swupdate
 - [x] keep the four feeds: develop, testing, candidate, release
 - [x] keep the existing package based update / install mechanism intact. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdbserver, etc etc.
-- [x] contents of the /data partition needs to be saved. /data/log can be excluded when necessary to save space. (@Mans, how is this done?)
+- [x] keep contents of the /data partition, except /data/log. Done, see [swupdate script](https://github.com/victronenergy/meta-victronenergy/blob/swupdate/meta-venus/recipes-images/venus-install-initramfs/bpp3/swupdate) for details
 - [ ] migrate / move all settings that are still on rootfs to data partition
   - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/connman instead of /var/lib/connman
   - [x] ip settings
