@@ -22,6 +22,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [ ] release changes that we do want to release to opkg feeds before abandoning them
   - [x] Websockets security update (implemented, part of v1.70)
   - [ ] Disable root password (@jhofstee)
+  - [ ] Check if there are other security updates for used sw that really need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned
  
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
