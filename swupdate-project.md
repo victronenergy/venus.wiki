@@ -19,13 +19,13 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [x] keep contents of the /data partition, except /data/log. Done, see [swupdate script](https://github.com/victronenergy/meta-victronenergy/blob/swupdate/meta-venus/recipes-images/venus-install-initramfs/bpp3/swupdate) for details
 - [ ] migrate / move all settings that are still on rootfs to data partition
   - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/connman instead of /var/lib/connman
-  - [x] gui language. Implementation is done. Needs testing.
+  - [x] gui language. Implementation is done.
   - [ ] vecan-dbus aka mk2-dbus settings -> Jeroen
 - [ ] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
 - [ ] release changes that we do want to release to opkg feeds before abandoning them
   - [x] Websockets security update (implemented, part of v1.70)
-  - [x] Disable root password (@jhofstee)
-  - [ ] Check if there are other security updates for used sw that really need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned
+  - [x] Disable root password (implemented, part of v1.70)
+  - [ ] Check if there are other security updates that need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned
 - [ ] keep existing u-boot when installing from SD/USB
 - [ ] move scripts to separate package (not opkg-scripts) and file system location
 
@@ -61,7 +61,7 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
 * improve stability (no more blue victron logo screens after a failed update)
   * Don't rely on the gui to check for updates after bootup
   * Don't rely on the gui to link finding out that there are updates available to actually starting the update
-* allow user to switch back to other rootfs
+* allow user to switch back to previous used version without having to get sdcard or internet access as all is still available on ccgx.
 
 ## Upgrade from opkg-install to swupdate-install
 Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. And all will be updated without losing settings.
@@ -93,4 +93,7 @@ First version contains currently running version. Second line contains (if avail
 ## Future work after release
 * Have a download progress indication
 * Implement downloading only deltas: some installations are on an expensive internet connection: only transferring deltas is a nice to have. A bonus feature: not in the first release! Maybe later. By reducing the data cost of checking for an update we can already gain much.
+* Add same functions to beaglebone. Notes:
+  * beaglebone, and other future Jethro based installed, won't use meta-ccgx/initscripts anymore. Instead there is a [bbappend in meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-core/initscripts/initscripts_%25.bbappend) on [initscripts in openembedded-core](https://github.com/victronenergy/openembedded-core/tree/danny_venus/meta/recipes-core/initscripts).
+  * bpp3-rootfs is dropped, replaced by [venus-image](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-image.bb)
 
