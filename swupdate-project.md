@@ -3,7 +3,9 @@
 Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 
 ## Requirements / status
-- [ ] resume https -> should work, needs to be tested though. Including what happens if resume starts after we replaced online file with a new one.
+- [ ] resume https
+  - [x] basic implementations works
+  - [ ] don't start resuming if web-hosted image has been replaced by another one in the mean time
 - [x] checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation. swupdate only downloads first 1000 bytes of .swu file. Where opkg update downloaded ~ 250kB. Every day.
 - [x] use https for the transfer
 - [x] update gui ([git branch](https://git.victronenergy.com/ccgx/gui/commits/WIP_swupdate))
