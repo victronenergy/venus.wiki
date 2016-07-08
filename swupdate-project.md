@@ -25,7 +25,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [ ] release changes that we do want to release to opkg feeds before abandoning them
   - [x] Websockets security update (implemented, part of v1.70)
   - [x] Disable root password (implemented, part of v1.70)
-  - [ ] Check if there are other security updates that need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned
+  - [ ] Check if there are other security updates that need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned -> Jeroen
 - [ ] keep existing u-boot when installing from SD/USB
 - [ ] move scripts to separate package (not opkg-scripts) and file system location
 
