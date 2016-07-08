@@ -6,6 +6,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [ ] resume https
   - [x] basic implementations works
   - [ ] don't start resuming if web-hosted image has been replaced by another one in the mean time
+  - [ ] download should time out if network goes down
 - [x] checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation. swupdate only downloads first 1000 bytes of .swu file. Where opkg update downloaded ~ 250kB. Every day.
 - [x] use https for the transfer
 - [x] update gui ([git branch](https://git.victronenergy.com/ccgx/gui/commits/WIP_swupdate))
@@ -25,12 +26,28 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [x] Websockets security update (implemented, part of v1.70)
   - [x] Disable root password (@jhofstee)
   - [ ] Check if there are other security updates for used sw that really need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned
- 
+- [ ] keep existing u-boot when installing from SD/USB
+- [ ] move scripts to separate package (not opkg-scripts) and file system location
+
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
 
 ## New partition / volume layout
-(@Mans, please complete)
+    dev   size name
+    --------------------
+    mtd0  128k spl1
+    mtd1  128k spl2
+    mtd2  128k spl3
+    mtd3  128k spl4
+    mtd4  1M   u-boot
+    mtd5  256k env1
+    mtd6  256k env2
+    mtd7  1M   u-boot2
+    mtd8  256k bootparms (unusued)
+    mtd9  768k splash
+    mtd10 6M   kernel1
+    mtd11 6M   kernel2
+    mtd12 496M ubisystem
 
 ## Documentation to be updated when releasing
 * https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
