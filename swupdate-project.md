@@ -21,7 +21,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [ ] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
 - [ ] release changes that we do want to release to opkg feeds before abandoning them
   - [x] Websockets security update (implemented, part of v1.70)
-  - [ ] Disable root password (@jhofstee)
+  - [x] Disable root password (@jhofstee)
   - [ ] Check if there are other security updates for used sw that really need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned
  
 ## Update strategy
