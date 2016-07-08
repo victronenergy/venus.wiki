@@ -20,6 +20,9 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [ ] gui language. Implementation is done. Needs testing and gui\WIP-swupdate needs rebasing first, as well as meta-ccgx\swupdate
   - [ ] settings related to vecan-dbus (aka mk2-dbus) -> Jeroen
 - [ ] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
+- [ ] release changes that we do want to release to opkg feeds before abondoning them
+  - [x] Websockets security update (implemented, part of v1.70)
+  - [ ] Disable root password (@jhofstee)
  
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
