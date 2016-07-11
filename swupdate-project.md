@@ -27,7 +27,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [x] Disable root password (implemented, part of v1.70)
   - [ ] Check if there are other security updates that need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned -> Jeroen
 - [ ] keep existing u-boot when installing from SD/USB
-- [ ] move scripts to separate package (not opkg-scripts) and file system location
+- [x] move scripts to separate package (not opkg-scripts) and file system location
 
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
