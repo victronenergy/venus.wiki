@@ -1,4 +1,4 @@
-# sw update project status
+# swupdate project status
 
 Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 
