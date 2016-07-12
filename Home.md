@@ -31,6 +31,8 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
 #### BeagleBone Black
 * [[ porting venus ]]  <- includes project status
 * [[ bbb hardware spec ]]
+* [[ bbb change log ]]
+* [[ bbb user instructions ]]
 * details of the different peripherals:
   * [[ bbb adc ]]
   * [[ bbb gpio ]]
@@ -38,6 +40,5 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
   * [[ bbb i2c and rtc ]]
 * [[ bbb boot process overview ]]
 * [[ bbb boot log ]]
-* [[ bbb notes ]]
 
 * and many more pages, see pages on the right
