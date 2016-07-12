@@ -30,8 +30,7 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
 
 #### BeagleBone Black
 * [[ porting venus ]]  <- includes project status
-* [[ bbb vs raspberrypi2 ]]
-* [[ bbb sw system requirements ]]
+* [[ bbb hw spec ]]
 * [[ bbb boot process overview ]]
 * [[ bbb boot log ]]
 * [[ bbb notes ]]
