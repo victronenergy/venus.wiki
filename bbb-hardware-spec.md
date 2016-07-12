@@ -5,10 +5,9 @@
 |CAN-BUS| CAN0 (3rd party devices: e.g. LG Chem battery)|NO|
 (Bus driver: SN65HVD1050 (recommend a 3.3V driver instead) (MPPT, CCGX...))
 
-VE.Can bus must/will be isolated, including the power supply for the transceiver. 
-An alternative to the ADµM isolators must be found because they are $5,32 each 
-Using the ISO1050 with a separate dc/dc will probably be most economic.
-BBB will not power any other nodes, other than its own transceiver
+VE.Can port will be isolated, and includes a small isolated power supply for the can-transceiver. An alternative to the ADµM isolators must be found because they are $5,32 each. Using the ISO1050 with a separate dc/dc will probably be most economic. The port will not power any other nodes on the canbus network.
+
+The second port is not isolated.
 
 ###UARTS
 |Function|Port|Isolation|tty|
