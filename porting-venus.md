@@ -21,7 +21,8 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
   - Most changes have been added to the master branches in Venus.
   - Project that reads data from the ADCs and published its data on the D-Bus is well underway. Tanklevels are complete and can be used in the gui. The temperature senders will follow soon. Note that the project hasn't been added yet as a service to the standard builds
   - Automatic updates of the beaglebone firmware will be done using the swupdate method. Since we'll switch the Color Control GX to that same method soon. Implementing this will start once implementation of swupdate for the Color Control GX has been completed. More info: [[swupdate project]]
-  - To use a bare beaglebone (without our cape) for monitoring our products is easy for VE.Direct products: just plugin a VE.Direct to USB interface and you are done. 
+  - To use a bare beaglebone (without our cape) for monitoring our products is easy for VE.Direct products: just plugin a VE.Direct to USB interface and you are done.
+  - To run and use our image on a beaglebone black, see [[ bbb user instructions ]]
  
 Sightly off-topic but still related:
 Add RaspberryPi image: besides making the beaglebone image free for download, I also want to make images for the popular raspberrypis. We won't make any special hardware for that. To use them, customers will need to use the USB ports, either with the MK3USB for VE.Bus products (Multis / Quattros), or the VE.Direct to USB interface cable for VE.Direct project such as our MPPT Solar Chargers, the BMV-700 battery monitors and our new low power Phoenix Inverter range. If there is anyone who has good experience with Openembedded, kernel configuration, RaspberryPIs and is willing to do this: please contact me!
