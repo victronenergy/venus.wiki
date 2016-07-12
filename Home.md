@@ -30,7 +30,7 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
 
 #### BeagleBone Black
 * [[ porting venus ]]  <- includes project status
-* [[ bbb hw spec ]]
+* [[ bbb hardware spec ]]
 * [[ bbb boot process overview ]]
 * [[ bbb boot log ]]
 * [[ bbb notes ]]
