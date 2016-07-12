@@ -10,7 +10,6 @@ An alternative to the ADµM isolators must be found because they are $5,32 each
 Using the ISO1050 with a separate dc/dc will probably be most economic.
 BBB will not power any other nodes, other than its own transceiver
 
-
 ###UARTS
 |Function|Port|Isolation|tty|
 |-------| -------|---|---|
@@ -23,12 +22,10 @@ BBB will not power any other nodes, other than its own transceiver
 
 #### VE.Bus UART details
 * Galvanic isolation between BBB and MK3. No isolation between MK3 and VE.Bus, only an RS485 transceiver
-* VE.Bus Panel detect connected to VE.Bus GND
-* VE.Bus standby/wake_up driven by BBB through optocoupler
+* VE.Bus Panel and VE.Bus remote standby pins are wired conforming to the new MK3 wiring spec.
 * MK3 PIC microcontroller powered from BBB cape
 * MK3 RST driven by BBB
 * MK3 BRK driven by BBB (Provisional, expected not to be needed in future)
-
 
 ###RTC
 PCF8523T on I2C2.
@@ -37,9 +34,11 @@ PCF8523T on I2C2.
 ... on I2C2. Currently not populated. Could be used to identify cape type and version.
 
 ### USB 
-There’s only 1 USB port on the BBB. 
+There’s only 1 USB port on the BBB. But there is one more on the custom beaglebone.
 Use an external 3rd party USB hub. Users that need only 1 port don’t need the HUB. Hub can be powered from the Cape. 
 
+### Wifi and BLE
+We'll use a custom beaglebone, that has both Wifi and BLE onboard.
 
 ### Pulse counters
 5 pulse counting GPIO inputs. 
@@ -59,8 +58,7 @@ Use an external 3rd party USB hub. Users that need only 1 port don’t need the 
 Dropped because it won't be accurate since not differential, and no sense wires. Customers can better install a BMV or use battery voltage measured by connected solar charger or something else.
 
 ### Temperature Measurement
-* 2 inputs
-* LM335Z sensors (the exact same sensors that the Multi's use)
+* 2 inputs, both for LM335Z sensors (the exact same sensors that the Multi's use)
 
 ### PSU
 8-70V power input. Output 5V 2500mA.
@@ -71,35 +69,30 @@ The BBB needs a 4.3...5.8V supply on the barrel connector, or the header. (=VDD_
 Rise time from 100mV to 4.3V needs to be <50ms.
 The power input is 20V tolerant, but the BBB's SOC is not powered outside the VDD range.
 
-
 ### Relay
 * 1 user programmable relay. 
 * Space for a second relay.
 * Must maintain position during reboot (For example when updating), but must drop when power fails (to avoid unwanted generator starts when power returns)
 
 ### LCD
-An LCD will not be inluded: the system will only run headless.
+An LCD will not be included: the system will only run headless.
 
 ### Buzzer
 Depending on cost and space, a buzzer may be included.
 
 ### Cape size
-The board would ideally be the same size as the BBB. 
+The board would ideally be the same size as the BBB. But with all the connectors that has not been possible to do. So it is larger.
 
-## Enclosure
-The BBB control will be housed in a plastic box with sufficient room for cabling.
-Housing style will be like our current plastic housings, but with a junction-box base. See picture below. Sizes will match requirements off course.
-Connections will be made on the bottom side only through cable gland holes. This will provide at least IP64.   
+### Enclosure
+See [powerpoint containing photos of recent proto type](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=0)
 
 ###Buttons on cape
 Not needed, except for reset which doesn’t take up a GPIO.
 
 ### BBB hardware variants
-Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper
-The BB Green has 2 Grove connectors: one is on UART2, so takes out a VE.Direct port if wanted. 
-The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
+- BBB stands for BeagleBone Black. 
+- Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper. It has 2 Grove connectors: one is on UART2, so takes out a VE.Direct port if wanted. The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
+- Sancloud is making a custom beaglebone for us. Based on the BBB, but then without HDMI. And with one extra USB port as well as onboard wifi and ble.
 
-### To do/ Not to forget:
+### Future work
 * PWM output: e.g. to allow power control of a water heater to exactly match supply and demand 
-* Bluetooth
-* housing
