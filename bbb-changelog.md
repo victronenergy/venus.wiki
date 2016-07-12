@@ -1,10 +1,9 @@
 ### BBB Changelog 
 
-How to use these images on the Beaglebone Black? See the [[bbb user instructions]].
+See the [[bbb user instructions]] to use these images.
 
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
 
-Todo
 
 ### next release
 Done:
