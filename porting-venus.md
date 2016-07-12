@@ -8,7 +8,7 @@ Just downloading and running a test image for the bbb/bbg, and letting us know w
 More active help is welcome too ofcourse, contact us on that same mailing list, or send an email to mvader@victronenergy.com.
 
 #### Status 12 July 2016
-- There is a name! The full product will be called the BeagleBone Controller (thanks you Thijs)
+- There is a name! The full product will be called the BeagleBone Controller (thank you Thijs)
 - Enclosure: also more or less finished. Including photos of the first protos. See [here](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=0)
 - Hw-main-board
   - The first protos of our customized beagleboard (removed hdmi, added wifi and ble, added second USB socket) are to arrive any time now. [Sancloud](http://www.sancloud.co.uk/) is working hard on them.
