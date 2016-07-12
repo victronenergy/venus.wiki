@@ -5,8 +5,6 @@ How to use these images on the Beaglebone Black? See the [[bbb user instructions
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
 
 Todo
-- Add driver for rtc on the cape (PCF8523)
-  (TODO also remove rtc-backfill from beaglebone.conf)
 
 ### next release
 Done:
@@ -17,6 +15,7 @@ Done:
 - Use empty QWS_KEYBOARD (fixes [issue 32](https://github.com/victronenergy/venus/issues/32))
 - Rebased on Venus v1.51
 - Disabled develop, testing and candidate update feeds. release was already disabled. Reason: there is no update feed yet. And updating to the (existing) ccgx update feed can mess things up.
+- Add driver for rtc on the cape (PCF8523)
 
 ```
 meta-ccgx           = "WIP-bbb4:5d2e51a6948891bc0f61815c9c03b1c26b4c8724"
