@@ -29,7 +29,7 @@ See here: [[ repos and their branches ]]
 And there is more [CCGX Information on Victron Live](http://www.victronenergy.com/live/open_source:start#color_control_gx) .
 
 #### BeagleBone Black
-* [[ porting venus ]]
+* [[ porting venus ]]  <- includes project status
 * [[ bbb vs raspberrypi2 ]]
 * [[ bbb sw system requirements ]]
 * [[ bbb boot process overview ]]
