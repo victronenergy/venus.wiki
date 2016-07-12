@@ -7,10 +7,28 @@ Just downloading and running a test image for the bbb/bbg, and letting us know w
 
 More active help is welcome too ofcourse, contact us on that same mailing list, or send an email to mvader@victronenergy.com.
 
+#### Status 12 July 2016
+- There is a name! The full product will be called the BeagleBone Controller (thanks you Thijs)
+- Enclosure: also more or less finished. Including photos of the first protos. See [here](
+- Hw-main-board: The first protos of our customized beagleboard (removed hdmi, added wifi and ble, added second USB socket) are to arrive any time now. [Sancloud](http://www.sancloud.co.uk/) is working hard on them.
+- 
+- Hw-cape -> Prototype batch of version 2 is being manufactured now. Expected in a few weeks. Changes compared to version 1:
+  - Dropped 0-70 volt measurement as well as the 0-10V measurement. Since those measurements were not using a differential input and did not have a separateground wire, those measurements would be offset by the voltage drop . Better to have no such measurements at all than unreliable ones. And for battery voltage there will always be other devices in the system (Multi, MPPT, etc) with very accurate battery measurement. The two free AD inputs are being left unused for now.
+  - Changed resistors on analogue inputs for temperature and tanklevel measurements
+  - Added mount option to replace the CR-something battery as used for the RTC with an ultracap
+- Sw
+  - Most changes have been added to the master branches in Venus.
+  - Project that reads data from the ADCs and published its data on the D-Bus is well underway. Tanklevels are complete and can be used in the gui. The temperature senders will follow soon. Note that the project hasn't been added yet as a service to the standard builds
+  - Automatic updates of the beaglebone firmware will be done using the swupdate method. Since we'll switch the Color Control GX to that same method soon. Implementing this will start once implementation of swupdate for the Color Control GX has been completed. More info: [[swupdate project]]
+  - To use a bare beaglebone (without our cape) for monitoring our products is easy for VE.Direct products: just plugin a VE.Direct to USB interface and you are done. 
+ 
+Sightly off-topic but still related:
+Add RaspberryPi image: besides making the beaglebone image free for download, I also want to make images for the popular raspberrypis. We won't make any special hardware for that. To use them, customers will need to use the USB ports, either with the MK3USB for VE.Bus products (Multis / Quattros), or the VE.Direct to USB interface cable for VE.Direct project such as our MPPT Solar Chargers, the BMV-700 battery monitors and our new low power Phoenix Inverter range. If there is anyone who has good experience with Openembedded, kernel configuration, RaspberryPIs and is willing to do this: please contact me!
+
 #### Status 26 May 2016
 - Sw -> making Venus work on a CCGX is getting shaped up, see status in the [[bbb changelog]]. 
 - Hw-cape -> checking the first version of the VE cape is almost finished. We plan to order the next (final?) version early June.
-- Hw-bbb -> Sancloud quoted a custom BBB with 2 USB ports instead of one, and Wifi + Bluetooth 4.0. Samples being made.
+- Hw-bbb -> [Sancloud](http://www.sancloud.co.uk/) quoted a custom BBB with 2 USB ports instead of one, and Wifi + Bluetooth 4.0. Samples being made.
 
 #### Status 14 April 2016
 First proto boards of the cape have been ordered and expected to arrive in a few weeks.
