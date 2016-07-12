@@ -32,10 +32,8 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
 * [[ porting venus ]]
 * [[ bbb vs raspberrypi2 ]]
 * [[ bbb sw system requirements ]]
-* [[ building the bbb test image ]]
 * [[ bbb boot process overview ]]
 * [[ bbb boot log ]]
-* [[ bbb install scripts ]]
 * [[ bbb notes ]]
 * [[ bbb adc ]]
 * and many more pages, see pages on the right
