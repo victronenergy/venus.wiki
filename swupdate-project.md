@@ -100,5 +100,5 @@ First version contains currently running version. Second line contains (if avail
   * bpp3-rootfs is dropped, replaced by [venus-image](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-image.bb)
   * current beaglebone uses a live image (wic). So does not yet install to the emmc on the bbb itself. Part of adding swupdate to bbb in Venus is making it install on the onboard emmc. All same as CCGX, but then perhaps using the extra available flash space.
 
-  * Once beaglebone is also done, we'll most also want to make venus available to raspberrypi-s
+  * Once beaglebone is also done, we want to make venus available to raspberrypi's
 
