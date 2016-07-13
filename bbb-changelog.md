@@ -4,9 +4,14 @@ See the [[bbb user instructions]] to use these images.
 
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
 
+### v1.70~8
+- Rebased on latest master branches: v1.70~8. For changelog, see [this email](https://groups.google.com/d/msg/victron-dev-venus/sNojb4ROiOo/ZfgCk1uDBQAJ), and related earlier emails
+- Moved to WIP-bbb6 branches, leaving out all that has already been fixed in master. 
+- Left out Ofono, since not in use
+- Remove Ofono, since not in use
+- Removed avr-dude recipe, since didn't work and wasn't even being built
 
-### next release
-Done:
+### never released
 - Moved to WIP-bbb4 branches
 - Add relays gpio pins to /etc/venus (not used yet! Gui is still hardcoded)
 - Add ofono and gdbserver to image
