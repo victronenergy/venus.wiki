@@ -28,6 +28,8 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [ ] Check if there are other security updates that need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned -> Jeroen
 - [x] keep existing u-boot when installing from SD/USB
 - [x] move scripts to separate package (not opkg-scripts) and file system location
+- [ ] update release instructions & scripts. For current release instructions see [install/RELEASE.txt](https://git.victronenergy.com/ccgx/install/blob/master/RELEASE.txt)
+- [ ] devise a mechanism or procedure to test if auto updating still works before releasing an image. Preferably automated, but also ok to move the automated part to the [future work section](https://github.com/victronenergy/venus/wiki/swupdate-project)
 
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
