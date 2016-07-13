@@ -96,5 +96,7 @@ First version contains currently running version. Second line contains (if avail
 * Add same functions to beaglebone. Notes:
   * beaglebone, and other future Jethro based installed, won't use meta-ccgx/initscripts anymore. Instead there is a [bbappend in meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-core/initscripts/initscripts_%25.bbappend) on [initscripts in openembedded-core](https://github.com/victronenergy/openembedded-core/tree/danny_venus/meta/recipes-core/initscripts).
   * bpp3-rootfs is dropped, replaced by [venus-image](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-image.bb)
-  * once beaglebone is also done, we'll most probably also want to make venus available to raspberrypi-s
+  * current beaglebone uses a live image (wic). So does not yet install to the emmc on the bbb itself. Part of adding swupdate to bbb in Venus is making it install on the onboard emmc. All same as CCGX, but then perhaps using the extra available flash space.
+
+  * Once beaglebone is also done, we'll most also want to make venus available to raspberrypi-s
 
