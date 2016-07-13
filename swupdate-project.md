@@ -6,7 +6,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [ ] resume https
   - [x] basic implementations works
   - [ ] don't start resuming if web-hosted image has been replaced by another one in the mean time
-  - [ ] download should time out if network goes down
+  - [x] download should time out if network goes down
 - [x] checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation. swupdate only downloads first 1000 bytes of .swu file. Where opkg update downloaded ~ 250kB. Every day.
 - [x] use https for the transfer
 - [x] update gui ([git branch](https://git.victronenergy.com/ccgx/gui/commits/WIP_swupdate))
