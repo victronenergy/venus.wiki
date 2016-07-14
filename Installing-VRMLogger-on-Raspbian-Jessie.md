@@ -37,12 +37,14 @@ First, do a listing of the files in `/dev/serial/by-id`, eg:
     lrwxrwxrwx 1 root root 13 Jul 14 14:36 usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0 -> ../../ttyUSB0
 
 
-Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step. It will look something like this:
+Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step. You need to use the readlink command to rewrite the symlink. It will look something like this:
 
     #!/bin/sh
 
     exec 2>&1
     exec /opt/victronenergy/vedirect-interface/start-vedirect.sh $(readlink -f /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0)
+
+This will be automated in a future version.
 
 Finally, start it up. First check that daemontools is in fact aware of the service and that it is down:
 
@@ -55,7 +57,27 @@ This should indicate that the service is down. Bring it up and repeat the previo
 
 ## Configure vebus-interface (optional)
 
-todo
+This is the data producer that reads from the vebus, using the mk2 usb. It is not yet generally available, and the naming might change. If you want it now, send an email to...
+
+    apt-get install libevent-pthreads-2.0-5 libevent-2.0-5
+    dpkg -i vebus-interface_2.30-r1.0_armhf.deb
+
+Once again, do a listing of the files in `/dev/serial/by-id`, eg:
+
+    # ls -l /dev/serial/by-id/
+    total 0
+    lrwxrwxrwx 1 root root 13 Jul 14 15:07 usb-VICTRONENERGY_MK2USB_COM_Interface_FTWADOJM-if00-port0 -> ../../ttyUSB0
+
+Then edit `/etc/service/vebus-interface/run` and replace `TTY_DEV` with the symlink (no readlink required here):
+
+    #!/bin/sh
+    exec 2>&1
+    exec /opt/victronenergy/vebus-interface/start-vebus.sh /dev/serial/by-id/usb-VICTRONENERGY_MK2USB_COM_Interface_FTWADOJM-if00-port0
+
+Bring it up and check that it came up:
+
+    svc -u /etc/service/vebus-interface
+    svstat /etc/service/vebus-interface
 
 ## Register on the VRM site
 
