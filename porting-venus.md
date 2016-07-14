@@ -18,8 +18,8 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
     - Changed resistors on analogue inputs for temperature and tanklevel measurements
     - Added mount option to replace the CR-something battery as used for the RTC with an ultracap
 - Software
-  - Most changes have been added to the master branches in Venus. There will be a new BBB test version as soon as CCGX v1.70 is official.
-  - Project that reads data from the ADCs and published its data on the D-Bus is well underway. Tanklevels are complete and can be used in the gui. The temperature senders will follow soon. Note that the project hasn't been added yet as a service to the standard builds
+  - Most changes have been added to the master branches in Venus. See changelog page for latest image.
+  - The implementation of the service, called dbus-adc, that reads data from the ADCs and published its data on the D-Bus is well underway. Tanklevels are complete and can be used in the gui. The temperature senders will follow soon. Note that the project hasn't been added yet as a service to the standard builds
   - Running of the internal emmc instead of the sdcard, as well as automatic updates of the beaglebone firmware, will be implemented once the [[swupdate project]] is completed for the CCGX.
   - Run our image on a beaglebone black: see [[ bbb user instructions ]].
  
