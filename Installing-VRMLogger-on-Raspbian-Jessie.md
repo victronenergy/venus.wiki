@@ -10,29 +10,43 @@ All the steps below assume that you are `root`. If not, you need to use sudo to 
 
 First you have to install an add-on for apt so it can handle https urls:
 
+    apt-get update
     apt-get install apt-transport-https
 
 Then configure apt by adding a stub in sources.list.d. Note that this URL will change as new builds are made. To find the most recent version, either browse the [build feeds](https://build-feeds.victronenergy.com/mirrors/venus.git/master) to find the latest version, or ask on the [mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
 
-    echo "deb https://build-feeds.victronenergy.com/mirrors/venus.git/master/5271d4b7/build-raspbian-jessie/deploy/raspbian-jessie/reprepro jessie main" > /etc/apt/sources.list.d/victronenergy.list
-
-Install some Debian packages that's required. vrmlogger depends on these anyway, but I installed them separately.
-
-    apt-get install python python-dbus python-requests python-gobject libpython2.7-stdlib daemontools-run
+    echo "deb https://build-feeds.victronenergy.com/mirrors/venus.git/master/da3095f5/build-raspbian-jessie/deploy/raspbian-jessie/reprepro jessie main" > /etc/apt/sources.list.d/victronenergy.list
+    apt-get update
 
 ## Installing and configuring vrmlogger
 
-Now install vrmlogger and dbus-systemcalc-py. This will also bring in other dependencies:
+Install vrmlogger and its dependencies:
 
-    apt-get install dbus-systemcalc-py vrmlogger
+    apt-get install vrmlogger
 
-The next step is to install vedirect-interface or the corresponding mk2 package. The mk2 package is not yet available for download. I have not tested vedirect yet, but in theory:
+## Configure vedirect-interface (optional)
 
-    apt-get install vedirect-interface
+If you have equipment that use the VE.Direct serial protocol -- such as a BMV or MPPT charge controller -- you need to configure an instance of vedirect_interface for each one.
 
-Next, you have to figure out the name of your vedirect device (BMV or MPPT). Debian, Ubuntu and Raspbian have udev set up to symlink the device as `/dev/serial/by-id/usb-VICTRONENERGY_(etc etc)`.
+When your Raspberry Pi boots, it might not always detect hardware in the same order. We will therefore use a udev feature to ensure that our devices do not move around.
 
-Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step.
+First, do a listing of the files in `/dev/serial/by-id`, eg:
+
+    # ls -l /dev/serial/by-id/
+    total 0
+    lrwxrwxrwx 1 root root 13 Jul 14 14:36 usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0 -> ../../ttyUSB0
+
+
+Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step. It will look something like this:
+
+    #!/bin/sh
+
+    realpath() {
+        python -c 'import os; import sys; print (os.path.realpath(sys.argv[1]))' $1
+    }
+
+    exec 2>&1
+    exec /opt/victronenergy/vedirect-interface/start-vedirect.sh $(readlink -f /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0)
 
 Finally, start it up. First check that daemontools is in fact aware of the service and that it is down:
 
@@ -42,6 +56,12 @@ This should indicate that the service is down. Bring it up and repeat the previo
 
     svc -u /etc/service/vedirect-interface
     svstat /etc/service/vedirect-interface
+
+## Configure vebus-interface (optional)
+
+todo
+
+## Register on the VRM site
 
 Finally, register on the [VRM site](https://vrm.victronenergy.com/), and then [Add a site](https://vrm.victronenergy.com/site/add). The VRM Portal ID for your Raspberry Pi is the hardware address of the ethernet interface, which you may obtain by running this command:
 
