@@ -41,10 +41,6 @@ Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the v
 
     #!/bin/sh
 
-    realpath() {
-        python -c 'import os; import sys; print (os.path.realpath(sys.argv[1]))' $1
-    }
-
     exec 2>&1
     exec /opt/victronenergy/vedirect-interface/start-vedirect.sh $(readlink -f /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0)
 
