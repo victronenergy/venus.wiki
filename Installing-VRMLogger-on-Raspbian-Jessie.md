@@ -105,8 +105,6 @@ This should allow you to communicate with dbus and query the settings. It is als
 
 For more details on dbus, refer to the [CCGX documentation](https://www.victronenergy.com/live/open_source:ccgx:commandline).
 
-### Remove unnecessary packages
-
-
+## Contact
 
 If you have any trouble, contact [me](https://github.com/izak), or send email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
