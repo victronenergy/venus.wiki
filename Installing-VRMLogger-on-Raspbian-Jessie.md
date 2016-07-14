@@ -37,14 +37,12 @@ First, do a listing of the files in `/dev/serial/by-id`, eg:
     lrwxrwxrwx 1 root root 13 Jul 14 14:36 usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0 -> ../../ttyUSB0
 
 
-Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step. You need to use the readlink command to rewrite the symlink. It will look something like this:
+Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step. It will look something like this:
 
     #!/bin/sh
 
     exec 2>&1
-    exec /opt/victronenergy/vedirect-interface/start-vedirect.sh $(readlink -f /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0)
-
-This will be automated in a future version.
+    exec /opt/victronenergy/vedirect-interface/start-vedirect.sh /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0
 
 Finally, start it up. First check that daemontools is in fact aware of the service and that it is down:
 
@@ -58,7 +56,7 @@ This should indicate that the service is down. Bring it up and repeat the previo
 
 ## Configure vebus-interface (optional)
 
-This is the data producer that reads from the vebus, using the mk2 usb. It is not yet generally available, and the naming might change. If you want it now, send an email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
+This is the data producer that reads from the vebus, using the mk2 usb. It is not yet generally available, and the naming might change. If you want it now, send an email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus) and we'll send you the latest version.
 
     apt-get install libevent-pthreads-2.0-5 libevent-2.0-5
     dpkg -i vebus-interface_2.30-r1.0_armhf.deb
