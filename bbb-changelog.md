@@ -5,6 +5,7 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
 
 ### v1.70~8
+[venus-image-beaglebone-20160713220313.rootfs.wic.zip](https://www.dropbox.com/s/5an25bbn8gzqwmd/venus-image-beaglebone-20160713220313.rootfs.wic.zip?dl=0)
 - Rebased on latest master branches: v1.70~8. For changelog, see [this email](https://groups.google.com/d/msg/victron-dev-venus/sNojb4ROiOo/ZfgCk1uDBQAJ), and related earlier emails
 - Moved to WIP-bbb6 branches, leaving out all that has already been fixed in master. 
 - Left out Ofono, since not in use
