@@ -52,12 +52,13 @@ Finally, start it up. First check that daemontools is in fact aware of the servi
 
 This should indicate that the service is down. Bring it up and repeat the previous command to ensure it comes up.
 
+    rm /etc/service/vedirect-interface/down
     svc -u /etc/service/vedirect-interface
     svstat /etc/service/vedirect-interface
 
 ## Configure vebus-interface (optional)
 
-This is the data producer that reads from the vebus, using the mk2 usb. It is not yet generally available, and the naming might change. If you want it now, send an email to...
+This is the data producer that reads from the vebus, using the mk2 usb. It is not yet generally available, and the naming might change. If you want it now, send an email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
 
     apt-get install libevent-pthreads-2.0-5 libevent-2.0-5
     dpkg -i vebus-interface_2.30-r1.0_armhf.deb
@@ -76,6 +77,7 @@ Then edit `/etc/service/vebus-interface/run` and replace `TTY_DEV` with the syml
 
 Bring it up and check that it came up:
 
+    rm /etc/service/vebus-interface/down
     svc -u /etc/service/vebus-interface
     svstat /etc/service/vebus-interface
 
@@ -89,6 +91,8 @@ The address following after `link/ether`, with the colons stripped, is the VRM P
 
 ## Further steps and debugging
 
+### Install dbus-cli
+
 For ease of use, and because this is what the CCGX documentation recommends, you may want to install dbus-cli. This will hopefully be incorporated into the main repo at some stage, but in the interim I made a binary package to make this simple.
 
     apt-get install python-lxml libxslt1.1
@@ -100,5 +104,9 @@ This should allow you to communicate with dbus and query the settings. It is als
     dbus -y | grep com.victronenergy
 
 For more details on dbus, refer to the [CCGX documentation](https://www.victronenergy.com/live/open_source:ccgx:commandline).
+
+### Remove unnecessary packages
+
+
 
 If you have any trouble, contact [me](https://github.com/izak), or send email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
