@@ -55,6 +55,8 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
 ## Documentation to be updated when releasing
 * https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
 * https://www.victronenergy.com/live/ccgx:firmware_updating
+* https://www.victronenergy.com/live/ccgx:root_access
+  - don't use a rootpassword, or disable fw updates. Since password is kept on rootfs and rootfs is replaced entirely during an update. Instead work with ssh keys, safer anyways.
 
 ## New features for in the change log:
 * Fixed bugs during firmware update process: no matter when it is unplugged, it will always recover. Fixes the 'my Color Control GX only shows the blue logo, what should I do?" complaints
@@ -67,9 +69,11 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
 * allow user to switch back to previous used version without having to get sdcard or internet access as all is still available on ccgx.
 
 ## Upgrade from opkg-install to swupdate-install
-Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. And all will be updated without losing settings.
+Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. And all will be updated without losing settings, except for:
+- root-password. And going forward that password will be disabled everytime after fw update
+- contents of the rootpartition (tinkerers use that only)
 
-If customers do this manual update before installing the latest version they risk
+Also note that if customers do this manual update before installing the latest version they risk
 - losing gui language
 - losing mk2 settings (Multi on/off as well as current limit setpoint)
 - losing ip address settings & wifi password
