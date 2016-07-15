@@ -54,6 +54,12 @@ This should indicate that the service is down. Bring it up and repeat the previo
     svc -u /etc/service/vedirect-interface
     svstat /etc/service/vedirect-interface
 
+Do the same for the logging process:
+
+    rm /etc/service/vedirect-interface/log/down
+    svc -u /etc/service/vedirect-interface/log
+    svstat /etc/service/vedirect-interface/log
+
 ## Configure vebus-interface (optional)
 
 This is the data producer that reads from the vebus, using the mk2 usb. It is not yet generally available, and the naming might change. If you want it now, send an email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus) and we'll send you the latest version.
@@ -78,6 +84,9 @@ Bring it up and check that it came up:
     rm /etc/service/vebus-interface/down
     svc -u /etc/service/vebus-interface
     svstat /etc/service/vebus-interface
+    rm /etc/service/vebus-interface/log/down
+    svc -u /etc/service/vebus-interface/log
+    svstat /etc/service/vebus-interface/log
 
 ## Register on the VRM site
 
