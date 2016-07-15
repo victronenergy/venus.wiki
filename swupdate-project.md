@@ -21,8 +21,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/connman instead of /var/lib/connman
   - [x] gui language. Implementation is done.
   - [ ] vecan-dbus aka mk2-dbus settings -> Jeroen
-  - [ ] root password
-  - [ ] user configured ssh public keys for root
+  - [ ] user configured ssh public keys for root as well as home directory (move supportkey file outside home dir to rootfs, update sshd config file for that, and move home directory to data partition)
 - [x] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
 - [ ] release changes that we do want to release to opkg feeds before abandoning them
   - [x] Websockets security update (implemented, part of v1.70)
