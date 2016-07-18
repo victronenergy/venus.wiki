@@ -56,7 +56,7 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
 * https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
 * https://www.victronenergy.com/live/ccgx:firmware_updating
 * https://www.victronenergy.com/live/ccgx:root_access
-  - don't use a rootpassword, or disable fw updates. Since password is kept on rootfs and rootfs is replaced entirely during an update. Instead work with ssh keys, safer anyways.
+  - don't use a rootpassword, as password is kept on rootfs and rootfs is replaced entirely during an update: password will reset every update. Instead work with ssh keys, safer anyway. Or disable automatic updates.
 
 ## New features for in the change log:
 * Fixed bugs during firmware update process: no matter when it is unplugged, it will always recover. Fixes the 'my Color Control GX only shows the blue logo, what should I do?" complaints
