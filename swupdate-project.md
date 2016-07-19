@@ -17,7 +17,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [x] keep the four feeds: develop, testing, candidate, release
 - [x] don't break the opkg update & install mechanism. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdbserver, etc etc.
 - [x] keep contents of the /data partition, except /data/log. Done, see [swupdate script](https://github.com/victronenergy/meta-victronenergy/blob/swupdate/meta-venus/recipes-images/venus-install-initramfs/bpp3/swupdate) for details
-- [ ] migrate / move all settings that are still on rootfs to data partition
+- [x] migrate / move all settings that are still on rootfs to data partition
   - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/connman instead of /var/lib/connman
   - [x] gui language. Implementation is done.
   - [x] vecan-dbus aka mk2-dbus settings -> Jeroen
