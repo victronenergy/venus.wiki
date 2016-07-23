@@ -34,7 +34,7 @@ First, do a listing of the files in `/dev/serial/by-id`, eg:
 
     # ls -l /dev/serial/by-id/
     total 0
-    lrwxrwxrwx 1 root root 13 Jul 14 14:36 usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0 -> ../../ttyUSB0
+    lrwxrwxrwx 1 root root 13 Jul 14 14:36 usb-VictronEnergy_BV_VE_Direct_cable_VE9MRFG-if00-port0 -> ../../ttyUSB0
 
 
 Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step. It will look something like this:
