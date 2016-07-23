@@ -42,7 +42,7 @@ Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the v
     #!/bin/sh
 
     exec 2>&1
-    exec /opt/victronenergy/vedirect-interface/start-vedirect.sh /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A600adT5-if00-port0
+    exec /opt/victronenergy/vedirect-interface/start-vedirect.sh /dev/serial/by-id/usb-VictronEnergy_BV_VE_Direct_cable_VE9MRFG-if00-port0
 
 Finally, start it up. First check that daemontools is in fact aware of the service and that it is down:
 
