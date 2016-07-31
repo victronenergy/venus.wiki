@@ -55,6 +55,7 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
 ## Documentation to be updated when releasing
 * https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
 * https://www.victronenergy.com/live/ccgx:firmware_updating
+* https://www.victronenergy.com/live/ccgx:ccgx_faq#what_type_of_networking_is_used_by_the_color_control_gx_tcp_and_udp_port
 * https://www.victronenergy.com/live/ccgx:root_access
   - don't use a rootpassword, as password is kept on rootfs and rootfs is replaced entirely during an update: password will reset every update. Instead work with ssh keys, safer anyway. Or disable automatic updates.
 
