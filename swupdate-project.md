@@ -101,7 +101,7 @@ First version contains currently running version. Second line contains (if avail
 ## Future work after release
 * Have a download progress indication
 * Implement downloading only deltas: some installations are on an expensive internet connection: only transferring deltas is a nice to have. A bonus feature: not in the first release! Maybe later. By reducing the data cost of checking for an update we can already gain much.
-* Add same functions to beaglebone. Notes:
+* Add same functions to beaglebone black. Notes:
   * beaglebone, and other future Jethro based installed, won't use meta-ccgx/initscripts anymore. Instead there is a [bbappend in meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-core/initscripts/initscripts_%25.bbappend) on [initscripts in openembedded-core](https://github.com/victronenergy/openembedded-core/tree/danny_venus/meta/recipes-core/initscripts).
   * bpp3-rootfs is dropped, replaced by [venus-image](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-image.bb)
   * current beaglebone uses a live image (wic). So does not yet install to the emmc on the bbb itself. Part of adding swupdate to bbb in Venus is making it install on the onboard emmc. All same as CCGX, but then perhaps using the extra available flash space.
