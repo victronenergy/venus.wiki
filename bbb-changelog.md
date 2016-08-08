@@ -11,7 +11,8 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 - Remove Ofono, since not in use
 - Removed avr-dude recipe, since didn't work and wasn't even being built
 
-### v-.-- never released intermediate version
+### v-.-- 
+(never released intermediate version)
 - Moved to WIP-bbb4 branches
 - Add relays gpio pins to /etc/venus (not used yet! Gui is still hardcoded)
 - Add ofono and gdbserver to image
