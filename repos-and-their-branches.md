@@ -17,7 +17,7 @@ Lists of used repos and their branches is in [meta-venus/configs](https://github
 ### Branches
 In most of above repos the main branch is master. Anything you'll find in other branches is either work in progress, abandoned work, or work pending to be included in master. 
 
-Only the cloned repos, like openembedded-core and meta-openembedded, have a branch per Yocto version: danny_venus and jethro_venus.
+Only the cloned repos, like openembedded-core and meta-openembedded, have a branch per Yocto version: danny_venus and jethro_venus. These are now and then rebased onto upstream jethro and then updated with push -f.
 
 #### Danny vs Jethro
 Danny and Jethro are versions of the Yocto Project. See their [versions page](https://wiki.yoctoproject.org/wiki/Releases) for more info.
