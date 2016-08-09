@@ -4,6 +4,20 @@ See the [[bbb user instructions]] to use these images.
 
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
 
+For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
+
+### v1.70 - 20160809090802
+[venus-image-beaglebone-20160809090802.rootfs.wic.zip](https://www.dropbox.com/s/4bauvgtl105gfub/venus-image-beaglebone-20160809090802.rootfs.wic.zip?dl=0)
+- Rebased on the v1.70 master branches. See the [v1.70 blogpost](https://www.victronenergy.com/blog/2016/08/08/color-control-gx-v1-70/) for the main changes.
+- Removed gui patch (which disabled use of the hardcoded ccgx gpio pins). And therewith removed the WIP-bbb6 branch, now using meta-ccgx/master!
+- Add dbus-adc v1.01: reads the tanksender and temperature inputs which are on the VE-cape. Compatible with cape hw version 3. Note that it still has a few issues as well as related work which needs to be done:
+  - add an option to disable the tank and temperature inputs in case you don't use them.
+  - add temp sense inputs to gui (tanklevels are already visible!)
+  - add tank levels and temp sense inputs to vrm
+  - change default device instances
+  - change some d-bus paths
+  - fix temp sense
+
 ### v1.70~8
 [venus-image-beaglebone-20160713220313.rootfs.wic.zip](https://www.dropbox.com/s/5an25bbn8gzqwmd/venus-image-beaglebone-20160713220313.rootfs.wic.zip?dl=0)
 - Rebased on latest master branches: v1.70~8. For changelog, see [this email](https://groups.google.com/d/msg/victron-dev-venus/sNojb4ROiOo/ZfgCk1uDBQAJ), and related earlier emails
