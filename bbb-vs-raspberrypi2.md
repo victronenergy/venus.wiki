@@ -16,25 +16,24 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 
 **Comparison table**
 
-|Feature|BeagleBone Black|RPI 2+|ODROID-C2|
-|-----|------------------------|-----|-----|
-|**USB**|1USB (Hub needed $2.50?)|4USB  (Internal hub, LAN9514)|4USB (Internal hub, GL852)| 
-|**Storage**|Onboard storage 4GB flash. eMMC flash is as fast as class 10 SD cards. Also microSD|No, only SD card.|Onboard EMMC and microSD slot (simultaneous use possible)|
-|**UART**|4 freely available UARTS and 1 for console. CAN bus on SOC. Performance should be way better that an external SPI CAN. Needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs)| 2 UART freely available via GPIO header, 1 additional UART for console |
-|**LAN**|100Mbit LAN|100Mbit LAN|1000Mbit LAN|
-|**GPIO**|65 GPIO|40GPIO|40GPIO|
-|**Open-source**|Open source hardware|Proprietary hardware, even the Broadcomm SOC|Schematics/datasheet available|
-|**Power consumption**|Lower when idle (300...500mA)|Comparable at load (500mA). Model A only 150mA| ? |
-|**Quantity sold**|0.25mln pcs sold| 6mln pcs sold (all models)| ? |
-|**RAM**|512MB RAM| 1GB RAM| 2GB RAM|
-|**GPIO Expansion**|over 100 “capes” available (DCAN, RS485, USB.) Not all open source.| Only a few pretty useless add-on “Hats”|Please note that pins #37, #38 and #40 are not compatible with Raspberry Pi B+ 40pin header.| 
-|**LCD**|(touch) LCD Addon available"| (touch) LCD Addon available"| ? |
-|**Price**|$55| $42| $40 |
-|**VE.bus**|VE.bus via MKIII (like CCGX) (Needs UART)|VE.bus via MKIII (like CCGX)| ? |
-|**PMIC**|Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system|Will corrupt SD card in case of power failure. Needs to be solved in File system| Yes |
-|**Additional µC**|2 PRU’s (µC's for real time applications)| none| ? |
-|**RTC battery**|No|No|Yes|
-|**Datasheet**|available|No datasheet for the broadcomm BCM2836 |available|
+|BeagleBone Black|RPI 2+|
+|------------------------|-----|
+|1USB (Hub needed $2.50?)|4USB  (Internal hub, LAN9514)|
+|Onboard storage 4GB flash. eMMC flash is as fast as class 10 SD cards. Also microSD|No, only SD card.|
+|4 freely available UARTS and 1 for console. CAN bus on SOC. Performance should be way better that an external SPI CAN. Needs transceiver just as with Rpi.|1 uart Raspbian supports MCP2515 CAN controller ($1.40@ 100pcs)| 
+|100Mbit LAN|100Mbit LAN|
+|65 GPIO|40GPIO|
+|Open source hardware|Proprietary hardware, even the Broadcomm SOC|
+|Lower when idle (300...500mA)|Comparable at load (500mA). Model A only 150mA| 
+|0.25mln pcs sold| 6mln pcs sold (all models)|
+|512MB RAM| 1GB RAM| 
+|over 100 “capes” available (DCAN, RS485, USB.) Not all open source.| Only a few pretty useless add-on “Hats”| 
+|(touch) LCD Addon available"| (touch) LCD Addon available"| 
+|$55| $42|
+|VE.bus via MKIII (like CCGX) (Needs UART)|VE.bus via MKIII (like CCGX)| 
+|Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system|Will corrupt SD card in case of power failure. Needs to be solved in File system| 
+|2 PRU’s (µC's for real time applications)| none| 
+|datasheet available| No datasheet for the broadcomm BCM2836 |
 
 **Future proof?**
 AM3359 EOL?
@@ -62,6 +61,9 @@ Pandaboard, UDOO, MinnowBoard, BeagleBoard-X15, all too expensive >$75, Or (appe
   - [vibe](http://www.yantrr.com/products/vibe-iot) and [vibe2](http://www.yantrr.com/vibe2) Indian company making a AM335x Sitara ARM Cortex-A8 processor based board with lots of IO, including 2G /3G (!) etc.
   - [C.H.I.P.](https://getchip.com/pages/chip) -> Allwinned based 9 USD board including Wifi and BLE.
   - http://www.phytec.de/produkte/single-board-computer/standard-sbc/
-  - [Orange Pi PC](http://www.orangepi.org/orangepipc/) -> AllWinner based
-  - [ODROID-C2](http://www.hardkernel.com/main/products/prdt_info.php) -> Atmel S905 based
+
+
+
+ 
+
 
