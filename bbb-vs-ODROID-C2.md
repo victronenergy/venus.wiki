@@ -25,7 +25,7 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |**Quantity sold**|0.25mln pcs sold| ? |
 |**RAM**|512MB RAM| 2GB RAM|
 |**GPIO Expansion**|over 100 “capes” available (DCAN, RS485, USB.) Not all open source.|Please note that pins #37, #38 and #40 are not compatible with Raspberry Pi B+ 40pin header.| 
-|**LCD**|(touch) LCD Addon available"| ? |
+|**LCD**|(touch) LCD Addon available"| [(touch) 10.6" LCD Addon available](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145981837236), [2.2" LCD Addon available](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G141743018597) |
 |**Price**|$55| $40 |
 |**VE.bus**|VE.bus via MKIII (like CCGX) (Needs UART)| ? |
 |**PMIC**|Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system| Yes, additionally a ([UPS with build-in LiPo](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G146068525665) available from manufacturer for $49) |
