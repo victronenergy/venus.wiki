@@ -16,7 +16,7 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |Feature|BeagleBone Black|ODROID-C2|
 |-----|------------------------|-----|
 |**USB**|1USB (Hub needed $2.50?)|4USB (Internal hub, GL852)| 
-|**Storage**|Onboard storage 4GB flash. eMMC flash is as fast as class 10 SD cards. Also microSD|Onboard EMMC and microSD slot (simultaneous use possible)|
+|**Storage**|Onboard storage 4GB flash. eMMC flash is as fast as class 10 SD cards. Also microSD|EMMC modules (various sizes available) and microSD slot (simultaneous use possible)|
 |**UART**|4 freely available UARTS and 1 for console. CAN bus on SOC. Performance should be way better that an external SPI CAN. Needs transceiver just as with Rpi.|2 UART freely available via GPIO header, 1 additional UART for console |
 |**LAN**|100Mbit LAN|1000Mbit LAN|
 |**GPIO**|65 GPIO|40GPIO|
