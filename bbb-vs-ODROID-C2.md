@@ -5,7 +5,7 @@ For the CCGX to run, both the ODROID-C2 and the BeagleBone Black could be used.
 
 Both are very similar in cost, for the BBB a USB hub must be added, for the ODROID-C2 a CAN controller.
 
-The BBB has 1 clear advantages over the RPI for this application:
+The BBB has 1 clear advantages over the ODROID-C2 for this application:
 * 4x UART
 
 The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for real-time control.:
