@@ -28,7 +28,7 @@ The BBB sports 2 PRU's, that are like seperate 32bit µC's that can be used for 
 |**LCD**|(touch) LCD Addon available"| ? |
 |**Price**|$55| $40 |
 |**VE.bus**|VE.bus via MKIII (like CCGX) (Needs UART)| ? |
-|**PMIC**|Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system| Yes |
+|**PMIC**|Internal PMIC can handle safe shutdown in case of power failure. Prevention of Flash corruption should be done in the file system| Yes, additionally a ([UPS with build-in LiPo](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G146068525665) available from manufacturer for $49) |
 |**Additional µC**|2 PRU’s (µC's for real time applications)| ? |
 |**RTC battery**|No|Yes|
 |**Datasheet**|available|available|
