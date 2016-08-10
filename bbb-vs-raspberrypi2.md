@@ -61,9 +61,6 @@ Pandaboard, UDOO, MinnowBoard, BeagleBoard-X15, all too expensive >$75, Or (appe
   - [vibe](http://www.yantrr.com/products/vibe-iot) and [vibe2](http://www.yantrr.com/vibe2) Indian company making a AM335x Sitara ARM Cortex-A8 processor based board with lots of IO, including 2G /3G (!) etc.
   - [C.H.I.P.](https://getchip.com/pages/chip) -> Allwinned based 9 USD board including Wifi and BLE.
   - http://www.phytec.de/produkte/single-board-computer/standard-sbc/
-
-
-
- 
-
+  - [Orange Pi PC](http://www.orangepi.org/orangepipc/) -> AllWinner based
+  - [ODROID-C2](http://www.hardkernel.com/main/products/prdt_info.php) -> Atmel S905X based
 
