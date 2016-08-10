@@ -17,11 +17,12 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 - [x] keep the four feeds: develop, testing, candidate, release
 - [x] don't break the opkg update & install mechanism. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdbserver, etc etc.
 - [x] keep contents of the /data partition, except /data/log. Done, see [swupdate script](https://github.com/victronenergy/meta-victronenergy/blob/swupdate/meta-venus/recipes-images/venus-install-initramfs/bpp3/swupdate) for details
-- [x] migrate / move all settings that are still on rootfs to data partition
-  - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/var/lib/connman instead of /var/lib/connman
-  - [x] gui language. Implementation is done.
-  - [x] vecan-dbus aka mk2-dbus settings -> Jeroen
-  - [x] user configured ssh public keys for root as well as home directory (move supportkey file outside home dir to rootfs, update sshd config file for that, and move home directory to data partition)
+- [x] use opkg updates to migrate / move all settings that are still on rootfs to data partition
+  - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/var/lib/connman instead of /var/lib/connman. And updating to v1.70 migrates existing settings to /data
+  - [x] gui language. Done: updating to v1.70 migrates existing settings to /data
+  - [x] vecan-dbus aka mk2-dbus settings. Done: updating to v1.70 migrates existing settings to /data
+  - [ ] user configured ssh public keys for root. Plan is to move complete home dir from root to data. But migrate too? Or only migrate ssh public keys?
+  - [x] move support key files outside home dir. Done: since v1.70 in /usr/share/support-keys/authorized_keys, incl. sshdconfig updated
 - [x] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
 - [ ] release changes that we do want to release to opkg feeds before abandoning them
   - [x] Websockets security update (implemented, part of v1.70)
