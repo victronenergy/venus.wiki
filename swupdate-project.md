@@ -21,7 +21,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/var/lib/connman instead of /var/lib/connman. And updating to v1.70 migrates existing settings to /data
   - [x] gui language. Done: updating to v1.70 migrates existing settings to /data
   - [x] vecan-dbus aka mk2-dbus settings. Done: updating to v1.70 migrates existing settings to /data
-  - [ ] user configured ssh public keys for root. Plan is to move complete home dir from root to data. But migrate too? Or only migrate ssh public keys?
+  - [ ] user configured ssh public keys for root. Plan is to move complete home dir from root to data. But migrate too? Or only migrate ssh public keys from root?
   - [x] move support key files outside home dir. Done: since v1.70 in /usr/share/support-keys/authorized_keys, incl. sshdconfig updated
 - [x] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
 - [ ] release changes that we do want to release to opkg feeds before abandoning them
