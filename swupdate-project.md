@@ -22,7 +22,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [x] gui language. Done: updating to v1.70 migrates existing settings to /data
   - [x] vecan-dbus aka mk2-dbus settings. Done: updating to v1.70 migrates existing settings to /data
 - [x] since /home/root will be on /data, move support key files to rootfs. Done: since v1.70 in /usr/share/support-keys/authorized_keys
-- [ ] make migration feature, executed during first swupdate install: [swupdate script](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-install-initramfs/bpp3/swupdate)
+- [ ] make migration feature, executed during first swupdate install: [swupdate script](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-upgrade-initramfs/ccgx/swupdate#L50)
   - [x] contents of the /data partition, except /data/log.
   - [ ] user configured ssh public keys for root. Note that since v1.70 the home dir for root can be in two locations, depending on used update method (opkg vs recovery)
 - [x] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
