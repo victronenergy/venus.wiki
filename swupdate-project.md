@@ -7,6 +7,7 @@ Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
   - [x] basic implementations works. To resume, the swupdate process must be still running. There is currently a timeout of 30 seconds, and 3 retries. See [here](https://git.victronenergy.com/ccgx/meta-ccgx/blob/master/recipes-bpp3/swupdate-scripts/files/check-updates.sh#L147).
   - [X] don't start resuming if web-hosted image has been replaced by another one in the mean time (using timestamped url for download)
   - [x] download should time out if network goes down
+  - [ ] check resume strategy: downloading ~75MB on a flaky 2G connection might be interrupted more that 3 times
 - [x] checking for updates should cost less data then current solution. Easy to accomplish, as opkg update is a quite resource wasting operation. swupdate only downloads first 1000 bytes of .swu file. Where opkg update downloaded ~ 250kB. Every day.
 - [x] use https for the transfer
 - [x] update gui ([git branch](https://git.victronenergy.com/ccgx/gui/commits/WIP_swupdate))
