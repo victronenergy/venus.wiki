@@ -14,6 +14,18 @@ For any questions or issues, contact us on the venus dev mailing list. Note that
 8. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
 9. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
 
+### Wiring the cape:
+See the images in [this powerpoint](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1) for the different connections. 
+
+Some notes:
+* relays and buzzer don't work yet. [details](https://github.com/victronenergy/venus/issues/43)
+* tank levels work. See [[bbb changelog]] for some remaining details
+* temperature senders don't work yet, is being worked on, only remaining part is the gui and vrmlogger. dbus driver is finished (adc-dbus). Use the temp sensors that come with our Multis.
+* vebus doesn't work yet. A new image with support for the MK3 is expected end of August
+* the two onboard ve.direct connectors should work. Not tested yet though
+* vecan and also the other canbus port don't work out of the box yet. [details](https://github.com/victronenergy/venus/issues/24)
+* pulse counters don't work yet, also no yet being worked on.
+
 ### Generic:
 * The software running on the BBB is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
 * [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
@@ -34,9 +46,9 @@ Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB 
 Tested and works.
 
 #### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
-Tested and works. Use a VE.Direct USB cable as there is no ve-cape yet.
 
-One system running has 8 MPPTs and one BMV connected via USB and works fine.
+Connected on Cape: should work. Not tested yet though.
+Connected via USB: tested and works. One system running has 8 MPPTs and one BMV connected via USB and works fine: more capacity than the CCGX.
 
 #### Connect to a VE.Can product
 Doesn't work out of the box yet. Can perhaps be made to work by doing a few changes in the image. Note that you need a either a USB-CAN interface, or wire a can transceiver IC to the can controller pins on the bbb, as the ve-cape is not available yet.
