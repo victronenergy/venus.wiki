@@ -29,7 +29,7 @@ See here: [[ repos and their branches ]]
 And there is more [CCGX Information on Victron Live](http://www.victronenergy.com/live/open_source:start#color_control_gx) .
 
 #### BeagleBone Black
-* [[ bbb project ]] page <- includes project status
+* [[ project bbb ]] page <- includes project status
 * [[ bbb hardware spec ]]
 * [[ bbb changelog ]]
 * [[ bbb user instructions ]]
