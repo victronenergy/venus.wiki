@@ -5,7 +5,7 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
-### v1.70 bbb test
+### v1.70 bbb test - in progress
 - dbus-adc v1.10
   - Add sensor function and status dbus paths, allowing to disable a sensor when it is unused. (feature still needs to be added to the gui)
   - Use a different product name and id than than out VE.Can tanksender adapter
