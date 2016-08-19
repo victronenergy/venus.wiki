@@ -2,10 +2,10 @@ It would be awesome to have a lower cost [Color Control GX](http://www.victronen
 
 Above thoughts leaded us to start making a new version of the Color Control GX. Without a display and buttons, and based on the BeagleBone Black. Both the raspberrypi2 and the beagle bone black (bbb) were in the shortlist, and the bbb was selected. [[Read the comparison|bbb vs raspberrypi2]] for more information. A cape (= base pcb) will be made that has a wide input DC power supply, mk3 ic (for VE.Bus ports), VE.Can port and two VE.Direct ports. And plenty IO, since the bbb simply has all that io available! Also we have now ordered a custom built beaglebone: one with an extra USB port, as well as WiFi and BLE.
 
-#### Running the image
+### Running the image
 See [[bbb user instructions]] for details of the latest image, and instructions on how to use it. It can be used on a default beaglebone black. Obviously you then miss some features since there is no special cape. But connecting a VE.Direct product via USB works fine. More details in that user guide.
 
-#### Help is welcome!
+### Help is welcome!
 Just downloading and running a test image for the bbb/bbg, and letting us know what issues you see is already very valuable help. Find the latest test image on the [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). That list is also the place to post your findings. 
 
 More active help is welcome too ofcourse, contact us on that same mailing list, or send an email to mvader@victronenergy.com.
