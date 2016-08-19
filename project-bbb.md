@@ -10,6 +10,7 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
 ### Remaining todos
 - [ ] Add swupdate. More info here: [[swupdate project]]
 - [ ] Finish design and then test rev4 of the cape. More info here: [[ bbb ve cape revisions ]]
+- [ ] Complete support for VE.Bus connectors. Differs from CCGX in that BBB has an MK3 instead of MK2
 - [ ] Complete and close the [various open bbb issues](https://github.com/victronenergy/venus/issues?q=is%3Aopen+is%3Aissue+label%3Abbb)
 
 ### Status updates
