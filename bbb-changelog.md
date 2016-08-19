@@ -11,7 +11,7 @@ For remaining issues, see [the issues](https://github.com/victronenergy/venus/is
   - Use a different product name and id than than out VE.Can tanksender adapter
   - Remove /FirmwareVersion from the D-Bus
   - Updated all D-Bus paths to be compliant to standards
-- Add support for mk3, but using an (unreleased) version of mk2-usb
+- Add support for mk3, but using an (unreleased) version of mk2-usb which has been amended to add support for the mk3, as well as auto-updating the mk3 to the required firmware version.
 
 ### v1.70 - 20160809090802
 [venus-image-beaglebone-20160809090802.rootfs.wic.zip](https://www.dropbox.com/s/4bauvgtl105gfub/venus-image-beaglebone-20160809090802.rootfs.wic.zip?dl=0)
