@@ -9,7 +9,7 @@ A subset of the Venus software is available for direct installation on Raspbian 
  * VEDirect MPPTs
  * BMV 700/702 battery monitors
 
-# How to install vrmlogger on Raspbian Jessie
+# Installation on Raspbian Jessie
 
 These are the steps I used to install vrmlogger on a Raspberry Pi running Rasbian Jessie. The process for Wheezy or Debian on a PC is similar, but is currently untested.
 
