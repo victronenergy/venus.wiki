@@ -1,6 +1,17 @@
+# Purpose
+
+A subset of the Venus software is available for direct installation on Raspbian Wheezy, Jessie and Debian Jessie. This allows support for the following products:
+
+ * Fronius Inverters (connecting via Ethernet or WiFi)
+ * Quby AC Sensors
+ * Redflow Zinc Bromide batteries
+ * USB/Serial GPS
+ * VEDirect MPPTs
+ * BMV 700/702 battery monitors
+
 # How to install vrmlogger on Raspbian Jessie
 
-These are the steps I used to install vrmlogger on a Raspberry Pi running Rasbian Jessie.
+These are the steps I used to install vrmlogger on a Raspberry Pi running Rasbian Jessie. The process for Wheezy or Debian on a PC is similar, but is currently untested.
 
 ## Preliminary preparation
 
@@ -28,8 +39,6 @@ Install vrmlogger and its dependencies:
 
 If you have equipment that use the VE.Direct serial protocol -- such as a BMV or MPPT charge controller -- you need to configure an instance of vedirect_interface for each one.
 
-When your Raspberry Pi boots, it might not always detect hardware in the same order. We will therefore use a udev feature to ensure that our devices do not move around.
-
 First, do a listing of the files in `/dev/serial/by-id`, eg:
 
     # ls -l /dev/serial/by-id/
@@ -42,7 +51,15 @@ Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the v
     #!/bin/sh
 
     exec 2>&1
-    exec /opt/victronenergy/vedirect-interface/start-vedirect.sh /dev/serial/by-id/usb-VictronEnergy_BV_VE_Direct_cable_VE9MRFG-if00-port0
+    exec /opt/victronenergy/vedirect-interface/start-vedirect.sh /dev/ttyUSB0
+
+The vedirect-interface package currently contains a small bug in the start-vedirect.sh script that you need to fix before continuing. Open `/opt/victronenergy/vedirect-interface/start-vedirect.sh` in your favourite editor and look for this line:
+
+    /opt/color-control/vedirect-interface/vedirect-dbus $verbose -t 3 --banner -s $tty_dev &
+
+Replace `color-control` with `victronenergy`:
+
+    /opt/victronenergy/vedirect-interface/vedirect-dbus $verbose -t 3 --banner -s $tty_dev &
 
 Finally, start it up. First check that daemontools is in fact aware of the service and that it is down:
 
@@ -62,7 +79,7 @@ Do the same for the logging process:
 
 ## Configure vebus-interface (optional)
 
-This is the data producer that reads from the vebus, using the mk2 usb. It is not yet generally available, and the naming might change. If you want it now, send an email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus) and we'll send you the latest version.
+This is the data producer that reads from the vebus, using the mk2 usb. It is not yet generally available, there is no support for this, and the naming might change. If you want it now, send an email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus) and we'll send you the latest version.
 
     apt-get install libevent-pthreads-2.0-5 libevent-2.0-5
     dpkg -i vebus-interface_2.30-r1.0_armhf.deb
@@ -71,13 +88,13 @@ Once again, do a listing of the files in `/dev/serial/by-id`, eg:
 
     # ls -l /dev/serial/by-id/
     total 0
-    lrwxrwxrwx 1 root root 13 Jul 14 15:07 usb-VICTRONENERGY_MK2USB_COM_Interface_FTWADOJM-if00-port0 -> ../../ttyUSB0
+    lrwxrwxrwx 1 root root 13 Jul 14 15:07 usb-VICTRONENERGY_MK2USB_COM_Interface_FTWADOJM-if00-port0 -> ../../ttyUSB1
 
 Then edit `/etc/service/vebus-interface/run` and replace `TTY_DEV` with the symlink (no readlink required here):
 
     #!/bin/sh
     exec 2>&1
-    exec /opt/victronenergy/vebus-interface/start-vebus.sh /dev/serial/by-id/usb-VICTRONENERGY_MK2USB_COM_Interface_FTWADOJM-if00-port0
+    exec /opt/victronenergy/vebus-interface/start-vebus.sh /dev/ttyUSB1
 
 Bring it up and check that it came up:
 
@@ -111,6 +128,10 @@ This should allow you to communicate with dbus and query the settings. It is als
     dbus -y | grep com.victronenergy
 
 For more details on dbus, refer to the [CCGX documentation](https://www.victronenergy.com/live/open_source:ccgx:commandline).
+
+### Hardware detection order
+
+The instructions above assume that hardware will always be detected in the same order. In our experience this is usually the case, but if you experience different behaviour, please contact us on the mailing list.
 
 ## Contact
 
