@@ -18,6 +18,7 @@ For any questions or issues, contact us on the venus dev mailing list. Note that
 See the images in [this powerpoint](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1) for the different connections. 
 
 Some notes:
+* make sure to power the cape: powering the bbb via its usb connector won't work
 * relays and buzzer don't work yet. [details](https://github.com/victronenergy/venus/issues/43)
 * tank levels work. See [[bbb changelog]] for some remaining details
 * temperature senders don't work yet, is being worked on, only remaining part is the gui and vrmlogger. dbus driver is finished (adc-dbus). Use the temp sensors that come with our Multis.
