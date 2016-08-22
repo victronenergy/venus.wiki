@@ -2,7 +2,7 @@
 
 See the [[bbb user instructions]] to use these images.
 
-Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project status page|porting venus]].
+Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project bbb]] page.
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 ### v1.70 bbb test - in progress
