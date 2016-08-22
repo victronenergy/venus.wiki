@@ -13,6 +13,15 @@ For remaining issues, see [the issues](https://github.com/victronenergy/venus/is
   - Updated all D-Bus paths to be compliant to standards
 - Add support for mk3, but using an (unreleased) version of mk2-usb which has been amended to add support for the mk3, as well as auto-updating the mk3 to the required firmware version.
 
+Known issues:
+- mk3 support (/service/vecan-mk2/) does not run out of the box. To make it run, remove the --settings .... instruction from its run script. Once done, it will work out of the box when using our cape. Additional manual changes are still necessary to make it work with an MK3-USB.
+- dbus-adc uses settings paths that cause localsettings to crash. To fix this, disable dbus-adc, and reset settings to default:
+```
+touch /service/dbus-adc/down
+rm /data/conf/settings.xml
+reboot
+```
+
 ### v1.70 - 20160809090802
 [venus-image-beaglebone-20160809090802.rootfs.wic.zip](https://www.dropbox.com/s/4bauvgtl105gfub/venus-image-beaglebone-20160809090802.rootfs.wic.zip?dl=0)
 
