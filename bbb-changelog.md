@@ -5,25 +5,18 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project bbb]] page.
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
-### v1.70 bbb test - in progress
+### v1.80~1 bbb test - in progress
 - dbus-adc v1.10
   - Add sensor function and status dbus paths, allowing to disable a sensor when it is unused. (feature still needs to be added to the gui)
   - Use a different product name and id than than out VE.Can tanksender adapter
   - Remove /FirmwareVersion from the D-Bus
   - Updated all D-Bus paths to be compliant to standards
-- Add support for mk3, but using an (unreleased) version of mk2-usb which has been amended to add support for the mk3, as well as auto-updating the mk3 to the required firmware version.
+- Add support for mk3, but using an (unreleased) version of vebus-interface, aka mk2-dbus which has been amended to add support for the mk3, as well as auto-updating the mk3 to the required firmware version.
+- initialize gpio: relay now works fine!
+- add dbus-mqtt and mosquitto
 
 Known issues:
-- mk3 support (/service/vecan-mk2/) does not run out of the box. To make it run, remove the --settings .... instruction from its run script. Once done, it will work out of the box when using our cape. Additional manual changes are still necessary to make it work with an MK3-USB.
-- dbus-adc uses settings paths that cause localsettings to crash. To fix this, disable dbus-adc, and reset settings to default:
-```
-touch /service/dbus-adc/down
-rm /data/conf/settings.xml
-reboot
-```
-- dbus-mqtt and mosquitto are missing in the image
-- gpio is not configured, therefore the relays on the cape don't work
-- and all the open issues in the venus repo
+- all the open issues in the venus repo
 
 ### v1.70 - 20160809090802
 [venus-image-beaglebone-20160809090802.rootfs.wic.zip](https://www.dropbox.com/s/4bauvgtl105gfub/venus-image-beaglebone-20160809090802.rootfs.wic.zip?dl=0)
