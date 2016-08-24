@@ -22,6 +22,7 @@ rm /data/conf/settings.xml
 reboot
 ```
 - dbus-mqtt and mosquitto are missing in the image
+- gpio is not configured, therefore the relays on the cape don't work
 - and all the open issues in the venus repo
 
 ### v1.70 - 20160809090802
