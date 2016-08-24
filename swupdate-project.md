@@ -1,6 +1,6 @@
 # swupdate project status
 
-Linked Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
+For an introduction, see the related Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 
 ## Requirements / status
 - [X] resume https
