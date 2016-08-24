@@ -40,6 +40,18 @@ reboot
   - fix temp sense
 - permanent-storage and initscripts.bbappend: update /data/* handling
 
+Known issues:
+- mk3 support (/service/vecan-mk2/) does not run out of the box. To make it run, remove the --settings .... instruction from its run script. Once done, it will work out of the box when using our cape. Additional manual changes are still necessary to make it work with an MK3-USB.
+- dbus-adc uses settings paths that cause localsettings to crash. To fix this, disable dbus-adc, and reset settings to default:
+```
+touch /service/dbus-adc/down
+rm /data/conf/settings.xml
+reboot
+```
+- dbus-mqtt and mosquitto are missing in the image
+- gpio is not configured, therefore the relays on the cape don't work
+- and all the open issues in the venus repo
+
 ### v1.70~8
 [venus-image-beaglebone-20160713220313.rootfs.wic.zip](https://www.dropbox.com/s/5an25bbn8gzqwmd/venus-image-beaglebone-20160713220313.rootfs.wic.zip?dl=0)
 - Rebased on latest master branches: v1.70~8. For changelog, see [this email](https://groups.google.com/d/msg/victron-dev-venus/sNojb4ROiOo/ZfgCk1uDBQAJ), and related earlier emails
