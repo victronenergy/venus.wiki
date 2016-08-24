@@ -5,13 +5,15 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project bbb]] page.
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
-### v1.80~1 bbb test - in progress
+### v1.80~2 bbb test - in progress
+Based on v1.80~2. Bbb specifics:
 - dbus-adc v1.10
   - Add sensor function and status dbus paths, allowing to disable a sensor when it is unused. (feature still needs to be added to the gui)
   - Use a different product name and id than than out VE.Can tanksender adapter
   - Remove /FirmwareVersion from the D-Bus
   - Updated all D-Bus paths to be compliant to standards
-- Add support for mk3, but using an (unreleased) version of vebus-interface, aka mk2-dbus which has been amended to add support for the mk3, as well as auto-updating the mk3 to the required firmware version.
+- fix settings not being persistent (localsettings v1.05)
+- add support for mk3, but using an (unreleased) version of vebus-interface, aka mk2-dbus which has been amended to add support for the mk3, as well as auto-updating the mk3 to the required firmware version.
 - initialize gpio: relay now works fine!
 - add dbus-mqtt and mosquitto
 
