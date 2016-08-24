@@ -21,6 +21,7 @@ touch /service/dbus-adc/down
 rm /data/conf/settings.xml
 reboot
 ```
+- and all the open issues in the venus repo
 
 ### v1.70 - 20160809090802
 [venus-image-beaglebone-20160809090802.rootfs.wic.zip](https://www.dropbox.com/s/4bauvgtl105gfub/venus-image-beaglebone-20160809090802.rootfs.wic.zip?dl=0)
