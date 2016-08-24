@@ -8,8 +8,8 @@ Pinning:
 
 | Name                | Cape Pin | TI AM355x PIN | Linux GPIO | Remark |
 |---------------------|----------|---------------|------------|--------|
-| Relay 1             | P8.10    | GPIO 2_4      | 68         |        |
-| Relay 2             | P8.8     | GPIO 2_3      | 67         |        |
+| Relay 1             | P8.8     | GPIO 2_3      | 67         |        |
+| Relay 2             | P8.10    | GPIO 2_4      | 68         |        |
 |                     |          |               |            |        |
 | Pulse counter 0     | P8.16    | GPIO 1_14     | 46         |        |
 | Pulse counter 1     | P8.22    | GPIO 1_5      | 37         |        |
