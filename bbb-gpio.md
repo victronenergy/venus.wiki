@@ -1,4 +1,5 @@
 TI gpio driver documentation is [here](http://processors.wiki.ti.com/index.php/Linux_PSP_GPIO_Driver_Guide)
+
 An easy to use website to retrieve the gpio pin numbers is available [here](http://eskimon.fr/beaglebone-black-gpio-interactive-map)
 
 io access is implemented in the kernel as sysfs control: /sys/class/gpio
