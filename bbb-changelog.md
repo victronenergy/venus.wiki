@@ -21,6 +21,7 @@ touch /service/dbus-adc/down
 rm /data/conf/settings.xml
 reboot
 ```
+- dbus-mqtt and mosquitto are missing in the image
 - and all the open issues in the venus repo
 
 ### v1.70 - 20160809090802
