@@ -15,6 +15,7 @@ Based on v1.80~2. Bbb specifics:
 - fix settings not being persistent (localsettings v1.05)
 - add support for mk3, but using an (unreleased) version of vebus-interface, aka mk2-dbus which has been amended to add support for the mk3, as well as auto-updating the mk3 to the required firmware version.
 - initialize gpio: relay now works fine!
+- swap relay one and two
 - add dbus-mqtt and mosquitto
 
 Known issues:
