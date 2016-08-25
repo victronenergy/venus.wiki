@@ -10,7 +10,7 @@ For remaining issues, see [the issues](https://github.com/victronenergy/venus/is
 [venus-image-beaglebone-20160825151525.rootfs.wic.zip](https://www.dropbox.com/s/5fuz5x5fgknn25g/venus-image-beaglebone-20160825151525.rootfs.wic.zip?dl=0)
 
 Based on v1.80~2. bbb specifics:
-- dbus-adc (v1.10)
+- dbus-adc (v1.11)
   - Change product name and id to a new one (the one used was the same as the existing VE.Can tanksender adapter)
   - Remove / FirmwareVersion from the D-Bus
   - Updated all D-Bus paths to be compliant to standards
