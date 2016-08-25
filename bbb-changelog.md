@@ -5,8 +5,11 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project bbb]] page.
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
-### v1.80~2 bbb test - in progress
-Based on v1.80~2. Bbb specifics:
+
+### v1.80~2 bbb-1 20160825151525
+[venus-image-beaglebone-20160825151525.rootfs.wic.zip](https://www.dropbox.com/s/5fuz5x5fgknn25g/venus-image-beaglebone-20160825151525.rootfs.wic.zip?dl=0)
+
+Based on v1.80~2. bbb specifics:
 - dbus-adc (v1.10)
   - Change product name and id to a new one (the one used was the same as the existing VE.Can tanksender adapter)
   - Remove / FirmwareVersion from the D-Bus
