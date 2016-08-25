@@ -17,6 +17,7 @@ Based on v1.80~2. Bbb specifics:
 - initialize gpio: relay now works fine!
 - swap relay one and two
 - add dbus-mqtt and mosquitto
+- add tank levels and temp sense inputs to the gui
 
 Known issues:
 - all the open issues in the venus repo
