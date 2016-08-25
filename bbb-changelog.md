@@ -15,7 +15,7 @@ Based on v1.80~2. bbb specifics:
   - Remove / FirmwareVersion from the D-Bus
   - Updated all D-Bus paths to be compliant to standards
   - Allow GUI to enable/disable each sensor. When disabled, service will disappear from the D-Bus
-- fix settings not being persistent (localsettings v1.05)
+- fix settings not being persistent (localsettings v1.05, & v1.06)
 - mk2-dbus: add support for mk3 (note: using tag WIP-mk3-bbb, as not in master yet)
 - initialize gpio: relay now works fine!
 - swap relay one and two, so nr 1 is the left connector on the cape, and 2 the right one. 
