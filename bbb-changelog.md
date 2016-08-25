@@ -9,7 +9,9 @@ For remaining issues, see [the issues](https://github.com/victronenergy/venus/is
 ### v1.80~2 bbb-1 20160825151525
 [venus-image-beaglebone-20160825151525.rootfs.wic.zip](https://www.dropbox.com/s/5fuz5x5fgknn25g/venus-image-beaglebone-20160825151525.rootfs.wic.zip?dl=0)
 
-Based on v1.80~2. bbb specifics:
+Based on v1.80~2. Details [here](https://groups.google.com/d/msg/victron-dev-venus/0mRtVxRMSk0/NWzy_IcYCAAJ)
+
+bbb specifics:
 - dbus-adc (v1.11)
   - Change product name and id to a new one (the one used was the same as the existing VE.Can tanksender adapter)
   - Remove / FirmwareVersion from the D-Bus
