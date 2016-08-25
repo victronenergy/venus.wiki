@@ -13,11 +13,11 @@ Based on v1.80~2. Bbb specifics:
   - Updated all D-Bus paths to be compliant to standards
   - Allow GUI to enable/disable each sensor. When disabled, service will disappear from the D-Bus
 - fix settings not being persistent (localsettings v1.05)
-- mk2-dbus: add support for mk3.
+- mk2-dbus: add support for mk3 (note: using tag WIP-mk3-bbb, as not in master yet)
 - initialize gpio: relay now works fine!
 - swap relay one and two, so nr 1 is the left connector on the cape, and 2 the right one. 
 - add dbus-mqtt and mosquitto
-- gui: add tank levels and temp sense inputs
+- gui: add tank levels and temp sense inputs (note: using branch analog_inputs_and_temp, as not in master yet)
 
 Known issues:
 - tanklevels and temperatures are not yet communicated, nor visible, on the VRM Portal
