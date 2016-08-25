@@ -7,19 +7,20 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 ### v1.80~2 bbb test - in progress
 Based on v1.80~2. Bbb specifics:
-- dbus-adc v1.11
-  - sensor function and status dbus paths, allowing to disable a sensor when it is unused. (feature still needs to be added to the gui)
-  - Use a different product name and id than than out VE.Can tanksender adapter
-  - Remove /FirmwareVersion from the D-Bus
+- dbus-adc (v1.10)
+  - Change product name and id to a new one (the one used was the same as the existing VE.Can tanksender adapter)
+  - Remove / FirmwareVersion from the D-Bus
   - Updated all D-Bus paths to be compliant to standards
+  - Allow GUI to enable/disable each sensor. When disabled, service will disappear from the D-Bus
 - fix settings not being persistent (localsettings v1.05)
-- add support for mk3, but using an (unreleased) version of vebus-interface, aka mk2-dbus which has been amended to add support for the mk3, as well as auto-updating the mk3 to the required firmware version.
+- mk2-dbus: add support for mk3.
 - initialize gpio: relay now works fine!
-- swap relay one and two
+- swap relay one and two, so nr 1 is the left connector on the cape, and 2 the right one. 
 - add dbus-mqtt and mosquitto
-- add tank levels and temp sense inputs to the gui
+- gui: add tank levels and temp sense inputs
 
 Known issues:
+- tanklevels and temperatures are not yet communicated, nor visible, on the VRM Portal
 - all the open issues in the venus repo
 
 ### v1.70 - 20160809090802
