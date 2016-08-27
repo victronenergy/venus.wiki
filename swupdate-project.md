@@ -24,7 +24,7 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 - [x] since /home/root will be on /data, move support key files to rootfs. Done: since v1.70 in /usr/share/support-keys/authorized_keys
 - [ ] make migration feature, executed during first swupdate install: [swupdate script](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-upgrade-initramfs/ccgx/swupdate#L50)
   - [x] contents of the /data partition, except /data/log.
-  - [ ] user configured ssh public keys for root. Note that since v1.70 the home dir for root can be in two locations, depending on used update method (opkg vs recovery)
+  - [ ] user configured ssh public keys for root. Note that since v1.70, the home dir for root can be in two locations, depending on used update method (opkg vs recovery)
 - [x] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
 - [ ] release changes that we do want to release to opkg feeds before abandoning them
   - [x] Websockets security update (implemented, part of v1.70)
@@ -72,12 +72,14 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
   * Don't rely on the gui to link finding out that there are updates available to actually starting the update
 * allow user to switch back to previous used version without having to get sdcard or internet access as all is still available on ccgx.
 
-## Upgrade from opkg-install to swupdate-install
-Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. And all will be updated without losing settings, except for:
-- root-password. And going forward that password will be disabled everytime after fw update
+## Upgrading a ccgx from opkg-install to swupdate-install
+Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. All settings will be retained, except:
+- root-password. And going forward that password will be disabled everytime after a fw update.
 - contents of the rootpartition (tinkerers use that only)
 
-Also note that if customers do this manual update before installing the latest version they risk
+Both issues are already documented for users that use root access [here](https://www.victronenergy.com/live/ccgx:root_access).
+
+Also note that if customers do this manual update before installing the latest version they risk:
 - losing gui language
 - losing mk2 settings (Multi on/off as well as current limit setpoint)
 - losing ip address settings & wifi password
