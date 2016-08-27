@@ -55,7 +55,7 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
     mtd11 6M   kernel2
     mtd12 496M ubisystem
 
-## Documentation to be updated when releasing
+## User documentation to be updated when releasing
 * https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
 * https://www.victronenergy.com/live/ccgx:firmware_updating
 * https://www.victronenergy.com/live/ccgx:ccgx_faq#what_type_of_networking_is_used_by_the_color_control_gx_tcp_and_udp_ports
