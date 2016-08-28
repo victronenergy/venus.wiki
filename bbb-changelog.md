@@ -28,7 +28,7 @@ based on WIP-bbb7 branches
 Change log:
 - add swupdate ([[swupdate project]])
   - add venus-install-sdcard image: zip file which contains a bootable image that needs to be written on a sdcard. when 
-  booting it, it will partition the onboard (losing whatever is on there!) into the double kernel + double rootfs system
+  booting it, it will partition the onboard emmc, losing whatever is on there!, into the double kernel + double rootfs system
   and a data partition. 
   - add firmware updating: check & download & install new firmware when available on
   https://updates.victronenergy.com/feeds/venus/swu/
