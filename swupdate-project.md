@@ -63,14 +63,13 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
   - don't use a rootpassword, as password is kept on rootfs and rootfs is replaced entirely during an update: password will reset every update. Instead work with ssh keys, safer anyway. Or disable automatic updates.
 
 ## New features for in the change log:
-* Fixed bugs during firmware update process: no matter when it is unplugged, it will always recover. Fixes the 'my Color Control GX only shows the blue logo, what should I do?" complaints
+* Fixed bugs that bricked the device during firmware update process: no matter when you cut the power, it will always recover. Fixes the 'my Color Control GX only shows the blue logo, what should I do?" complaints
+  * Don't rely on the gui to check for updates after bootup
+  * Don't rely on the gui to link finding out that there are updates available to actually starting the update
 * Updates downloaded via https instead of http
 * Reduced data consumption with approx 7.5MB per month. Actually downloading the update might increase data consumption though, since full image is downloaded now (@Jeroen, you did some research into this a long time ago?)
 * Properly warn user that download and install has started. Also properly warn user that device will reboot in a few seconds.
-* improve stability (no more blue victron logo screens after a failed update)
-  * Don't rely on the gui to check for updates after bootup
-  * Don't rely on the gui to link finding out that there are updates available to actually starting the update
-* allow user to switch back to previous used version without having to get sdcard or internet access as all is still available on ccgx.
+* Allow user to switch back to previous used version without having to get sdcard or internet access as all is still available on ccgx.
 
 ## Upgrading a ccgx from opkg-install to swupdate-install
 Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. All settings will be retained, except:
