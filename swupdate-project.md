@@ -67,7 +67,7 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
   * Don't rely on the gui to check for updates after bootup
   * Don't rely on the gui to link finding out that there are updates available to actually starting the update
 * Updates downloaded via https instead of http
-* Reduced data consumption with approx 7.5MB per month. Actually downloading the update might increase data consumption though, since full image is downloaded now (@Jeroen, you did some research into this a long time ago?)
+* Reduced data consumption with approx 7.5MB per month. This 7.5MB was caused by the daily check for a new version. Downloading the a new version might increase data consumption though, since now full image is downloaded every time. (@Jeroen, you did some research into this a long time ago?)
 * Properly warn user that download and install has started. Also properly warn user that device will reboot in a few seconds.
 * Allow user to switch back to previous used version without having to get sdcard or internet access as all is still available on ccgx.
 
