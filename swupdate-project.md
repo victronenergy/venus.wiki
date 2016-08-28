@@ -3,7 +3,7 @@
 For an introduction, see the related Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 
 ## Requirements / status
-- [X] resume https
+- [ ] resume https
   - [x] basic implementations works. To resume, the swupdate process must be still running. There is currently a timeout of 30 seconds, and 3 retries. See [here](https://git.victronenergy.com/ccgx/meta-ccgx/blob/master/recipes-bpp3/swupdate-scripts/files/check-updates.sh#L147).
   - [X] don't start resuming if web-hosted image has been replaced by another one in the mean time (using timestamped url for download)
   - [x] download should time out if network goes down
