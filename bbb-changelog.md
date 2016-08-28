@@ -11,10 +11,12 @@ available in the develop feed, use /opt/victronenergy/swupdate/set-feed.sh to en
 
 based on WIP-bbb7 branches
 
+Change log:
 - swupdate-scripts: add feed to log output of check-updates.sh
 
 ### v1.80~2-bbb2 20160828134933
 [venus-install-sdcard-beaglebone-20160828134933.img.zip](https://www.dropbox.com/s/5g4rqdwps0nu61a/venus-install-sdcard-beaglebone-20160828134933.img.zip?dl=1)
+
 NOTE: That file is not a live image, but an installer: meaning that it will install Venus onto the emmc on the beaglebone, overwriting whatever is on there at the moment. To use:
 - unzip the file
 - write to an sdcard
@@ -22,6 +24,7 @@ NOTE: That file is not a live image, but an installer: meaning that it will inst
 
 based on WIP-bbb7 branches
 
+Change log:
 - add swupdate ([[swupdate project]])
   - add venus-install-sdcard image: zip file which contents need to be stored on a bootable sdcard. when 
   booting it, it will partition the onboard (losing whatever is on there!) into the double kernel + double rootfs system
