@@ -18,9 +18,9 @@ Change log:
 [venus-install-sdcard-beaglebone-20160828134933.img.zip](https://www.dropbox.com/s/5g4rqdwps0nu61a/venus-install-sdcard-beaglebone-20160828134933.img.zip?dl=1)
 
 NOTE: That file is not a live image, but an installer: meaning that it will install Venus onto the emmc on the beaglebone, overwriting whatever is on there. To use:
-- unzip the file
-- write to an sdcard
-- boot beaglebone while holding the BOOT button (that is the button which is closest to the sdcard slot)
+1. unzip the file
+2. write to an sdcard
+3. boot beaglebone while holding the BOOT button (that is the button which is closest to the sdcard slot)
 
 based on WIP-bbb7 branches
 
