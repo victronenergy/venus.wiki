@@ -17,7 +17,8 @@ Change log:
 ### v1.80~2-bbb2 20160828134933
 [venus-install-sdcard-beaglebone-20160828134933.img.zip](https://www.dropbox.com/s/5g4rqdwps0nu61a/venus-install-sdcard-beaglebone-20160828134933.img.zip?dl=1)
 
-NOTE: That file is not a live image, but an installer: meaning that it will install Venus onto the emmc on the beaglebone, overwriting whatever is on there. Also note that it is 8 GB after extracting. Meaning it does not fit on a 4 GB, or even some 8 GB sdcards. But that is no problem, it doesn't need to fit: only the first few 100 MBs are important. I'll look into making a smaller image later: this was the fastest way to make one. To use:
+NOTE 1: That file is not a live image, but an installer: meaning that it will install Venus onto the emmc on the beaglebone, overwriting whatever is on there.
+NOTE 2: The image will be 8 GB after extracting. Meaning it does not fit on a 4 GB, or even some 8 GB sdcards. But that is no problem, it doesn't need to fit: only the first few 100 MBs are important. I'll look into making a smaller image later: this was the fastest way to make one. To use:
 
 1. unzip the file
 2. write to an sdcard
