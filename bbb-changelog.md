@@ -6,6 +6,23 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 
+### v1.80~2-bbb3 20160828141225
+based on WIP-bbb7 branches
+
+- swupdate-scripts: add feed to log output of check-updates.sh
+
+### v1.80~2-bbb2 20160828134933
+based on WIP-bbb7 branches
+
+- add swupdate ([[swupdate project]])
+  - add venus-install-sdcard image: zip file which contents need to be stored on a bootable sdcard. when 
+  booting it, it will partition the onboard (losing whatever is on there!) into the double kernel + double rootfs system
+  and a data partition. 
+  - add firmware updating: check & download & install new firmware when available on
+  https://updates.victronenergy.com/feeds/venus/swu/
+  - and all that while retaining the data partition.
+  - look around in the Settings -> Firmware menu in the gui for more details. And also [this section](https://github.com/victronenergy/venus/wiki/swupdate-project#new-features-for-in-the-change-log) of the swupdate project page.
+
 ### v1.80~2 bbb-1 20160825151525
 [venus-image-beaglebone-20160825151525.rootfs.wic.zip](https://www.dropbox.com/s/5fuz5x5fgknn25g/venus-image-beaglebone-20160825151525.rootfs.wic.zip?dl=0)
 
