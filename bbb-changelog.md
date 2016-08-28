@@ -7,11 +7,19 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 
 ### v1.80~2-bbb3 20160828141225
+available in the develop feed, use /opt/victronenergy/swupdate/set-feed.sh to enable that feed
+
 based on WIP-bbb7 branches
 
 - swupdate-scripts: add feed to log output of check-updates.sh
 
 ### v1.80~2-bbb2 20160828134933
+[venus-install-sdcard-beaglebone-20160828134933.img.zip](https://www.dropbox.com/s/5g4rqdwps0nu61a/venus-install-sdcard-beaglebone-20160828134933.img.zip?dl=1)
+NOTE: That file is not a live image, but an installer: meaning that it will install Venus onto the emmc on the beaglebone, overwriting whatever is on there at the moment. To use:
+- unzip the file
+- write to an sdcard
+- boot beaglebone while holding the BOOT button (that is the button which is closest to the sdcard slot)
+
 based on WIP-bbb7 branches
 
 - add swupdate ([[swupdate project]])
