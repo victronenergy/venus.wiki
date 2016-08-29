@@ -7,6 +7,7 @@ Changes:
 * increase silkscreen printed revision to rev 4
 * swap relay numbering: since X502A is on the right on the cape, label that RELAY_2, and label X502A as RELAY_1, in the schematic. (no change in PCB layout needed)
 * change D504 and D510 to BAV99 (lower leakage) for improved temp. accuracy.
+* remove unused labels from Sheet 1 : MK3_PWR, PROV_MK3_BRK, PROV_VE.BUS_PNL_DET
 
 ### rev 3 
 * ??
