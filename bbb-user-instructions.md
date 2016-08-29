@@ -1,5 +1,5 @@
 ### Intro
-~~The currently available image is a live image, meaning that it runs from the sdcard, and doesn't touch any data installed on the embedded emmc storage on the beagle bone. ~~ Update: as of Sunday August 28th, we are starting to test with an installer image. See [[bbb changelog]].
+~~The currently available image is a live image, meaning that it runs from the sdcard, and doesn't touch any data installed on the embedded emmc storage on the beagle bone~~ Update: as of Sunday August 28th, we are starting to test with an installer image. See [[bbb changelog]].
 
 For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/d/forum/victron-dev-venus). Note that the bbb image is a under test: do not contact our service department or sales managers with question about it. See also the [[project bbb]] home page.
 
