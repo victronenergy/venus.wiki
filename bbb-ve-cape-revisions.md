@@ -6,6 +6,7 @@ Changes:
 * change shape for LM5085 from VSSOP to MSOP (no change in PCB layout needed, only BOM)
 * increase silkscreen printed revision to rev 4
 * swap relay numbering: since X502A is on the right on the cape, label that RELAY_2, and label X502A as RELAY_1, in the schematic. (no change in PCB layout needed)
+* change D504 and D510 to BAV99 (lower leakage) for improved temp. accuracy.
 
 ### rev 3 
 * ??
