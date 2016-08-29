@@ -18,10 +18,7 @@ Pinning:
 | Pulse counter 4     | P8.20    | GPIO 1_31     | 63         |        |
 |                     |          |               |            |        |
 | MK3_RST             | P8.39    | GPIO 2_12     | 76         |        |
-| MK3_PWR             | P8.41    | GPIO 2_10     | 74         | unused |
 | VE.Bus Standby      | P8.43    | GPIO 2_8      | 72         |        |
-| PROV_MK3_BRK        | P8.45    | GPIO 2_6      | 70         | unused |
-| VE.Bus Panel detect | P8.44    | GPIO 2_9      | 73         | unused |
 |                     |          |               |            |        |
 | Buzzer              | P9.14    | GPIO1_18/PWMA |            |        |
 
