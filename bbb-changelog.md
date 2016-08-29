@@ -20,6 +20,7 @@ Change log:
 Notes:
 - That file is not a live image, but an installer: meaning that it will install Venus onto the emmc on the beaglebone, overwriting whatever is on there.
 - The image will be 8 GB after extracting. Meaning it does not fit on a 4 GB, or even some 8 GB sdcards. But that is no problem, it doesn't need to fit: only the first few 100 MBs are important. I'll look into making a smaller image later: this was the fastest way to make one.
+- This is still a test release, and not final yet.
 
 To use:
 
