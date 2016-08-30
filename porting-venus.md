@@ -6,5 +6,5 @@ The intention of this list is to give some starting points on where the metas an
 - machine conf files
 - machine-conf recipe that creates the files in /etc/venus, which are used runtime
 - headless vs non-headless gui script
-- gpio things
+- [gpio-export](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-venus/recipes-bsp/gpio-export)
 
