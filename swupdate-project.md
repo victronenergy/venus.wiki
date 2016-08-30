@@ -38,7 +38,7 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
 
-## New partition / volume layout
+## New partition / volume layout for ccgx/bpp3
     dev   size name
     --------------------
     mtd0  128k spl1
@@ -101,6 +101,14 @@ Line 2 contains the available firmware version. And is empty or not there when t
 ##### /var/run/versions
 First version contains currently running version. Second line contains (if available) version available on other rootfs. File is created after boot by scan-versions.sh
 
+## Building for beaglebone and other Jethro aka venus-image using machines
+There are several venus- related images. 
+* venus-install-sdcard: put it contents on a bootable disk, and boot the device with it. It will
+  clean-out whatever is on the emmc, repartition it, and installs the contents of venus.swu on it.
+* venus-swu: builds the .swu file, which can be downloaded by the device to update itself
+* venus-image: the rootfs
+* venus-upgrade-image: same as venus-install-sdcard, but this one can also be used to upgrade
+  from opkg-based install to swupdate: it contains the scripts to save the data partition.
 
 ## Future work after release
 * Add same functions to beaglebone black. Notes:
