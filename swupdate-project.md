@@ -59,6 +59,17 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
                32M  data
                rest is used by ubi for wear leveling etcetera
 
+Usage (on a CCGX running v1.80~2):
+```
+# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+ubi0:rootfs1            190680     69068    121612  36% /
+none                    123144        72    123072   0% /dev
+tmpfs                   123144      1708    121436   1% /var/volatile
+tmpfs                   123144         0    123144   0% /media/ram
+ubi0:data                29032       488     27052   2% /data
+```
+
 ## Partition / volume layout for the beaglebone
 Total available space on a beaglebone black: ~1.78GB
 
@@ -69,7 +80,18 @@ Layout (defined in script [here](https://github.com/victronenergy/meta-victronen
     256M  rootfs2
     128M  data partition
 
-Contrary to the ccgx, the kernel and the .dtb file are inside the rootfs in the beaglebone
+Contrary to the ccgx, the kernel and the .dtb file are inside the rootfs in the beaglebone.
+
+Usage (on a beaglebone installed with the sdcard installer):
+```
+t# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/root               173679    126001     34828  78% /
+devtmpfs                243808         0    243808   0% /dev
+tmpfs                   252136       204    251932   0% /run
+tmpfs                   252136       256    251880   0% /var/volatile
+/dev/mmcblk1p5          122835      2630    111031   2% /data
+```
 
 ## User documentation to be updated when releasing
 * https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
