@@ -5,6 +5,20 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project bbb]] page.
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
+### v1.80~3-bbb4
+based on WIP-bbb7 branches (meta-ccgx and meta-victronenergy)
+
+Changes without noticable changes:
+- dbus-adc, as well as some other things are now in master. Only things still not in master are:
+  - mk3 (WIP-mk3-bbb)
+  - gui (WIP-swupdate3)
+  - swupdate for the bbb
+
+Change log:
+- [ ] fix activating previous version not working (set-feed.sh)
+- [ ] add partition to store .swu file. Necessary in future for better resuming
+  new firmware downloads as well as downloading deltas of them instead of full
+  new version everytime.
 
 ### v1.80~2-bbb3 20160828141225
 available in the develop feed, use /opt/victronenergy/swupdate/set-feed.sh to enable that feed
