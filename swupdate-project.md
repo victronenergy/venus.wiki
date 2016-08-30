@@ -35,6 +35,11 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 - [ ] update release instructions & scripts. For current release instructions see [install/RELEASE.txt](https://git.victronenergy.com/ccgx/install/blob/master/RELEASE.txt)
 - [ ] devise a mechanism or procedure to test if auto updating still works before releasing an image. Preferably automated, but also ok to move the automated part to the [future work section](https://github.com/victronenergy/venus/wiki/swupdate-project)
 
+Beaglebone
+- [ ] make a bootable image from/with the venus-install-sdcard output
+- [ ] make the leds blink / not blink to show that installing the image is completed and ready for sdcard removal & reboot
+- [ ] decide on partitioning sizes
+
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
 
@@ -152,15 +157,8 @@ There are several venus- related images.
   leaving the /data volume untouched.
 
 ## Future work after release
-* Add same functions to beaglebone black. Notes:
-  * beaglebone is done on the jethro branches (make CONFIG=jethro), no longer on Danny.
-  * beaglebone, and other future Jethro based installs, won't use meta-ccgx/initscripts anymore. Instead there is a [bbappend in meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-core/initscripts/initscripts_%25.bbappend) on [initscripts in openembedded-core](https://github.com/victronenergy/openembedded-core/tree/danny_venus/meta/recipes-core/initscripts), and the [permanent-storage](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-core/permanent-storage/permanent-storage.bb) package.
-  * bpp3-rootfs is dropped, replaced by [venus-image](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-image.bb)
-  * current beaglebone uses a live image (wic). So does not yet install to the emmc on the bbb itself. Part of adding swupdate to bbb in Venus is making it install on the onboard emmc. All same as CCGX, but then perhaps using the extra available flash space
-  * details of the bbb project are [here](https://github.com/victronenergy/venus/wiki/porting-venus). Especially the [user instructions](https://github.com/victronenergy/venus/wiki/bbb-user-instructions) and [change log](https://github.com/victronenergy/venus/wiki/bbb-changelog) 
-
 * Once beaglebone is also done, we want to make venus available to raspberrypis. So we'll need swupdate there as well. There is already someone working (Izak) on adding the rpi2 as a machine into the Jethro branches. See [here](https://github.com/victronenergy/venus/pull/40).
 
 * Have a download progress indication
 
-* Implement downloading only deltas: some installations are on an expensive internet connection: only transferring deltas is a nice to have. A bonus feature: not in the first release! Maybe later. By reducing the data cost of checking for an update we can already gain much.
+* Implement downloading only deltas: some installations are on an expensive internet connection: only transferring deltas is a nice to have. Requires extra diskspace, which goes hand in hand with more robust resume transfer when downloading. For the CCGX it is perfectly fine to require the user to keep an sdcard inserted for this. Same for the bbb by the way, though that might not be necessary since it already has a ~1.78GB disk builtin.
