@@ -6,7 +6,7 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 ### v1.80~3-bbb4
-based on WIP-bbb7 branches (meta-ccgx and meta-victronenergy)
+based on v1.80~3 and WIP-bbb8 branches (meta-ccgx and meta-victronenergy)
 
 Changes without noticable changes:
 - dbus-adc, as well as some other things are now in master. Only things still not in master are:
