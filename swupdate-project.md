@@ -58,7 +58,18 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
                200M rootfs2
                32M  data
                rest is used by ubi for wear leveling etcetera
-               
+
+## Partition / volume layout for the beaglebone:
+Total available space: ~2GB
+
+Layout (defined in script [here](https://github.com/victronenergy/meta-victronenergy/blob/WIP-bbb8/meta-venus/recipes-images/venus-install-initramfs/beaglebone/swupdate#L36))
+    8M    boot partition
+    256M  partition one
+    256M  partition two
+    128M  data partition
+
+Contrary to the ccgx, the kernel and the .dtb file are inside the rootfs in the beaglebone
+
 ## User documentation to be updated when releasing
 * https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
 * https://www.victronenergy.com/live/ccgx:firmware_updating
