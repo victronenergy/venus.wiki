@@ -107,8 +107,11 @@ There are several venus- related images.
   clean-out whatever is on the emmc, repartition it, and installs the contents of venus.swu on it.
 * venus-swu: builds the .swu file, which can be downloaded by the device to update itself
 * venus-image: the rootfs
-* venus-upgrade-image: same as venus-install-sdcard, but this one can also be used to upgrade
-  from opkg-based install to swupdate: it contains the scripts to save the data partition.
+* venus-upgrade-image: put it contents on a bootable disk and boot a CCGX with it. It will 
+  upgrade the ccgx from opkg-based install to swupdate: it contains the scripts to save the data
+  partition. It is probably also no problem to run it on a device that is already upgraded to
+  swupdate: in that case it simply updates the kernel and rootfs to the latest version, while 
+  leaving the /data volume untouched.
 
 ## Future work after release
 * Add same functions to beaglebone black. Notes:
