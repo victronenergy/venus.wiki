@@ -62,10 +62,11 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
 ## Partition / volume layout for the beaglebone:
 Total available space on a beaglebone black: ~1.78GB
 
-Layout (defined in script [here](https://github.com/victronenergy/meta-victronenergy/blob/WIP-bbb8/meta-venus/recipes-images/venus-install-initramfs/beaglebone/swupdate#L36))
+Layout (defined in script [here](https://github.com/victronenergy/meta-victronenergy/blob/WIP-bbb8/meta-venus/recipes-images/venus-install-initramfs/beaglebone/swupdate#L36)).
+
     8M    boot partition
-    256M  partition one
-    256M  partition two
+    256M  rootfs1
+    256M  rootfs2
     128M  data partition
 
 Contrary to the ccgx, the kernel and the .dtb file are inside the rootfs in the beaglebone
