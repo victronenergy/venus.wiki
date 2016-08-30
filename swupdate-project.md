@@ -53,8 +53,12 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
     mtd9  768k splash
     mtd10 6M   kernel1
     mtd11 6M   kernel2
-    mtd12 496M ubisystem
-
+    mtd12 496M ubisystem, split up in three volumes:
+               rootfs1: 200MB
+               rootfs2: 200MB
+               data: 32MB
+               rest is used by ubi for wear leveling etcetera
+               
 ## User documentation to be updated when releasing
 * https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons
 * https://www.victronenergy.com/live/ccgx:firmware_updating
