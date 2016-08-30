@@ -54,9 +54,9 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
     mtd10 6M   kernel1
     mtd11 6M   kernel2
     mtd12 496M ubisystem, split up in three volumes:
-               rootfs1: 200MB
-               rootfs2: 200MB
-               data: 32MB
+               200M rootfs1
+               200M rootfs2
+               32M  data
                rest is used by ubi for wear leveling etcetera
                
 ## User documentation to be updated when releasing
