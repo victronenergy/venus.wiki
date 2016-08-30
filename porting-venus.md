@@ -4,7 +4,7 @@ Venus can be run on different hardware. Already it runs on the CCGX (TI / Techne
 
 The intention of this list is to give some starting points on where the metas and recipes need alterations:
 - [machine conf files](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
-- machine-conf recipe that creates the files in /etc/venus, which are used runtime
+- [machine-conf recipe that creates the files in /etc/venus, which are used runtime](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/recipes-bsp/machine-runtime-conf)
 - headless vs non-headless gui script
 - [gpio-export](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-venus/recipes-bsp/gpio-export)
 
