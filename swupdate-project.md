@@ -60,7 +60,7 @@ There are two kernels and two rootfs-es. One set active. And to update, the acti
                rest is used by ubi for wear leveling etcetera
 
 ## Partition / volume layout for the beaglebone:
-Total available space: ~2GB
+Total available space on a beaglebone black: ~1.78GB
 
 Layout (defined in script [here](https://github.com/victronenergy/meta-victronenergy/blob/WIP-bbb8/meta-venus/recipes-images/venus-install-initramfs/beaglebone/swupdate#L36))
     8M    boot partition
