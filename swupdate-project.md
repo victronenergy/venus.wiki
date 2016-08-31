@@ -31,14 +31,16 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
   - [x] Disable root password (implemented, part of v1.70)
   - [ ] Check if there are other security updates that need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned -> Jeroen
 - [x] keep existing u-boot when installing from SD/USB
-- [x] move scripts to separate package (not opkg-scripts) and file system location
+- [x] move scripts to separate package (not opkg-scripts) and file system location. Done swupdate-scripts are now [here](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-venus/recipes-support/swupdate-scripts)
+- [ ] add mechanism to update a device, keeping /data/ intact, from an sdcard or usb stick. Instead of from the internet. Process will be that user needs to put .swu file on sdcard or usbstick. And then start the update from the gui. The main reason for not doing this with the old recovery-image mechanism we know from the ccgx is that there are no accessible buttons on the [BeagleBone Controller](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1).
 - [ ] update release instructions & scripts. For current release instructions see [install/RELEASE.txt](https://git.victronenergy.com/ccgx/install/blob/master/RELEASE.txt)
 - [ ] devise a mechanism or procedure to test if auto updating still works before releasing an image. Preferably automated, but also ok to move the automated part to the [future work section](https://github.com/victronenergy/venus/wiki/swupdate-project)
 
 Beaglebone
 - [ ] make a bootable image from/with the venus-install-sdcard output
-- [ ] make the leds blink / not blink to show that installing the image is completed and ready for sdcard removal & reboot
-- [ ] decide on partitioning sizes
+- [ ] make the leds blink / not blink to show that installing the image is completed and ready for sdcard removal & reboot.
+- [ ] decide on partitioning sizes. (note that also for beaglebone it is no problem to require people to keep an sdcard inserted. And also, somewhere between 256 and 350 for the rootfs is plenty. leaving plenty of space for both scratchpad as well as space for future growth of rootfs contents. And if ever we need more or a different partition, we can require 
+- [ ] 
 
 ## Update strategy
 There are two kernels and two rootfs-es. One set active. And to update, the active set downloads and streams the new version into the other set, and then boots into that one.
