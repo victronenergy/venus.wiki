@@ -135,9 +135,9 @@ Also note that if customers do this manual update before installing the latest v
 - losing ip address settings & wifi password
 
 ## Offline updating
-Besides having the devices update themselves by downloading images from the internet, they must also be updateble from an sdcard and preferably also a usbstick.
+Besides having the devices update themselves by downloading images from the internet, they must also be updateable from an sdcard and preferably also a usbstick.
 
-Process will be that user needs to put .swu file on sdcard or usbstick. And then start the update from the gui. The main reason for not doing this with the old recovery-image mechanism we know from the ccgx is that there are no accessible buttons on the [BeagleBone Controller](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1).
+Process will be that user needs to put .swu file on sdcard or usbstick. And then start the update from the gui. The main reason for not doing this with the old recovery-image mechanism we know from the ccgx is that there are no accessible buttons on the [BeagleBone Controller](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1). Which would be necessary to boot into the sdcard.
 
 ## Interaction between swupdate and gui
 
