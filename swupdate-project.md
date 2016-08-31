@@ -3,6 +3,8 @@
 For an introduction, see the related Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 
 ## Requirements / status
+
+### General implementation
 - [ ] resume https
   - [x] basic implementations works. To resume, the swupdate process must be still running. There is currently a timeout of 30 seconds, and 3 retries. See [here](https://git.victronenergy.com/ccgx/meta-ccgx/blob/master/recipes-bpp3/swupdate-scripts/files/check-updates.sh#L147).
   - [X] don't start resuming if web-hosted image has been replaced by another one in the mean time (using timestamped url for download)
@@ -17,26 +19,29 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 - [x] log updating progress, on the data partition. Like we do now to /data/log/opkg/. Done, see /log/swupdate
 - [x] keep the four feeds: develop, testing, candidate, release
 - [x] don't break the opkg update & install mechanism. Not to be used for normal updates, but to offer extra optional package for users. Like we currently do with qt5, git, gdbserver, etc etc.
+- [x] since /home/root will be on /data, move support key files to rootfs. Done: since v1.70 in /usr/share/support-keys/authorized_keys
+- [x] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
+- [x] move scripts to separate package (not opkg-scripts) and file system location. Done swupdate-scripts are now [here](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-venus/recipes-support/swupdate-scripts)
+- [ ] devise a mechanism or procedure to test if auto updating still works before releasing an image. Preferably automated, but also ok to move the automated part to the [future work section](https://github.com/victronenergy/venus/wiki/swupdate-project)
+- [ ] add offline updating, which leaves /data/ as is, from an sdcard or usb stick.
+
+### CCGX Specific
 - [x] use opkg updates to migrate / move all settings that are still on rootfs to data partition
   - [x] ip and wifi keys and settings. Connman has now a hardcoded path to /data/var/lib/connman instead of /var/lib/connman. And updating to v1.70 migrates existing settings to /data
   - [x] gui language. Done: updating to v1.70 migrates existing settings to /data
   - [x] vecan-dbus aka mk2-dbus settings. Done: updating to v1.70 migrates existing settings to /data
-- [x] since /home/root will be on /data, move support key files to rootfs. Done: since v1.70 in /usr/share/support-keys/authorized_keys
-- [ ] make migration feature, executed during first swupdate install: [swupdate script](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-upgrade-initramfs/ccgx/swupdate#L50)
+- [ ] make migration feature, executed during first swupdate install: [swupdate script in venus-upgrade-initramfs](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-images/venus-upgrade-initramfs/ccgx/swupdate#L50)
   - [x] contents of the /data partition, except /data/log.
   - [ ] user configured ssh public keys for root. Note that since v1.70, the home dir for root can be in two locations, depending on used update method (opkg vs recovery)
-- [x] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
+
 - [ ] release changes that we do want to release to opkg feeds before abandoning them
   - [x] Websockets security update (implemented, part of v1.70)
   - [x] Disable root password (implemented, part of v1.70)
   - [ ] Check if there are other security updates that need to be deployed. Limited though, the real solution is to get people to upgrade to swupdate style updates, instead of being abandoned -> Jeroen
-- [x] keep existing u-boot when installing from SD/USB
-- [x] move scripts to separate package (not opkg-scripts) and file system location. Done swupdate-scripts are now [here](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-venus/recipes-support/swupdate-scripts)
-- [ ] add mechanism to update a device, keeping /data/ intact, from an sdcard or usb stick. Instead of from the internet. Process will be that user needs to put .swu file on sdcard or usbstick. And then start the update from the gui. The main reason for not doing this with the old recovery-image mechanism we know from the ccgx is that there are no accessible buttons on the [BeagleBone Controller](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1).
+- [x] keep existing u-boot on ccgx when installing from SD/USB
 - [ ] update release instructions & scripts. For current release instructions see [install/RELEASE.txt](https://git.victronenergy.com/ccgx/install/blob/master/RELEASE.txt)
-- [ ] devise a mechanism or procedure to test if auto updating still works before releasing an image. Preferably automated, but also ok to move the automated part to the [future work section](https://github.com/victronenergy/venus/wiki/swupdate-project)
 
-Beaglebone
+### Beaglebone
 - [ ] make a bootable image from/with the venus-install-sdcard output
 - [ ] make the leds blink / not blink to show that installing the image is completed and ready for sdcard removal & reboot.
 - [ ] decide on partitioning sizes. (note that also for beaglebone it is no problem to require people to keep an sdcard inserted. And also, somewhere between 256 and 350 for the rootfs is plenty. leaving plenty of space for both scratchpad as well as space for future growth of rootfs contents. And if ever we need more or a different partitioning, we can require people to do an upgrade again.
@@ -127,6 +132,11 @@ Also note that if customers do this manual update before installing the latest v
 - losing gui language
 - losing mk2 settings (Multi on/off as well as current limit setpoint)
 - losing ip address settings & wifi password
+
+## Offline updating
+Besides having the devices update themselves by downloading images from the internet, they must also be updateble from an sdcard and preferably also a usbstick.
+
+Process will be that user needs to put .swu file on sdcard or usbstick. And then start the update from the gui. The main reason for not doing this with the old recovery-image mechanism we know from the ccgx is that there are no accessible buttons on the [BeagleBone Controller](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1).
 
 ## Interaction between swupdate and gui
 
