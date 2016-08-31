@@ -41,7 +41,7 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 - [x] keep existing u-boot on ccgx when installing from SD/USB
 - [ ] update release instructions & scripts. For current release instructions see [install/RELEASE.txt](https://git.victronenergy.com/ccgx/install/blob/master/RELEASE.txt)
 
-### Beaglebone
+### Beaglebone specific
 - [ ] make a bootable image from/with the venus-install-sdcard output
 - [ ] make the leds blink / not blink to show that installing the image is completed and ready for sdcard removal & reboot.
 - [ ] decide on partitioning sizes. (note that also for beaglebone it is no problem to require people to keep an sdcard inserted. And also, somewhere between 256 and 350 for the rootfs is plenty. leaving plenty of space for both scratchpad as well as space for future growth of rootfs contents. And if ever we need more or a different partitioning, we can require people to do an upgrade again.
