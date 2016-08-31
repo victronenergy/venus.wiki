@@ -2,7 +2,7 @@
 
 For an introduction, see the related Venus issue: [#27](https://github.com/victronenergy/venus/issues/27)
 
-## Requirements / status
+## Task list
 
 ### General implementation
 - [ ] resume https
