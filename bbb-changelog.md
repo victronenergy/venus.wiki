@@ -19,6 +19,17 @@ Change log:
 - [ ] add partition to experiment with better resuming new firmware downloads as well
      as downloading binary deltas of them instead of full new version everytime.
 - [ ] u-boot: only boot sdcard when boot button is pressed
+- [x] use LEDs to show progress during install from sdcard. Done.
+
+The four LEDs each correspond to a stage of the installation:
+
+1. Partition, format /data and /scratch
+2. Install rootfs1
+3. Install rootfs2
+4. Install boot loader
+
+Flashing LED means it is running, on indicates completion.  When all four LEDs
+are shining steadily, everything is finished. Then take out the sdcard, or leave it in, and reboot the device.
 
 ### v1.80~2-bbb3 20160828141225
 available in the develop feed, use /opt/victronenergy/swupdate/set-feed.sh to enable that feed
