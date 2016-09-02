@@ -43,7 +43,7 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 - [ ] update release instructions & scripts. For current release instructions see [install/RELEASE.txt](https://git.victronenergy.com/ccgx/install/blob/master/RELEASE.txt)
 
 ### Beaglebone specific
-- [ ] make a bootable image from/with the venus-install-sdcard output
+- [x] make a bootable image from/with the venus-install-sdcard output
 - [x] make the leds blink / not blink to show that installing the image is completed and ready for sdcard removal & reboot.
 - [ ] decide on partitioning sizes. (note that also for beaglebone it is no problem to require people to keep an sdcard inserted. And also, somewhere between 256 and 350 for the rootfs is plenty. leaving plenty of space for both scratchpad as well as space for future growth of rootfs contents. And if ever we need more or a different partitioning, we can require people to do an upgrade again.
 - [x] fix issue that it boots from the sdcard now when a bootable card is insterted. It should look at boot button. Or still boot from sdcard but in u-boot on the sdcard check for boot button and when not pressed boot the active rootfs instead of booting the initramfs image on the sdcard.
