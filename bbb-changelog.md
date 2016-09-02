@@ -29,7 +29,7 @@ The four LEDs each correspond to a stage of the installation:
 4. Install boot loader
 
 Flashing LED means it is running, on indicates completion.  When all four LEDs
-are shining steadily, everything is finished. Then take out the sdcard, or leave it in, and reboot the device.
+are shining steadily, everything is finished. Then take out the sdcard, or leave it in, and power cycle the device.
 
 ### v1.80~2-bbb3 20160828141225
 available in the develop feed, use /opt/victronenergy/swupdate/set-feed.sh to enable that feed
