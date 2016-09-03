@@ -8,28 +8,32 @@ For remaining issues, see [the issues](https://github.com/victronenergy/venus/is
 ### v1.80~3-bbb?
 based on v1.80~3 and WIP-bbb8 branches (meta-ccgx and meta-victronenergy)
 
-Changes without noticable changes:
-- dbus-adc, as well as some other things are now in master. Only things still not in master are:
+Changes without noticeable changes:
+- dbus-adc, as well as some other things are now in master. Only parts still not in master are:
   - mk3 (WIP-mk3-bbb)
   - gui (WIP-swupdate3)
   - swupdate for the bbb
 
 Change log:
-- [ ] fix activating previous version not working (set-feed.sh)
-- [ ] add partition to experiment with better resuming new firmware downloads as well
-     as downloading binary deltas of them instead of full new version everytime.
-- [ ] u-boot: only boot sdcard when boot button is pressed
-- [x] use LEDs to show progress during install from sdcard. Done.
+- fix activating previous version not working (set-feed.sh)
+- add partition to experiment with better resuming new firmware downloads as well as downloading binary deltas of them instead of full new version everytime.
+- run installer only if boot button is pressed. Fixes unwanted reinstalls when sdcard is left inserted.
+- indicate progress with LEDs on beaglebone during installation from sdcard
+- create scratch filesystem in spare space on emmc. 
 
-The four LEDs each correspond to a stage of the installation:
+Change to user instructions:
+
+Hold down the BOOT button while applying power to the BBB. The BOOT button is the one close to the sdcard slot. 
+Release the button once you see blinking LEDs.
+Wait until the install progress is completed. After a few seconds of blinking, the four LEDs are a progress bar. Each LED corresponds to a stage of the installation:
 
 1. Partition, format /data and /scratch
 2. Install rootfs1
 3. Install rootfs2
 4. Install boot loader
 
-Flashing LED means it is running, on indicates completion.  When all four LEDs
-are shining steadily, everything is finished. Then take out the sdcard, or leave it in, and power cycle the device.
+Flashing LED means it is running, on indicates completion. The installation is completed when all four LEDs are lit continously.
+The sdcard can be taken out. And power cycle the device.
 
 ### v1.80~2-bbb3 20160828141225
 available in the develop feed, use /opt/victronenergy/swupdate/set-feed.sh to enable that feed
