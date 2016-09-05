@@ -5,6 +5,10 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project bbb]] page.
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
+### next version
+
+change log:
+- fix kernel deadlock when canbus is enabled ([issue 24](https://github.com/victronenergy/venus/issues/24))
 
 ### v1.80~3-bbb-6 20160905135440
 Feeds: develop, testing
