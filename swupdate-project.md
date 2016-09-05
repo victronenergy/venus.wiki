@@ -45,7 +45,7 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 ### Beaglebone specific
 - [x] make a bootable image from/with the venus-install-sdcard output
 - [x] make the leds blink / not blink to show that installing the image is completed and ready for sdcard removal & reboot.
-- [ ] change rootfs partition size to 320MB: Total available size of bbb is ~1780MB. Minus 128MB data partition is ~1600MB. Divide that by 5 comes to ~320MB. Remaining size on emmc will go into the /scratch partition.
+- [x] change rootfs partition size to 320MB: Total available size of bbb is ~1780MB. Minus 128MB data partition is ~1600MB. Divide that by 5 comes to ~320MB. Remaining size on emmc will go into the /scratch partition.
 - [x] fix issue that it boots from the sdcard now when a bootable card is insterted. It should look at boot button. Or still boot from sdcard but in u-boot on the sdcard check for boot button and when not pressed boot the active rootfs instead of booting the initramfs image on the sdcard.
 
 ## Update strategy
@@ -139,6 +139,10 @@ Besides having the devices update themselves by downloading images from the inte
 
 Process will be that user needs to put .swu file on sdcard or usbstick. And then start the update from the gui. The main reason for not doing this with the old recovery-image mechanism we know from the ccgx is that there are no accessible buttons on the [BeagleBone Controller](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1). Which would be necessary to boot into the sdcard.
 
+Entry in gui will be a separate submenu, below Online updates. It calls the check-updates.sh with a dedicated parameter, to make it look for venus-swu-$machine}.swu or venus-swu-$machine-$build.swu on the root folder of all connected sdcards and usbsticks. It will use the first one it finds for the update.
+
+If it finds nothing, make a speciale failure code. And gui shows that to the user.
+
 ## Interaction between swupdate and gui
 
 ##### /tmp/swupdate-status
@@ -151,6 +155,7 @@ Line 1 contains one number:
  0 = Idle (last check successful -> look at second line if there is a newer version)
  1 = Checking
  2 = Downloading and installing
+ 3 = Rebooting
 ```
 Line 2 contains the available firmware version. And is empty or not there when there is no newer version available.
 
