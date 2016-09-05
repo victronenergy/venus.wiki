@@ -1,5 +1,5 @@
 ### Intro
-~~The currently available image is a live image, meaning that it runs from the sdcard, and doesn't touch any data installed on the embedded emmc storage on the beagle bone~~ Update: as of Sunday August 28th, we are starting to test with an installer image. See [[bbb changelog]].
+~~The currently available image is a live image, meaning that it runs from the sdcard, and doesn't touch any data installed on the embedded emmc storage on the beagle bone~~ Update: as of Sunday August 28th, we have installer images. See below for instructions and [[bbb changelog]] for details.
 
 For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/d/forum/victron-dev-venus). Note that the bbb image is a under test: do not contact our service department or sales managers with question about it. See also the [[project bbb]] home page.
 
@@ -7,12 +7,22 @@ For any questions or issues, contact us on the [venus dev mailing list](https://
 1. download the latest image from the [[bbb changelog]]
 2. unzip it
 3. get an sdcard, put it in your computer
-4. burn the image file (either .wic or .wic.img) on an sdcard. On windows, use win32diskimager.
+4. burn the image file (_something_.img) on an sdcard. On windows, use win32diskimager. Note that this will reduce the usable size. Especially on Windows it is not so easy to get it back to its original format and size.
 5. insert the sdcard in the bbb
-6. hold down the BOOT button while powering the bbb, to force it to boot from the sdcard. See [here](https://johnroach.info/wp-content/uploads/2014/05/718754168_762.jpg) for locations of all the buttons.
-7. connect to your local router, using an ethernet cable
-8. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
-9. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
+6. hold down the BOOT button while applying power to the BBB. The BOOT button is the one close to the sdcard slot.
+7. release the button once you see blinking LEDs
+8. wait until the install progress is completed: after a few seconds of random flashing, the four LEDs are a progress bar. A flashing LED means it is running. Continuously lit means that stage is completed. Each LED corresponds to a stage of the installation:
+  - Partition, format /data and /scratch
+  - Install rootfs1
+  - Install rootfs2
+  - Install boot loader
+
+9. once all LEDs are lit continously, the can sdcard be taken out. Then power cycle the device.
+
+Installation is done. To find the device:
+1. connect to your local router, using an ethernet cable
+2. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
+3. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
 
 ### Wiring the cape:
 See the images in [this powerpoint](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1) for the different connections. 
