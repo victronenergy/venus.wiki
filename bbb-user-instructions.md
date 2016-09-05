@@ -20,6 +20,7 @@ For any questions or issues, contact us on the [venus dev mailing list](https://
 9. once all LEDs are lit continously, the can sdcard be taken out. Then power cycle the device.
 
 Installation is done. To find the device:
+
 1. connect to your local router, using an ethernet cable
 2. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
 3. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
