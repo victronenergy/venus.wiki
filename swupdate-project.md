@@ -6,7 +6,7 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 
 ### General implementation
 - [ ] resume https
-  - [x] basic implementations works. To resume, the swupdate process must be still running. There is currently a timeout of 30 seconds, and 3 retries. See [here](https://git.victronenergy.com/ccgx/meta-ccgx/blob/master/recipes-bpp3/swupdate-scripts/files/check-updates.sh#L147).
+  - [x] basic implementations works. To resume, the swupdate process must be still running. There is currently a timeout of 30 seconds, and 3 retries. See [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-support/swupdate-scripts/files/check-updates.sh#L147).
   - [X] don't start resuming if web-hosted image has been replaced by another one in the mean time (using timestamped url for download)
   - [x] download should time out if network goes down
   - [ ] reconsider the retry & resume strategy: downloading ~75MB on a flaky 2G connection might be interrupted more that 3 times. Why not retry forever? Or for 24h for example.
