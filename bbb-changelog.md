@@ -5,10 +5,16 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project bbb]] page.
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
-### next version
+### v1.80~3-bbb-7 20160905185056
+Feeds: develop, testing
 
-change log:
+Change log:
 - fix kernel deadlock when canbus is enabled ([issue 24](https://github.com/victronenergy/venus/issues/24))
+- add offline updating [more info](https://github.com/victronenergy/venus/wiki/swupdate-project#offline-updating)
+- improve gui around the updates:
+  - show the “rebooting” toast when the firmware update is installed, and device starts to reboot.
+  - show “Updating to..." on the online firmware update page even when update was automatically triggered.
+  - add offline updating submenu
 
 ### v1.80~3-bbb-6 20160905135440
 Feeds: develop, testing
