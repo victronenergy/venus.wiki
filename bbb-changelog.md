@@ -5,20 +5,22 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project bbb]] page.
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
-### v1.80~3-bbb?
+### v1.80~3-bbb-5 20160905133643
+[venus-install-sdcard-beaglebone-20160905133643.img.zip](https://www.dropbox.com/s/zgagl2pnnq1lblo/venus-install-sdcard-beaglebone-20160905133643.img.zip?dl=1)
+
 based on v1.80~3 and WIP-bbb8 branches (meta-ccgx and meta-victronenergy)
 
 Change log:
 - fix activating previous version not working (set-feed.sh)
-- add partition to experiment with better resuming new firmware downloads as well as downloading binary deltas of them instead of full new version everytime.
 - run installer only if boot button is pressed. Fixes unwanted reinstalls when sdcard is left inserted.
 - indicate progress with LEDs on beaglebone during installation from sdcard
-- create scratch filesystem in spare space on emmc. 
 - change rootfs1 and 2 partition sizes to 320MB.
+- add partition (/scratch) to experiment with better resuming new firmware downloads as well as downloading binary deltas of them instead of full new version everytime.
 - add status code 3 - rebooting
+- create bootable installer image (venus-install-sdcard-beaglebone.img)
 
 Changes without noticeable changes:
-- dbus-adc, as well as some other things are now in master. Only parts still not in master are:
+- dbus-adc, as well as some other things are now in master. Only applications still not in master are:
   - mk3 (WIP-mk3-bbb)
   - gui (WIP-swupdate3)
   - swupdate for the bbb
