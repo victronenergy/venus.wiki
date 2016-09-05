@@ -7,6 +7,8 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 
 ### v1.80~3-bbb-6 20160905135440
+Feeds: develop, testing
+
 Same version as previous. Only change is version number. To test the online update function
 
 ### v1.80~3-bbb-5 20160905133643
