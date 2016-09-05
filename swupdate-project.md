@@ -23,7 +23,7 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 - [x] check for updates after boot ```check-update.sh -auto```). This was previously done by the gui, but -finally!- not any longer.
 - [x] move scripts to separate package (not opkg-scripts) and file system location. Done swupdate-scripts are now [here](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-venus/recipes-support/swupdate-scripts)
 - [ ] devise a mechanism or procedure to test if auto updating still works before releasing an image. Preferably automated, but also ok to move the automated part to the [future work section](https://github.com/victronenergy/venus/wiki/swupdate-project)
-- [ ] add offline updating, which leaves /data/ as is, from an sdcard or usb stick. [more info](https://github.com/victronenergy/venus/wiki/swupdate-project#offline-updating)
+- [x] add offline updating, which leaves /data/ as is, from an sdcard or usb stick. [more info](https://github.com/victronenergy/venus/wiki/swupdate-project#offline-updating)
 - [x] check use of the version tag in sw-description file. See [mailthread on swupdate mailinglist](https://groups.google.com/forum/#!searchin/swupdate/version%7Csort:relevance/swupdate/Zk7o-tXEGC4/cElEQsqtDwAJ)
 
 ### CCGX Specific
