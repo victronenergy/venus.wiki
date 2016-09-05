@@ -8,18 +8,20 @@ For remaining issues, see [the issues](https://github.com/victronenergy/venus/is
 ### v1.80~3-bbb?
 based on v1.80~3 and WIP-bbb8 branches (meta-ccgx and meta-victronenergy)
 
-Changes without noticeable changes:
-- dbus-adc, as well as some other things are now in master. Only parts still not in master are:
-  - mk3 (WIP-mk3-bbb)
-  - gui (WIP-swupdate3)
-  - swupdate for the bbb
-
 Change log:
 - fix activating previous version not working (set-feed.sh)
 - add partition to experiment with better resuming new firmware downloads as well as downloading binary deltas of them instead of full new version everytime.
 - run installer only if boot button is pressed. Fixes unwanted reinstalls when sdcard is left inserted.
 - indicate progress with LEDs on beaglebone during installation from sdcard
 - create scratch filesystem in spare space on emmc. 
+- change rootfs1 and 2 partition sizes to 320MB.
+- add status code 3 - rebooting
+
+Changes without noticeable changes:
+- dbus-adc, as well as some other things are now in master. Only parts still not in master are:
+  - mk3 (WIP-mk3-bbb)
+  - gui (WIP-swupdate3)
+  - swupdate for the bbb
 
 Change to user instructions:
 
