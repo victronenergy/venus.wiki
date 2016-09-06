@@ -16,6 +16,9 @@ Change log:
   - show “Updating to..." on the online firmware update page even when update was automatically triggered.
   - add offline updating submenu
 
+Known issues:
+- sdcards and usb-sticks are not automounted: vrmlogger won't be able to use them as a buffer.
+
 ### v1.80~3-bbb-6 20160905135440
 Feeds: develop, testing
 
