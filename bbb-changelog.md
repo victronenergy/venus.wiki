@@ -5,6 +5,19 @@ See the [[bbb user instructions]] to use these images.
 Progress of the project is also available in the [venus-dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and the [[project bbb]] page.
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
+
+### v1.80~3-bbb-9 20160906205211
+Feeds: develop
+
+Change log:
+- improve gui around the updates:
+  - add builddatetime to Online & offline update menus (needs superuser access level)
+  - fix update status mixing up between Online & Offline
+- fix sdcards and usb-sticks are not automounted issue. vrmlogger will now  use them as a buffer again
+
+Known issues:
+- vrmlogger will use cards/sticks that contain a venus-*.swu file for its backlog
+
 ### v1.80~3-bbb-7 20160905185056
 Feeds: develop, testing
 
