@@ -8,6 +8,8 @@ Changes:
 * swap relay numbering: since X502A is on the right on the cape, label that RELAY_2, and label X502A as RELAY_1, in the schematic. (no change in PCB layout needed)
 * change D504 and D510 to BAV99 (lower leakage) for improved temp. accuracy.
 * remove unused labels from Sheet 1 : MK3_PWR, PROV_MK3_BRK, PROV_VE.BUS_PNL_DET, PWM_OUT_1, PWM_OUT_2
+* moved C500 and C502 because of interference with housing
+* updated top silk screen because of interferences
 
 
 ### rev 3 
