@@ -93,7 +93,7 @@ Not needed, except for reset which doesn’t take up a GPIO.
 - Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper. It has 2 Grove connectors: one is on UART2, so takes out a VE.Direct port if wanted. The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
 - Sancloud is making a custom beaglebone for us based on the BBB, but then:
   - without HDMI
-  - 4GB emmc
+  - 4GB emmc (more than we need, might be reduced to 2GB. Depends on price improvement)
   - one extra USB port (total = two)
   - onboard wifi and ble (RTL8723BU USB WIFI+BT module)
   - without 5V power jack
