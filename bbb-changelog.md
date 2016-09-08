@@ -7,7 +7,7 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 
 ### v1.80~3-bbb-9 20160906205211
-Feeds: develop
+Feeds: develop, testing, candidate
 
 Change log:
 - improve gui around the updates:
