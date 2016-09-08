@@ -98,9 +98,10 @@ Sancloud is making a custom beaglebone for us based on their Beaglebone Enhanced
 - Removed NOR boot flash
 
 Compared to a normal bbb, the bbe and therefore the Victron product, will have:
-- two usb sockets instead of one
-- 4GB instead of 2GB
-- add wifi and ble
+- one extra USB port (total = two)
+- no 5V power jack 
+- 4GB instead of 2GB (might be reduced back to 2GB, for cost reasons)
+- add wifi and ble (RTL8723BU USB WIFI+BT module)
 
 Similar to this BeagleBone Enhanced, there are also these products available on the market:
 - BBB stands for BeagleBone Black. 
