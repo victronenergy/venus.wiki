@@ -1,3 +1,22 @@
+### BBE Victron version
+Sancloud is making a custom beaglebone for us based on their Beaglebone Enhanced, but then:
+- Removing the sensors (accel/gyro and barometer)
+- Removing HDMI
+- Reducing the memory back to 512MB
+- Putting the network port back to 10/100Mb
+- Removing all associated discrete components for deleted features
+- Removed NOR boot flash
+
+Compared to a normal bbb, the bbe and therefore the Victron product, will have:
+- one extra USB port (total = two)
+- no 5V power jack 
+- 4GB instead of 2GB (might be reduced back to 2GB, for cost reasons)
+- add wifi and ble (RTL8723BU USB WIFI+BT module)
+
+Similar to this BeagleBone Enhanced, there are also these products available on the market:
+- BBB stands for BeagleBone Black. 
+- Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper. It has 2 Grove connectors: one is on UART2, so takes out a VE.Direct port if wanted. The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
+
 ###CAN bus
 |CAN Bus|Port|isolation|
 |----|---|-----|
@@ -86,26 +105,8 @@ The board would ideally be the same size as the BBB. But with all the connectors
 See [powerpoint containing photos of recent proto type](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=0)
 
 ###Buttons on cape
-Not needed, except for reset which doesn’t take up a GPIO.
+One button: the boot button
 
-### BBB hardware variants
-Sancloud is making a custom beaglebone for us based on their Beaglebone Enhanced, but then:
-- Removing the sensors (accel/gyro and barometer)
-- Removing HDMI
-- Reducing the memory back to 512MB
-- Putting the network port back to 10/100Mb
-- Removing all associated discrete components for deleted features
-- Removed NOR boot flash
-
-Compared to a normal bbb, the bbe and therefore the Victron product, will have:
-- one extra USB port (total = two)
-- no 5V power jack 
-- 4GB instead of 2GB (might be reduced back to 2GB, for cost reasons)
-- add wifi and ble (RTL8723BU USB WIFI+BT module)
-
-Similar to this BeagleBone Enhanced, there are also these products available on the market:
-- BBB stands for BeagleBone Black. 
-- Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper. It has 2 Grove connectors: one is on UART2, so takes out a VE.Direct port if wanted. The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
 
 ### Future work
 * PWM output: e.g. to allow power control of a water heater to exactly match supply and demand 
