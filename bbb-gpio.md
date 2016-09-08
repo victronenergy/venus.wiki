@@ -18,7 +18,7 @@ Pinning:
 | Pulse counter 4     | P8.20    | GPIO 1_31        | 63         |        |
 |                     |          |                  |            |        |
 | MK3_RST             | P8.39    | GPIO 2_12        | 76         |        |
-| VE.Bus Standby      | P8.41    | GPIO 2_8         | 72         |        |
+| VE.Bus Standby      | P8.41    | GPIO 2_8         |            |        |
 |                     |          |                  |            |        |
 | S2 button (SD boot) | P8.43    | SYS_BOOT/LCDDATA2|            |        |
 | Buzzer              | P9.14    | GPIO1_18/PWMA    |            |        |
