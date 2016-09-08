@@ -10,6 +10,9 @@ Changes:
 * remove unused labels from Sheet 1 : MK3_PWR, PROV_MK3_BRK, PROV_VE.BUS_PNL_DET, PWM_OUT_1, PWM_OUT_2
 * moved C500 and C502 because of interference with housing
 * updated top silk screen because of interferences
+* move the AD connecto 4mm inward, decrease size of board to access sd card from outside box
+* Make an S2 button on the cape to allow boot from SD. 
+* add testpads
 
 
 ### rev 3 
