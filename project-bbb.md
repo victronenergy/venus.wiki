@@ -6,7 +6,7 @@ After comparing the raspberrypi2 and the beaglebone black (Read the comparison|b
 A cape (= base pcb) will be made that has a wide input DC power supply, mk3 ic (for VE.Bus ports), VE.Can port and two VE.Direct ports. And three resistive tank level inputs, two temp sense inputs, once 5V DC out and 5 pulse counter inputs: plenty IO, since the bbb simply has all that io available!
 
 ### Running the image
-See [[bbb user instructions]] for details of the latest image, and instructions on how to use it. It can be used on a default beaglebone black. Obviously you then miss some features since there is no special cape. But connecting a VE.Direct product via USB works fine. More details in the [[bbb user instructions]].
+See [[bbb user instructions]] and [[bbb changelog]] for details of the latest image, and instructions on how to use it. It can be used on a default beaglebone black. Obviously you then miss some features since there is no special cape. But connecting a VE.Direct product via USB works fine. More details in the [[bbb user instructions]].
 
 ### Help is welcome!
 Just downloading and running a test image for the bbb/bbg, and letting us know what issues you see is already very valuable help. Find the latest test image on the [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). That list is also the place to post your findings. 
