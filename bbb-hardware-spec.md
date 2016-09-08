@@ -89,14 +89,22 @@ See [powerpoint containing photos of recent proto type](https://www.dropbox.com/
 Not needed, except for reset which doesn’t take up a GPIO.
 
 ### BBB hardware variants
+Sancloud is making a custom beaglebone for us based on their Beaglebone Enhanced, but then:
+- Removing the sensors (accel/gyro and barometer)
+- Removing HDMI
+- Reducing the memory back to 512MB
+- Putting the network port back to 10/100Mb
+- Removing all associated discrete components for deleted features
+- Removed NOR boot flash
+
+Compared to a normal bbb, the bbe and therefore the Victron product, will have:
+- two usb sockets instead of one
+- 4GB instead of 2GB
+
+
+Similar to this BeagleBone Enhanced, there are also these products available on the market:
 - BBB stands for BeagleBone Black. 
 - Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper. It has 2 Grove connectors: one is on UART2, so takes out a VE.Direct port if wanted. The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
-- Sancloud is making a custom beaglebone for us based on the BBB, but then:
-  - without HDMI
-  - 4GB emmc (more than we need, might be reduced to 2GB. Depends on price improvement)
-  - one extra USB port (total = two)
-  - onboard wifi and ble (RTL8723BU USB WIFI+BT module)
-  - without 5V power jack
 
 ### Future work
 * PWM output: e.g. to allow power control of a water heater to exactly match supply and demand 
