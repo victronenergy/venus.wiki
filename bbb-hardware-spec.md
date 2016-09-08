@@ -100,7 +100,7 @@ Sancloud is making a custom beaglebone for us based on their Beaglebone Enhanced
 Compared to a normal bbb, the bbe and therefore the Victron product, will have:
 - two usb sockets instead of one
 - 4GB instead of 2GB
-
+- add wifi and ble
 
 Similar to this BeagleBone Enhanced, there are also these products available on the market:
 - BBB stands for BeagleBone Black. 
