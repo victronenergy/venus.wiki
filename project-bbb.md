@@ -18,6 +18,7 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
 - [ ] Remove (empty) root password
 - [ ] Consider making Remote Console on LAN mandatory, for lockout reasons? Or make sure that at least one needs to be enabled.
 - [ ] Complete and close the [various open bbb issues](https://github.com/victronenergy/venus/issues?q=is%3Aopen+is%3Aissue+label%3Abbb)
+- [ ] Change VE.Bus Standby pin assignment once PCB rev 4 is out
 
 ### Status updates
 For the latest image, see [[bbb changelog]].
