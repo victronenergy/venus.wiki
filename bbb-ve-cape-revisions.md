@@ -12,7 +12,7 @@ Changes:
 * updated top silk screen because of interferences
 * move the AD connecto 4mm inward, decrease size of board to access sd card from outside box
 * Make an S2 button on the cape to allow boot from SD. 
-* Move VE.BUS_STBY to LCD_DATA4/ GPIO2_10/ P8.41 (To free the S2 pin)
+* Move VE.BUS_STBY to GPIO 2_10 / P8.41 (To free the S2 pin)
 * add testpads
 
 
