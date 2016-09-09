@@ -14,7 +14,7 @@ Just downloading and running a test image for the bbb/bbg, and letting us know w
 More active help is welcome too ofcourse, contact us on that same mailing list, or send an email to mvader@victronenergy.com.
 
 ### Remaining todos
-- [ ] Add swupdate. More info here: [[swupdate project]]
+- [x] Add swupdate. More info here: [[swupdate project]]
 - [ ] Finish design and then test rev4 of the cape. More info here: [[ bbb ve cape revisions ]]
 - [ ] Complete support for VE.Bus connectors. Differs from CCGX in that BBB has an MK3 instead of MK2
 - [ ] Remove (empty) root password
