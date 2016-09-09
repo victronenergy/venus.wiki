@@ -62,7 +62,9 @@ See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX
 
 ### Connecting products
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
-Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB needs to be used. This will require some handwork on the commandline. Insert the MK2-USB and lookup what tty port it is. Then stop the serial starter, to prevent it executing vedirect-dus and other executables against the mk2 /dev/ttyUSBx port. And then start the mk2-dbus driver with the right commandline parameters. See the `running` section in the [[mk2-dbus readme]]. 
+When connected via the Cape or via an MK3-USB, a new (not yet released) VE.Bus firmware version is necessary. With the current versions the Multi/Quattro will switch back on after disconnecting the bbb power.
+
+Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB needs to be used. This will require some handwork on the commandline. Insert the MK2-USB and lookup what tty port it is. Then stop the serial starter, to prevent it executing vedirect-dus and other executables against the mk2 /dev/ttyUSBx port. And then start mk2-dbus with the right commandline parameters. See the `running` section in the [[mk2-dbus readme]]. 
 
 Tested and works.
 
