@@ -6,6 +6,11 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 
+### v1.80~3-bbb ?? in progress
+
+Change log:
+- Make the VE.Can port on the cape work
+
 ### v1.80~3-bbb-9 20160906205211
 Feeds: develop, testing, candidate
 
@@ -13,10 +18,11 @@ Change log:
 - improve gui around the updates:
   - add builddatetime to Online & offline update menus (needs superuser access level)
   - fix update status mixing up between Online & Offline
-- fix sdcards and usb-sticks are not automounted issue. vrmlogger will now  use them as a buffer again
+- fix sdcards and usb-sticks are not automounted when inserted issue. vrmlogger will now  use them as a buffer again
 
 Known issues:
 - vrmlogger will use cards/sticks that contain a venus-*.swu file for its backlog
+- sdcards and usb-sticks are not automounted on a reboot
 
 ### v1.80~3-bbb-7 20160905185056
 Feeds: develop, testing
