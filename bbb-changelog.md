@@ -10,7 +10,7 @@ For remaining issues, see [the issues](https://github.com/victronenergy/venus/is
 
 Change log:
 - Make the VE.Can port on the cape work
-- Add i2ctools
+- Add i2c-tools
 
 ### v1.80~3-bbb-9 20160906205211
 Feeds: develop, testing, candidate
