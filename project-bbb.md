@@ -16,11 +16,25 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
 ### Remaining todos
 - [ ] Add swupdate. More info here: [[swupdate project]]
 - [ ] Finish design and then test rev4 of the cape. More info here: [[ bbb ve cape revisions ]]
-- [x] Complete support for VE.Bus connectors. Differs from CCGX in that BBB has an MK3 instead of MK2
+- [ ] Complete support for VE.Bus connectors. Differs from CCGX in that BBB has an MK3 instead of MK2
 - [ ] Remove (empty) root password
 - [ ] Consider making Remote Console on LAN mandatory, for lockout reasons? Or make sure that at least one needs to be enabled.
 - [ ] Complete and close the [various open bbb issues](https://github.com/victronenergy/venus/issues?q=is%3Aopen+is%3Aissue+label%3Abbb)
 - [ ] Change VE.Bus Standby pin assignment once PCB rev 4 is out
+
+Add support for manufacturing
+- [ ] Write cape hw revision number (which != PCB rev number!) and perhaps other details to eeprom on cape
+- [ ] Do the temperature sensor inputs need calibrating?
+- [ ] Do the resistive tank sender inputs need calibrating?
+- [ ] Make scripts/instructions for:
+  - [ ] analog inputs (new)
+  - [ ] pulse counter inputs (new)
+  - [ ] relays (look at ccgx)
+  - [ ] VE.Direct ports (look at ccgx) 
+  - [ ] MK3 + io (look at ccgx)
+  - [ ] RTC + battery (look at ccgx)
+  - [ ] Canbus 1 and 2 (look at ccgx)
+  - [ ] s2 boot button on cape (added in pcb rev 4)
 
 ### Status updates
 For the latest image, see [[bbb changelog]].
