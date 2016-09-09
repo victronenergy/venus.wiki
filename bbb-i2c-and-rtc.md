@@ -1,7 +1,9 @@
 
 To enable the use of the NXP PCF8523 rtc chip with BBB on i2c1 (can be referred to as i2c2 depending on the first i2c channel number... u-boot starts at 1, kernel overlay starts at 0).
 
-OR! The used IC on REV2 PCB 6/10 is the PCF85263A RTC chip. Slightly different. Driver patches, if not already default available in kernel, perhaps here:
+LETOP!
+
+The used IC on REV2 PCB 6/10 is the PCF85263A RTC chip. Slightly different. Driver patches, if not already default available in kernel, perhaps here:
 http://www.spinics.net/lists/devicetree/msg137411.html
 ?
 
