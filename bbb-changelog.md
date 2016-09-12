@@ -6,9 +6,11 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 
-### v1.80~3-bbb ?? in progress
+### v1.80~4-bbb ?? in progress
 
 Change log:
+- All changes in v1.80~4 in master (see venus-dev mailinglist for details)
+- Fix sdcards and usbsticks not being automounted on boot
 - Make the VE.Can port on the cape work
 - Add i2c-tools
 
