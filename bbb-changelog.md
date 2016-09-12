@@ -6,7 +6,7 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 
-### v1.80~4-bbb 20160912191000
+### v1.80~4-bbb-1 20160912191000
 Feeds: develop
 
 Change log:
