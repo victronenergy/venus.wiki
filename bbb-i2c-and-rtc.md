@@ -1,9 +1,9 @@
-Used RTC: PCF8523T
-Used EEPROM: CAT24C256WI-GT3 (the typically used cape eeprom)
+Used RTC: PCF8523T @ 0x68
+Used EEPROM: CAT24C256WI-GT3 (the typically used cape eeprom) @ 0x57
 
 To enable the use of the NXP PCF8523 rtc chip with BBB on i2c1 (can be referred to as i2c2 depending on the first i2c channel number... u-boot starts at 1, kernel overlay starts at 0).
 
-NOTE! The used IC on REV2 PCB 6/10 is the PCF85263A RTC chip, which is wrong.
+NOTE! The used IC on REV2 PCB 6/10 is the PCF85263A RTC chip (@ 0x51), which is wrong.
 
 ## i2c-tools
 For debugging enable i2c-tools package in the build to allow scanning of i2c buses.
