@@ -1,5 +1,5 @@
-Used RTC: PCF8523T @ 0x68
-Used EEPROM: CAT24C256WI-GT3 (the typically used cape eeprom) @ 0x57
+- Used RTC: PCF8523T @ 0x68
+- Used EEPROM: CAT24C256WI-GT3 (the typically used cape eeprom) @ 0x57
 
 To enable the use of the NXP PCF8523 rtc chip with BBB on i2c1 (can be referred to as i2c2 depending on the first i2c channel number... u-boot starts at 1, kernel overlay starts at 0).
 
