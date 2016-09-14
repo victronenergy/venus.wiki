@@ -21,10 +21,10 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
 - [ ] Consider making Remote Console on LAN mandatory, to prevent user locking himself out. Or make sure that at least one needs to be enabled.
 - [ ] Complete and close the [various open bbb issues](https://github.com/victronenergy/venus/issues?q=is%3Aopen+is%3Aissue+label%3Abbb)
 - [ ] Change VE.Bus Standby pin assignment once PCB rev 4 is out
-- [ ] (jho) Check boot priorities and make sure it is possible to run recovery image like ccgx
+- [ ] jho - Check boot priorities and make sure it is possible to run recovery image like ccgx
 
 Add support for manufacturing
-- [ ] (jho) add test mode
+- [ ] jho - add test mode
 - [ ] Write cape hw revision number (which != PCB rev number!) and perhaps other details to eeprom on cape
 - [ ] Do the temperature sensor inputs need calibrating? <- if yes, store values in eeprom on cape
 - [ ] Do the resistive tank sender inputs need calibrating? <- if yes, store values in eeprom on cape
