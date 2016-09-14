@@ -18,14 +18,16 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
 - [ ] Finish design and then test rev4 of the cape. More info here: [[ bbb ve cape revisions ]]
 - [ ] Complete support for VE.Bus connectors. Differs from CCGX in that BBB has an MK3 instead of MK2
 - [ ] Remove (empty) root password
-- [ ] Consider making Remote Console on LAN mandatory, for lockout reasons? Or make sure that at least one needs to be enabled.
+- [ ] Consider making Remote Console on LAN mandatory, to prevent user locking himself out. Or make sure that at least one needs to be enabled.
 - [ ] Complete and close the [various open bbb issues](https://github.com/victronenergy/venus/issues?q=is%3Aopen+is%3Aissue+label%3Abbb)
 - [ ] Change VE.Bus Standby pin assignment once PCB rev 4 is out
+- [ ] (jho) Check boot priorities and make sure it is possible to run recovery image like ccgx
 
 Add support for manufacturing
+- [ ] (jho) add test mode
 - [ ] Write cape hw revision number (which != PCB rev number!) and perhaps other details to eeprom on cape
-- [ ] Do the temperature sensor inputs need calibrating?
-- [ ] Do the resistive tank sender inputs need calibrating?
+- [ ] Do the temperature sensor inputs need calibrating? <- if yes, store values in eeprom on cape
+- [ ] Do the resistive tank sender inputs need calibrating? <- if yes, store values in eeprom on cape
 - [ ] Make scripts/instructions for:
   - [ ] analog inputs (new)
   - [ ] pulse counter inputs (new)
@@ -35,6 +37,7 @@ Add support for manufacturing
   - [ ] RTC + battery (look at ccgx)
   - [ ] Canbus 1 and 2 (look at ccgx)
   - [ ] s2 boot button on cape (added in pcb rev 4)
+  - [ ] (?) sdcard detect input. This is the only thing not tested on the ccgx.
 
 ### Status updates
 For the latest image, see [[bbb changelog]].
