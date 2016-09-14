@@ -26,6 +26,7 @@ For an introduction, see the related Venus issue: [#27](https://github.com/victr
 - [x] add offline updating, which leaves /data/ as is, from an sdcard or usb stick. [more info](https://github.com/victronenergy/venus/wiki/swupdate-project#offline-updating)
 - [x] check use of the version tag in sw-description file. See [mailthread on swupdate mailinglist](https://groups.google.com/forum/#!searchin/swupdate/version%7Csort:relevance/swupdate/Zk7o-tXEGC4/cElEQsqtDwAJ)
 - [ ] offline updating: make it possible to downgrade, as right now it is only possible to upgrade
+- [ ] make install script write the installer or current rootfs version (/opt/color-control/version) to /data/installer/version. To always be able to see the version used to create the partitions etc.
 
 ### CCGX Specific
 - [x] use opkg updates to migrate / move all settings that are still on rootfs to data partition
