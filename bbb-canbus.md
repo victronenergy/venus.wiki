@@ -1,4 +1,4 @@
-The bbb has two canbus ports. On the VE Cape both are used
+The bbb has two canbus ports. On the VE Cape both are available.
 
 The TI AM335x dcan driver guide is [here](http://processors.wiki.ti.com/index.php/AM335X_DCAN_Driver_Guide).
 
