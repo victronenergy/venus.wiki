@@ -2,7 +2,9 @@
 
 * increase gap for the ethernet connector a little bit so that the three pin serial console behind it on the BBE remains accessible while cape is mounted.
 
-### rev 4 (still in progress)
+### rev 4 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.4_released.pdf))
+
+
 Changes:
 
 * change ADC input circuits (no longer rely on internal uC diodes for the voltage clamping)
@@ -22,15 +24,15 @@ Changes:
 
 
 ### rev 3 
-* ??
+samples have been made, but making them usable is quite some work
 
-### rev 2
+### rev 2 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.2_released.pdf))
 Ten protos were made, using preprogrammed mk3's that were thereafter keyloaded by jj. Except one, which has been sent to Sancloud. Few of the protos were altered to make the ADC input circuits work (see rev 4)
 
 Changes:
 * ??
 
-Protos
+Sample status
 ```
 1/10
 2/10
