@@ -1,4 +1,6 @@
 ### Victron version of the BeagleBone Enhanced
+For the software / driver related notes on the bbe see the [[bbe related]] page.
+
 Sancloud is making a custom beaglebone for us based on their Beaglebone Enhanced, but then:
 - Removing the sensors (accel/gyro and barometer)
 - Removing HDMI
@@ -16,6 +18,7 @@ Compared to a normal bbb, the bbe and therefore the Victron product, will have:
 Similar to this BeagleBone Enhanced, there are also these products available on the market:
 - BBB stands for BeagleBone Black. 
 - Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper. It has 2 Grove connectors: one is on UART2, so takes out a VE.Direct port if wanted. The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
+
 
 ###CAN bus
 |CAN Bus|Port|isolation|
