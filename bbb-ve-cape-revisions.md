@@ -1,3 +1,7 @@
+### next version wishlist
+
+* increase gap for the ethernet connector a little bit so that the three pin serial console behind it on the BBE remains accessible while cape is mounted.
+
 ### rev 4 (still in progress)
 Changes:
 
