@@ -10,17 +10,19 @@ NOTE! The used IC on REV2 PCB 6/10 is the PCF85263A RTC chip (@ 0x51), which is 
 With a cape connected, boot log looks like this:
 ```
 ...
-[    1.455860] i2c /dev entries driver
+[    0.330903] omap_i2c 44e0b000.i2c: could not find pctldev for node /ocp/l4_wkup@44c00000/scm@210000/pinmux@800/pinmux_i2c0_pins, deferring probe
+[    0.331004] omap_i2c 4802a000.i2c: could not find pctldev for node /ocp/l4_wkup@44c00000/scm@210000/pinmux@800/pinmux_i2c1_pins, deferring probe
 ...
-[    1.716103] omap_i2c 44e0b000.i2c: bus 0 rev0.11 at 400 kHz
-[    1.770029] rtc-pcf8523 1-0068: rtc core: registered rtc-pcf8523 as rtc0
-[    1.777696] at24 1-0057: 32768 byte 24c256 EEPROM, writable, 1 bytes/write
-[    1.785000] omap_i2c 4802a000.i2c: bus 1 rev0.11 at 400 kHz
+[    1.455782] i2c /dev entries driver
+[    1.459530] Driver for 1-wire Dallas network protocol.
 ...
-[    1.897148] rtc-pcf8523 1-0068: hctosys: unable to read the hardware clock
+[    1.716314] omap_i2c 44e0b000.i2c: bus 0 rev0.11 at 400 kHz
 ...
-hwclock: RTC_RD_TIME: Invalid argument
-Wed Sep 14 22:00:13 UTC 2016
+[    1.768518] rtc-pcf8523 1-0068: rtc core: registered rtc-pcf8523 as rtc0
+[    1.776177] at24 1-0057: 32768 byte 24c256 EEPROM, writable, 1 bytes/write
+[    1.783441] omap_i2c 4802a000.i2c: bus 1 rev0.11 at 400 kHz
+...
+[    1.897552] rtc-pcf8523 1-0068: setting system clock to 2016-09-15 07:31:50 UTC (1473924710)
 ...
 ```
 
@@ -95,13 +97,7 @@ bbb-venus.dts needs patching with:
 + 	};
 +};
 ```
-## kernel boot
 
-If the system has been configured correctly and u-boot/kernel built during the boot log you should see the rtc chip being identified:
-```
-[    1.717394] rtc-pcf8523 1-0068: rtc core: registered rtc-pcf8523 as rtc0
-[    1.724596] omap_i2c 4802a000.i2c: bus 1 rev0.11 at 400 kHz
-```
 ## testing the i2c bus
 
 Once the system is up it is possible to use the i2c-tools to scan desired i2c busses:
