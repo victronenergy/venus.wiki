@@ -37,8 +37,6 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
   * [[ bbb adc ]]
   * [[ bbb gpio ]]
   * [[ bbb canbus ]]
-  * [[ bbb i2c and rtc ]]
 * [[ bbb boot process overview ]]
 * [[ bbb boot log ]]
-
 * and many more pages, see pages on the right
