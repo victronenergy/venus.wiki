@@ -4,7 +4,7 @@ On the ve-cape, there are two i2c devices:
 
 They are connected to i2c-1. Which can also be referred to as i2c2 depending on the first i2c channel number... u-boot starts at 1, kernel overlay starts at 0. The used bus is the second one.
 
-NOTE! The used IC on REV2 PCB 6/10 is the PCF85263A RTC chip (@ 0x51), which is wrong.
+NOTE! The used IC on REV2 PCB 6/10 is the PCF85263A RTC chip (@ 0x51), which is wrong. Some of the cape protos have been modified, see [[bbb ve cape revisions]].
 
 ## boot log
 With a cape connected, boot log looks like this:
