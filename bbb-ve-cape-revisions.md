@@ -25,3 +25,16 @@ Ten protos were made, using preprogrammed mk3's that were thereafter keyloaded b
 Changes:
 * ??
 
+Protos
+```
+1/10
+2/10
+3/10
+4/10
+5/10
+6/10 MVA desk- mk3 keyloaded - adc inputs modded - rtc replaced
+7/10
+8/10
+9/10
+10/10
+```
