@@ -1,5 +1,11 @@
 bbe stands for BeagleBone Enhanced
 
+See the [[bbb hardware spec]] page for how the (Victron version of) the bbe differs from the normal bbb.
+
+## serial console
+the serial console are the three pins at the back of the ethernet socket. Middle one is ground. left and right are tx/rx or the other way around.
+
+## wifi + ble
 details of wifi / ble drivers as configured in the IoT image that it ships with:
 ```
 root@beaglebone:~# lsmod
