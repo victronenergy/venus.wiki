@@ -6,6 +6,12 @@ See the [[bbb hardware spec]] page for how the (Victron version of) the bbe diff
 the serial console are the three pins at the back of the ethernet socket. Middle one is ground. left and right are tx/rx or the other way around.
 
 ## wifi + ble
+the linux driver seems to be this one:
+https://github.com/lwfinger/rtl8723bu
+
+and looks like it won't be in the kernel anytime soon:
+https://github.com/lwfinger/rtl8723bu/issues/19
+
 details of wifi / ble drivers as configured in the IoT image that it ships with:
 ```
 root@beaglebone:~# lsmod
