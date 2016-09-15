@@ -1,4 +1,4 @@
-### Introduction to the beaglebone black project
+### Introduction to the beaglebone project
 We wanted to have a lower cost [Color Control GX](http://www.victronenergy.com/panel-systems-remote-monitoring/color-control). And decided to do it using low cost, readily available hardware such as the raspberrypi2 or beagle bone black. With the [Remote Console function](https://www.victronenergy.com/blog/2015/12/01/color-control-gx-v1-30-firmware-released/), available in Venus, which the OS running on the CCGX, since a while now, the onboard LCD and buttons are no longer necessary. Leaving them out seriously drops the cost as well. 
 
 After comparing the raspberrypi2 and the beaglebone black ([[read the comparison|bbb vs raspberrypi2]]), we found the [BeagleboneBone Enhanced from Sancloud](http://www.sancloud.co.uk/?cat=6). The bbe is a modified bbb: it has built-in WiFi and BLE, exactly what we need. We will procure a special, somewhat stripped down version: no hdmi, no gigabit ethernet, and some more changes. All to drop costs. Details [here](https://github.com/victronenergy/venus/wiki/bbb-hardware-spec).
