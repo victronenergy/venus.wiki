@@ -1,9 +1,28 @@
-- Used RTC: PCF8523T @ 0x68
+On the ve-cape, there are two i2c devices:
+- Used RTC: NXP PCF8523T @ 0x68
 - Used EEPROM: CAT24C256WI-GT3 (the typically used cape eeprom) @ 0x57
 
-To enable the use of the NXP PCF8523 rtc chip with BBB on i2c1 (can be referred to as i2c2 depending on the first i2c channel number... u-boot starts at 1, kernel overlay starts at 0).
+They are connected to i2c-1. Which can also be referred to as i2c2 depending on the first i2c channel number... u-boot starts at 1, kernel overlay starts at 0. The used bus is the second one.
 
 NOTE! The used IC on REV2 PCB 6/10 is the PCF85263A RTC chip (@ 0x51), which is wrong.
+
+## boot log
+With a cape connected, boot log looks like this:
+```
+...
+[    1.455860] i2c /dev entries driver
+...
+[    1.716103] omap_i2c 44e0b000.i2c: bus 0 rev0.11 at 400 kHz
+[    1.770029] rtc-pcf8523 1-0068: rtc core: registered rtc-pcf8523 as rtc0
+[    1.777696] at24 1-0057: 32768 byte 24c256 EEPROM, writable, 1 bytes/write
+[    1.785000] omap_i2c 4802a000.i2c: bus 1 rev0.11 at 400 kHz
+...
+[    1.897148] rtc-pcf8523 1-0068: hctosys: unable to read the hardware clock
+...
+hwclock: RTC_RD_TIME: Invalid argument
+Wed Sep 14 22:00:13 UTC 2016
+...
+```
 
 ## i2c-tools
 For debugging enable i2c-tools package in the build to allow scanning of i2c buses.
