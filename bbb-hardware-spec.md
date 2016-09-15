@@ -1,4 +1,4 @@
-### BBE Victron version
+### Victron version of the BeagleBone Enhanced
 Sancloud is making a custom beaglebone for us based on their Beaglebone Enhanced, but then:
 - Removing the sensors (accel/gyro and barometer)
 - Removing HDMI
