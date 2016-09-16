@@ -33,7 +33,7 @@ Add support for manufacturing
   - [ ] pulse counter inputs (new)
   - [ ] relays (look at ccgx)
   - [ ] VE.Direct ports (look at ccgx) 
-  - [ ] MK3 + io (look at ccgx)
+  - [ ] MK3 + related io (look at ccgx) <-- is already completed by JJD & JPA
   - [ ] RTC + battery (look at ccgx)
   - [ ] Canbus 1 and 2 (look at ccgx)
   - [ ] s2 boot button on cape (added in pcb rev 4)
