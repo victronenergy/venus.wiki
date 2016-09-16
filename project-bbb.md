@@ -37,7 +37,7 @@ Add support for manufacturing
   - [ ] RTC + battery (look at ccgx)
   - [ ] Canbus 1 and 2 (look at ccgx)
   - [ ] s2 boot button on cape (added in pcb rev 4)
-  - [ ] (?) sdcard detect input. This is the only thing not tested on the ccgx.
+  - [ ] optional: sdcard detect input. This is the only thing not tested on the ccgx.
 
 ### Status updates
 For the latest image, see [[bbb changelog]].
