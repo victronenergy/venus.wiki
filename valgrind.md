@@ -7,18 +7,20 @@ Valgrind is a programming tool for memory debugging, memory leak detection, and 
 ## How to get it
 Download the sources: [v3.11.00](http://valgrind.org/downloads/valgrind-3.11.0.tar.bz2)  
 Open a shell  
-`#Go to the valgrind source directory:`  
-`cd valgrind_source_dir`  
-`#Source the environment setup script of the venus SDK:`  
-`source /opt/venus/current/environment-setup-armv7a-vfp-neon-ve-linux-gnueabi`  
-`#Configure the valgrind build:`  
-`./configure --host=armv7-ve-linux-gnueabi --prefix=$PWD/../valgrind_install`  
-`#Build:`  
-`make`  
-`#Install to local disk (../valgrind_install):`  
-`make install`  
-`#Copy to the target:`  
-`scp -r ../valgrind_install/* my_target:/`  
+```
+#Go to the valgrind source directory:
+cd valgrind_source_dir
+#Source the environment setup script of the venus SDK:
+source /opt/venus/current/environment-setup-armv7a-vfp-neon-ve-linux-gnueabi
+#Configure the valgrind build:
+./configure --host=armv7-ve-linux-gnueabi --prefix=$PWD/../valgrind_install
+#Build:
+make
+#Install to local disk (../valgrind_install):
+make install
+#Copy to the target:
+scp -r ../valgrind_install/* my_target:/
+```
 
 ## How to use it
 Start your program using valgrind:  
