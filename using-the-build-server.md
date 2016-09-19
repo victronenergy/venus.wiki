@@ -92,7 +92,9 @@ index 672ae2c..16c530b 100644
 +sources/openembedded-core https://github.com/victronenergy/openembedded-core.git git@github.com:victronenergy/openembedded-core.git https://github.com/openembedded/openembedded-core.git jethro_venus origin/jethro_venus
 ```
 
-Now, put this in another branch and push it to a clone of git.victronenergy.com/mirrors/venus I made. That /mirrors/venus/ repo automatically syncs itself with github.com/victronenergy/venus. Which is a nice feature, but runs on an interval. And I don't have enough patience to wait an hour before the build starts. So, that's why I cloned it into /mvader/venus/.
+To have the build server use these branches, make a branch of the venus repo, and push it to a clone of git.victronenergy.com/mirrors/venus.
+
+This /mirrors/venus/ repo automatically syncs itself with github.com/victronenergy/venus. Which is a nice feature, but the sync runs on an interval. And I don't have enough patience to wait an hour before the build starts. So, that's why I cloned it into /mvader/venus/.
 ```
 $ git checkout -b WIP-rtl8723bu
 M	configs/jethro/repos.conf
