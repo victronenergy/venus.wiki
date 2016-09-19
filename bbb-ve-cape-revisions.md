@@ -4,7 +4,6 @@
 
 ### rev 4 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.4_released.pdf))
 
-
 Changes:
 
 * change ADC input circuits (no longer rely on internal uC diodes for the voltage clamping)
@@ -14,14 +13,14 @@ Changes:
 * swap relay numbering: since X502A is on the right on the cape, label that RELAY_2, and label X502A as RELAY_1, in the schematic. (no change in PCB layout needed)
 * change D504 and D510 to BAV99 (lower leakage) for improved temp. accuracy.
 * remove unused labels from Sheet 1 : MK3_PWR, PROV_MK3_BRK, PROV_VE.BUS_PNL_DET, PWM_OUT_1, PWM_OUT_2
-* moved C500 and C502 because of interference with housing
 * updated top silk screen because of interferences
 * move the AD connecto 4mm inward, decrease size of board to access sd card from outside box
 * Make an S2 button on the cape to allow boot from SD. 
 * Move VE.BUS_STBY to GPIO 2_10 / P8.41 (To free the S2 pin)
 * Add bi-color LED which will be used to show network connection state
+* moved components of temperature inputs to make space for the bi color-LED
 * add testpads
-
+* updated top silk screen for improved readability
 
 ### rev 3 
 samples have been made, but making them usable is quite some work
