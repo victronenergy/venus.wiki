@@ -1,4 +1,4 @@
-This functionality requires access to the private Victron git server.
+(this functionality requires access to the private Victron git server)
 
 Typically Jeroen is the one who makes sure changing something for one machine doesn't break another machine. Everybody doing that themselves would greatly speed up the process of inclusion in master.
 
