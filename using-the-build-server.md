@@ -2,7 +2,7 @@ This functionality requires access to the private Victron git server.
 
 Typically Jeroen is the one who makes sure changing something for one machine doesn't break another machine. Everybody doing that themselves would greatly speed up the process of inclusion in master.
 
-We have setup a build server, and one of its primary purposes is to efficiently check if all still builds on the other machines and OE version (Danny, Jethro, etc) combinations. Also you’ll have access to the different rootfs.tar.gz files, to check if the right machine specific scripts and changes still end up in the right place. Follow below example to learn how to use it.
+We have setup a build server, and one of its primary purposes is to efficiently check if all still builds for all machines and OE version (Danny, Jethro, etc) combinations. Also you’ll have access to the different rootfs.tar.gz files, to check if the right machine specific scripts and changes still end up in the right place. Follow below example to learn how to use it.
 
 ```
 # the mirror functionality between github.com/victronenergy/venus and
