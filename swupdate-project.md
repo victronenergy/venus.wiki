@@ -120,9 +120,9 @@ tmpfs                   252136       256    251880   0% /var/volatile
   * Don't rely on the gui to check for updates after bootup
   * Don't rely on the gui to link finding out that there are updates available to actually starting the update
 * Updates downloaded via https instead of http
-* Reduced data consumption with approx 7.5MB per month. This 7.5MB was caused by the daily check for a new version. Downloading the a new version might increase data consumption though, since now full image is downloaded every time. (@Jeroen, you did some research into this a long time ago?)
-* Properly warn user that download and install has started. Also properly warn user that device will reboot in a few seconds.
-* Allow user to switch back to previous used version without having to get sdcard or internet access as all is still available on ccgx.
+* Reduced data consumption with approx 7.5MB per month. This 7.5MB was caused by the daily check for a new version. Downloading the a new version might increase data consumption though, since now full image is downloaded every time. 
+* Gui now properly warns that a download and install has started. Also it now warns that the device has initiated a reboot.
+* (new) backup image: on the flash, there are now two images. The user can switch back to previous used version without having to get sdcard or internet access as all is still available on ccgx.
 
 ## Upgrading a ccgx from opkg-install to swupdate-install
 Once swupdate is finished and available for download, the devices in the field will receive one last opkg update that shows a message to the user that, for future updates, they need to follow xx instructions: download and put files on sdcard, follow reboot procedure. All settings will be retained, except:
