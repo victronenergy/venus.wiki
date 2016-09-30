@@ -164,8 +164,8 @@ Line 2 contains the available firmware version. And is empty or not there when t
 ##### /var/run/versions
 First version contains currently running version. Second line contains (if available) version available on other rootfs. File is created after boot by scan-versions.sh
 
-## Building for beaglebone and other Jethro aka venus-image using machines
-There are several venus- related images. 
+## Build output
+There are several venus- related images:
 * venus-install-sdcard: Full and fresh install, typically used in the factory. Put it contents
   on a bootable disk, and boot the device with it. It will clean-out whatever is on the emmc,
   repartition it, and installs the contents of venus.swu on it. Note that 'boot the device with
