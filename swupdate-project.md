@@ -133,7 +133,7 @@ Both issues are already documented for users that use root access [here](https:/
 
 Also note that if customers do this manual update before installing the latest version they risk:
 - losing gui language
-- losing mk2 settings (Multi on/off as well as current limit setpoint)
+- losing mk2 settings (last status of Multi on/off switch and its current limit setpoint)
 - losing ip address settings & wifi password
 
 ## Offline updating
