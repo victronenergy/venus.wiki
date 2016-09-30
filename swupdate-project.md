@@ -166,15 +166,23 @@ First version contains currently running version. Second line contains (if avail
 
 ## Building for beaglebone and other Jethro aka venus-image using machines
 There are several venus- related images. 
-* venus-install-sdcard: put it contents on a bootable disk, and boot the device with it. It will
-  clean-out whatever is on the emmc, repartition it, and installs the contents of venus.swu on it.
-* venus-swu: builds the .swu file, which can be downloaded by the device to update itself
-* venus-image: the rootfs
-* venus-upgrade-image: put it contents on a bootable disk and boot a CCGX with it. It will 
-  upgrade the ccgx from opkg-based install to swupdate: it contains the scripts to save the data
-  partition. It is probably also no problem to run it on a device that is already upgraded to
-  swupdate: in that case it simply updates the kernel and rootfs to the latest version, while 
-  leaving the /data volume untouched.
+* venus-install-sdcard: Full and fresh install, typically used in the factory. Put it contents
+  on a bootable disk, and boot the device with it. It will clean-out whatever is on the emmc,
+  repartition it, and installs the contents of venus.swu on it. Note that 'boot the device with
+  it' is easier said than done on a CCGX!
+* venus-swu: the .swu file containing just the rootfs, which can be downloaded/manually installed
+  on the device itself with swupdate.
+
+Useful for CCGX only:
+* venus-upgrade-image: put it contents on a bootable disk and boot a CCGX while holding the left
+  key of the circular pad. U-boot on the ccgx-flash will then execute contents on the sd-card:
+  upgrade the ccgx from opkg-based install to swupdate. It will migrate the contents of the
+  existing data partition to the new layout. It is probably also no problem to run it on a device
+  that is already upgraded to swupdate: in that case it simply updates the kernel and rootfs to
+  the latest version, while leaving the /data volume untouched.
+
+And then there is:
+* venus-image: the rootfs. Normally not used in itself, use venus-swu instead.
 
 ## Future work after release
 * Once beaglebone is also done, we want to make venus available to raspberrypis. So we'll need swupdate there as well. There is already someone working (Izak) on adding the rpi2 as a machine into the Jethro branches. See [here](https://github.com/victronenergy/venus/pull/40).
