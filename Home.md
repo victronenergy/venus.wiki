@@ -9,8 +9,8 @@ Venus can be built for multiple different hardware. The different machines conf 
 | machine    | oe version | status            | notes |
 |------------|------------|-------------------|-------|
 | achilles   | ?          | wip               | iMX based, and custom Victron board. Work in progress. |
-| beaglebone | jethro     | wip               | bbb, bbe, bbg |
-| bpp3       | danny      | in use            | CCGX - opkg. Info on its CPU hardware [here](https://www.victronenergy.com/live/open_source:ccgx:start) |
+| beaglebone | jethro     | wip               | bbb, bbe, bbg (?), bbw (?) |
+| bpp3       | danny      | almost EOL            | CCGX - opkg. Info on its CPU hardware [here](https://www.victronenergy.com/live/open_source:ccgx:start) |
 | ccgx       | danny      | in use            | CCGX - swupdate, same hardware as bpp3 |
 | ccgx       | jethro     | wip               | same |
 | ccgxhf     | jethro?    | wip               | same |
