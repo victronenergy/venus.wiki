@@ -6,6 +6,13 @@ Progress of the project is also available in the [venus-dev mailing list](https:
 
 For remaining issues, see [the issues](https://github.com/victronenergy/venus/issues).
 
+### v1.80~9 or higher
+(in progress)
+
+Note: due to some bootloader changes, it is not recommend to just update to this version: use an sdcard and do a full re-install. The changes are:
+  * mount rootfs rw from the beginning (implemented)
+  * write used installer version to the data partition (still do be done)
+
 ### v1.80~4-bbb-1 20160912191000
 Feeds: develop
 
