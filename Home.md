@@ -15,7 +15,7 @@ Venus can be built for multiple different hardware. The different machines conf 
 | ccgx       | jethro     | wip               | same |
 | ccgxhf     | jethro?    | wip               | same |
 | raspberrypi2 | jethro   | wip               | more info in [email from Izak on dev-venus ml](https://groups.google.com/d/msg/victron-dev-venus/9Z6yJzWK1gI/qYUQy0WDBQAJ) |
-Besides building a full images for the machines above, we also build Debian and Raspbian packages out of the recipes in Venus.
+Besides building a full images for the machines above, we also build Debian and Raspbian packages out of the recipes in Venus. See [install instructions](https://github.com/victronenergy/venus/wiki/Installing-Venus-packages-on-a-Raspberry-Pi).
 
 #### Yocto version (Danny/Jethro), branches and repos
 
