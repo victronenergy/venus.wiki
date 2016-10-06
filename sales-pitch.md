@@ -28,12 +28,17 @@ For example very suitable for Energy Arbritage, combining many residential stora
 ### Device protocols
 - VE.Bus: Inverters/Multis/Quattros
 - VE.Direct: MPPT Solar Chargers, Small inverters, BMV Battery Monitors, Peak Power Packs
-- Fronius MQTT/ModbusTCP: Fronius PV Inverters
 - Canbus BMS: LG Resu, Sony, Pylon, BMZ, Freedomwon and more brands of lithium batteries
+- Fronius MQTT/ModbusTCP: Fronius PV Inverters
 - NMEA0183 for USB-GPS
 - .. Redflow batteries
+- ... more
 
 ### More features
-- Remote Console: and handy for development: add a feature to the gui, and it is immediately available remotely as well. No need to also add it into some website for example.
+- Remote Console: users love it. And speeds up adding feature too: add a feature to the gui, and it is immediately available remotely as well. No need to also add it into some website for example.
 
 ### Community
+- mailing list
+- people testing and reporting issues
+- people even adding things (Raspberrypi2 image & Morningstar ModbusTCP for example)
+- Smartflower (add image of their modified ccgx gui)
