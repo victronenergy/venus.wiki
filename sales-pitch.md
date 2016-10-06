@@ -1,0 +1,39 @@
+### Proven & backed
+- Venus is running on nearly 10.000 CCGXes. 700+ being added every month.
+- The CCGX is a very important product of Victron: we'll keep supporting it. Also when we switch to newer hardware platform, we'll keep Venus.
+- Venus is based on the [Yocto Project](https://www.yoctoproject.org/). An Intel backed Embedded Linux creation platform.
+
+### Robust for unattended setups
+Many of our systems run in a real remote location. Think first a helicopters and then a few hours of walking. [example]( https://www.victronenergy.com/blog/2015/04/13/victron-powered-sanctuary-in-the-alps-refuge-du-promontoire/).
+
+Related features:
+- standard watchdog
+- run watchdog around connman (the networking manager): if connman crashes, reboot the device
+- keep watchdog enabled during a reboot: hard reboot in case something gets stuck during the shutdown procedure
+- (new) full image updates. See [swupdate project](https://github.com/victronenergy/venus/wiki/swupdate-project) for details
+
+### Firmware updates
+- Update from the internet. One of four feeds can be configured in the device. From untested, to fully tested and released: develop, testing, candidate, release
+- Update from an sdcard or usb-stick
+- (new) an update replaces the full rootfs, which is much better than using some package based update system. [why?]( https://sbabic.github.io/swupdate/overview.html)
+- (new) Dual rootfs setup: always a backup version available to switch to.
+
+### Upstream protocols
+Communication protocols used to communicate to the outside world
+- ModbusTCP
+- MQTT
+For example very suitable for Energy Arbritage, combining many residential storage systems into one large one.
+- HTTP / HTTPS is used to send data to the database behind the [VRM Portal](https://vrm.victronenergy.com)
+
+### Device protocols
+- VE.Bus: Inverters/Multis/Quattros
+- VE.Direct: MPPT Solar Chargers, Small inverters, BMV Battery Monitors, Peak Power Packs
+- Fronius MQTT/ModbusTCP: Fronius PV Inverters
+- Canbus BMS: LG Resu, Sony, Pylon, BMZ, Freedomwon and more brands of lithium batteries
+- NMEA0183 for USB-GPS
+- .. Redflow batteries
+
+### More features
+- Remote Console: and handy for development: add a feature to the gui, and it is immediately available remotely as well. No need to also add it into some website for example.
+
+### Community
