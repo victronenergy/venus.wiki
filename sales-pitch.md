@@ -23,7 +23,7 @@ Communication protocols used to communicate to the outside world
 - ModbusTCP
 - MQTT
 For example very suitable for Energy Arbritage, combining many residential storage systems into one large one.
-Read more in the [dbus-mqtt/README.md](https://github.com/mpvader/dbus-mqtt/blob/master/README.md)
+Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqtt/blob/master/README.md)
 - HTTP / HTTPS is used to send data to the database behind the [VRM Portal](https://vrm.victronenergy.com)
 
 ### Device protocols
