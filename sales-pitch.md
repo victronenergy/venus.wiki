@@ -15,7 +15,7 @@ Related features:
 ### Firmware updates
 - Update from the internet. One of four feeds can be configured in the device. From untested, to fully tested and released: develop, testing, candidate, release
 - Update from an sdcard or usb-stick
-- (new) an update replaces the full rootfs, which is much better than using some package based update system. [why?]( https://sbabic.github.io/swupdate/overview.html)
+- (new) an update replaces the full rootfs, which is much better than using some package based update system. [why?](https://sbabic.github.io/swupdate/overview.html)
 - (new) Dual rootfs setup: always a backup version available to switch to.
 
 ### Upstream protocols
@@ -23,6 +23,7 @@ Communication protocols used to communicate to the outside world
 - ModbusTCP
 - MQTT
 For example very suitable for Energy Arbritage, combining many residential storage systems into one large one.
+Read more in the [dbus-mqtt/README.md](https://github.com/mpvader/dbus-mqtt/blob/master/README.md)
 - HTTP / HTTPS is used to send data to the database behind the [VRM Portal](https://vrm.victronenergy.com)
 
 ### Device protocols
@@ -42,3 +43,4 @@ For example very suitable for Energy Arbritage, combining many residential stora
 - people testing and reporting issues
 - people even adding things (Raspberrypi2 image & Morningstar ModbusTCP for example)
 - Smartflower (add image of their modified ccgx gui)
+- Oceanvolt electric drive systems
