@@ -20,7 +20,7 @@ Related features:
 
 ### Upstream protocols
 Communication protocols used to communicate to the outside world
-- ModbusTCP
+- [ModbusTCP](https://www.victronenergy.com/live/ccgx:modbustcp_faq)
 - MQTT
 For example very suitable for Energy Arbritage, combining many residential storage systems into one large one.
 Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqtt/blob/master/README.md)
