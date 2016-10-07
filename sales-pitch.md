@@ -12,8 +12,8 @@ Related features:
 - keep watchdog enabled during a reboot: ensure a reboot in case something gets stuck during the linux shutdown procedure
 - (new) full image updates. See [swupdate project](https://github.com/victronenergy/venus/wiki/swupdate-project) for details
 
-### Firmware updates
-- Update from the internet. One of four feeds can be configured in the device. From untested, to fully tested and released: develop, testing, candidate, release
+### Reliable & automatic updates
+- Venus can be updated from the internet. One of four feeds can be configured in the device. From untested, to fully tested and released: develop, testing, candidate, release
 - Update from an sdcard or usb-stick
 - (new) an update replaces the full rootfs, which is much better than using some package based update system. [why?](https://sbabic.github.io/swupdate/overview.html)
 - (new) Dual rootfs setup: always a backup version available to switch to.
@@ -39,7 +39,8 @@ Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqt
 ### More features
 - Remote Console: users love it. And speeds up adding feature too: add a feature to the gui, and it is immediately available remotely as well. No need to also add it into some website for example.
 - [Generator start/stop](https://github.com/victronenergy/dbus_generator)
-- Energy Storage system controller. See [Hub-4 manual](https://www.victronenergy.com/live/system_integration:hub4_grid_parallel) for details.
+- Energy Storage System control. See [Hub-4 manual](https://www.victronenergy.com/live/system_integration:hub4_grid_parallel) for details.
+- Remote Support
 
 ### Companies that adopted Venus
 - Smartflower (add image of their modified ccgx gui)
