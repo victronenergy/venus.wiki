@@ -9,7 +9,7 @@ Many of our systems run in a real remote location. Think first a helicopters and
 Related features:
 - standard watchdog
 - run watchdog around connman (the networking manager): if connman crashes, reboot the device
-- keep watchdog enabled during a reboot: hard reboot in case something gets stuck during the shutdown procedure
+- keep watchdog enabled during a reboot: ensure a reboot in case something gets stuck during the linux shutdown procedure
 - (new) full image updates. See [swupdate project](https://github.com/victronenergy/venus/wiki/swupdate-project) for details
 
 ### Firmware updates
