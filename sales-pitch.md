@@ -18,6 +18,14 @@ Related features:
 - (new) an update replaces the full rootfs, which is much better than using some package based update system. [why?](https://sbabic.github.io/swupdate/overview.html)
 - (new) Dual rootfs setup: always a backup version available to switch to.
 
+### Energy Storage System control. 
+- Control of grid power. Whenever possible the power taken from the grid will be kept at 0W. Optionnaly another grid power setpoint can by supplied on the D-Bus.
+- Battery life & minimum SoC level: battery discharging will be stopped at low SoC to keep the battery healthy.
+- Direct charge/discharge power control using D-Bus paths provided by the application.
+- PV power throttle to prevent feedback to grid. Works only with Fronius Inverters.
+
+See [Hub-4 manual](https://www.victronenergy.com/live/system_integration:hub4_grid_parallel) for details.
+
 ### Upstream protocols
 Communication protocols used to communicate to the outside world
 - [ModbusTCP](https://www.victronenergy.com/live/ccgx:modbustcp_faq)
@@ -39,7 +47,6 @@ Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqt
 ### More features
 - Remote Console: users love it. And speeds up adding feature too: add a feature to the gui, and it is immediately available remotely as well. No need to also add it into some website for example.
 - [Generator start/stop](https://github.com/victronenergy/dbus_generator)
-- Energy Storage System control. See [Hub-4 manual](https://www.victronenergy.com/live/system_integration:hub4_grid_parallel) for details.
 - Remote Support
 
 ### Companies that adopted Venus
