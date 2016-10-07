@@ -28,11 +28,11 @@ See [Hub-4 manual](https://www.victronenergy.com/live/system_integration:hub4_gr
 
 ### Upstream protocols
 Communication protocols used to communicate to the outside world
+- HTTP / HTTPS is used to send data to the database behind the [VRM Portal](https://vrm.victronenergy.com)
 - [ModbusTCP](https://www.victronenergy.com/live/ccgx:modbustcp_faq)
 - MQTT
 For example very suitable for Energy Arbritage, combining many residential storage systems into one large one.
 Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqtt/blob/master/README.md)
-- HTTP / HTTPS is used to send data to the database behind the [VRM Portal](https://vrm.victronenergy.com)
 
 ### Device protocols
 - VE.Bus: Inverters/Multis/Quattros
