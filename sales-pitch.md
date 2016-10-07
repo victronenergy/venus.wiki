@@ -28,7 +28,8 @@ Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqt
 
 ### Device protocols
 - VE.Bus: Inverters/Multis/Quattros
-- VE.Direct: MPPT Solar Chargers, Small inverters, BMV Battery Monitors, Peak Power Packs
+- VE.Direct: MPPT Solar Chargers, Small inverters, BMV Battery Monitors, Peak Power Packs and more
+- VE.Can: MPPT Solar Chargers, Skylla-i, Lynx Shunt and more
 - Canbus BMS: LG Resu, Sony, Pylon, BMZ, Freedomwon and more brands of lithium batteries
 - Fronius MQTT/ModbusTCP: Fronius PV Inverters
 - NMEA0183 for USB-GPS
