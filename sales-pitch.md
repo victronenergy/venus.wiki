@@ -39,9 +39,11 @@ Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqt
 ### More features
 - Remote Console: users love it. And speeds up adding feature too: add a feature to the gui, and it is immediately available remotely as well. No need to also add it into some website for example.
 
-### Community
-- mailing list
-- people testing and reporting issues
-- people even adding things (Raspberrypi2 image & Morningstar ModbusTCP for example)
+### Companies that adopted Venus
 - Smartflower (add image of their modified ccgx gui)
 - Oceanvolt electric drive systems
+
+### Community
+- mailing list
+- community testing and reporting issues
+- some members even adding things (Raspberrypi2 image & Morningstar ModbusTCP for example)
