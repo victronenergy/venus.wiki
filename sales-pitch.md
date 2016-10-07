@@ -9,17 +9,17 @@ Many of our systems run in remote locations. Think first a helicopter followed b
 Related features:
 - standard watchdog
 - run watchdog around connman (the networking manager): if connman crashes, reboot the device
-- keep watchdog enabled during a reboot: ensure a reboot in case something gets stuck during the linux shutdown procedure
+- keep watchdog enabled during a reboot: ensure a reboot in case something gets stuck during the Linux shutdown procedure
 - (new) full image updates. See [swupdate project](https://github.com/victronenergy/venus/wiki/swupdate-project) for details
 
 ### Reliable & automatic updates
-- Venus can be updated from the internet. One of four feeds can be configured in the device. From untested, to fully tested and released: develop, testing, candidate, release
+- Venus can be updated from the internet. One of four feeds can be configured on the device, ranging from untested to fully tested and released: develop, testing, candidate and release
 - Update from an sdcard or usb-stick
 - (new) an update replaces the full rootfs, which is much better than using some package based update system. [why?](https://sbabic.github.io/swupdate/overview.html)
 - (new) Dual rootfs setup: always a backup version available to switch to.
 
 ### Energy Storage System control
-- Control of grid power. Whenever possible the power taken from the grid will be kept at 0W. Optionnaly another grid power setpoint can by supplied on the D-Bus.
+- Control of grid power. Whenever possible the power taken from the grid will be kept at 0W. Optionally another grid power setpoint can by supplied on the D-Bus.
 - Battery life & minimum SoC level: battery discharging will be stopped at low SoC to keep the battery healthy.
 - Demand response mode: direct charge/discharge power control.
 - PV power throttle to prevent feedback to grid. Works only with Fronius Inverters.
