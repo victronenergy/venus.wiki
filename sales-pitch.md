@@ -1,6 +1,6 @@
 ### Proven & backed
 - Venus runs on nearly 10.000 CCGXes, with 700+ being added every month.
-- The CCGX is a very important product to Victron: we'll keep maintaining and improving Venus. When we switch to a newer hardware platform, we'll keep it.
+- The CCGX is a very important product to Victron: we'll keep maintaining and improving Venus. When we switch to a newer hardware platform, we'll keep Venus.
 - Venus is based on the [Yocto Project](https://www.yoctoproject.org/), an Intel backed Embedded Linux creation platform.
 
 ### Robust for unattended setups
