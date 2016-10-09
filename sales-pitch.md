@@ -41,7 +41,7 @@ Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqt
 - Canbus BMS: LG Resu, Sony, Pylon, BMZ, Freedomwon and more brands of lithium batteries
 - Fronius MQTT/ModbusTCP: Fronius PV Inverters
 - NMEA0183 for USB-GPS
-- .. Redflow batteries
+- Redflow batteries
 - ... more
 
 ### More features
