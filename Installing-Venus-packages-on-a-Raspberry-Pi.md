@@ -9,9 +9,9 @@ A subset of the Venus software is available for direct installation on Raspbian 
  * VEDirect MPPTs
  * BMV 700/702 battery monitors
 
-# Installation on Raspbian Jessie
+# Installation
 
-These are the steps I used to install vrmlogger on a Raspberry Pi running Rasbian Jessie. The process for Wheezy or Debian on a PC is similar, but is currently untested.
+These steps document the process for Rasbian Jessie. The process for Wheezy or Debian (armhf) is similar.
 
 ## Preliminary preparation
 
@@ -26,7 +26,7 @@ First you have to install an add-on for apt so it can handle https urls:
 
 Then configure apt by adding a stub in sources.list.d. Note that this URL will change as new builds are made. To find the most recent version, either browse the [build feeds](https://build-feeds.victronenergy.com/mirrors/venus.git/master) to find the latest version, or ask on the [mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
 
-    echo "deb https://build-feeds.victronenergy.com/mirrors/venus.git/master/da3095f5/build-raspbian-jessie/deploy/raspbian-jessie/reprepro jessie main" > /etc/apt/sources.list.d/victronenergy.list
+    echo "deb https://updates.victronenergy.com/feeds/venus/develop/packages/raspbian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
     apt-get update
 
 ## Installing and configuring vrmlogger
@@ -76,6 +76,8 @@ Do the same for the logging process:
     rm /etc/service/vedirect-interface/log/down
     svc -u /etc/service/vedirect-interface/log
     svstat /etc/service/vedirect-interface/log
+
+If you have more than one vedirect device, make a copy of /etc/service/vedirect-interface and edit the `run` file, then set the correct serial port.
 
 ## Configure vebus-interface (optional)
 
