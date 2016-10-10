@@ -24,7 +24,7 @@ First you have to install an add-on for apt so it can handle https urls:
     apt-get update
     apt-get install apt-transport-https
 
-Then configure apt by adding a stub in sources.list.d. Note that this URL will change as new builds are made. To find the most recent version, either browse the [build feeds](https://build-feeds.victronenergy.com/mirrors/venus.git/master) to find the latest version, or ask on the [mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
+Then configure apt by adding a stub in sources.list.d.
 
     echo "deb https://updates.victronenergy.com/feeds/venus/develop/packages/raspbian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
     apt-get update
