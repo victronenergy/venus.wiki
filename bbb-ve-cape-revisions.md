@@ -1,9 +1,11 @@
 ### next version wishlist
 
+### rev 0.5 (No schematic changes)
+
 * increase gap for the ethernet connector a little bit so that the three pin serial console behind it on the BBE remains accessible while cape is mounted.(done)
 * increase track width of D401 reverse polarity protection from 0.5 to 0.8mm. It is sufficient now, but has little margin.(done)
 
-### rev 4 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.4_released.pdf))
+### rev 0.4 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.4_released.pdf))
 
 Changes:
 
@@ -23,10 +25,10 @@ Changes:
 * add testpads
 * updated top silk screen for improved readability
 
-### rev 3 
+### rev 0.3 
 samples have been made, but making them usable is quite some work
 
-### rev 2 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.2_released.pdf))
+### rev 0.2 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.2_released.pdf))
 Ten protos were made, using preprogrammed mk3's that were thereafter keyloaded by jj. Except one, which has been sent to Sancloud. Few of the protos were altered to make the ADC input circuits work (see rev 4)
 
 Changes:
