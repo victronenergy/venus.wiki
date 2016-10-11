@@ -1,4 +1,5 @@
-### next version wishlist
+### Rev 0.6 wishlist
+* change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset)
 
 ### rev 0.5 (No schematic changes)
 
