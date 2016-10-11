@@ -1,3 +1,5 @@
+Venus is a Victron Energy Unix like distro with a linux kernel. It runs on the Color Control GX, which is proprietary Victron hardware. Also it runs on several variants of the Beaglebone- and also the RaspberryPi families.
+
 ### Proven & backed
 - Venus runs on nearly 10.000 CCGXes, with 700+ being added every month.
 - The CCGX is a very important product to Victron: we'll keep maintaining and improving Venus. When we switch to a newer hardware platform, we'll keep Venus.
