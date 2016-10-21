@@ -1,13 +1,11 @@
 ### Intro
-~~The currently available image is a live image, meaning that it runs from the sdcard, and doesn't touch any data installed on the embedded emmc storage on the beagle bone~~ Update: as of Sunday August 28th, we have installer images. See below for instructions and [[bbb changelog]] for details.
-
 For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/d/forum/victron-dev-venus). Note that the bbb image is a under test: do not contact our service department or sales managers with question about it. See also the [[project bbb]] home page.
 
 ### Getting started:
-1. download the latest image from the [[bbb changelog]]
+1. download the latest installer image from the [develop feed](https://updates.victronenergy.com/feeds/venus/develop/images/beaglebone/).
 2. unzip it
 3. get an sdcard, put it in your computer
-4. burn the image file (_something_.img) on an sdcard. On windows, use win32diskimager. Note that this will reduce the usable size. Especially on Windows it is not so easy to get it back to its original format and size.
+4. burn the image file (_something_.img) on an sdcard. On windows, use Etcher or win32diskimager. Note that this will reduce the usable size. Especially on Windows it is not so easy to get it back to its original format and size.
 5. insert the sdcard in the bbb
 6. hold down the BOOT button while applying power to the BBB. The BOOT button is the one close to the sdcard slot.
 7. release the button once you see blinking LEDs
