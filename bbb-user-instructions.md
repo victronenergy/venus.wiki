@@ -3,7 +3,9 @@ This page explains how to install and work with the Venus image on a BeagleBone.
 
 The Venus image can be used on BeagleBones with the ve-cape installed, but also without the cape.
 
-For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/d/forum/victron-dev-venus). Note that the bbb image is a under test: do not contact our service department or sales managers with question about it. See also the [[project bbb]] home page.
+For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/d/forum/victron-dev-venus). Note that the bbb image is a under test: do not contact our service department or sales managers with question about it.
+
+For more background info, see the [[project bbb]] home page.
 
 ### Getting started:
 1. download the latest installer image from the [develop feed](https://updates.victronenergy.com/feeds/venus/testing/images/beaglebone/).
