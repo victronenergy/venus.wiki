@@ -40,15 +40,15 @@ No cape? Skip this chapter and read below to learn about connecting via USB.
 
 Some notes:
 * make sure to power the cape: powering the beaglebone via its usb connector won't work
-* relays don't work yet. [details](https://github.com/victronenergy/venus/issues/43). The connections are on the two black 3-pin connectors. Relay 1 is the left one. Relay 2 is the right one. On the three pin connectors, pin 1 is on the left when holding the product in front of you and looking at the connectors. Pin layout:
+* relays: The connections are on the two black 3-pin connectors. Relay 1 is the left one. Relay 2 is the right one. Note that relay 2 is not used by any software yet. On the three pin connectors, pin 1 is on the left when holding the product in front of you and looking at the connectors. Pin layout:
   * Pin 1 = Normally closed
   * Pin 2 = Common
   * Pin 3 = Normally open
-* tank levels work. See [[bbb changelog]] for some remaining details. The inputs are on the green 14 pin connector on the cape:
+* tank levels work. The inputs are on the green 14 pin connector on the cape:
   * Tank level 1 goes between pin 9 and 10
   * Tank level 2 goes between pin 11 and 12
   * Tank level 3 goes between pin 13 and 14
-* temperature senders don't work yet, is being worked on, only remaining part is the gui and vrmlogger. dbus driver is finished (adc-dbus). Use the temp sensors that come with our Multis. Connect them to the green 14 pin connector on the cape:
+* temperature senders: use the temp sensors that come with our Multis. Connect them to the green 14 pin connector on the cape:
   * Temperature sensor 1 goes between pin 1 and 2. Pin 1 is positive, pin 2 is Ground
   * Temperature sensor 2 goes between pin 3 and 4. Pin 3 is positive, pin 4 is Ground
 * vecan and also the other canbus port don't work out of the box yet. [details](https://github.com/victronenergy/venus/issues/24)
