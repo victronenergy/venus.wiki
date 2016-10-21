@@ -67,7 +67,7 @@ Tested and works.
 
 #### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
 
-Connected on Cape: should work. Not tested yet though.
+Connected on ve-cape: works
 
 Connected via USB: tested and works. One system running has 8 MPPTs and one BMV connected via USB and works fine: more capacity than the CCGX.
 
