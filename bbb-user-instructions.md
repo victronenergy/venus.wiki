@@ -30,7 +30,7 @@ Installation is done. Note that the procedure to update to a new version is diff
 To find the device:
 
 1. connect to your local router, using an ethernet cable
-2. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
+2. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Double click to open the Remote Console
 3. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
 
 ### Wiring the cape:
