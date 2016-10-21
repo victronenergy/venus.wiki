@@ -53,6 +53,18 @@ Beaglebone Enhanced related:
 ### Status updates
 For the latest image, see [[bbb changelog]].
 
+#### Status October 21st 2016
+- We are now testing a batch of prototypes ve-cape hw revision 4. See BBB hw revision page on the wiki.
+- I expect that that will be the version we'll use in production.
+
+Plan is to have stock by the end of this year. Stock will be the full units (BBE + ve-cape + enclosure).
+
+Stocking only the capes is planned for later. 
+
+Pricing is not defined yet.
+
+On the software side there are various open points. See above list and the github issues.
+
 #### Status 12 July 2016
 - There is a name! The full product will be called the BeagleBone Controller (thank you Thijs)
 - Enclosure: also more or less finished. Including photos of the first protos. See [here](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=0)
