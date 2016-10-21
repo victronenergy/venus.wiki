@@ -25,7 +25,6 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
 - [ ] Make sure the watchdog is rearmed during reboot, like we also do that on the Ccgx. [Bbe is stuck while rebooting when the bbe wifi driver loaded](https://github.com/lwfinger/rtl8723bu/issues/36). Ccgx uses this: [watchdog.bbappend](https://git.victronenergy.com/ccgx/meta-ccgx/blob/master/recipes-extended/watchdog/watchdog_%25.bbappend#L20).
 
 Add support for manufacturing
-- [ ] jho - add test mode
 - [ ] Write cape hw revision number (which != PCB rev number!) and perhaps other details to eeprom on cape
 - [ ] Do the temperature sensor inputs need calibrating? <- if yes, store values in eeprom on cape
 - [ ] Do the resistive tank sender inputs need calibrating? <- if yes, store values in eeprom on cape
@@ -40,9 +39,9 @@ Add support for manufacturing
   - [ ] s2 boot button on cape (added in pcb rev 4)
 
 Beaglebone Enhanced related:
-- [ ] fix the 1G Ethernet. Probably some patch(es) need to be applied to u-boot. They are already available in the IoT image from Beaglebone. Marc from Sancloud will fix this for is. Note that the Victron version of the bbe will have 100M Ethernet again.
-- [ ] make the onboard wifi work. Matthijs & Marc are working on this.
-- [ ] the four user leds don't blink as they are supposed to during an image install. Marc from Sancloud is working on this
+- [x] fix the 1G Ethernet. Probably some patch(es) need to be applied to u-boot. They are already available in the IoT image from Beaglebone. Marc from Sancloud will fix this for is. Note that the Victron version of the bbe will have 100M Ethernet again.
+- [x] make the onboard wifi work. Matthijs & Marc are working on this.
+- [x] the four user leds don't blink as they are supposed to during an image install. Marc from Sancloud is working on this
 
 ### Status updates
 For the latest image, see [[bbb changelog]].
