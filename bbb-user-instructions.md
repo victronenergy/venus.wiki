@@ -51,14 +51,13 @@ Some notes:
 * temperature senders: use the temp sensors that come with our Multis. Connect them to the green 14 pin connector on the cape:
   * Temperature sensor 1 goes between pin 1 and 2. Pin 1 is positive, pin 2 is Ground
   * Temperature sensor 2 goes between pin 3 and 4. Pin 3 is positive, pin 4 is Ground
-* vecan and also the other canbus port don't work out of the box yet. [details](https://github.com/victronenergy/venus/issues/24)
+* vecan port works. There is no mechanism yet to make use of the other canbus port. Coming though.
 * pulse counters don't work yet, also no yet being worked on.
 
 ### Generic:
-* The software running on the BBB is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
+* The software running on the BeagleBone is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
 * [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
 * For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Note that the bbb image is a test release, do not contact our service department or sales managers with question about it.
-* Updating the BBB software via the automatic update mechanism does not work yet.
 
 
 ### Enabling ssh (developer feature)
