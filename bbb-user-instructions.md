@@ -23,7 +23,10 @@ For more background info, see the [[project bbb]] home page.
 
 9. once all LEDs are lit continously, the can sdcard be taken out. Then power cycle the device.
 
-Installation is done. To find the device:
+Installation is done. Note that the procedure to update to a new version is different than above: above steps do a full (re-)install, wiping everything on the emmc.
+
+
+To find the device:
 
 1. connect to your local router, using an ethernet cable
 2. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Rightclick to find the ip address.
