@@ -26,6 +26,8 @@ Installation is done. To find the device:
 ### Wiring the cape:
 See the images in [this powerpoint](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1) for the different connections. 
 
+No cape? Skip down below to learn about connecting via USB.
+
 Some notes:
 * make sure to power the cape: powering the bbb via its usb connector won't work
 * relays don't work yet. [details](https://github.com/victronenergy/venus/issues/43). The connections are on the two black 3-pin connectors. Relay 1 is the left one. Relay 2 is the right one. On the three pin connectors, pin 1 is on the left when holding the product in front of you and looking at the connectors. Pin layout:
@@ -39,9 +41,6 @@ Some notes:
 * temperature senders don't work yet, is being worked on, only remaining part is the gui and vrmlogger. dbus driver is finished (adc-dbus). Use the temp sensors that come with our Multis. Connect them to the green 14 pin connector on the cape:
   * Temperature sensor 1 goes between pin 1 and 2. Pin 1 is positive, pin 2 is Ground
   * Temperature sensor 2 goes between pin 3 and 4. Pin 3 is positive, pin 4 is Ground
-* 4-20mA inputs don't work yet
-* vebus doesn't work yet. A new image with support for the MK3 is expected end of August
-* the two onboard ve.direct connectors should work. Not tested yet though
 * vecan and also the other canbus port don't work out of the box yet. [details](https://github.com/victronenergy/venus/issues/24)
 * pulse counters don't work yet, also no yet being worked on.
 
