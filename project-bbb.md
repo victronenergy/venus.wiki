@@ -3,10 +3,17 @@ We wanted to have a lower cost [Color Control GX](http://www.victronenergy.com/p
 
 After comparing the raspberrypi2 and the beaglebone black ([[read the comparison|bbb vs raspberrypi2]]), we found the [BeagleboneBone Enhanced from Sancloud](http://www.sancloud.co.uk/?p=376). The bbe is a modified bbb: it has built-in WiFi and BLE, exactly what we need. We will procure a special, somewhat stripped down version: no hdmi, no gigabit ethernet, and some more changes. All to drop costs. Details [here](https://github.com/victronenergy/venus/wiki/bbb-hardware-spec).
 
-A cape (= base pcb) will be made that has a wide input DC power supply, mk3 ic (for VE.Bus ports), VE.Can port and two VE.Direct ports. And three resistive tank level inputs, two temp sense inputs, once 5V DC out and 5 pulse counter inputs: plenty IO, since the bbb simply has all that io available!
+There will be a cape, a base Pcb, containing:
+- a wide input DC power supply
+- mk3 ic (for VE.Bus ports)
+- VE.Can port
+- two VE.Direct ports
+- And three resistive tank level inputs, two temp sense inputs, once 5V DC out and 5 pulse counter inputs: plenty IO, since the bbb simply has all that io available!
 
-### Running the image
-See [[bbb user instructions]] and [[bbb changelog]] for details of the latest image, and instructions on how to use it. Obviously you then miss some features since there is no special cape. But connecting a VE.Direct product via USB works fine. More details in the [[bbb user instructions]].
+That cape is called the ve-cape and is optional: the images can also be used without it.
+
+### Installing the image
+See [[bbb user instructions]] and [[bbb changelog]] for details of the latest image, and instructions on how to install it.
 
 ### Help is welcome!
 Just downloading and running a test image, and letting us know what issues you see is already very valuable help. Find the latest test image on the [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). That list is also the place to post your findings. 
