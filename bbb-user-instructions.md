@@ -12,8 +12,8 @@ For more background info, see the [[project bbb]] home page.
 2. unzip it, or use Etcher: it will unzip it for you.
 3. get an sdcard, put it in your computer
 4. burn the image file (_something_.img) on an sdcard. On windows, use Etcher or win32diskimager. Note that this will reduce the usable size. Especially on Windows it is not so easy to get it back to its original format and size.
-5. insert the sdcard in the bbb
-6. hold down the BOOT button while applying power to the BBB. The BOOT button is the one close to the sdcard slot.
+5. insert the sdcard in the beaglebone
+6. hold down the BOOT button while applying power to the device. The BOOT button is the one closest to the sdcard slot.
 7. release the button once you see blinking LEDs
 8. wait until the install progress is completed: after a few seconds of random flashing, the four LEDs are a progress bar. A flashing LED means it is running. Continuously lit means that stage is completed. Each LED corresponds to a stage of the installation:
   - Partition, format /data and /scratch
@@ -21,7 +21,8 @@ For more background info, see the [[project bbb]] home page.
   - Install rootfs2
   - Install boot loader
 
-9. once all LEDs are lit continously, the can sdcard be taken out. Then power cycle the device.
+9. once all four LEDs are lit continously, the can sdcard be taken out.
+10. Power cycle the device.
 
 Installation is done. Note that the procedure to update to a new version is different than above: above steps do a full (re-)install, wiping everything on the emmc.
 
@@ -35,10 +36,10 @@ To find the device:
 ### Wiring the cape:
 See the images in [this powerpoint](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1) for the different connections. 
 
-No cape? Skip down below to learn about connecting via USB.
+No cape? Skip this chapter and read below to learn about connecting via USB.
 
 Some notes:
-* make sure to power the cape: powering the bbb via its usb connector won't work
+* make sure to power the cape: powering the beaglebone via its usb connector won't work
 * relays don't work yet. [details](https://github.com/victronenergy/venus/issues/43). The connections are on the two black 3-pin connectors. Relay 1 is the left one. Relay 2 is the right one. On the three pin connectors, pin 1 is on the left when holding the product in front of you and looking at the connectors. Pin layout:
   * Pin 1 = Normally closed
   * Pin 2 = Common
