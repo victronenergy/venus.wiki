@@ -83,7 +83,7 @@ With MK2-USB: not supported
 
 Connected on ve-cape: works
 
-Connected via USB: tested and works. One system running has 8 MPPTs and one BMV connected via USB and works fine: more capacity than the CCGX.
+Connected via USB: tested and works. We tested with 8 MPPTs and one BMV connected via USB and works fine: more capacity than the CCGX.
 
 #### Connect to a VE.Can product
 requires ve-cape, works.
