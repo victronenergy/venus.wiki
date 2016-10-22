@@ -68,11 +68,16 @@ See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX
 
 ### Connecting products
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
-When connected via the Cape or via an MK3-USB, a new (not yet released) VE.Bus firmware version is necessary. With the current versions the Multi/Quattro will switch back on after disconnecting the bbb power.
+When using ve-cape: works out of the box for cape hw2 & hw3 samples. Once hw rev 4 is supported, the earlier samples won't work anymore due to a pin change.
 
-Since the Victron add-on pcb to the bbb (cape) is not available yet, an MK2-USB needs to be used. This will require some handwork on the commandline. Insert the MK2-USB and lookup what tty port it is. Then stop the serial starter, to prevent it executing vedirect-dus and other executables against the mk2 /dev/ttyUSBx port. And then start mk2-dbus with the right commandline parameters. See the `running` section in the [[mk2-dbus readme]]. 
+With MK3-USB: 
+- modify the /etc/venus/mkx-port file: change the listed tty for the ttyUSB in use by the MK3-USB
+- remove the -i flag from /service/vecan-mk2/run
+- restart the bone, or just the service responsible for the vebus communication.
 
-Tested and works.
+See the `running` section in the [[mk2-dbus readme]].
+
+With MK2-USB: not supported
 
 #### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
 
