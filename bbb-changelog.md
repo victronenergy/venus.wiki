@@ -56,7 +56,6 @@ Feeds: develop, testing
 Same version as previous. Only change is version number. To test the online update function
 
 ### v1.80~3-bbb-5 20160905133643
-[venus-install-sdcard-beaglebone-20160905133643.img.zip](https://www.dropbox.com/s/zgagl2pnnq1lblo/venus-install-sdcard-beaglebone-20160905133643.img.zip?dl=1)
 
 based on v1.80~3 and WIP-bbb8 branches (meta-ccgx and meta-victronenergy)
 
@@ -98,7 +97,6 @@ Change log:
 - swupdate-scripts: add feed to log output of check-updates.sh
 
 ### v1.80~2-bbb2 20160828134933
-[venus-install-sdcard-beaglebone-20160828134933.img.zip](https://www.dropbox.com/s/5g4rqdwps0nu61a/venus-install-sdcard-beaglebone-20160828134933.img.zip?dl=1)
 
 Notes:
 - That file is not a live image, but an installer: meaning that it will install Venus onto the emmc on the beaglebone, overwriting whatever is on there.
@@ -124,7 +122,6 @@ Change log:
   - look around in the Settings -> Firmware menu in the gui for more details. And also [this section](https://github.com/victronenergy/venus/wiki/swupdate-project#new-features-for-in-the-change-log) of the swupdate project page.
 
 ### v1.80~2 bbb-1 20160825151525
-[venus-image-beaglebone-20160825151525.rootfs.wic.zip](https://www.dropbox.com/s/5fuz5x5fgknn25g/venus-image-beaglebone-20160825151525.rootfs.wic.zip?dl=0)
 
 Based on v1.80~2. Details [here](https://groups.google.com/d/msg/victron-dev-venus/0mRtVxRMSk0/NWzy_IcYCAAJ)
 
@@ -146,7 +143,6 @@ Known issues:
 - all the open issues in the venus repo
 
 ### v1.70 - 20160809090802
-[venus-image-beaglebone-20160809090802.rootfs.wic.zip](https://www.dropbox.com/s/4bauvgtl105gfub/venus-image-beaglebone-20160809090802.rootfs.wic.zip?dl=0)
 
 - Used branches are all master branches, except for meta-victronenergy/WIP-bbb6 and meta-victronenergy/private/WIP-bbb6.
 - See the [v1.70 blogpost](https://www.victronenergy.com/blog/2016/08/08/color-control-gx-v1-70/) for the main changes.
@@ -173,7 +169,7 @@ reboot
 - and all the open issues in the venus repo
 
 ### v1.70~8
-[venus-image-beaglebone-20160713220313.rootfs.wic.zip](https://www.dropbox.com/s/5an25bbn8gzqwmd/venus-image-beaglebone-20160713220313.rootfs.wic.zip?dl=0)
+
 - Rebased on latest master branches: v1.70~8. For changelog, see [this email](https://groups.google.com/d/msg/victron-dev-venus/sNojb4ROiOo/ZfgCk1uDBQAJ), and related earlier emails
 - Moved to WIP-bbb6 branches, leaving out all that has already been fixed in master. 
 - Remove Ofono, since not in use
@@ -199,8 +195,7 @@ meta-victronenergy-private = "WIP-bbb3:4b13de620eb6a1e5fdc6e0d903ade0e96c96d0cf"
 openembedded-core   = "jethro_venus:97901c0460d61088f4906955bb5fb4f91c568f0b"
 ```
 
-### v1.40 - 20160526173423 - 2016-05-26
-[venus-image-beaglebone-20160526173423.rootfs.wic.zip](https://www.dropbox.com/s/7d4c9titby7fqv7/venus-image-beaglebone-20160526173423.rootfs.wic.zip?dl=0)
+### v1.40 - 20160526173423
 
 - Rebase everything on v1.40: in plain English this means that this version is based on the official release of Venus v1.40 [see blogpost here](https://www.victronenergy.com/blog/2016/05/26/color-control-gx-v1-40-released/). 
 - Add redis, python-pip, minicom and python-paho-mqtt as opkg install-able packages
@@ -209,7 +204,6 @@ openembedded-core   = "jethro_venus:97901c0460d61088f4906955bb5fb4f91c568f0b"
 - Revert renaming vecan-mk2 to mk2-dbus: even though mk2-dbus is a better name, it is for now better to resist renaming lots of things. No functional changes.
 
 ### v1.40~12 - 20160523200828 - 2016-05-23
-[venus-image-beaglebone-20160523200828.rootfs.wic.zip](https://www.dropbox.com/s/zbon9xocd61l2nv/venus-image-beaglebone-20160523200828.rootfs.wic.zip?dl=0)
 
 - Fix wpa_supplicant not starting, by [changing dbus system.conf](https://github.com/victronenergy/meta-victronenergy/commit/f67970c2ea59815fbf3932709c5e96fd17a1f332)
 - Change gui run scripts to keep one run script both for headless and head full devices. No functional changes.
@@ -250,7 +244,6 @@ meta              = "jethro_venus_mountall:6ab84e66a0c4a066f12c23fa02202b07044e9
 ```
 
 ### v1.40~12 - 20160519232319 - 2016-05-20
-[venus-image-beaglebone-20160519232319.rootfs.wic.img](https://www.dropbox.com/s/yjwrdp1pzfh12xq/venus-image-beaglebone-20160519232319.rootfs.wic.img?dl=0)
 
 - based on Venus v1.40~12
 - adds all kernel modules. Fixes VE.Direct USB not working, and probably a whole lot of other things too that I haven't tested yet. Such as ADC support, wlan drivers and more. 
