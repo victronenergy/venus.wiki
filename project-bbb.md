@@ -14,7 +14,7 @@ There will be a cape, a base PCB, containing:
 That cape is called the ve-cape and is optional: the images can also be used without it.
 
 ### Installing the image
-See [[bbb user instructions]] and [[bbb changelog]] for details of the latest image, and instructions on how to install it.
+See [[bbb user instructions]] for details of the latest image, and instructions on how to install it.
 
 ### Help is welcome!
 Just downloading and running a test image, and letting us know what issues you see is already very valuable help. Find the latest test image on the [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). That list is also the place to post your findings. 
