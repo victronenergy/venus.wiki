@@ -1,9 +1,9 @@
 ### Intro
 This page explains how to install and work with the Venus image on a BeagleBone. Tested bones are BeagleBone Black and the BeagleBone Enhanced.
 
-The Venus image can be used on BeagleBones with the ve-cape installed, but also without the cape.
+The BeagleBone Venus image can be used with and without the ve-cape installed.
 
-For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/d/forum/victron-dev-venus). Note that the bbb image is a under test: do not contact our service department or sales managers with question about it.
+For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/d/forum/victron-dev-venus). Note that the beaglebone image is still in the test phase: do not contact our service department or sales managers with question about it.
 
 For more background info, see the [[project bbb]] home page.
 
