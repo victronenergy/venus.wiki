@@ -47,9 +47,9 @@ Add support for manufacturing
   - [ ] s2 boot button on cape (added in pcb rev 4)
 
 Beaglebone Enhanced related:
-- [x] fix the 1G Ethernet. Probably some patch(es) need to be applied to u-boot. They are already available in the IoT image from Beaglebone. Marc from Sancloud will fix this for is. Note that the Victron version of the bbe will have 100M Ethernet again.
-- [x] make the onboard wifi work. Matthijs & Marc are working on this.
-- [x] the four user leds don't blink as they are supposed to during an image install. Marc from Sancloud is working on this
+- [x] fix the 1G Ethernet. Note that the Victron version of the bbe will have 100M Ethernet again
+- [x] make the onboard wifi work.
+- [x] fix the four user leds don't blink as they are supposed to during an image install. (was hw issue on first bbe samples)
 
 ### Status updates
 For the latest image, see [[bbb changelog]].
