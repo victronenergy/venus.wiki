@@ -86,7 +86,7 @@ Connected on ve-cape: works
 Connected via USB: tested and works. One system running has 8 MPPTs and one BMV connected via USB and works fine: more capacity than the CCGX.
 
 #### Connect to a VE.Can product
-Doesn't work out of the box yet. Can perhaps be made to work by doing a few changes in the image. Note that you need a either a USB-CAN interface, or wire a can transceiver IC to the can controller pins on the bbb, as the ve-cape is not available yet.
+requires ve-cape, works.
 
 #### Connect to a product via Ethernet (Energy meter, Fronius Inverter, etc)
 Works.
