@@ -9,7 +9,7 @@ There will be a cape, a base Pcb, containing:
 - VE.Can port
 - extra canbus port
 - two VE.Direct ports
-- And three resistive tank level inputs, two temp sense inputs, one 5V DC out and 5 pulse counter inputs: plenty IO, since the bbb simply has all that io available!
+- And three resistive tank level inputs, two temp sense inputs, one 5V DC out and 5 pulse counter inputs and two programmable relays
 
 That cape is called the ve-cape and is optional: the images can also be used without it.
 
