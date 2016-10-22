@@ -21,7 +21,7 @@ For more background info, see the [[project bbb]] home page.
   - Install rootfs2
   - Install boot loader
 
-9. once all four LEDs are lit continously, the can sdcard be taken out.
+9. once all four LEDs are lit continously, the sdcard can be removed.
 10. Power cycle the device.
 
 Installation is done. Note that the procedure to update to a new version is different than above: above steps do a full (re-)install, wiping everything on the emmc.
