@@ -3,7 +3,7 @@ We wanted to have a lower cost [Color Control GX](http://www.victronenergy.com/p
 
 After comparing the raspberrypi2 and the beaglebone black ([[read the comparison|bbb vs raspberrypi2]]), we found the [BeagleboneBone Enhanced from Sancloud](http://www.sancloud.co.uk/?p=376). The bbe is a modified bbb: it has built-in WiFi and BLE, exactly what we need. We will procure a special, somewhat stripped down version: no hdmi, no gigabit ethernet, and some more changes. All to drop costs. Details [here](https://github.com/victronenergy/venus/wiki/bbb-hardware-spec).
 
-There will be a cape, a base Pcb, containing:
+There will be a cape, a base PCB, containing:
 - a wide input DC power supply
 - mk3 ic (for VE.Bus ports)
 - VE.Can port
