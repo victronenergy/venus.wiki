@@ -52,7 +52,11 @@ Beaglebone Enhanced related:
 - [x] fix the four user leds don't blink as they are supposed to during an image install. (was hw issue on first bbe samples)
 
 ### Status updates
-For the latest image, see [[bbb changelog]].
+
+#### Status October 22nd 2016
+- all main wiki pages relating to the BeagleBone project have been updated
+- BeagleBone support is now part of mainstream Venus: there is no longer a need for a separate change log
+- first official BeagleBone supported release will be v1.80
 
 #### Status October 21st 2016
 - We are now testing a batch of prototypes ve-cape hw revision 4. See BBB hw revision page on the wiki.
