@@ -4,7 +4,7 @@
 * Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. This could also be donde in V0.5 which does mean a gerber change.
 
 
-### rev 0.5 (No schematic/gerber changes)
+### rev 0.5 (No schematic changes)
 
 * increase gap for the ethernet connector a little bit so that the three pin serial console behind it on the BBE remains accessible while cape is mounted.(done)
 * increase track width of D401 reverse polarity protection from 0.5 to 0.8mm. It is sufficient now, but has little margin.(done)
