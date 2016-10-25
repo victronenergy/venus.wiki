@@ -35,7 +35,7 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
 - [ ] Complete and close the [various open bbb issues](https://github.com/victronenergy/venus/issues?q=is%3Aopen+is%3Aissue+label%3Abbb)
 - [ ] Change VE.Bus Standby pin assignment once PCB rev 4 is out
 - [ ] jho - Check boot priorities and make sure it is possible to run recovery image like ccgx
-- [ ] Make sure the watchdog is rearmed during reboot, like we also do that on the Ccgx. [Bbe is stuck while rebooting when the bbe wifi driver loaded](https://github.com/lwfinger/rtl8723bu/issues/36). Ccgx uses this: [watchdog.bbappend](https://git.victronenergy.com/ccgx/meta-ccgx/blob/master/recipes-extended/watchdog/watchdog_%25.bbappend#L20).
+- [ ] Make sure the watchdog is rearmed during reboot, like we also do that on the Ccgx. [bbe is stuck while rebooting when the bbe wifi driver loaded](https://github.com/lwfinger/rtl8723bu/issues/36). Ccgx uses this: [watchdog.bbappend](https://git.victronenergy.com/ccgx/meta-ccgx/blob/master/recipes-extended/watchdog/watchdog_%25.bbappend#L20).
 
 Add support for manufacturing
 - [ ] Write cape hw revision number (which != PCB rev number!) and perhaps other details to eeprom on cape
