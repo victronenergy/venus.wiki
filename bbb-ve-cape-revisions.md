@@ -2,7 +2,7 @@
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset)
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true)
 * Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. This could also be done in V0.5 which does mean a Gerber/schematic change.
-
+* Fix high frequency audible noise coming from the power supply
 
 ### rev 0.5 (No schematic changes)
 
