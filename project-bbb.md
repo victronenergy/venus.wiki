@@ -15,8 +15,8 @@ There will be a cape, a base PCB, containing:
 That cape is called the ve-cape and is optional: the images can also be used without it.
 
 More info:
-- [cape schematics](https://github.com/victronenergy/bbb-hardware)
-- [cape revisions](https://github.com/victronenergy/venus/wiki/bbb-ve-cape-revisions)
+- [ve-cape schematics](https://github.com/victronenergy/bbb-hardware)
+- [ve-cape revisions](https://github.com/victronenergy/venus/wiki/bbb-ve-cape-revisions)
 
 ### Installing the image
 See [[bbb user instructions]] for details of the latest image, and instructions on how to install it.
