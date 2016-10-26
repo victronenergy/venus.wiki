@@ -1,10 +1,10 @@
 ### rev 0.6 wishlist
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset)
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true)
-* Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. 
-* Fix high frequency audible noise coming from the power supply
+* Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. In rev 6 LED has been moved to GPIO1_17 and GPIO3_19.
+* Fix high frequency audible noise coming from the power supply 47µH inductor will replace 18µH. Tot be temperature tested.
 * increase tank sensor series resistors to 10k (done), to be tested.
-* decrease R225 to 1 Ohm. It is not needed because of the pre-programmed bootloader.
+* Remove R225. It is not needed because of the pre-programmed bootloader.
 
 ### rev 0.5 (No schematic changes): 
 
