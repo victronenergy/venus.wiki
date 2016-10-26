@@ -1,15 +1,17 @@
 ### rev 0.6 wishlist
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset)
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true)
-* Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. This could also be done in V0.5 which does mean a Gerber/schematic change.
+* Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. 
 * Fix high frequency audible noise coming from the power supply
+* increase tank sensor series resistors to 10k (done), to be tested.
+* decrease R225 to 1 Ohm. It is not needed because of the pre-programmed bootloader.
 
-### rev 0.5 (No schematic changes)
+### rev 0.5 (No schematic changes): 
 
 * increase gap for the ethernet connector a little bit so that the three pin serial console behind it on the BBE remains accessible while cape is mounted.(done)
 * increase track width of D401 reverse polarity protection from 0.5 to 0.8mm. It is sufficient now, but has little margin.(done)
-* increase tank sensor series resistors to 10k (done), to be tested.
-* decrease R225 to 1 Ohm. because MK3 is not reset.
+ (This V0.5 board will never be produced, only a 2 layer  mechanical sample has been made for mechanical fitment purposes)
+
 
 ### rev 0.4 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.4_released.pdf))
 
