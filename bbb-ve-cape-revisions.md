@@ -6,6 +6,7 @@
 * increase tank sensor series resistors to 10k (done), to be tested.
 * Remove R225. It is not needed because of the pre-programmed bootloader. (Done.)
 * Renamed GND_MKIII to GND_MK3. (Done)
+* D513 is the incorrect type in V0.4. To be corrected.
 
 ### rev 0.5 (No schematic changes): 
 
