@@ -23,8 +23,8 @@ Pinning:
 | S2 button (SD boot)    | P8.43    | SYS_BOOT/LCDDATA2| 72         |        |
 | Buzzer                 | P9.14    | GPIO1_18/PWMA    |            |        |
 |                        |          |                  |            |        |
-| Bi-color LED green (2) |          | GPIO1_17         | 49         | inverted: 1 = off, 0 = on |
-| Bi-color LED red       |          | GPIO3_19         | 115        | inverted as well          |
+| Bi-color LED green (2) |          | GPIO1_17         | 49         | inverted |
+| Bi-color LED red       |          | GPIO3_19         | 115        | inverted |
 
 (1): in pcb rev 3 and before, this was on pin P8.43
 (2): in pcb rev 4 this was on some other pins, but didn't work. those capes have been reworked.
