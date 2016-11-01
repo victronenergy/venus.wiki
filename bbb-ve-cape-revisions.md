@@ -2,7 +2,6 @@
 In progress:
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset) (Mechanical test PCB's ordered)
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done), to be tested.
-* D513 is the incorrect type in V0.4. To be corrected.
 * fix connections of S0 counter inputs: three of them are shared with the eMMC and don't work
 
 Done:
@@ -11,6 +10,7 @@ Done:
 * Fix high frequency audible noise coming from the power supply 47µH inductor will replace 18µH. Tested OK.
 * Remove R225. It is not needed because of the pre-programmed bootloader. (Done)
 * Renamed GND_MKIII to GND_MK3. (Done)
+* D513 has incorrect pin/pad mapping in the library in V0.4. Corrected. 
 
 ### rev 0.5 (No schematic changes): 
 
