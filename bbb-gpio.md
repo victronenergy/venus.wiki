@@ -21,7 +21,6 @@ Pinning:
 | VE.Bus Standby         | P8.41 (1)| GPIO 2_10        | 74         |        |
 |                        |          |                  |            |        |
 | S2 button (SD boot)    | P8.43    | SYS_BOOT/LCDDATA2| 72         |        |
-| Buzzer                 | P9.14    | GPIO1_18/PWMA    |            |        |
 |                        |          |                  |            |        |
 | Bi-color LED green (2) | P9.23    | GPIO1_17         | 49         | inverted |
 | Bi-color LED red       | P9.27    | GPIO3_19         | 115        | inverted |
