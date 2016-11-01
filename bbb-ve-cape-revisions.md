@@ -6,7 +6,7 @@ In progress:
 * fix connections of S0 counter inputs: three of them are shared with the eMMC and don't work
 
 Done:
-* change names of BB expansion header pins to the same names as used in the [bbb schematic] (done)(https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) (DONE)
+* change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) (DONE)
 * Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. In rev 6 LED has been moved to GPIO1_17 and GPIO3_19. (DONE & tested)
 * Fix high frequency audible noise coming from the power supply 47µH inductor will replace 18µH. Tested OK.
 * Remove R225. It is not needed because of the pre-programmed bootloader. (Done)
