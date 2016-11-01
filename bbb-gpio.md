@@ -4,6 +4,8 @@ An easy to use website to retrieve the gpio pin numbers is available [here](http
 
 io access is implemented in the kernel as sysfs control: /sys/class/gpio
 
+Pinmuxing / Sitara internal pullup & pulldown enable/disable is explained [here](http://www.valvers.com/embedded-linux/beaglebone-black/step04-gpio/), and full details are in the Sitara Technical Reference Manual.
+
 Pinning:
 
 | Name                | Cape Pin | TI AM355x PIN    | Linux GPIO | Remark |
