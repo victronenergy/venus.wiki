@@ -1,7 +1,7 @@
 ### rev 0.6 wishlist
 In progress:
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset) (Mechanical test PCB's ordered)
-* increase tank sensor series resistors to 10k (done), to be tested.
+* increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done), to be tested.
 * D513 is the incorrect type in V0.4. To be corrected.
 * fix connections of S0 counter inputs: three of them are shared with the eMMC and don't work
 
