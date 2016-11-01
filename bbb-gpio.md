@@ -25,8 +25,8 @@ Pinning:
 | Bi-color LED green (2) | P9.23    | GPIO1_17         | 49         | inverted |
 | Bi-color LED red       | P9.27    | GPIO3_19         | 115        | inverted |
 
-(1): in pcb rev 3 and before, this was on pin P8.43
-(2): in pcb rev 4 this was on some other pins, but didn't work. those capes have been reworked.
+1. in pcb rev 3 and before, this was on pin P8.43
+2. in pcb rev 4 this was on some other pins, but didn't work. those capes have been reworked.
 
 Example of toggling relay 1 from the command line:
 ```
