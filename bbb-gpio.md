@@ -27,7 +27,7 @@ Pinning:
 
 1. in pcb rev 0.3 and before, this was on pin P8.43
 2. in pcb rev 0.4, the led was on some other pins, but didn't work. All rev 4 sample capes have been reworked.
-3. in pcb rev 0.4, counter 1, 2 and 4 were on other pins, but that didn't work.
+3. in pcb rev 0.4, pulse counter 1, 2 and 4 were on GPIO1_5, GPIO1_1 and GPIO1_31. But those had conflicts.
 
 Example of toggling relay 1 from the command line:
 ```
