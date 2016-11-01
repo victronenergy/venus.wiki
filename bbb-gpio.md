@@ -6,24 +6,28 @@ io access is implemented in the kernel as sysfs control: /sys/class/gpio
 
 Pinning:
 
-| Name                | Cape Pin | TI AM355x PIN | Linux GPIO | Remark |
-|---------------------|----------|------------------|------------|--------|
-| Relay 1             | P8.8     | GPIO 2_3         | 67         |        |
-| Relay 2             | P8.10    | GPIO 2_4         | 68         |        |
-|                     |          |                  |            |        |
-| Pulse counter 0     | P8.16    | GPIO 1_14        | 46         |        |
-| Pulse counter 1     | P8.22    | GPIO 1_5         | 37         |        |
-| Pulse counter 2     | P8.24    | GPIO 1_1         | 33         |        |
-| Pulse counter 3     | P8.18    | GPIO 2_1         | 65         |        |
-| Pulse counter 4     | P8.20    | GPIO 1_31        | 63         |        |
-|                     |          |                  |            |        |
-| MK3_RST             | P8.39    | GPIO 2_12        | 76         |        |
-| VE.Bus Standby      | P8.41 (1)| GPIO 2_10        | 74         |        |
-|                     |          |                  |            |        |
-| S2 button (SD boot) | P8.43    | SYS_BOOT/LCDDATA2| 72         |        |
-| Buzzer              | P9.14    | GPIO1_18/PWMA    |            |        |
+| Name                   | Cape Pin | TI AM355x PIN    | Linux GPIO | Remark |
+|------------------------|----------|------------------|------------|--------|
+| Relay 1                | P8.8     | GPIO 2_3         | 67         |        |
+| Relay 2                | P8.10    | GPIO 2_4         | 68         |        |
+|                        |          |                  |            |        |
+| Pulse counter 0        | P8.16    | GPIO 1_14        | 46         |        |
+| Pulse counter 1        | P8.22    | GPIO 1_5         | 37         |        |
+| Pulse counter 2        | P8.24    | GPIO 1_1         | 33         |        |
+| Pulse counter 3        | P8.18    | GPIO 2_1         | 65         |        |
+| Pulse counter 4        | P8.20    | GPIO 1_31        | 63         |        |
+|                        |          |                  |            |        |
+| MK3_RST                | P8.39    | GPIO 2_12        | 76         |        |
+| VE.Bus Standby         | P8.41 (1)| GPIO 2_10        | 74         |        |
+|                        |          |                  |            |        |
+| S2 button (SD boot)    | P8.43    | SYS_BOOT/LCDDATA2| 72         |        |
+| Buzzer                 | P9.14    | GPIO1_18/PWMA    |            |        |
+|                        |          |                  |            |        |
+| Bi-color LED pin 1 (2) |          | GPIO1_17         | 49         |        |
+| Bi-color LED pin 2     |          | GPIO3_19         |            |        |
 
 (1): in pcb rev 3 and before, this was on pin P8.43
+(2): in pcb rev 4 this was on some other pins, but didn't work. those capes have been reworked.
 
 Example of toggling relay 1 from the command line:
 ```
