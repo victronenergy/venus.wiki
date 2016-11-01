@@ -7,6 +7,11 @@
 * Remove R225. It is not needed because of the pre-programmed bootloader. (Done.)
 * Renamed GND_MKIII to GND_MK3. (Done)
 * D513 is the incorrect type in V0.4. To be corrected.
+* fix connections of S0 counter inputs: three of them are shared with the eMMC and don't work
+
+### rev 0.55
+Like V0.5, never produced, but the current state of the schematic as of 2016 nov 1. 
+
 
 ### rev 0.5 (No schematic changes): 
 
