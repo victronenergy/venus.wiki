@@ -13,11 +13,11 @@ Pinning:
 | Relay 1             | P8.8     | GPIO 2_3         | 67         |        |
 | Relay 2             | P8.10    | GPIO 2_4         | 68         |        |
 |                     |          |                  |            |        |
-| Pulse counter 0     | P8.16    | GPIO 1_14        | 46         | Offset 0x838 |
-| Pulse counter 1     | P8.14 (3)| GPIO 0_26        | 26         | Offset 0x828 |
-| Pulse counter 2     | P8.26 (3)| GPIO 1_29        | 61         | Offset 0x87C |
-| Pulse counter 3     | P8.18    | GPIO 2_1         | 65         | Offset 0x88C |
-| Pulse counter 4     | P8.12 (3)| GPIO 1_12        | 44         | Offset 0x830 |
+| Digital input 1     | P8.16    | GPIO 1_14        | 46         | Offset 0x838 |
+| Digital input 2     | P8.14 (3)| GPIO 0_26        | 26         | Offset 0x828 |
+| Digital input 3     | P8.26 (3)| GPIO 1_29        | 61         | Offset 0x87C |
+| Digital input 4     | P8.18    | GPIO 2_1         | 65         | Offset 0x88C |
+| Digital input 5     | P8.12 (3)| GPIO 1_12        | 44         | Offset 0x830 |
 |                     |          |                  |            |        |
 | MK3_RST             | P8.39    | GPIO 2_12        | 76         |        |
 | VE.Bus Standby      | P8.41 (1)| GPIO 2_10        | 74         |        |
@@ -44,7 +44,7 @@ And finally unexport the gpio pin to release it back to driver control in case y
 echo 68 > /sys/class/gpio/unexport
 ```
 
-## Pulse counting
+## Pulse counting with the digital inputs
 
 The pulse inputs are not connected to actual pulse counters on the bbb / AM3558. They are connected to general GPIO pins, and need to be polled.
 
