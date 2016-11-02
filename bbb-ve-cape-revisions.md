@@ -1,4 +1,4 @@
-### rev 0.6 wishlist
+### rev 0.6 in progress
 In progress:
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset) (Mechanical test PCB's ordered)
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done), to be tested.
