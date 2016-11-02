@@ -51,7 +51,8 @@ Some notes:
 * temperature senders: use the temp sensors that come with our Multis. Connect them to the green 14 pin connector on the cape:
   * Temperature sensor 1 goes between pin 1 and 2. Pin 1 is positive, pin 2 is Ground
   * Temperature sensor 2 goes between pin 3 and 4. Pin 3 is positive, pin 4 is Ground
-* vecan port works. There is no mechanism yet to make use of the other canbus port. Coming though.
+* vecan port works.
+* second canbus port works, but there is no (normal) way to configure the bbb yet to use it.
 * pulse counters don't work yet, also no yet being worked on.
 
 ### Generic:
