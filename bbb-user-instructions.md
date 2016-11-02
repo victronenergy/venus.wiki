@@ -53,7 +53,7 @@ Some notes:
   * Temperature sensor 2 goes between pin 3 and 4. Pin 3 is positive, pin 4 is Ground
 * vecan port works.
 * second canbus port works, but there is no (normal) way to configure the bbb yet to use it.
-* pulse counters don't work yet, also no yet being worked on. RJ-12 wiring:
+* digital inputs, aka pulse counters, don't work yet, also no yet being worked on. RJ-12 wiring:
   * pin 1: input 0
   * pin 2: ground
   * pin 3: input 1
