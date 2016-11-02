@@ -31,6 +31,16 @@ Pinning:
 2. in pcb rev 0.4, the led was on some other pins, but didn't work. All rev 4 sample capes have been reworked.
 3. in pcb rev 0.4, pulse counter 1, 2 and 4 were on GPIO1_5, GPIO1_1 and GPIO1_31. But those had conflicts.
 
+basic dts config to disable the internal pulldowns on the digital inputs is:
+```
++           0x38 (PIN_INPUT | MUX_MODE7)    /* GPIO1_14 = Digital input 1 */
++           0x28 (PIN_INPUT | MUX_MODE7)    /* GPIO0_26 = Digital input 2 */
++           0x7C (PIN_INPUT | MUX_MODE7)    /* GPIO1_29 = Digital input 3 */
++           0x8C (PIN_INPUT | MUX_MODE7)    /* GPIO2_1  = Digital input 4 */
++           0x30 (PIN_INPUT | MUX_MODE7)    /* GPIO1_12 = Digital input 5 */
+```
+
+
 Example of toggling relay 1 from the command line:
 ```
 echo 68 > /sys/class/gpio/export
