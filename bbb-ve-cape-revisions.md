@@ -4,6 +4,8 @@ In progress:
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done), to be tested.
 * PCBa coating must be included in assembly instruction
 * Digital inputs (former S0) pinning (RJ12) changed to prevent short circuit if a BMW shunt is accidentaly connected. 
+* Change 1 connection to allow intercheange of battery vs supercap
+* Increase hole size of batteru footprint.
 
 Done:
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) (DONE)
