@@ -2,8 +2,8 @@
 In progress:
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset) (Mechanical test PCB's ordered)
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done), to be tested.
-* fix connections of S0 counter inputs: three of them are shared with the eMMC and don't work
 * PCBa coating must be included in assembly instruction
+* Digital inputs pinning (RJ12) changed to prevent short circuit if a BMW shunt is accidentaly connected. 
 
 Done:
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) (DONE)
@@ -12,6 +12,7 @@ Done:
 * Remove R225. It is not needed because of the pre-programmed bootloader. (Done)
 * Renamed GND_MKIII to GND_MK3. (Done)
 * D513 has incorrect pin/pad mapping in the library in V0.4. Corrected. 
+* fix connections of S0 counter inputs: three of them are shared with the eMMC and don't work
 
 ### rev 0.5 (No schematic changes): 
 
