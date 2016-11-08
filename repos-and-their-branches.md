@@ -19,9 +19,13 @@ In most of above repos the main branch is master. Anything you'll find in other 
 
 Only the cloned repos, like openembedded-core and meta-openembedded, have a branch per Yocto version: danny_venus and jethro_venus. These are now and then rebased onto upstream jethro and then updated with push -f.
 
-#### Danny vs Jethro
-Danny and Jethro are versions of the Yocto Project. See their [versions page](https://wiki.yoctoproject.org/wiki/Releases) for more info.
+### Danny vs Jethro
+Danny and Jethro are versions of the Yocto Project. See their [releases page](https://wiki.yoctoproject.org/wiki/Releases) for more info.
 
 Danny is the Yocto version currently used for CCGX builds.
 
-Jethro is the version that is planned to be used for the BBB builds. Which means that eventually we'll also move the CCGX to Jethro. But that will need to be extensively tested first. 
+Jethro is the version that is used for the beaglebone builds.
+
+Eventually we'll also move the CCGX over to Jethro. But that will need to be extensively tested first.
+
+Once that's done, it's time to look to newer versions, since also Jethro is almost end of life already.
