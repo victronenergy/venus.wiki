@@ -43,7 +43,16 @@ basic dts config to disable the internal pulldowns on the digital inputs is:
 +           0x30 (PIN_INPUT | MUX_MODE7)    /* GPIO1_12 = Digital input 5 */
 ```
 
-which is verified to work. Only problem we still have is that toggling digital input 3 on the cape does not result in a change in /sys/class/gpio/gpio61/value
+which is verified to work:
+
+```
+~# devmem2 0x44e10828 b
+/dev/mem opened.
+Memory mapped at address 0xb6fbf000.
+Read at address  0x44E10828 (0xb6fbf828): 0x2F
+```
+
+And 0x2F = 101111. The bit 4 being 1, meaning that pullup/down is disabled.
 
 ## Rest of the page
 
