@@ -61,7 +61,7 @@ Beaglebone Enhanced related:
 #### Status October 22nd 2016
 - all main wiki pages relating to the BeagleBone project have been updated
 - BeagleBone support is now part of mainstream Venus: there is no longer a need for a separate change log
-- first official BeagleBone supported release will be v1.80
+- first official BeagleBone supported release will be Venus v2.00.
 
 #### Status October 21st 2016
 - We are now testing a batch of prototypes ve-cape hw revision 4. See BBB hw revision page on the wiki.
