@@ -1,12 +1,11 @@
-TI gpio driver documentation is [here](http://processors.wiki.ti.com/index.php/Linux_PSP_GPIO_Driver_Guide)
+## Related documentation
 
-An easy to use website to retrieve the gpio pin numbers is available [here](http://eskimon.fr/beaglebone-black-gpio-interactive-map)
+- TI gpio driver documentation is [here](http://processors.wiki.ti.com/index.php/Linux_PSP_GPIO_Driver_Guide)
+- An easy to use website to retrieve the gpio pin numbers is available [here](http://eskimon.fr/beaglebone-black-gpio-interactive-map)
+- io access is implemented in the kernel as sysfs control: /sys/class/gpio
+- Pinmuxing / Sitara internal pullup & pulldown enable/disable is explained [here](http://www.valvers.com/embedded-linux/beaglebone-black/step04-gpio/), and full details are in the Sitara Technical Reference Manual.
 
-io access is implemented in the kernel as sysfs control: /sys/class/gpio
-
-Pinmuxing / Sitara internal pullup & pulldown enable/disable is explained [here](http://www.valvers.com/embedded-linux/beaglebone-black/step04-gpio/), and full details are in the Sitara Technical Reference Manual.
-
-Pinning:
+## Pinning:
 
 | Name                | Cape Pin | TI AM355x PIN    | Linux GPIO | Remark |
 |---------------------|----------|------------------|------------|--------|
@@ -31,8 +30,9 @@ Pinning:
 2. in pcb rev 0.4, the led was on some other pins, but didn't work. All rev 4 sample capes have been reworked.
 3. in pcb rev 0.4, pulse counter 1, 2 and 4 were on GPIO1_5, GPIO1_1 and GPIO1_31. But those had conflicts.
 
+## Making the digital inputs work
 
-## Making the inputs work
+By default the internal pulldowns are enabled on those inputs. config byte is 0x27 = 100111.
 
 basic dts config to disable the internal pulldowns on the digital inputs is:
 ```
