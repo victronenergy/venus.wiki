@@ -3,7 +3,7 @@ In progress:
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset) (Mechanical test PCB's ordered)
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done), to be tested.
 * PCBa coating must be included in assembly instruction
-* Digital inputs pinning (RJ12) changed to prevent short circuit if a BMW shunt is accidentaly connected. 
+* Digital inputs (former S0) pinning (RJ12) changed to prevent short circuit if a BMW shunt is accidentaly connected. 
 
 Done:
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) (DONE)
