@@ -13,7 +13,7 @@
 | Relay 2             | P8.10    | GPIO 2_4         | 68         |        |
 |                     |          |                  |            |        |
 | Digital input 1 (rj12.1) | P8.16    | GPIO 1_14        | 46         | Offset 0x838 |
-| Digital input 2 (rj12.3) | P8.14 (3)| GPIO 0_26        | 26         | Offset 0x828 |
+| Digital input 2 (rj12.3 -> rj12.2) | P8.14 (3)| GPIO 0_26        | 26         | Offset 0x828 |
 | Digital input 3 (rj12.4) | P8.26 (3)| GPIO 1_29        | 61         | Offset 0x87C |
 | Digital input 4 (rj12.5) | P8.18    | GPIO 2_1         | 65         | Offset 0x88C |
 | Digital input 5 (rj12.6) | P8.12 (3)| GPIO 1_12        | 44         | Offset 0x830 |
