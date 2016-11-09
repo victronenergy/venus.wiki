@@ -1,11 +1,9 @@
 ### rev 0.6 in progress
 In progress:
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done), to be tested.
-* PCBa coating must be included in assembly instruction
-* change S0_CNT labels to DIG_INPUT and start numbering from 1, in schematic:
-  * S0_CNT_0 -> DIG_INPUT_1
-  * ...
-  * S0_CNT_4 -> DIG_INPUT_5
+* Verify configuration settings of all IO (direction, pull up, pull down etc.)
+
+
 
 Done:
 * Added clear marking on the BeagleBone I/O headers (P100A, P100B)
@@ -19,6 +17,11 @@ Done:
 * Not done: Change 1 connection to allow intercheange of battery vs supercap. The battery has 0.8mm pins. If hole size is increased to 1mm to accommodate Supercap, the battery placement will be wobbly.
 * Digital inputs (former S0) pinning (RJ12) changed to prevent short circuit to GND if a BMV shunt is accidentaly connected. (Done)
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset) (Mechanical test PCB's ordered)
+* PCBa coating must be included in assembly instruction
+* change S0_CNT labels to DIG_INPUT and start numbering from 1, in schematic:
+  * S0_CNT_0 -> DIG_INPUT_1
+  * ...
+  * S0_CNT_4 -> DIG_INPUT_5
 
 ### rev 0.5 (No schematic changes): 
 
