@@ -54,12 +54,12 @@ Some notes:
 * vecan port works.
 * second canbus port works, but there is no (normal) way to configure the bbb yet to use it.
 * digital inputs, aka pulse counters, don't work yet, also no yet being worked on. RJ-12 wiring:
-  * pin 1: input 0
+  * pin 1: digital input 1
   * pin 2: ground
-  * pin 3: input 1
-  * pin 4: input 2
-  * pin 5: input 3
-  * pin 6: input 4
+  * pin 3: digital input 2
+  * pin 4: digital input 3
+  * pin 5: digital input 4
+  * pin 6: digital input 5
 
 ### Generic:
 * The software running on the BeagleBone is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
