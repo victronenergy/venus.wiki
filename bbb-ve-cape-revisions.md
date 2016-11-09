@@ -29,6 +29,9 @@ Done:
 
 ### rev 0.4 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.4_released.pdf))
 
+Samples:
+20 samples have been made. All patched to meet rev 0.6, except for the digital input connector. You'll see some patches on the capes for this connector, but they are not complete.
+
 Changes:
 
 * change ADC input circuits (no longer rely on internal uC diodes for the voltage clamping)
