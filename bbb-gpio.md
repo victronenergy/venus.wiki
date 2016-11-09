@@ -13,7 +13,7 @@
 | Relay 2             | P8.10    | GPIO 2_4         | 68         |        |
 |                     |          |                  |            |        |
 | Dig. input 1 (rj12.1) | P8.16    | GPIO 1_14        | 46         | Offset 0x838 |
-| Dig. input 2 (rj12.3 -> rj12.2) | P8.14 (3)| GPIO 0_26        | 26         | Offset 0x828 |
+| Dig. input 2 (rj12.3) (4) | P8.14 (3)| GPIO 0_26        | 26         | Offset 0x828 |
 | Dig. input 3 (rj12.4) | P8.26 (3)| GPIO 1_29        | 61         | Offset 0x87C |
 | Dig. input 4 (rj12.5) | P8.18    | GPIO 2_1         | 65         | Offset 0x88C |
 | Dig. input 5 (rj12.6) | P8.12 (3)| GPIO 1_12        | 44         | Offset 0x830 |
@@ -29,6 +29,7 @@
 1. in pcb rev 0.3 and before, this was on pin P8.43
 2. in pcb rev 0.4, the led was on some other pins, but didn't work. All rev 4 sample capes have been reworked.
 3. in pcb rev 0.4, digital input 2, 3 and 5 were on GPIO1_5, GPIO1_1 and GPIO1_31. But those had conflicts.
+4. in pcb rev 0.6, the pins 2 and 3 of the RJ-12 socket will be swapped to be less conflicting with the BMV RJ-12 pinout: in the new situation, RJ-12 pin 2 will be digital input 2, and RJ-12 pin 3 will be ground.
 
 ## Making the digital inputs work
 
