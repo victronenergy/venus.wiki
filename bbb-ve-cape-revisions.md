@@ -2,8 +2,10 @@
 In progress:
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done), to be tested.
 * PCBa coating must be included in assembly instruction
-
-
+* change S0_CNT labels to DIG_INPUT and start numbering from 1, in schematic:
+  * S0_CNT_0 -> DIG_INPUT_1
+  * ...
+  * S0_CNT_4 -> DIG_INPUT_5
 
 Done:
 * Added clear marking on the BeagleBone I/O headers (P100A, P100B)
