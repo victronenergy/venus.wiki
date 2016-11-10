@@ -23,6 +23,9 @@ Done:
   * ...
   * S0_CNT_4 -> DIG_INPUT_5
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done)
+* Increased creepage distance on Power net (Max. 70V) 
+
+
 ### rev 0.5 (No schematic changes): 
 
 * increase gap for the ethernet connector a little bit so that the three pin serial console behind it on the BBE remains accessible while cape is mounted.(done)
