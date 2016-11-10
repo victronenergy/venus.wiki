@@ -23,7 +23,7 @@ Done:
   * ...
   * S0_CNT_4 -> DIG_INPUT_5
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done)
-* Increased creepage distance on Power net (Max. 70V) 
+* Increased creepage distance on Power net to 0.8mm under the connector where coating will be uneven. (Max. 70V) 
 
 
 ### rev 0.5 (No schematic changes): 
