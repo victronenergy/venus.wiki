@@ -1,8 +1,8 @@
 ### rev 0.6 in progress
 In progress:
-* increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done), to be tested.
-* Verify configuration settings of all IO (direction, pull up, pull down etc.)
 
+* Verify configuration settings of all IO (direction, pull up, pull down etc.)
+* Verify ouput voltage of switch mode power supply
 
 
 Done:
@@ -22,7 +22,7 @@ Done:
   * S0_CNT_0 -> DIG_INPUT_1
   * ...
   * S0_CNT_4 -> DIG_INPUT_5
-
+* increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done)
 ### rev 0.5 (No schematic changes): 
 
 * increase gap for the ethernet connector a little bit so that the three pin serial console behind it on the BBE remains accessible while cape is mounted.(done)
