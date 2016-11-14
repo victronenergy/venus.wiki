@@ -7,7 +7,7 @@ In progress:
 * Verify configuration settings of all IO (direction, pull up, pull down etc.)
 
 Done:
-* Added clear marking on the BeagleBone I/O headers (P100A, P100B)
+* Added clear silk screen marking on the BeagleBone I/O headers (P100A, P100B)
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) 
 * Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. In rev 6 LED has been moved to GPIO1_17 and GPIO3_19. 
 * Fix high frequency audible noise coming from the power supply 47µH inductor will replace 18µH. Tested OK.
