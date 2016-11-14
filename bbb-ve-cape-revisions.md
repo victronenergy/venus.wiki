@@ -2,20 +2,18 @@
 In progress:
 
 * Verify configuration settings of all IO (direction, pull up, pull down etc.)
-* Verify ouput voltage of switch mode power supply
-
 
 Done:
 * Added clear marking on the BeagleBone I/O headers (P100A, P100B)
-* change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) (DONE)
-* Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. In rev 6 LED has been moved to GPIO1_17 and GPIO3_19. (DONE & tested on patched 0.4 boards)
+* change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) 
+* Fix the bi-color LED, which was added in rev 4, messing up the boot configuration issue. Work around for rev 0.4 capes: remove R106 and R107. In rev 6 LED has been moved to GPIO1_17 and GPIO3_19. 
 * Fix high frequency audible noise coming from the power supply 47µH inductor will replace 18µH. Tested OK.
-* Remove R225. It is not needed because of the pre-programmed bootloader. (Done)
-* Renamed GND_MKIII to GND_MK3. (Done)
+* Remove R225. It is not needed because of the pre-programmed bootloader.
+* Renamed GND_MKIII to GND_MK3. 
 * D513 has incorrect pin/pad mapping in the library in V0.4. Corrected and verified. 
 * fix connections of S0 counter inputs: three of them are shared with the eMMC and don't work. Corrected on PCB.
 * Not done: Change 1 connection to allow intercheange of battery vs supercap. The battery has 0.8mm pins. If hole size is increased to 1mm to accommodate Supercap, the battery placement will be wobbly.
-* Digital inputs (former S0) pinning (RJ12) changed to prevent short circuit to GND if a BMV shunt is accidentaly connected. (Done)
+* Digital inputs (former S0) pinning (RJ12) changed to prevent short circuit to GND if a BMV shunt is accidentaly connected.
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset) (Mechanical test PCB's ordered)
 * PCBa coating must be included in assembly instruction
 * change S0_CNT labels to DIG_INPUT and start numbering from 1, in schematic:
@@ -25,6 +23,7 @@ Done:
 * increase tank sensor series resistors to 10k to limit max current while Sitara chip is off or in reset (done)
 * Increased creepage distance on Power net to 0.8mm under the connector where coating will be uneven. (Max. 70V) 
 * GND of CN500 moved to Pin 5. No infuence ont tester, because testpads remain unchanged.
+* Verify ouput voltage of switch mode power supply
 
 
 ### rev 0.5 (No schematic changes): 
