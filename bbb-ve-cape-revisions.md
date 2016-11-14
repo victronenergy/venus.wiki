@@ -1,6 +1,9 @@
-### rev 0.6 in progress
-In progress:
+### rev 0.7
+* Add testpads on VE.Direct GND and VDD
+* Changed direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 
+### rev 0.6
+In progress:
 * Verify configuration settings of all IO (direction, pull up, pull down etc.)
 
 Done:
