@@ -13,7 +13,9 @@ For more background info, see the [[project bbb]] home page.
 3. get an sdcard, put it in your computer
 4. burn the image file (_something_.img) on an sdcard. On windows, use Etcher or win32diskimager. Note that this will reduce the usable size. Especially on Windows it is not so easy to get it back to its original format and size.
 5. insert the sdcard in the beaglebone
-6. hold down the BOOT button while applying power to the device. The BOOT button is the one closest to the sdcard slot.
+6. hold down one of the BOOT buttons while applying power to the device:
+  - on the cape it is the only push button the is.
+  - on the beaglebone itself it is There are the one closest to the sdcard slot.
 7. release the button once you see blinking LEDs
 8. wait until the install progress is completed: after a few seconds of random flashing, the four LEDs are a progress bar. A flashing LED means it is running. Continuously lit means that stage is completed. Each LED corresponds to a stage of the installation:
   - Partition, format /data and /scratch
@@ -38,7 +40,6 @@ See the images in [this powerpoint](https://www.dropbox.com/s/ob9vio70pmmol8y/be
 
 No cape? Skip this chapter and read below to learn about connecting via USB.
 
-Some notes:
 * make sure to power the cape: powering the beaglebone via its usb connector won't work
 * relays: The connections are on the two black 3-pin connectors. Relay 1 is the left one. Relay 2 is the right one. Note that relay 2 is not used by any software yet. On the three pin connectors, pin 1 is on the left when holding the product in front of you and looking at the connectors. Pin layout:
   * Pin 1 = Normally closed
@@ -53,7 +54,7 @@ Some notes:
   * Temperature sensor 2 goes between pin 3 and 4. Pin 3 is positive, pin 4 is Ground
 * vecan port works.
 * second canbus port works, but there is no (normal) way to configure the bbb yet to use it.
-* digital inputs, aka pulse counters, don't work yet, also no yet being worked on. RJ-12 wiring:
+* digital inputs: don't use them on cape pcb's earlier than revision 0.6. Also there is no software for it yet, and it is not yet being worked on. RJ-12 wiring (needs updating!)
   * pin 1: digital input 1
   * pin 2: ground
   * pin 3: digital input 2
