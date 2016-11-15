@@ -15,7 +15,7 @@ For more background info, see the [[project bbb]] home page.
 5. insert the sdcard in the beaglebone
 6. hold down one of the BOOT buttons while applying power to the device:
   - on the cape it is the only push button there is.
-  - on the beaglebone itself it is There are the one closest to the sdcard slot.
+  - on the beaglebone itself it is the one closest to the sdcard slot.
 7. release the button once you see blinking LEDs
 8. wait until the install progress is completed: after a few seconds of random flashing, the four LEDs are a progress bar. A flashing LED means it is running. Continuously lit means that stage is completed. Each LED corresponds to a stage of the installation:
   - Partition, format /data and /scratch
