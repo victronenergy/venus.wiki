@@ -5,6 +5,7 @@
 ### rev 0.6
 In progress:
 * Verify configuration settings of all IO (direction, pull up, pull down etc.)
+* specify digital Input voltage ranges
 
 Done:
 * Added clear silk screen marking on the BeagleBone I/O headers (P100A, P100B)
