@@ -1,0 +1,173 @@
+This page explains the software development oriented tools, tricks & tips. See [this page on www.victronenergy.com/live](https://www.victronenergy.com/live/open_source:ccgx:commandline) for more operational commands.
+
+### See versions of all packages
+
+```
+root@ccgx:~# opkg list-installed
+base-files - 3.0.14-r76
+base-passwd - 3.5.26-r0
+bash - 4.2-r5
+...
+websockify-c - v0.8.0-r1
+wget - 1.14-r16.2
+wpa-supplicant - 2.2-r1
+wpa-supplicant-cli - 2.2-r1
+wpa-supplicant-passphrase - 2.2-r1
+zip - 3.0-r1
+```
+
+### Working with D-Bus
+Note that below examples use [[http://code.google.com/p/dbus-tools/wiki/DBusCli|DBusCli]] (executable name: dbus). It is pre-installed on the CCGX, and can also be installed on your development computer. There are alternatives as well, see dbus-send.
+
+Get a list of all dbus services
+
+<code>
+dbus -y
+</code>
+
+Get all paths of the com.victronenergy.settings service
+
+<code>
+dbus -y com.victronenergy.settings
+</code>
+
+Read a value
+
+<code>
+dbus -y com.victronenergy.settings /Settings/Logscript/Enabled GetValue
+</code>
+
+Read all values (only works on code written in C using velib, does not yet work for Python services.
+
+  dbus -y com.victronenergy.solarcharger.ttyO2 / GetValue
+  
+Write a value
+
+<code>
+dbus -y com.victronenergy.settings /Settings/Logscript/Enabled SetValue %1
+</code>
+
+See the dbus interface
+
+<code>
+dbus -y com.victronenergy.settings /Settings/Logscript/Enabled
+</code>
+
+### dbus-send examples
+dbus-send is a faster, but somewhat more complicated to use, alternative for dbus-cli as used in previous paragraph.
+
+```
+  dbus-send --system --dest=com.victronenergy.settings /Settings/System/RemoteSupportPort com.victronenergy.BusItem.SetValue variant:int32:67
+
+  dbus-send --system --dest=com.victronenergy.settings /Settings/System/RemoteSupportPort com.victronenergy.BusItem.GetValue
+
+  dbus-send --system --print-reply --dest=com.victronenergy.settings /Settings/System/LogLevel com.victronenergy.BusItem.SetValue variant:int32:0
+
+  dbus-send --system --print-reply --dest=com.victronenergy.settings /Settings/System/LogLevel com.victronenergy.BusItem.SetValue variant:int32:0
+
+  dbus-send --system --print-reply --dest=net.connman /net/connman/technology/wifi net.connman.Technology.SetProperty string:"Powered" variant:boolean:true
+
+  dbus-send --system --print-reply --dest=net.connman /net/connman/ net.connman.Technology.SetProperty string:"Powered" variant:boolean:true
+
+Connmand Manager
+  dbus-send --system --type=method_call --print-reply --dest=net.connman  net.connman.Manager.GetProperties
+  dbus-send --system --type=method_call --print-reply --dest=net.connman net.connman.Manager.GetTechnologies
+  dbus-send --system --type=method_call --print-reply --dest=net.connman net.connman.Manager.GetServices
+
+  dbus-send --system --type=method_call --print-reply --dest=net.connman  / net.connman.Technology.Scan
+
+  dbus-send --system --type=method_call --print-reply --dest=com.victronenergy.qwacs /Manager com.victronenergy.manager.TestArray
+  dbus-send --system --type=method_call --print-reply --dest=com.victronenergy.qwacs /Gateway com.victronenergy.gateway.GetUplink
+
+**Connmand Service**
+  dbus-send --system --type=method_call --print-reply --dest=net.connman net.connman.Service.GetProperties
+
+**Connman NTP**
+  dbus-send --system --type=method_call --print-reply --dest=net.connman  org.freedesktop.DBus.Introspectable.Introspect
+
+  dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Clock.GetProperties
+
+  dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Clock.SetProperty string:"Timezone" variant:string:"Europe/Amsterdam"
+
+  dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Clock.SetProperty string:"Timerservers" array:string:"0.pool.ntp.org","1.pool.ntp.org"
+
+**udev mount**
+  dbus-send --system --type=signal / com.victronenergy.udev.mount string:$DEVNAME string:"/media/$name"
+
+**udev umount**
+  dbus-send --system --type=signal / com.victronenergy.udev.umount string:$DEVNAME string:"/media/$name"
+```
+
+==== More commands to have a look at ====
+
+<code>
+svstat /service/logscript
+svstat /service/*
+svc -d /service/logscript
+svc -u /service/logscript
+tail -F /log/logscript/current | tai64nlocal
+more /log/mk2/current | tai64nlocal
+tail /log/*/current | tai64nlocal
+dmesg
+logread
+grep -h -i "ERROR" /log/*/current | tai64nlocal
+for file in `ls /log/*/current`; do echo "cleared log at `date`" > $file; done
+opkg list-installed
+cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal
+</code>
+
+==== Opkg ====
+
+Opkg is the package manager we use. To update one package from the commande line, first set the right feed:
+
+<code>
+/opt/colorcontrol/opkg-scripts/set-feed
+</code>
+
+Then update the package list
+
+<code>
+opkg update
+</code>
+
+Then install a package
+
+<code>
+opkg install [name of package here]
+</code>
+
+
+To find other packages, such as gdb, do:
+<code>
+opkg list | grep gdb
+</code>
+==== Analyzing logfiles quickly ====
+Configure the ipaddress:
+  export CURRENTIP=192.168.4.108
+  
+First arrange auto-login by using ssh-copy-id to all ipnumbers you want to look at.
+  ssh-copy-id root@$CURRENTIP  
+  
+Check that you have the right one
+  ssh root@$CURRENTIP "ifconfig"
+  
+Then copy past below lines.
+  ssh root@$CURRENTIP "cat /log/vrmlogger/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/vrmpubnub/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/mk2/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/dbus-pvinverter-vebus/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/dbus-systemcalc-py/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/vecan/* | tai64nlocal"    (note, starting message is not in the logs)
+  ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal | grep Aligment"
+  
+==== CPU speed ====
+<code>
+root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./scaling_available_governors
+conservative userspace powersave ondemand performance
+root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# echo performance > ./scaling_governor
+root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./scaling_governor
+performance
+root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./cpuinfo_cur_freq
+600000
+</code>
