@@ -9,5 +9,5 @@ The intention of this list is to give some starting points on where the metas an
 - headless vs non-headless gui script
 - [gpio-export](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-venus/recipes-bsp/gpio-export)
 
-- swupdate related
+- swupdate related:
   - machine specific script of [swupdate-scripts](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-venus/recipes-support/swupdate-scripts/files)
