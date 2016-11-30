@@ -7,7 +7,10 @@
 * Added testpads on VE.Direct GND and VDD
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 
-### rev 0.6 (released to production)
+### rev 0.61 (released to production)
+* Schematic corrected: L400 value 47µH, U204, D501, D502, D503, D514, D515 added rating
+
+### rev 0.6 
 
 * Added clear silk screen marking on the BeagleBone I/O headers (P100A, P100B)
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) 
