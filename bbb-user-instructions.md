@@ -54,7 +54,7 @@ No cape? Skip this chapter and read below to learn about connecting via USB.
   * Temperature sensor 2 goes between pin 3 and 4. Pin 3 is positive, pin 4 is Ground
 * vecan port works.
 * second canbus port works, but there is no (normal) way to configure the bbb yet to use it.
-* digital inputs: don't use them on cape pcb's earlier than revision 0.6. Also there is no software for it yet, and it is not yet being worked on. RJ-12 wiring:
+* digital inputs: don't use them on cape pcb's earlier than revision 0.6. Also there is no software for it yet, and it is not yet being worked on. There is a pull-up to 3v3, so left floating their value will be 1. Pull down to get a 0. And max pullup voltage is 5V, going over 5V will the damage the beaglebone main microprocessor. RJ-12 wiring:
   * pin 1: digital input 1
   * pin 2: digital input 2
   * pin 3: digital input 3
