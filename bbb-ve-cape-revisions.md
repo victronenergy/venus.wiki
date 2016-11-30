@@ -8,6 +8,8 @@
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 
 ### rev 0.61 (released to production)
+[Download the schematic & PCB PDF files](https://github.com/victronenergy/bbb-hardware/blob/master/VE_BBB_Cape_v0.61_released.pdf)
+
 * Schematic corrected: L400 value 47µH, U204, D501, D502, D503, D514, D515 added rating
 
 ### rev 0.6 
