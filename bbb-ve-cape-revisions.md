@@ -1,4 +1,4 @@
-### todo
+### cape & hw todo
 
 * temperature test (bbe, full functional software, and in the final enclosure)
 
