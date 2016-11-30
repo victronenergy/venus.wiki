@@ -1,6 +1,7 @@
 ### cape & hw todo
 
 * temperature test (bbe, full functional software, and in the final enclosure)
+* EMI test
 
 ### rev 0.7 (in progress)
 
