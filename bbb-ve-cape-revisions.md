@@ -1,3 +1,7 @@
+### todo
+
+* temperature test (bbe, full functional software, and in the final enclosure)
+
 ### rev 0.7 (in progress)
 
 * Added testpads on VE.Direct GND and VDD
