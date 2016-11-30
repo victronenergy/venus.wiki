@@ -4,7 +4,6 @@
 
 ### rev 0.6
 In progress:
-* specify digital Input voltage ranges: 3V3. 5V may work, depending on 3V3 current consumption on BBx.
 
 Done:
 * Added clear silk screen marking on the BeagleBone I/O headers (P100A, P100B)
@@ -28,6 +27,7 @@ Done:
 * GND of CN500 moved to Pin 5. No infuence ont tester, because testpads remain unchanged.
 * Verify ouput voltage of switch mode power supply
 * Verify configuration settings of all IO (direction, pull up, pull down etc.) --> device tree setup made
+* specify digital Input voltage ranges: 5V. Higher may work, depending on 3V3 current consumption on BBx.
 
 
 
