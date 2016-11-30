@@ -1,6 +1,6 @@
 ### rev 0.7
-* Add testpads on VE.Direct GND and VDD
-* Changed direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
+* Added testpads on VE.Direct GND and VDD
+* Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 
 ### rev 0.6
 In progress:
