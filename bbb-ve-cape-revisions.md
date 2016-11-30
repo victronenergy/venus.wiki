@@ -16,7 +16,7 @@
 * Remove R225. It is not needed because of the pre-programmed bootloader.
 * Renamed GND_MKIII to GND_MK3. 
 * D513 has incorrect pin/pad mapping in the library in V0.4. Corrected and verified. 
-* fix connections of S0 counter inputs: three of them are shared with the eMMC and don't work. Corrected on PCB.
+* fix connections of digital inputs: three of them are shared with the eMMC and don't work. Corrected on PCB.
 * Not done: Change 1 connection to allow intercheange of battery vs supercap. The battery has 0.8mm pins. If hole size is increased to 1mm to accommodate Supercap, the battery placement will be wobbly.
 * Digital inputs (former S0) pinning (RJ12) changed to prevent short circuit to GND if a BMV shunt is accidentaly connected.
 * change footprints of pluggable terminals (X400, X501, X502, X500, X300, X401) to auto-aligning versions. (1 hole offset) (Mechanical test PCB's ordered)
