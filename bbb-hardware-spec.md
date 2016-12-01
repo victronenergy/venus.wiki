@@ -61,9 +61,10 @@ Use an external 3rd party USB hub. Users that need only 1 port don’t need the 
 ### Wifi and BLE
 We'll use a custom beaglebone, that has both Wifi and BLE onboard.
 
-### Pulse counters
-5 pulse counting GPIO inputs. 
-* Pump counter For e.g. solar water pumps in Africa
+### Digital inputs / Pulse counters
+5 Digital inputs on an RJ12 jack.
+
+#Can be readily used as pulse counter inputs:#
 * S0 counter: for kWh, Heating, gas and water metering. 
 * S0 is standardized acc. EN 62053-31
 * Minimum pulse/pause length is 30ms, so the maximum pulse frequency at 50% duty is about 17Hz
