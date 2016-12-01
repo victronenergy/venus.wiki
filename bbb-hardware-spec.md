@@ -89,7 +89,12 @@ Dropped because it won't be accurate since not differential, and no sense wires.
 The BBB needs 1A for the board only + 500mA for the USB port.
 To power an external HUB + USB devices an extra 500mA...1A is required. 
 
-The BBB needs a 4.3...5.8V supply on the barrel connector, or the header. (=VDD_5V on the expansion headers). 
+At room temperature and 60V input, the user can draw a combined 2A out of the USB and 5V output connector in addition to the BeagleBones power consumption.
+If the ambient temperature rises, either the supply voltage or the output current should be lowered accordingly.
+An external 5V supply such as a powered USB hub may be used in such cases.
+
+BeagleBone power requirements:
+The BBB needs a 4.3...5.8V supply. (=VDD_5V on the expansion headers). 
 Rise time from 100mV to 4.3V needs to be <50ms.
 The power input is 20V tolerant, but the BBB's SOC is not powered outside the VDD range.
 
