@@ -64,7 +64,7 @@ We'll use a custom beaglebone, that has both Wifi and BLE onboard.
 ### Digital inputs / Pulse counters
 5 Digital inputs on an RJ12 jack.
 These digital inputs operate at 3V3 levels, and also withstand 5V input.
-Each input has an internal 10k pull-up resistor to 3V3, so it can be connected to potential free relays or open collector/Optocoupler outputs. 
+Each input has an internal 10k pull-up resistor to 3V3, so it can be connected to potential free relays or open collector/optocoupler outputs. 
 
 ####Can be readily used as pulse counter inputs:####
 * S0 counter: for kWh, Heating, gas and water metering. 
