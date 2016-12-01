@@ -1,6 +1,5 @@
 ### cape & hw todo
 
-* temperature test (bbe, full functional software, and in the final enclosure)
 * EMI test
 
 ### rev 0.7 (in progress)
@@ -37,6 +36,7 @@
 * Verify ouput voltage of switch mode power supply
 * Verify configuration settings of all IO (direction, pull up, pull down etc.) --> device tree setup made
 * specify digital Input voltage ranges: 5V. Higher may work, depending on 3V3 current consumption on BBx.
+* temperature test (bbe, full functional software, and in the final enclosure). The temperature rise is influenced by: power supply voltage, output current and ambient temperature. The hottest component Q400 stays at 105degC at 55V supply, 2.5A output and 40degC ambient.
 
 
 
