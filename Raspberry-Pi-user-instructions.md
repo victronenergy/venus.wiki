@@ -2,7 +2,7 @@
 Note that the Raspberry Pi image is a test release, do not contact our service department or sales managers with question about it. For any questions or issues, contact us on the venus dev mailing list.
 
 ### Getting started:
-1. Download the latest image from the [[rpi changelog]] (TODO: changelog doesn't exist yet, get the latest image [here](http://45.55.253.39/venus/raspberrypi2/venus-image-raspberrypi2.rpi-sdimg.bz2))
+1. Download the latest image from the [[rpi changelog]] (TODO: changelog doesn't exist yet, get the latest image [here](http://45.55.253.39/venus/images/raspberrypi2/))
 2. Unzip it
 3. Get an sdcard, put it in your computer
 4. Burn the image file (.rpi-sdimg) on an sdcard. On windows, use win32diskimager.
