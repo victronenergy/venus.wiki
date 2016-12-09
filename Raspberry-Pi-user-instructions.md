@@ -1,6 +1,9 @@
 ### Intro
 Note that the Raspberry Pi image is a test release, do not contact our service department or sales managers with question about it. For any questions or issues, contact us on the venus dev mailing list.
 
+### Supported platforms
+The Raspberry Pi 2 is supported. The Pi 3 is also supported, but bluetooth is turned off and WiFi doesn't work (yet).
+
 ### Getting started:
 1. Download the latest image from the [[rpi changelog]] (TODO: changelog doesn't exist yet, get the latest image [here](http://45.55.253.39/venus/images/raspberrypi2/))
 2. Unzip it
@@ -22,7 +25,8 @@ DO NOT USE THE 5V SUPPLY!
 
 ### Possible annoyances 
 
- * The u-boot console is only available on the serial console, at least for now.
+ * The u-boot console is not available on the serial console on the Raspberry Pi 3.
+ * On Pi-3 Bluetooth is disabled an the onboard WiFi doesn't work.
 
 ### Generic:
 * The software provided by this image is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
