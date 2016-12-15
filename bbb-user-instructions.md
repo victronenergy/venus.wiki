@@ -82,6 +82,7 @@ With MK3-USB:
 - modify the /etc/venus/mkx-port file: change the listed tty for the ttyUSB in use by the MK3-USB
 - remove the -i flag from /service/vecan-mk2/run
 - restart the bone, or just the service responsible for the vebus communication.
+- disable the serial-starter, or modify it at least to make sure it doesn't start any other services on the same tty
 
 See the `running` section in the [[mk2-dbus readme]].
 
