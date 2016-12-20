@@ -6,6 +6,7 @@
 
 * Added testpads on VE.Direct GND and VDD
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
+* Connect Relay_2 to another GPIO port to be compatible with BBE
 
 ### rev 0.61 (released to production)
 [Download the schematic & PCB PDF files](https://github.com/victronenergy/bbb-hardware/blob/master/VE_BBB_Cape_v0.61_released.pdf)
