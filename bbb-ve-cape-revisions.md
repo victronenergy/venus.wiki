@@ -1,6 +1,6 @@
 ### cape & hw todo
 
-* EMI test
+* EMI test failed. EMI test passes when increasing R402 to 15R
 
 ### rev 0.7 (in progress)
 
