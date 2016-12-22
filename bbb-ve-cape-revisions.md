@@ -1,9 +1,7 @@
 ### cape & hw todo
-
 * EMI test failed. EMI test passes when increasing R402 to 15R
 
-### rev 0.7 (in progress)
-
+### done:
 * Added testpads on VE.Direct GND and VDD
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 * Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE
