@@ -1,7 +1,13 @@
-### Introduction to the beaglebone project
-We wanted to have a lower cost [Color Control GX](http://www.victronenergy.com/panel-systems-remote-monitoring/color-control). And decided to do it using low cost, readily available hardware such as the raspberrypi2 or beagle bone black. With the [Remote Console function](https://www.victronenergy.com/blog/2015/12/01/color-control-gx-v1-30-firmware-released/), available in Venus, which the OS running on the CCGX, since a while now, the onboard LCD and buttons are no longer necessary. Leaving them out seriously drops the cost as well. 
+### Introduction to the Venus GX
+We wanted to have a lower cost [Color Control GX](http://www.victronenergy.com/panel-systems-remote-monitoring/color-control). And decided to do it using low cost, readily available hardware such as the raspberrypi2 or beaglebone. With the [Remote Console function](https://www.victronenergy.com/blog/2015/12/01/color-control-gx-v1-30-firmware-released/), available in Venus, which the OS running on the CCGX, since a while now, the onboard LCD and buttons are no longer necessary. Leaving them out seriously drops the cost as well. 
 
-After comparing the raspberrypi2 and the beaglebone black ([[read the comparison|bbb vs raspberrypi2]]), we found the [BeagleboneBone Enhanced from Sancloud](http://www.sancloud.co.uk/?p=376). The bbe is a modified bbb: it has built-in WiFi and BLE, exactly what we need. We will procure a special, somewhat stripped down version: no hdmi, no gigabit ethernet, and some more changes. All to drop costs. Details [here](https://github.com/victronenergy/venus/wiki/bbb-hardware-spec).
+After comparing the raspberrypi2 and the beaglebone black ([[read the comparison|bbb vs raspberrypi2]]), we found the [BeagleboneBone Enhanced from Sancloud](http://www.sancloud.co.uk/?p=376). The bbe is a modified bbb: it has built-in WiFi and BLE, exactly what we need. We will procure a special, somewhat stripped down, version: no hdmi, no gigabit ethernet, and some more changes. All to drop costs. Details [here](https://github.com/victronenergy/venus/wiki/bbb-hardware-spec).
+
+The Venus GX, a Victron product expected to be in stock latest end of 2017 Q1, consists of:
+* Beaglebone Enhanced (with some costdown modifications)
+* ve-cape
+* enclosure
+* accessories like power cable
 
 ### ve-cape
 There will be a cape, a base PCB, containing:
@@ -12,7 +18,7 @@ There will be a cape, a base PCB, containing:
 - two VE.Direct ports
 - And three resistive tank level inputs, two temp sense inputs, one 5V DC out, 5 pulse counter inputs and two programmable relays
 
-That cape is called the ve-cape and is optional: the images can also be used without it.
+The ve-cape is called the ve-cape and is optional for running Venus: Venus runs both on the BBB and the BBE, also without the ve-cape.
 
 More info:
 - [ve-cape schematics](https://github.com/victronenergy/bbb-hardware)
