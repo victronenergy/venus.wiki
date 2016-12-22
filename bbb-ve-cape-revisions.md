@@ -1,10 +1,11 @@
-### cape & hw todo
-* EMI test failed. EMI test passes when increasing R402 to 15R
+### cape & hw todo 
+* Add testpads on VE.Direct GND and VDD (next PCB rev.)
 
-### done:
-* Added testpads on VE.Direct GND and VDD
+### rev 0.62 schematic (released to production, only schematic no PCB canges)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 * Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE
+* To improve EMI behavior: Increase of R402 to 12R
+* To improve 5V regulation: Increase of R404 to 100k
 
 ### rev 0.61 (released to production)
 [Download the schematic & PCB PDF files](https://github.com/victronenergy/bbb-hardware/blob/master/VE_BBB_Cape_v0.61_released.pdf)
