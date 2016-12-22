@@ -4,7 +4,7 @@
 ### rev 0.62 schematic (released to production, only schematic no PCB canges)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 * Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE
-* To improve EMI behavior: Increase of R402 to 12R
+* To improve EMI behavior: Increase of R402 to 15R
 * To improve 5V regulation: Increase of R404 to 100k
 
 ### rev 0.61 (released to production)
