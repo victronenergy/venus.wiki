@@ -2,18 +2,18 @@
 * Add testpads on VE.Direct GND and VDD (next PCB rev.)
 * Move Relay2 from P8.10 to P8.9
 
-### rev 0.62 schematic (released to production, only schematic no PCB canges)
+### rev 0.62 schematic (released to production, only schematic: no PCB canges)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 * Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE. This is done with a jumper on the header.
 * To improve EMI behavior: Increase of R402 to 15R
 * To improve 5V regulation: Increase of R404 to 100k
 
-### rev 0.61 (released to production)
+### rev 0.61 (released to production, only schematic: no PCB changes)
 [Download the schematic & PCB PDF files](https://github.com/victronenergy/bbb-hardware/blob/master/VE_BBB_Cape_v0.61_released.pdf)
 
 * Schematic corrected: L400 value 47µH, U204, D501, D502, D503, D514, D515 added rating
 
-### rev 0.6 
+### rev 0.6 (released to production)
 
 * Added clear silk screen marking on the BeagleBone I/O headers (P100A, P100B)
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) 
