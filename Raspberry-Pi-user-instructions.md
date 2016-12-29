@@ -2,7 +2,7 @@
 Note that the Raspberry Pi image is a test release, do not contact our service department or sales managers with question about it. For any questions or issues, contact us on the venus dev mailing list.
 
 ### Supported platforms
-The Raspberry Pi 2 is supported. The Pi 3 is also supported, but bluetooth is turned off and WiFi doesn't work (yet).
+The Raspberry Pi 2 is supported. The Pi 3 is also supported and the on-board WiFi is supported, but bluetooth is disabled by default.
 
 ### Getting started:
 1. Download the latest image from the [[rpi changelog]] (TODO: changelog doesn't exist yet, get the latest image [here](http://45.55.253.39/venus/images/raspberrypi2/))
@@ -26,13 +26,13 @@ DO NOT USE THE 5V SUPPLY!
 ### Possible annoyances 
 
  * The u-boot console is not available on the serial console on the Raspberry Pi 3.
- * On Pi-3 Bluetooth is disabled an the onboard WiFi doesn't work.
+ * On Pi-3 Bluetooth is disabled.
 
 ### Generic:
 * The software provided by this image is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
 * [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
 * For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Note that the Raspberry Pi image is a test release, do not contact our service department or sales managers with question about it.
-* Updating the software via the automatic update mechanism does not work yet.
+* Updating the software via the automatic update mechanism has been implemented, but does not work yet.
 
 ### Enabling ssh (developer feature)
 To get access to the raspberry pi via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password yet, just login with username root. To set a root password, follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
@@ -47,7 +47,9 @@ If you need to enable WiFi but you lack an ethernet connection and cannot access
 ### Connecting products
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
 
-Since there is no onboard MK2 on the Pi, nor is there an expansion board available, an MK2-USB needs to be used. This will require work on the commandline. First stop serial-starter to prevent it trying to use other protocols against it, then insert the MK2-USB and lookup what tty port it is. Start the mk2-dbus driver with the right commandline parameters. See the `running` section in the [[mk2-dbus readme]]. 
+Since there is no onboard MK3 on the Pi, nor is there an expansion board available, an MK3-USB needs to be used. Some effort was made to automatically support the mk3: plugging it in should work out of the box.
+
+The mk2-usb is not supported. A firmware update is required for the mk2, and the mk2-usb lacks some required features to successfully complete a firmware update.
 
 #### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
 
@@ -55,7 +57,7 @@ Tested with a single MPPT via USB. Works.
 
 #### Connect to a VE.Can product
 
-Not tested at all, does not work out of the box. Should work in theory if you add a usb-can interface, or an SPI can interface. Note that SPI-CAN interfaces might be too slow and is probably not a good idea.
+Not tested at all, does not work out of the box. Should work in theory if you add a usb-can interface, or an SPI can interface. The [Canberry](http://www.industrialberry.com/canberrydual-v2-1/) as well as certain USB devices are [reported to work](https://groups.google.com/forum/#!msg/victron-dev-venus/YvvZ1HC9lAI/cCYu_MZTEAAJ), though there is no guarantee that it will keep up with a very busy CAN-bus. The image includes kernel drivers for the MCP2515 chip used by the Canberry, as well as a device tree overlay to configure it.
 
 #### Connect to a product via Ethernet (Energy meter, Fronius Inverter, etc)
 
