@@ -10,9 +10,8 @@ Venus can be built for multiple different hardware. The different machines conf 
 |------------|------------|-------------------|-------|
 | achilles   | ?          | wip               | iMX based, and custom Victron board. Work in progress. |
 | beaglebone | jethro     | wip               | bbb, bbe, bbg (?), bbw (?) |
-| bpp3       | danny      | almost EOL            | CCGX - opkg. Info on its CPU hardware [here](https://www.victronenergy.com/live/open_source:ccgx:start) |
+| bpp3       | danny      | EOL               | CCGX - opkg. Info on its CPU hardware [here](https://www.victronenergy.com/live/open_source:ccgx:start) |
 | ccgx       | danny      | in use            | CCGX - swupdate, same hardware as bpp3 |
-| ccgx       | jethro     | wip               | same |
 | ccgxhf     | jethro?    | wip               | same |
 | raspberrypi2 | jethro   | wip               | more info [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
 Besides building a full images for the machines above, we also build Debian and Raspbian packages out of the recipes in Venus. See [[raspberrypi-install-venus-packages]].
