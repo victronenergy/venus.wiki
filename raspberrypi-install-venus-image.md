@@ -35,9 +35,33 @@ DO NOT USE THE 5V SUPPLY!
 * Updating the software via the automatic update mechanism has been implemented, but does not work yet.
 
 ### Enabling ssh (developer feature)
-To get access to the raspberry pi via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password yet, just login with username root. To set a root password, follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
+To get access to the raspberry pi via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password set, root login is effectively disabled for security reasons. To set a root password, follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
 
-Alternatively you can also log in via the serial port console and set it there with the `passwd` command.
+### Rooting the image without a network connection
+If you don't have a wired network connection available, you will not be able to access the console and set a root password. You can use the following method to set the root password by attaching a serial console as explained above, and setting using this process:
+
+1. While the Pi is booting, hit enter to halt the boot process. You will be presented with a `U-Boot>` prompt.
+2. Type these two instructions:
+
+    ```
+    setenv optargs $optargs init=/bin/bash
+    boot
+    ```
+
+3. The Pi will boot and drop you at a shell prompt, with a read only file system. These instructions will make the file system writable.
+
+    ```
+    mount -t proc p1 /proc
+    mount -o remount,rw /
+    ```
+
+4. Now set the password, then make the file-system read-only again and reboot:
+
+    ```
+    passwd
+    mount -o remount,ro /
+    reboot -f
+    ```
 
 ### Connect via WiFi
 See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
