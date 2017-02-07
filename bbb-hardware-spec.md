@@ -18,6 +18,7 @@ Compared to a normal bbb, the bbe and therefore the Victron product, will have:
 Similar to this BeagleBone Enhanced, there are also these products available on the market:
 - BBB stands for BeagleBone Black. 
 - Seeedsudio's BeagleBone Green has no HDMI, and is therefore about $10 cheaper. It has 2 Grove connectors: one is on UART2, so takes out a VE.Direct port if wanted. The other Grove connector uses I2C2, so it can be used instead of the secondary CAN bus.
+- Seeedsudio's [BeagleBone Green Wireless](http://wiki.seeed.cc/BeagleBone_Green_Wireless/) is similar to the [BeagleBone Green](http://wiki.seeed.cc/BeagleBone_Green/). However, it has no ethernet, 4 USB ports, wifi and ble.
 
 
 ###CAN bus
