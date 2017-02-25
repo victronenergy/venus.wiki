@@ -17,13 +17,23 @@ For more background info, see the [[project bbb]] home page.
   - on the cape it is the only push button there is.
   - on the beaglebone itself it is the one closest to the sdcard slot.
 7. release the button once you see blinking LEDs
-8. wait until the install progress is completed: after a few seconds of random flashing, the four LEDs are a progress bar. A flashing LED means it is running. Continuously lit means that stage is completed. Each LED corresponds to a stage of the installation:
-  - Partition, format /data and /scratch
-  - Install rootfs1
-  - Install rootfs2
-  - Install boot loader
+8. wait until the install progress is completed. This can be seen by the LEDs.
 
-9. once all four LEDs are lit continously, the sdcard can be removed.
+    __Red/green LED on the Cape:__
+    - off, no image found
+    - red blinking, busy
+    - green on, done
+    - red on, error
+
+    __Four LEDs on the BBE, not visible from outside the Venus GX enclosure:__
+
+    after a few seconds of random flashing, the four LEDs are a progress bar. A flashing LED means it is running. Continuously lit means that stage is completed. Each LED corresponds to a stage of the installation:
+   LED 1: Partition, format /data and /scratch
+   LED 2: Install rootfs1
+   LED 3: Install rootfs2
+   LED 4: Install boot loader
+
+9. After programming is completed, remove the sdcard.
 10. Power cycle the device.
 
 Installation is done. Note that the procedure to update to a new version is different than above: above steps do a full (re-)install, wiping everything on the emmc.
