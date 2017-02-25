@@ -8,7 +8,7 @@ For any questions or issues, contact us on the [venus dev mailing list](https://
 For more background info, see the [[project bbb]] home page.
 
 ### Getting started:
-1. download the latest installer image from the [feed](https://updates.victronenergy.com/feeds/venus/testing/images/beaglebone/).
+1. download the latest installer image from the [feed](https://updates.victronenergy.com/feeds/venus/release/images/beaglebone/).
 2. unzip it, or use Etcher: it will unzip it for you.
 3. get an sdcard, put it in your computer
 4. burn the image file (_something_.img) on an sdcard. On windows, use Etcher or win32diskimager. Note that this will reduce the usable size. Especially on Windows it is not so easy to get it back to its original format and size.
