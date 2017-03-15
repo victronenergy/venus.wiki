@@ -81,7 +81,9 @@ If you have more than one vedirect device, make a copy of /etc/service/vedirect-
 
 ## Configure vebus-interface (optional)
 
-This is the data producer that reads from the vebus, using the mk3-usb. Note that the mk3-usb is relatively new (started shipping in 2016), and its predecssor, the mk2-usb, cannot be used: you'll have to get yourself an mk3-usb.
+This is the data producer that reads from the vebus, using the mk3-usb. Note that the mk3-usb is relatively new, it started shipping in 2016. 
+
+Its precessor, the mk2-usb is not supported. A firmware update is required for the mk2, and the mk2-usb lacks some required features to successfully complete a firmware update.
 
     apt-get install libevent-pthreads-2.0-5 libevent-2.0-5
     dpkg -i vebus-interface_2.30-r1.0_armhf.deb
