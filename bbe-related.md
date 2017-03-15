@@ -5,7 +5,15 @@ See the [[bbb hardware spec]] page for how the (Victron version of) the bbe diff
 ## serial console
 the serial console are the three pins at the back of the ethernet socket. Middle one is ground. left and right are tx/rx or the other way around.
 
-## wifi + ble
+## wifi + ble antenna
+The BBEs we use do not have their internal antenna mounted, and the board is configured for an external antenna.
+
+The antenna is used for both wifi and ble.
+
+![image](https://cloud.githubusercontent.com/assets/5200296/23941379/e3985b6e-0968-11e7-96d5-31c446dedc04.png)
+
+
+## wifi + ble software
 the linux driver seems to be this one:
 https://github.com/lwfinger/rtl8723bu
 
