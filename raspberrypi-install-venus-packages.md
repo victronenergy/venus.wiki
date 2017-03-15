@@ -81,7 +81,7 @@ If you have more than one vedirect device, make a copy of /etc/service/vedirect-
 
 ## Configure vebus-interface (optional)
 
-This is the data producer that reads from the vebus, using the mk2 usb. It is not yet generally available, there is no support for this, and the naming might change. If you want it now, send an email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus) and we'll send you the latest version.
+This is the data producer that reads from the vebus, using the mk3-usb. Note that the mk3-usb is relatively new (started shipping in 2016), and its predecssor, the mk2-usb, cannot be used: you'll have to get yourself an mk3-usb.
 
     apt-get install libevent-pthreads-2.0-5 libevent-2.0-5
     dpkg -i vebus-interface_2.30-r1.0_armhf.deb
