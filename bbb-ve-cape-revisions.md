@@ -1,3 +1,5 @@
+pdf files of the schematic are available in the [bbb-hardware repo](https://github.com/victronenergy/bbb-hardware)
+
 ### cape & hw todo 
 * Add testpads on VE.Direct GND and VDD (next PCB rev.)
 * Move Relay2 from P8.10 to P8.9
