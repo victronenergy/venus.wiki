@@ -36,7 +36,8 @@ More active help is welcome too ofcourse, contact us on that same mailing list, 
 - [x] Add swupdate. More info here: [[swupdate project]]
 - [x] Finish design and then test rev4 of the cape. More info here: [[ bbb ve cape revisions ]]
 - [x] Complete support for VE.Bus connectors. Differs from CCGX in that BBB has an MK3 instead of MK2
-- [ ] Consider making Remote Console on LAN mandatory, to prevent user locking himself out. Or make sure that at least one needs to be enabled.
+- [x] Make Remote Console on LAN and mandatory, to prevent user locking himself out.
+- [x] Make Remote Console on VRM enabled by default.
 - [x] Change VE.Bus Standby pin assignment once PCB rev 4 is out
 - [ ] Complete and close the [Beaglebone first release milestone](https://github.com/victronenergy/venus/milestone/1)
 
