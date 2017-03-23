@@ -1,7 +1,7 @@
-Venus is the Victron Unix like distro with a linux kernel. It runs on the Color Control GX, which is proprietary Victron hardware. Also it runs on several variants of the Beaglebone- and also the RaspberryPi families.
+Venus is short for _Victron Unix like distro with a linux kernel_. It runs on the Color Control GX and the Venus GX. It is also available for several variants of the Beaglebone- and also the RaspberryPi families.
 
 ### Proven & backed
-- Venus runs on nearly 10.000 CCGXes, with 700+ being added every month.
+- Venus runs on nearly 10.000 CCGXes, with 900+ being added every month.
 - The CCGX is a very important product to Victron: we'll keep maintaining and improving Venus. When we switch to a newer hardware platform, we'll keep Venus.
 - Venus is based on the [Yocto Project](https://www.yoctoproject.org/), an Intel backed Embedded Linux creation platform.
 
@@ -12,7 +12,6 @@ Related features:
 - standard watchdog
 - run watchdog around connman (the networking manager): if connman crashes, reboot the device
 - keep watchdog enabled during a reboot: ensure a reboot in case something gets stuck during the Linux shutdown procedure
-- (new) full image updates. See [swupdate project](https://github.com/victronenergy/venus/wiki/swupdate-project) for details
 
 ### Reliable & automatic updates
 - Venus can be updated from the internet. One of four feeds can be configured on the device, ranging from untested to fully tested and released: develop, testing, candidate and release
@@ -26,7 +25,7 @@ Related features:
 - Demand response mode: direct charge/discharge power control.
 - PV power throttle to prevent feedback to grid. Works only with Fronius Inverters.
 
-See [Hub-4 manual](https://www.victronenergy.com/live/system_integration:hub4_grid_parallel) for details.
+See [ESS manual](https://www.victronenergy.com/live/ess:design-installation-manual) for details.
 
 ### Upstream protocols
 Communication protocols used to communicate to the outside world
