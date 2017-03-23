@@ -1,4 +1,4 @@
-Venus is short for _Victron Unix like distro with a linux kernel_. It runs on the Color Control GX and the Venus GX. It is also available for several variants of the Beaglebone- and also the RaspberryPi families.
+Venus is short for Victron Unix like distro with a linux kernel. Venus runs on the Color Control GX and the Venus GX. It is also available for several variants of the Beaglebone- and also the RaspberryPi families.
 
 ### Proven & backed
 - Venus runs on nearly 10.000 CCGXes, with 900+ being added every month.
