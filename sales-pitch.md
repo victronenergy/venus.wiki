@@ -57,4 +57,4 @@ Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqt
 ### Community
 - mailing list
 - community testing and reporting issues
-- some members adding things (Raspberrypi2 image & Morningstar ModbusTCP for example)
+- community is adding things (Raspberrypi2 image & Morningstar ModbusTCP for example)
