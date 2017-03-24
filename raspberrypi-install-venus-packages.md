@@ -35,6 +35,10 @@ Install vrmlogger and its dependencies:
 
     apt-get install vrmlogger
 
+In some versions there is a small packaging bug that omits some required directories. Create them now:
+
+    mkdir -p /data/{conf,db}
+
 ## Configure vedirect-interface (optional)
 
 If you have equipment that use the VE.Direct serial protocol -- such as a BMV or MPPT charge controller -- you need to configure an instance of vedirect_interface for each one.
