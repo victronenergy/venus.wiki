@@ -3,7 +3,6 @@ pdf files of the schematic are available in the [bbb-hardware repo](https://gith
 ### cape & hw todo 
 * Add testpads on VE.Direct GND and VDD (next PCB rev.)
 * Move Relay2 from P8.10 to P8.9
-* Check this out
 * Make test points bigger (space is no problem)
 * Move tests points. Put on grid and move away from double row header
 * Add 3 pins around U402 and R403 (power supply) to add small reset circuit add-on board
