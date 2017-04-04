@@ -3,6 +3,7 @@ pdf files of the schematic are available in the [bbb-hardware repo](https://gith
 ### cape & hw todo 
 * Add testpads on VE.Direct GND and VDD (next PCB rev.)
 * Move Relay2 from P8.10 to P8.9
+* Check this out
 
 ### rev 0.62 schematic (released to production, only schematic: no PCB canges)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
