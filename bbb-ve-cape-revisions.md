@@ -4,6 +4,11 @@ pdf files of the schematic are available in the [bbb-hardware repo](https://gith
 * Add testpads on VE.Direct GND and VDD (next PCB rev.)
 * Move Relay2 from P8.10 to P8.9
 * Check this out
+* Make test points bigger (space is no problem)
+* Move tests points. Put on grid and move away from double row header
+* Add 3 pins around U402 and R403 (power supply) to add small reset circuit add-on board
+* Make documentation and new sample for ordering new test fixture
+* Check new lower cost inductor for L400
 
 ### rev 0.62 schematic (released to production, only schematic: no PCB canges)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
