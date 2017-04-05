@@ -8,6 +8,7 @@ pdf files of the schematic are available in the [bbb-hardware repo](https://gith
 * Add 3 pins around U402 and R403 (power supply) to add small reset circuit add-on board
 * Make documentation and new sample for ordering new test fixture
 * Check new lower cost inductor for L400
+*
 
 ### rev 0.62 schematic (released to production, only schematic: no PCB canges)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
