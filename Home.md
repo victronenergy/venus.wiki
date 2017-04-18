@@ -6,14 +6,14 @@ There is also a [mailing list](https://groups.google.com/forum/#!forum/victron-d
 #### Machines
 Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). They are:
 
-| machine    | oe version | status            | notes |
-|------------|------------|-------------------|-------|
-| achilles   | ?          | wip               | iMX based, and custom Victron board. Work in progress. |
-| beaglebone | jethro     | wip               | bbb, bbe, bbg (?), bbw (?) |
-| bpp3       | danny      | EOL               | CCGX - opkg. Info on its CPU hardware [here](https://www.victronenergy.com/live/open_source:ccgx:start) |
-| ccgx       | danny      | in use            | CCGX - swupdate, same hardware as bpp3 |
-| ccgxhf     | jethro?    | wip               | same |
-| raspberrypi2 | jethro   | wip               | more info [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
+| machine      | oe version | statu    | notes |
+|--------------|------------|----------|-------|
+| bpp3         | danny      | EOL      | CCGX - opkg. Info on its CPU hardware [here](https://www.victronenergy.com/live/open_source:ccgx:start) |
+| ccgx         | danny      | EOL   | CCGX - swupdate, same hardware as bpp3 |
+| beaglebone   | jethro     | in use   | Venus GX - swupdate. bbb, bbe, bbg (?), bbw (?) |
+| ccgx         | jethro     | in use   | CCGX - swupdate, same hardware as bpp3 |
+| raspberrypi2 | jethro     | wip      | more info [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
+| achilles     | ?          | wip      | iMX based, and custom Victron board. Work in progress. |
 
 Besides building a full images for the machines above, we also build Debian and Raspbian packages out of the recipes in Venus. See [[raspberrypi-install-venus-packages]].
 
