@@ -4,7 +4,7 @@ For the software / driver related notes on the bbe see the [[bbe related]] page.
 Sancloud is making a custom beaglebone for us based on their Beaglebone Enhanced, but then:
 - Removing the sensors (accel/gyro and barometer)
 - Removing HDMI
-- Reducing the memory back to 512MB
+- Reducing the memory back to 512MB  (CCGX has 256MB)
 - Putting the network port back to 10/100Mb
 - Removing all associated discrete components for deleted features
 - Removed NOR boot flash
@@ -12,7 +12,7 @@ Sancloud is making a custom beaglebone for us based on their Beaglebone Enhanced
 Compared to a normal bbb, the bbe and therefore the Victron product, will have:
 - one extra USB port (total = two)
 - no 5V power jack 
-- 4GB instead of 2GB (might be reduced back to 2GB, for cost reasons)
+- 4GB instead of 2GB (might be reduced back to 2GB, for cost reasons. CCGX has ~500MB)
 - add wifi and ble (RTL8723BU USB WIFI+BT module)
 
 Similar to this BeagleBone Enhanced, there are also these products available on the market:
