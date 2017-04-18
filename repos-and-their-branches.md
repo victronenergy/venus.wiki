@@ -17,15 +17,11 @@ Lists of used repos and their branches is in [meta-venus/configs](https://github
 ### Branches
 In most of above repos the main branch is master. Anything you'll find in other branches is either work in progress, abandoned work, or work pending to be included in master. 
 
-Only the cloned repos, like openembedded-core and meta-openembedded, have a branch per Yocto version: danny_venus and jethro_venus. These are now and then rebased onto upstream jethro and then updated with push -f.
+Only the cloned repos, like openembedded-core and meta-openembedded, have a branch per Yocto version. Currently only jethro_venus. Someday there will be a newer one, for example krogoth_venus. These are regularly rebased onto upstream jethro and then updated with push -f; keeping our own changes on top.
 
-### Danny vs Jethro
-Danny and Jethro are versions of the Yocto Project. See their [releases page](https://wiki.yoctoproject.org/wiki/Releases) for more info.
+### Danny vs Jethro vs Krogoth
+Danny, Jethro and Krogoth are versions of the Yocto Project. See their [releases page](https://wiki.yoctoproject.org/wiki/Releases) for more info.
 
-Danny is the Yocto version currently used for CCGX builds.
-
-Jethro is the version that is used for the beaglebone builds.
-
-Eventually we'll also move the CCGX over to Jethro. But that will need to be extensively tested first.
-
-Once that's done, it's time to look to newer versions, since also Jethro is almost end of life already.
+- Danny was the Yocto version currently used CCGX builds.
+- Jethro is the version that is currently used.
+- Krogoth is a newer version of Yocto.
