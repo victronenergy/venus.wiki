@@ -5,10 +5,10 @@ Note that the Raspberry Pi image is a test release, do not contact our service d
 The Raspberry Pi 2 is supported. The Pi 3 is also supported and the on-board WiFi is supported, but bluetooth is disabled by default.
 
 ### Getting started:
-1. Download the latest image from the [[rpi changelog]] (TODO: changelog doesn't exist yet, get the latest image [here](http://45.55.253.39/venus/images/raspberrypi2/))
+1. Download the latest image from [here](http://45.55.253.39/venus/images/raspberrypi2/)
 2. Unzip it
 3. Get an sdcard, put it in your computer
-4. Burn the image file (.rpi-sdimg) on an sdcard. On windows, use win32diskimager.
+4. Burn the image file (.rpi-sdimg) on an sdcard. On windows, use win32diskimager or Etcher.
 5. Insert the sdcard in the raspberry pi.
 6. Connect to your local router, using an ethernet cable.
 7. Power it on.
