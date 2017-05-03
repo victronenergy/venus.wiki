@@ -26,7 +26,7 @@ First you have to install an add-on for apt so it can handle https urls:
 
 Then configure apt by adding a stub in sources.list.d.
 
-    echo "deb https://updates.victronenergy.com/feeds/venus/develop/packages/raspbian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
+    echo "deb https://updates.victronenergy.com/feeds/venus/release/packages/raspbian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
     apt-get update
 
 ## Installing and configuring vrmlogger
