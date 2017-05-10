@@ -1,16 +1,21 @@
 pdf files of the schematic are available in the [bbb-hardware repo](https://github.com/victronenergy/bbb-hardware)
 
 ### cape & hw todo 
-* Add testpads on VE.Direct GND and VDD (next PCB rev.)
-* Move Relay2 from P8.10 to P8.9
-* Make test points bigger (space is no problem)
-* Move tests points. Put on grid and move away from double row header
-* Add 3 pins around U402 and R403 (power supply) to add small reset circuit add-on board
-* Make documentation and new sample for ordering new test fixture
-* Check new lower cost inductor for L400
-*
+* no new points yet (MCO)
 
-### rev 0.62 schematic (released to production, only schematic: no PCB canges)
+
+### rev 0.70 schematic by MCO (not yet released to production, minor schematic: mainly PCB changes)
+* Added testpads on VE.Direct GND and VDD 
+* Moved Relay2 from P8.10 to P8.9
+* Made test points bigger (space is no problem)
+* Moved tests points. Put on grid and move away from double row header
+* Added 3 pins around U402 and R403 (power supply) to add small reset circuit add-on board
+* Made documentation and new sample for ordering new test fixture
+* Checked new lower cost inductor for L400
+* modified isolation on PCB
+* ?add last points (MCO)
+
+### rev 0.62 schematic (released to production, only schematic: no PCB changes)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 * Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE. This is done with a jumper on the header.
 * To improve EMI behavior: Increase of R402 to 15R
