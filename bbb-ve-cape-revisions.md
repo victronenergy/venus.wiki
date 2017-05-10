@@ -1,6 +1,7 @@
 pdf files of the schematic are available in the [bbb-hardware repo](https://github.com/victronenergy/bbb-hardware)
 
 ### cape & hw todo 
+* Test sample pcb on functionality
 * no new points yet (MCO)
 
 
@@ -14,6 +15,7 @@ pdf files of the schematic are available in the [bbb-hardware repo](https://gith
 * Checked new lower cost inductor for L400
 * modified isolation on PCB
 * ?add last points (MCO)
+* Add latest schematic and gerbers 
 
 ### rev 0.62 schematic (released to production, only schematic: no PCB changes)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
