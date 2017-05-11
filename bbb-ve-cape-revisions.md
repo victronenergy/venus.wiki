@@ -2,6 +2,7 @@ pdf files of the schematic are available in the [bbb-hardware repo](https://gith
 
 ### cape & hw todo 
 * Test sample pcb on functionality
+* Add latest schematic and gerbers 
 * no new points yet (MCO)
 
 
@@ -11,11 +12,7 @@ pdf files of the schematic are available in the [bbb-hardware repo](https://gith
 * Made test points bigger (space is no problem)
 * Moved tests points. Put on grid and move away from double row header
 * Added 3 pins around U402 and R403 (power supply) to add small reset circuit add-on board
-* Made documentation and new sample for ordering new test fixture
-* Checked new lower cost inductor for L400
 * modified isolation on PCB
-* ?add last points (MCO)
-* Add latest schematic and gerbers 
 
 ### rev 0.62 schematic (released to production, only schematic: no PCB changes)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
