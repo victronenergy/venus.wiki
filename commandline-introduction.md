@@ -37,7 +37,7 @@ Read a value
 dbus -y com.victronenergy.settings /Settings/Logscript/Enabled GetValue
 </code>
 
-Read all values (only works on code written in C using velib, does not yet work for Python services.
+Read all values (works with most services, except some of the Python services including localsettings).
 
   dbus -y com.victronenergy.solarcharger.ttyO2 / GetValue
   
@@ -52,6 +52,18 @@ See the dbus interface
 <code>
 dbus -y com.victronenergy.settings /Settings/Logscript/Enabled
 </code>
+
+### dbus-spy
+dbus-spy is an ncurses tool, which shows a list of all com.victronenergy.* services on the D-Bus, and all paths and values within each service. The values are updated in real-time and can be changed. 
+
+The interface works somewhat like the CCGX gui:
+* up/down keys: move up and down in the menus
+* right/left: move in and out submenus
+* enter: enter a submenu or change a value.
+* 't': switch between values and texts.
+* ctrl-c or 'q': close the application
+
+Caveat: by default dbus-spy will only show the values of D-Bus services which support a GetValue on '/', because finding all paths without this feature will take a long time, and a lot of D-Bus communication. If you want the content of the other services as well, start dbus-spy with the -i option and be patient.
 
 ### dbus-send examples
 dbus-send is a faster, but somewhat more complicated to use, alternative for dbus-cli as used in previous paragraph.
