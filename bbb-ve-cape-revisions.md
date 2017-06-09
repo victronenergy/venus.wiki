@@ -11,7 +11,7 @@ empty
 * Added 3 pins around U402 and R403 (power supply) to add small reset circuit add-on board
 * modified isolation on PCB
 
-### rev 0.62 schematic (released to production, only schematic: no PCB changes)
+### rev 0.62 (released to production, only schematic: no PCB changes)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 * Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE. This is done with a jumper on the header.
 * To improve EMI behavior: Increase of R402 to 15R
