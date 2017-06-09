@@ -1,8 +1,7 @@
 pdf files of the schematic are available in the [bbb-hardware repo](https://github.com/victronenergy/bbb-hardware)
 
 ### cape & hw todo 
-* Test sample pcb on functionality
-* Add latest schematic and gerbers 
+empty
 
 ### rev 0.70 schematic by MCO (not yet released to production, minor schematic: mainly PCB changes)
 * Added testpads on VE.Direct GND and VDD 
