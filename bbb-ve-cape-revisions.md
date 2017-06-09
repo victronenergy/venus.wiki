@@ -3,7 +3,7 @@ pdf files of the schematic are available in the [bbb-hardware repo](https://gith
 ### cape & hw todo 
 empty
 
-### rev 0.70 schematic by MCO (not yet released to production, minor schematic: mainly PCB changes)
+### rev 0.70 (not yet released to production, minor schematic: mainly PCB changes)
 * Added testpads on VE.Direct GND and VDD 
 * Moved Relay2 from P8.10 to P8.9
 * Made test points bigger (space is no problem)
