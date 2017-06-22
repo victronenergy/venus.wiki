@@ -17,7 +17,7 @@ zip - 3.0-r1
 ```
 
 ### Working with D-Bus
-Note that below examples use [[http://code.google.com/p/dbus-tools/wiki/DBusCli|DBusCli]] (executable name: dbus). It is pre-installed on the CCGX, and can also be installed on your development computer. There are alternatives as well, see dbus-send.
+Note that below examples use [http://code.google.com/p/dbus-tools/wiki/DBusCli](DBusCli) (executable name: dbus). It is pre-installed on the CCGX, and can also be installed on your development computer. There are alternatives as well, see dbus-send.
 
 Get a list of all dbus services
 
