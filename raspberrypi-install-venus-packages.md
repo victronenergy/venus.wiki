@@ -35,7 +35,7 @@ Install vrmlogger and its dependencies:
 
     apt-get install vrmlogger
 
-In some versions there is a small packaging bug that omits some required directories. Create them now:
+/data is used for permanent storage in venus (which is kept even after completely reflashing the device.) Since there is no equivalent for that in Debian, just create normal directories:
 
     mkdir -p /data/{conf,db}
 
