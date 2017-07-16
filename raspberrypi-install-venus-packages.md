@@ -31,13 +31,13 @@ Then configure apt by adding a stub in sources.list.d.
 
 ## Installing and configuring vrmlogger
 
-Install vrmlogger and its dependencies:
-
-    apt-get install vrmlogger
-
 /data is used for permanent storage in venus (which is kept even after completely reflashing the device.) Since there is no equivalent for that in Debian, just create normal directories:
 
     mkdir -p /data/{conf,db}
+
+Install vrmlogger and its dependencies:
+
+    apt-get install vrmlogger
 
 ## Configure vedirect-interface (optional)
 
