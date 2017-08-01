@@ -1,4 +1,6 @@
-This page explains the software development oriented tools, tricks & tips. See [this page on www.victronenergy.com/live](https://www.victronenergy.com/live/open_source:ccgx:commandline) for more operational commands.
+This page explains the software development oriented tools, tricks & tips. 
+
+There are also more operational commands, see [here](https://www.victronenergy.com/live/open_source:ccgx:commandline).
 
 ### See versions of all packages
 
