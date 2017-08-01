@@ -2,25 +2,6 @@ This page explains the software development oriented tools, tricks & tips.
 
 There are also more operational commands, see [here](https://www.victronenergy.com/live/open_source:ccgx:commandline).
 
-### See versions of all packages
-Note that Venus updates are image based. See [the swupdate issue](https://github.com/victronenergy/venus/issues/27).
-
-The package manager, opkg, is still available. And can be used to install optional installs.
-
-```
-root@ccgx:~# opkg list-installed
-base-files - 3.0.14-r76
-base-passwd - 3.5.26-r0
-bash - 4.2-r5
-...
-websockify-c - v0.8.0-r1
-wget - 1.14-r16.2
-wpa-supplicant - 2.2-r1
-wpa-supplicant-cli - 2.2-r1
-wpa-supplicant-passphrase - 2.2-r1
-zip - 3.0-r1
-```
-
 ### Working with D-Bus
 Note that below examples use [DbusCli](http://code.google.com/p/dbus-tools/wiki/DBusCli) (executable name: dbus). It is pre-installed on the CCGX, and can also be installed on your development computer. There are alternatives as well, see dbus-send.
 
@@ -133,9 +114,25 @@ opkg list-installed
 cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal
 </code>
 
-==== Opkg ====
+### Opkg
+### See versions of all packages
+Note that Venus updates are image based. See [the swupdate issue](https://github.com/victronenergy/venus/issues/27).
 
-Opkg is the package manager we use. To update one package from the commande line, first set the right feed:
+The package manager, opkg, is still available. And can be used to install optional installs.
+
+```
+root@ccgx:~# opkg list-installed
+base-files - 3.0.14-r76
+base-passwd - 3.5.26-r0
+bash - 4.2-r5
+...
+websockify-c - v0.8.0-r1
+wget - 1.14-r16.2
+wpa-supplicant - 2.2-r1
+wpa-supplicant-cli - 2.2-r1
+wpa-supplicant-passphrase - 2.2-r1
+zip - 3.0-r1
+```
 
 <code>
 /opt/colorcontrol/opkg-scripts/set-feed
@@ -158,7 +155,9 @@ To find other packages, such as gdb, do:
 <code>
 opkg list | grep gdb
 </code>
-==== Analyzing logfiles quickly ====
+
+### Analyzing logfiles quickly
+```
 Configure the ipaddress:
   export CURRENTIP=192.168.4.108
   
@@ -177,8 +176,9 @@ Then copy past below lines.
   ssh root@$CURRENTIP "cat /log/vecan/* | tai64nlocal"    (note, starting message is not in the logs)
   ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal"
   ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal | grep Aligment"
-  
-==== CPU speed ====
+```
+
+### CPU speed
 <code>
 root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./scaling_available_governors
 conservative userspace powersave ondemand performance
