@@ -3,6 +3,9 @@ This page explains the software development oriented tools, tricks & tips.
 There are also more operational commands, see [here](https://www.victronenergy.com/live/open_source:ccgx:commandline).
 
 ### See versions of all packages
+Note that Venus updates are image based. See [the swupdate issue](https://github.com/victronenergy/venus/issues/27).
+
+The package manager, opkg, is still available. And can be used to install optional installs.
 
 ```
 root@ccgx:~# opkg list-installed
