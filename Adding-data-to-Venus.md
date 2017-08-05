@@ -1,5 +1,5 @@
 ## Intro
-Every once and a while I get a question similar to 'Hi, I have the idea to read data from sensors such and such (for example tank senders) and what to show that information on a CCGX, how can I do that?', or 'Hi, how can I make the CCGX read data from my ModbusTCP enabled generator?'.
+Every once and a while I get a question similar to 'Hi, I have the idea to read data from sensors such and such (for example tank senders) and I want to show that information on a CCGX, how can I do that?', or 'Hi, how can I make the CCGX read data from my ModbusTCP enabled generator?'.
 
 On this page I'll give points on where to start with that.
 
