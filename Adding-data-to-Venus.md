@@ -26,7 +26,7 @@ Similarly, if you do need to implement a bridge, but its for data set that is al
 
 tbd  ..
 
-- different languages can be used (ie c, cpp, python), and we have D-Bus drivers for them available.
+- different languages can be used (ie c, cpp, python), and we have D-Bus drivers for them available. A trick to do this while minimizing the work involved, take the dbus-dummyservice scripts and modify it to show the data you want, then make all paths writeble from the outside, and write to them using modbustcp.
 - look at existing bridges. For existing data, make sure that your D-Bus service is exactly the same as the existing ones. To go back to the tank sensor example, see the [readme of dbus-adc](https://github.com/victronenergy/dbus-adc#dbus-paths).
 - for something new, stick to the [Venus D-Bus API definition](https://www.victronenergy.com/live/open_source:ccgx:d-bus), and also discuss the names of D-Bus paths etcetera with us.
 - for user settings, see localsettings
