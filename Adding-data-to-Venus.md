@@ -30,4 +30,5 @@ tbd  ..
 - A trick to do this with a minimal software effort is to use the dbus-dummy service Python scripts: make a dbus-dummyservice containing the dbus service name as well as paths you need, then make all paths writable from the outside, and write to them using modbustcp. For existing data sets, no changes to modbus mapping lists in Venus would be necessary. For new data, see attributes.csv.
 - look at existing bridges. For existing data (ie tanks, solar chargers, generators, etc), make sure that the paths exported to D-Bus by your bridge exactly replicate the existing ones. To go back to the tank sensor example, see the [readme of dbus-adc](https://github.com/victronenergy/dbus-adc#dbus-paths) for how that should be.
 - for something new, stick to the [Venus D-Bus API definition](https://www.victronenergy.com/live/open_source:ccgx:d-bus), and also discuss the names of D-Bus paths etcetera with us.
-- for user settings, see localsettings
+- for user settings, see [localsettings](https://github.com/victronenergy/localsettings)
+- for automatically running your new software at startup & not losing it after an update of Venus, see [here](https://www.victronenergy.com/live/ccgx:root_access) and [here](https://github.com/victronenergy/venus/issues/169).
