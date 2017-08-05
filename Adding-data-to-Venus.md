@@ -1,0 +1,27 @@
+## Intro
+Every once and a while I get a question similar to 'Hi, I have the idea to read data from sensors such and such (for example tank senders) and what to show that information on a CCGX, how can I do that?', or 'Hi, how can I make the CCGX read data from my ModbusTCP enabled generator?'.
+
+On this page I'll give points on where to start with that.
+
+Please improve this text to make it easier to understand for a newcomer! Writing these types of explanations while head deep inside is not so easy. And for questions, use the [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus).
+
+Note that I'm not referring to CCGX, but to Venus devices in general, because the CCGX software also runs on other hardware, and its called Venus.
+
+## Whats involved
+To show the data on the gui, it first needs to be made available on the D-Bus. D-But is the internal databus within Venus. The drivers publish their information on it, and the gui, and also the ModbusTCP bridge for example, take the data from it. Or send messages back on it when you for example change a setting. A schematic overview is given [here](https://www.victronenergy.com/live/open_source:ccgx:start). And the specs of how we use D-Bus are [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus).
+
+So, with that in mind, adding a new sensor (for example a tank sender) or reading a new device (for example a generator) involves the following steps:
+
+1. Choose a protocol: uart (the VE.Direct ports), tcp/ip, canbus, bluetooth, rs485 (requires a usb-rs485 converter) or any other use of usb.
+2. Implement a process that interfaces between the comm port and publishes the data on the D-Bus.
+3. Modify the GUI, adding pages for the new data
+4. Modify vrmlogger & the vrmportal, to make the new data available on the [VRM Portal](https://vrm.victronenergy.com)
+5. Modify dbus-modbustcp, to make the new data available on ModbusTCP. See github.com/victronenergy/dbus-modbustcp project, especially attributes.csv.
+
+Of-course, if you send the data to the ccgx in a way that is already supported by one of the many bridges, then steps 2 and beyond won't be necessary.
+
+Similarly, if you do need to implement a bridge, but its for data set that is already supported by the gui, then steps 3 and beyond won't be necessary. And example for this would be a tank sensor that sends its data via the VE.Direct ports (effectively they are galvanically isolated uarts): we already have tank sensor data within Venus. Its data coming from the built-in ports in the Venus GX, see dbus-adc bridge process](https://github.com/victronenergy/dbus-adc) for sources. And also we have tank sensor data coming in via canbus, which is in NMEA2000 format. The sources for that bridge are not publicly available.
+
+## Details of step 2, the bridge
+
+tbd  ..
