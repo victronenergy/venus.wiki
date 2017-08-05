@@ -18,7 +18,7 @@ So, with that in mind, adding a new sensor (for example a tank sender) or readin
 4. Modify vrmlogger & the vrmportal, to make the new data available on the [VRM Portal](https://vrm.victronenergy.com)
 5. Modify dbus-modbustcp, to make the new data available on ModbusTCP. See github.com/victronenergy/dbus-modbustcp project, especially attributes.csv.
 
-Of-course, if you send the data to the ccgx in a way that is already supported by one of the many bridges, then steps 2 and beyond won't be necessary.
+Of-course, if you use a protocol/message set that is already supported by one of the many bridges, then steps 2 and beyond won't be necessary.
 
 Similarly, if you do need to implement a bridge, but its for data set that is already supported by the gui, then steps 3 and beyond won't be necessary. And example for this would be a tank sensor that sends its data via the VE.Direct ports (effectively they are galvanically isolated uarts): we already have tank sensor data within Venus. Its data coming from the built-in ports in the Venus GX, see dbus-adc bridge process](https://github.com/victronenergy/dbus-adc) for sources. And also we have tank sensor data coming in via canbus, which is in NMEA2000 format. The sources for that bridge are not publicly available.
 
@@ -29,3 +29,4 @@ tbd  ..
 - different languages can be used (ie c, cpp, python), and we have D-Bus drivers for them available.
 - look at existing bridges. For existing data, make sure that your D-Bus service is exactly the same as the existing ones. To go back to the tank sensor example, see the [readme of dbus-adc](https://github.com/victronenergy/dbus-adc#dbus-paths).
 - for something new, stick to the [Venus D-Bus API definition](https://www.victronenergy.com/live/open_source:ccgx:d-bus), and also discuss the names of D-Bus paths etcetera with us.
+- for user settings, see localsettings
