@@ -7,6 +7,9 @@ Venus is used in two of our commercial products:
 * [Color Control GX](https://www.victronenergy.com/panel-systems-remote-monitoring/color-control)
 * [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx)
 
+And you can also run it on a:
+* [RaspberryPi](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image)
+
 #### Machines
 Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). They are:
 
