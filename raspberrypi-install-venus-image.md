@@ -23,9 +23,9 @@ For debugging purposes, a root console is available if you plug in a keyboard an
 
 ### Serial console
 
-A serial console with a root prompt is also provided on GPIO pins 6, 8 and 10. The pin out is available [here](http://www.raspberrypi-spy.co.uk/2012/06/simple-guide-to-the-rpi-gpio-header-and-pins). Remember that the serial port is 3.3V TTL and is not 5V tolerant.
+A serial console with a root prompt is also provided on [GPIO pins 6, 8 and 10](https://raw.githubusercontent.com/wiki/victronenergy/venus/images/rpi-serial-console-closeup.jpg). The pin out is available [here](http://www.raspberrypi-spy.co.uk/2012/06/simple-guide-to-the-rpi-gpio-header-and-pins). Remember that the serial port is 3.3V TTL and is not 5V tolerant.
 
-You can use the Victron VE-Direct USB cable for this. Note that the VEDirect USB cable is galvanically isolated and must be powered from both ends. A 3.3V supply is available on pin 1 of the Raspberry Pi.
+You can use the [Victron VE-Direct USB cable](https://raw.githubusercontent.com/wiki/victronenergy/venus/images/rpi-vedirect-serial-console.jpg) for this. Note that the VEDirect USB cable is galvanically isolated and must be powered from both ends. A 3.3V supply is available on pin 1 of the Raspberry Pi.
 
 DO NOT USE THE 5V SUPPLY!
 
