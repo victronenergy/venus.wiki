@@ -1,4 +1,4 @@
-pdf files of the schematic are available in the [bbb-hardware repo](https://github.com/victronenergy/bbb-hardware)
+pdf files of the schematic & pcb are available in the [bbb-hardware repo](https://github.com/victronenergy/bbb-hardware)
 
 ### cape & hw todo 
 empty
@@ -18,7 +18,6 @@ empty
 * To improve 5V regulation: Increase of R404 to 100k
 
 ### rev 0.61 (released to production, only schematic: no PCB changes)
-[Download the schematic & PCB PDF files](https://github.com/victronenergy/bbb-hardware/blob/master/VE_BBB_Cape_v0.61_released.pdf)
 
 * Schematic corrected: L400 value 47µH, U204, D501, D502, D503, D514, D515 added rating
 
@@ -57,7 +56,7 @@ empty
  (This V0.5 board will never be produced, only a 2 layer  mechanical sample has been made for mechanical fitment purposes)
 
 
-### rev 0.4 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.4_released.pdf))
+### rev 0.4:
 
 Samples:
 20 samples have been made. All patched to meet rev 0.6, except for the digital input connector. You'll see some patches on the capes for this connector, but they are not complete.
