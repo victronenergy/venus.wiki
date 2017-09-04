@@ -1,5 +1,5 @@
 ### Intro
-Note that the Raspberry Pi image is a test release, do not contact our service department or sales managers with question about it. For any questions or issues, contact us on the venus dev mailing list.
+Note that the Raspberry Pi image is a community effort, do not contact our service department or sales managers with question about it. For any questions or issues, contact us on the venus-dev mailing list.
 
 ### Supported platforms
 The Raspberry Pi 2 is supported. The Pi 3 is also supported and the on-board WiFi is supported, but bluetooth is disabled by default.
