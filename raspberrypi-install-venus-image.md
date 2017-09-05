@@ -1,11 +1,11 @@
 ### Intro
-Note that the Raspberry Pi image is a community effort: do not contact our service department or sales managers with question about it. For any questions or issues, contact us on the venus-dev mailing list.
+Note that the Raspberry Pi image is a community effort: do not contact our service department or sales managers with questions about it. For any questions or issues, contact us on the venus-dev mailing list.
 
 ### Supported platforms
 The Raspberry Pi 2 is supported. The Pi 3 is also supported and the on-board WiFi is supported, but bluetooth is disabled by default.
 
 ### Getting started:
-1. Download the latest image from [here](https://updates.victronenergy.com/feeds/venus/testing/images/raspberrypi2/)
+1. Download the latest image from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/)
 2. Unzip it.
 3. Get an sdcard, put it in your computer.
 4. Burn the image file (.rpi-sdimg) on an sdcard. On windows, use win32diskimager or Etcher.
