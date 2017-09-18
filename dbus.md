@@ -2,6 +2,7 @@ A list of available D-Bus paths published by the various services. This list is 
 
 And see also the Modbus-TCP excelsheet, available on our website, as that also contains lots of details.
 
+Note that not always all paths are available for each device. For example 
 ## Generic paths
 ```
 /ProductName
@@ -18,7 +19,7 @@ See [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-path
 
 ## PV Inverters
 ```
-com.victronenergy.pvinverter.fronius_248_267695
+com.victronenergy.pvinverter
 
 /Ac/Current            <- Total current of all phases
 /Ac/Energy/Forward     <- Total produced energy over all phases
@@ -31,7 +32,7 @@ com.victronenergy.pvinverter.fronius_248_267695
 /Ac/L2/*               <- same as L1
 /Ac/L3/*               <- same as L1
 
-/Ac/MaxPower           <- ??
+/Ac/MaxPower           <- Max rated power of the inverter
 /Ac/PowerLimit         <- Used by the Fronius Zero-feedin feature, see ESS manual
 
 /ErrorCode             <- 0=No Error
@@ -41,7 +42,25 @@ com.victronenergy.pvinverter.fronius_248_267695
 ```
 
 ## Grid meters
+```
+com.victronenergy.grid
 
+/Ac/Energy/Forward       <- bought energy
+/Ac/Energy/Reverse       <- sold energy
+/Ac/Current
+/Ac/Power
+/Ac/Voltage
+
+/Ac/L1/Current
+/Ac/L1/Energy/Forward
+/Ac/L1/Energy/Reverse
+/Ac/L1/Power
+/Ac/L1/Voltage
+/Ac/L2/*                 <- same as L1
+/Ac/L3/*                 <- same as L1
+/DeviceType
+/ErrorCode
+```
 
 ## Tank levels & temperatures
 See https://github.com/victronenergy/dbus-adc/blob/master/README.md#dbus-paths
