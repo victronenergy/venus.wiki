@@ -1,3 +1,7 @@
+A list of available D-Bus paths published by the various services. This list is probably not complete, in case you something you need, welcome to figure it out (ie. login to a device, and run [dbus -y](https://github.com/victronenergy/venus/wiki/commandline-introduction#working-with-d-bus) ).
+
+And see also the Modbus-TCP excelsheet, available on our website, as that also contains lots of details.
+
 ## Generic paths
 ```
 /ProductName
@@ -35,3 +39,9 @@ com.victronenergy.pvinverter.fronius_248_267695
 /Position              <- 0=AC input 1; 1=AC output; 2=AC input 2
 /StatusCode            <- 0=Startup 0; 1=Startup 1; 2=Startup 2; 3=Startup 3; 4=Startup 4; 5=Startup 5; 6=Startup 6; 7=Running; 8=Standby; 9=Boot loading; 10=Error
 ```
+
+## Grid meters
+
+
+## Tank levels & temperatures
+See https://github.com/victronenergy/dbus-adc/blob/master/README.md#dbus-paths
