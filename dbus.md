@@ -1,8 +1,9 @@
-A list of available D-Bus paths published by the various services. This list is probably not complete, in case you something you need, welcome to figure it out (ie. login to a device, and run [dbus -y](https://github.com/victronenergy/venus/wiki/commandline-introduction#working-with-d-bus) ).
+A list of available D-Bus paths published by the various services. This list is probably not complete, in case you miss something you need, welcome to figure it out (ie. login to a device, and run [dbus -y](https://github.com/victronenergy/venus/wiki/commandline-introduction#working-with-d-bus) ), and then add it here.
 
-And see also the Modbus-TCP excelsheet, available on our website, as that also contains lots of details.
+And, besides dbus -y, see also the Modbus-TCP excelsheet, available on our website. It also contains lots of details.
 
-Note that not always all paths are available for each device. For example 
+Note that not all paths are available for each type of device. For example a PV Inverter: in case its a directly connected Fronius, you'll see status code and Fronius device type on the D-Bus. But in case the PV Inverter is actually a Carlo Gavazzi energy meter, which is configured to be measuring a PV Inverter, there is (obviously) no Fronius Status code.
+
 ## Generic paths
 ```
 /ProductName
