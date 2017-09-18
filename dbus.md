@@ -3,7 +3,7 @@ A list of available D-Bus paths published by the various services. This list is 
 And, besides dbus -y, see also the Modbus-TCP excelsheet, available on our website. It also contains lots of details.
 
 Notes
-- not all paths are available for each type of device. For example a PV Inverter: in case its a directly connected Fronius, you'll see status code and Fronius device type on the D-Bus. But in case the PV Inverter is actually a Carlo Gavazzi energy meter configured to be measuring a PV Inverter, there is no Fronius Status code (of course).
+- not all paths are available for each type of device. For example a PV Inverter: in case the data on the D-Bus comes from an ethernet connected Fronius, there will be a Fronius device type on the D-Bus. But in case the PV Inverter is actually a Carlo Gavazzi energy meter configured to be measuring a PV Inverter, there is no Fronius Status code (of course).
 - SI units are used for all measurements, with these exceptions: Energy is in kWh and temperature is in degrees Celsius.
 
 ## Generic paths
