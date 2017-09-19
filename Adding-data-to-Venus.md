@@ -8,7 +8,7 @@ Please improve this text to make it easier to understand for a newcomer! Writing
 Note that the text refers to Venus devices in General, not only the CCGX or Venus GX.
 
 ## Whats involved
-To show the data on the gui, it first needs to be made available on the D-Bus. D-But is the internal databus within Venus. The drivers publish their information on it, and the gui, and also the ModbusTCP bridge for example, take the data from it. Or send messages back on it when you for example change a setting. A schematic overview is given [here](https://www.victronenergy.com/live/open_source:ccgx:start). And the specs of how we use D-Bus are [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus).
+To show the data on the gui, it first needs to be made available on the D-Bus. D-Bus is the internal databus within Venus. The drivers publish their information on it, and the gui, and also the ModbusTCP bridge for example, take the data from it. Or send messages back on it when you for example change a setting. A schematic overview is given [here](https://www.victronenergy.com/live/open_source:ccgx:start). And the specs of how we use D-Bus are [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus).
 
 So, with that in mind, adding a new sensor (for example a tank sender) or reading a new device (for example a generator) involves the following steps:
 
