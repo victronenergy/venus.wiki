@@ -53,7 +53,7 @@ AC related paths:
 
 DC & battery related paths:
 ```
-/Dc/Battery/Alarms/CircuitBreakerTripped': [],
+/Dc/Battery/Alarms/CircuitBreakerTripped   <- Something special
 /Dc/Battery/ConsumedAmphours
 /Dc/Battery/Current
 /Dc/Battery/Power
@@ -62,11 +62,13 @@ DC & battery related paths:
 /Dc/Battery/TimeToGo
 /Dc/Battery/Voltage
 /Dc/Charger/Power
-/Dc/Pv/Current            <- total output current of all connected solar chargers
-/Dc/Pv/Power              <- same, but then the power
-/Dc/System/Power          <- see manual, has DC system
-/Dc/Vebus/Current         <- charge/discharge current from the VE.Bus system
-/Dc/Vebus/Power           <- same, but then the power
+/Dc/Pv/Current                 <- total output current of all
+                                  connected solar chargers
+/Dc/Pv/Power                   <- same, but then the power
+/Dc/System/Power               <- see manual, has DC system
+/Dc/Vebus/Current              <- charge/discharge current from
+                                  the VE.Bus system
+/Dc/Vebus/Power                <- same, but then the power
 ```
 
 IO / hardware abstraction:
@@ -85,7 +87,8 @@ Paths related to the Settings -> System setup -> Battery selection menu:
 /AvailableBatteryServices
 ```
 
-Indicators of various automatic SOC enhanced functions. See user manual.
+Indicators of various automatic functions such as enhancing or syncing the
+VE.Bus SOC. See user manual for more info.
 ```
 /Control/ExtraBatteryCurrent
 /Control/SolarChargeCurrent
