@@ -18,7 +18,7 @@ Notes
 /ProductId
 /Serial
 ```
-See [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-paths) for details.
+See [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-paths) for details of the generic paths, as well as general specification of Venus D-Bus usage.
 
 ## PV Inverters
 ```
