@@ -20,6 +20,86 @@ Notes
 ```
 See [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-paths) for details of the generic paths, as well as general specification of Venus D-Bus usage.
 
+## System
+The system service is published by the [dbus-systemcalc-py](https://github.com/victronenergy/dbus-systemcalc-py) process. It takes the various readings like SOC, Battery voltages and other things from other processes, and then republishes these readings on the D-Bus. This is also the source for the System Overview pages in the GUI, and the VRM Dashboard.
+
+```
+com.victronenergy.system
+```
+
+AC related paths:
+```
+/Ac/ActiveIn/Source             <- Enum indicating the active input type (shore, generator, etcetera)
+/Ac/Consumption/L1/Power        <- Total of /Ac/ConsumptionOnInput and /Ac/ConsumptionOnOutput. DEPRECATED!?
+/Ac/Consumption/L2/Power
+/Ac/Consumption/L3/Power
+/Ac/Consumption/NumberOfPhases  <- Either 1 (single phase), 2 (split-phase) or 3 (three-phase)
+/Ac/ConsumptionOnInput/*        <- Same subpaths as /Ac/Consumption
+/Ac/ConsumptionOnOutput/*       <- Same subpaths as /Ac/Consumption
+/Ac/Genset/*                    <- Same subpaths as /Ac/Consumption, and two more:
+/Ac/Genset/ProductId
+/Ac/Genset/DeviceType
+/Ac/Grid/*                      <- Same subpaths as /Ac/Consumption, and two more:
+/Ac/Grid/ProductId
+/Ac/Grid/DeviceType
+/Ac/PvOnGenset/*                <- Same subpaths as /Ac/Consumption
+/Ac/PvOnGrid/*                  <- Same subpaths as /Ac/Consumption
+/Ac/PvOnOutput/*                <- Same subpaths as /Ac/Consumption
+```
+
+DC & battery related paths:
+```
+/Dc/Battery/Alarms/CircuitBreakerTripped': [],
+/Dc/Battery/ConsumedAmphours
+/Dc/Battery/Current
+/Dc/Battery/Power
+/Dc/Battery/Soc
+/Dc/Battery/State
+/Dc/Battery/TimeToGo
+/Dc/Battery/Voltage
+/Dc/Charger/Power
+/Dc/Pv/Current            <- total output current of all connected solar chargers
+/Dc/Pv/Power              <- same, but then the power
+/Dc/System/Power          <- see manual, has DC system
+/Dc/Vebus/Current         <- charge/discharge current from the VE.Bus system
+/Dc/Vebus/Power           <- same, but then the power
+```
+
+IO / hardware abstraction:
+```
+/Buzzer/State
+/Relay/0/State
+/Relay/1/State
+```
+
+Paths related to the Settings -> System setup -> Battery selection menu:
+```
+/ActiveBatteryService
+/AutoSelectedBatteryMeasurement
+/AutoSelectedBatteryService
+/AvailableBatteryMeasurements
+/AvailableBatteryServices
+```
+
+Indicators of various automatic SOC enhanced functions. See user manual.
+```
+/Control/ExtraBatteryCurrent
+/Control/SolarChargeCurrent
+/Control/SolarChargeVoltage
+/Control/VebusSoc
+```
+
+Other:
+```
+/SystemType
+/Hub
+/ProductId
+/ProductName
+/Serial
+/VebusService
+/PvInvertersProductIds
+```
+
 ## PV Inverters
 ```
 com.victronenergy.pvinverter
