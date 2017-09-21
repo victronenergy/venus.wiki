@@ -129,7 +129,7 @@ Below list only contains the ESS related settings. There are many more, log into
 ```
 com.victronenergy.settings
 
-/Settings/CGwacs/AcPowerSetPoint                  <- Grid set-point
+/Settings/CGwacs/AcPowerSetPoint                  <- User setting: Grid set-point
 /Settings/CGwacs/BatteryLife/DischargedSoc        <- Deprecated
 /Settings/CGwacs/BatteryLife/DischargedTime       <- Internal
 /Settings/CGwacs/BatteryLife/Flags                <- Internal
