@@ -31,11 +31,13 @@ com.victronenergy.system
 
 AC related paths:
 ```
-/Ac/ActiveIn/Source             <- Enum indicating the active input type (shore, generator, etcetera)
-/Ac/Consumption/L1/Power        <- DEPRECATED!? Total of /Ac/ConsumptionOnInput and /Ac/ConsumptionOnOutput. 
+/Ac/ActiveIn/Source             <- Enum indicating the active input type (shore,
+                                   generator, etcetera)
+/Ac/Consumption/L1/Power        <- DEPRECATED. Total of /ConsumptionOnInput & /ConsumptionOnOutput
 /Ac/Consumption/L2/Power
 /Ac/Consumption/L3/Power
-/Ac/Consumption/NumberOfPhases  <- Either 1 (single phase), 2 (split-phase) or 3 (three-phase)
+/Ac/Consumption/NumberOfPhases  <- Either 1 (single phase), 2 (split-phase) or
+                                   3 (three-phase)
 /Ac/ConsumptionOnInput/*        <- Same subpaths as /Ac/Consumption
 /Ac/ConsumptionOnOutput/*       <- Same subpaths as /Ac/Consumption
 /Ac/Genset/*                    <- Same subpaths as /Ac/Consumption, and two more:
@@ -109,13 +111,15 @@ And besides below list of operational paths, see also the ESS related paths in t
 ```
 com.victronenergy.hub4
 
+/PvPowerLimiterActive      <- In the GUI this is visible as Fronius Zero-feed in active 
+/State                     <-
+
+Deprecated paths (use the same paths in .settings/Settings/CGWacs tree instead):
 /AcPowerSetpoint
 /MaxChargePercentage
 /MaxChargePower
 /MaxDischargePercentage
 /MaxDischargePower
-/PvPowerLimiterActive      <- In the GUI this is visible as Fronius Zero-feed in active 
-/State                     <-
 ```
 
 ## Settings
@@ -125,22 +129,23 @@ Below list only contains the ESS related settings. There are many more, log into
 ```
 com.victronenergy.settings
 
-/Settings/CGwacs/AcPowerSetPoint
-/Settings/CGwacs/BatteryLife/DischargedSoc
-/Settings/CGwacs/BatteryLife/DischargedTime
-/Settings/CGwacs/BatteryLife/Flags
-/Settings/CGwacs/BatteryLife/MinimumSocLimit
-/Settings/CGwacs/BatteryLife/SocLimit
-/Settings/CGwacs/BatteryLife/State
+/Settings/CGwacs/AcPowerSetPoint                  <- Grid set-point
+/Settings/CGwacs/BatteryLife/DischargedSoc        <- Deprecated
+/Settings/CGwacs/BatteryLife/DischargedTime       <- Internal
+/Settings/CGwacs/BatteryLife/Flags                <- Internal
+/Settings/CGwacs/BatteryLife/MinimumSocLimit      <- User setting
+/Settings/CGwacs/BatteryLife/SocLimit             <- Result of the BatteryLife algorithm
+/Settings/CGwacs/BatteryLife/State                <- State as also in GUI
 /Settings/CGwacs/DeviceIds
-/Settings/CGwacs/Hub4Mode
-/Settings/CGwacs/MaxChargePercentage
-/Settings/CGwacs/MaxChargePower
-/Settings/CGwacs/MaxDischargePercentage
-/Settings/CGwacs/MaxDischargePower
-/Settings/CGwacs/OvervoltageFeedIn
-/Settings/CGwacs/PreventFeedback
-/Settings/CGwacs/RunWithoutGridMeter
+/Settings/CGwacs/Hub4Mode                         <- User setting (Optimized, Optimized BL,
+                                                     Keep batteries charged, etc).
+/Settings/CGwacs/MaxChargePercentage              <- Deprecated
+/Settings/CGwacs/MaxChargePower                   <- User setting
+/Settings/CGwacs/MaxDischargePercentage           <- Deprecated
+/Settings/CGwacs/MaxDischargePower                <- Max inverter power in the GUI
+/Settings/CGwacs/OvervoltageFeedIn                <- User setting: Feedback solar charger excess power
+/Settings/CGwacs/PreventFeedback                  <- User setting: Fronius Zero Feed-in
+/Settings/CGwacs/RunWithoutGridMeter              < User setting
 ```
 
 ## PV Inverters
@@ -159,7 +164,9 @@ com.victronenergy.pvinverter
 /Ac/L3/*               <- same as L1
 
 /Ac/MaxPower           <- Max rated power (in Watts) of the inverter
-/Ac/PowerLimit         <- Used by the Fronius Zero-feedin feature, see ESS manual. Unit is in Watts.
+/Ac/PowerLimit         <- Used by the Fronius Zero-feedin feature, see ESS manual.
+                          Path must be invalid or non-existent for PV Inverters
+                          that do not implement Zero Feed-in power control.
 
 /ErrorCode             <- 0=No Error
 /FroniusDeviceType     <- Fronius specific product id list
