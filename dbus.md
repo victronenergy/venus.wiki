@@ -30,7 +30,7 @@ com.victronenergy.system
 AC related paths:
 ```
 /Ac/ActiveIn/Source             <- Enum indicating the active input type (shore, generator, etcetera)
-/Ac/Consumption/L1/Power        <- Total of /Ac/ConsumptionOnInput and /Ac/ConsumptionOnOutput. DEPRECATED!?
+/Ac/Consumption/L1/Power        <- DEPRECATED!? Total of /Ac/ConsumptionOnInput and /Ac/ConsumptionOnOutput. 
 /Ac/Consumption/L2/Power
 /Ac/Consumption/L3/Power
 /Ac/Consumption/NumberOfPhases  <- Either 1 (single phase), 2 (split-phase) or 3 (three-phase)
