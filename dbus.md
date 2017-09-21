@@ -2,9 +2,11 @@ A list of available D-Bus paths published by the various services. This list is 
 
 And, besides dbus -y, see also the Modbus-TCP excelsheet, available on our website. It also contains lots of details.
 
-Notes
+Notes:
 - not all paths are available for each type of device. For example a PV Inverter: in case the data on the D-Bus comes from an ethernet connected Fronius, there will be a Fronius device type on the D-Bus. But in case the PV Inverter is actually a Carlo Gavazzi energy meter configured to be measuring a PV Inverter, there is no Fronius Status code (of course).
 - SI units are used for all measurements, with these exceptions: Energy is in kWh and temperature is in degrees Celsius.
+
+Disclaimer on the stability of path naming & structure: we give no warranty about these paths and function to be the same for ever. Of course we will not change them often and/or without good reasons.
 
 ## Generic paths
 ```
@@ -98,6 +100,47 @@ Other:
 /Serial
 /VebusService
 /PvInvertersProductIds
+```
+
+## ESS (formerly called Hub-4)
+When writing functions that manipulate ESS, make sure to study the ESS manual and also the Advanced ESS manual which documents about mode 2 & 3.
+
+And besides below list of operational paths, see also the ESS related paths in the [settings](#settings).
+```
+com.victronenergy.hub4
+
+/AcPowerSetpoint
+/MaxChargePercentage
+/MaxChargePower
+/MaxDischargePercentage
+/MaxDischargePower
+/PvPowerLimiterActive      <- In the GUI this is visible as Fronius Zero-feed in active 
+/State                     <-
+```
+
+## Settings
+See [localsettings](https://github.com/victronenergy/localsettings) for source.
+
+Below list only contains the ESS related settings. There are many more, log into a device to see them.
+```
+com.victronenergy.settings
+
+/Settings/CGwacs/AcPowerSetPoint
+/Settings/CGwacs/BatteryLife/DischargedSoc
+/Settings/CGwacs/BatteryLife/DischargedTime
+/Settings/CGwacs/BatteryLife/Flags
+/Settings/CGwacs/BatteryLife/MinimumSocLimit
+/Settings/CGwacs/BatteryLife/SocLimit
+/Settings/CGwacs/BatteryLife/State
+/Settings/CGwacs/DeviceIds
+/Settings/CGwacs/Hub4Mode
+/Settings/CGwacs/MaxChargePercentage
+/Settings/CGwacs/MaxChargePower
+/Settings/CGwacs/MaxDischargePercentage
+/Settings/CGwacs/MaxDischargePower
+/Settings/CGwacs/OvervoltageFeedIn
+/Settings/CGwacs/PreventFeedback
+/Settings/CGwacs/RunWithoutGridMeter
 ```
 
 ## PV Inverters
