@@ -21,7 +21,7 @@ Notes
 See [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-paths) for details of the generic paths, as well as general specification of Venus D-Bus usage.
 
 ## System
-The system service is published by the [dbus-systemcalc-py](https://github.com/victronenergy/dbus-systemcalc-py) process. It takes the various readings like SOC, Battery voltages and other things from other processes, and then republishes these readings on the D-Bus. This is also the source for the System Overview pages in the GUI, and the VRM Dashboard.
+The system service is published by the [dbus-systemcalc-py](https://github.com/victronenergy/dbus-systemcalc-py) process. It takes the various readings like SOC, Battery voltages and other things from other processes, and then republishes these readings on the D-Bus. The System service is also where the System Overview pages in the GUI, and the VRM Dashboard get their data.
 
 ```
 com.victronenergy.system
