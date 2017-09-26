@@ -10,7 +10,7 @@ Many of our systems run in remote locations. Think first a helicopter followed b
 
 Related features:
 - standard watchdog
-- run watchdog around connman (the networking manager): if connman crashes, reboot the device
+- run watchdog around connman (the networking manager) & dbus-daemon (the messaging bus)
 - keep watchdog enabled during a reboot: ensure a reboot in case something gets stuck during the Linux shutdown procedure
 
 ### Reliable & automatic updates
