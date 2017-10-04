@@ -138,17 +138,40 @@ com.victronenergy.settings
 /Settings/CGwacs/BatteryLife/Flags                <- Internal
 /Settings/CGwacs/BatteryLife/MinimumSocLimit      <- User setting
 /Settings/CGwacs/BatteryLife/SocLimit             <- Result of the BatteryLife algorithm
-/Settings/CGwacs/BatteryLife/State                <- State as also in GUI
-/Settings/CGwacs/DeviceIds
-/Settings/CGwacs/Hub4Mode                         <- User setting (Optimized, Optimized BL,
-                                                     Keep batteries charged, etc).
+/Settings/CGwacs/BatteryLife/State                <- ESS state (see below)
+/Settings/CGwacs/Hub4Mode                         <- ESS mode (see below)
 /Settings/CGwacs/MaxChargePercentage              <- Deprecated
 /Settings/CGwacs/MaxChargePower                   <- User setting
 /Settings/CGwacs/MaxDischargePercentage           <- Deprecated
 /Settings/CGwacs/MaxDischargePower                <- Max inverter power in the GUI
 /Settings/CGwacs/OvervoltageFeedIn                <- User setting: Feedback solar charger excess power
 /Settings/CGwacs/PreventFeedback                  <- User setting: Fronius Zero Feed-in
-/Settings/CGwacs/RunWithoutGridMeter              < User setting
+/Settings/CGwacs/RunWithoutGridMeter              <- User setting: Control without grid meter
+```
+
+**ESS mode:**
+```
+1: Optimized mode or 'keep batteries charged' and phase compensation enabled 
+2: Optimized mode or 'keep batteries charged' and phase compensation disabled
+3: External control
+```
+
+**ESS state:**
+```
+0: Used if in External control.
+Optimized mode with BatteryLife:
+1: Value set by the GUI when BatteryLife is enabled. Hub4Control uses it to find the right BatteryLife state (values 2-7) based on system state
+2: Self consumption
+3: Self consumption, SoC exceeds 85%
+4: Self consumption, SoC at 100%
+5: SoC below BatteryLife dynamic SoC limit
+6: SoC has been below SoC limit for more than 24 hours. Charging with battery with 5amps
+7: Multi/Quattro is in sustain
+Keep batteries charged mode:
+9: 'Keep batteries charged' mode enabled
+Optimized mode without BatteryLife:
+10: Self consumption
+11: Self consumption, SoC is below minimum SoC.
 ```
 
 ## PV Inverters
