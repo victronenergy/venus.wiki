@@ -48,8 +48,6 @@ https://github.com/victronenergy/venus/issues/199
 
 https://github.com/victronenergy/venus/issues/196
 
-https://github.com/victronenergy/venus/wiki/howto-add-a-driver-to-Venus
-
 And here:
 https://github.com/victronenergy/venus/issues/129
 
