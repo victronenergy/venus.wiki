@@ -34,3 +34,22 @@ tbd  ..
 - for something new, stick to the [Venus D-Bus API definition](https://www.victronenergy.com/live/open_source:ccgx:d-bus), and also discuss the names of D-Bus paths etcetera with us.
 - in case there are settings that cannot be stored on the sensor itself, see [localsettings](https://github.com/victronenergy/localsettings) for storing them in Venus.
 - for automatically running your new software at startup & not losing it after an update of Venus, see [here](https://www.victronenergy.com/live/ccgx:root_access) and [here](https://github.com/victronenergy/venus/issues/169).
+
+## Claiming tty or usbtty ports
+(quick cut & paste from an email)
+
+The service that's messing up your port is the so-called serial-starter.
+
+To fix it, you either need to make the serial-starter skip that port, or, add your service to it.
+
+More info here:
+
+https://github.com/victronenergy/venus/issues/199
+
+https://github.com/victronenergy/venus/issues/196
+
+https://github.com/victronenergy/venus/wiki/howto-add-a-driver-to-Venus
+
+And here:
+https://github.com/victronenergy/venus/issues/129
+
