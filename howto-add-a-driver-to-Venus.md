@@ -3,9 +3,11 @@ Every once and a while I get a question similar to 'Hi, I have the idea to read 
 
 On this page I'll give points on where to start with that.
 
-Please improve this text to make it easier to understand for a newcomer! Writing these types of explanations while head deep inside is not so easy. And for questions, use the [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus).
+Please feel welcome improve this text to make it easier to understand for a newcomer! Writing these types of explanations while head deep inside is not so easy.
 
-Note that the text refers to Venus devices in General, not only the CCGX or Venus GX.
+For questions, use the [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus).
+
+Note that this page refers to Venus devices in General, not only the CCGX or Venus GX.
 
 ## Whats involved
 To show the data on the gui, it first needs to be made available on the D-Bus. D-Bus is the internal databus within Venus. The drivers publish their information on it, and the gui, and also the ModbusTCP bridge for example, take the data from it. Or send messages back on it when you for example change a setting. A schematic overview is given [here](https://www.victronenergy.com/live/open_source:ccgx:start). And the specs of how we use D-Bus are [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus).
