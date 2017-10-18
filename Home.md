@@ -15,14 +15,12 @@ Venus can be built for multiple different hardware. The different machines conf 
 
 | machine      | oe version | statu    | notes |
 |--------------|------------|----------|-------|
-| bpp3         | danny      | EOL      | CCGX - opkg. Info on its CPU hardware [here](https://www.victronenergy.com/live/open_source:ccgx:start) |
-| ccgx         | danny      | EOL   | CCGX - swupdate, same hardware as bpp3 |
-| ccgx         | jethro     | in use   | CCGX - swupdate, same hardware as bpp3 |
+| ccgx         | jethro     | in use   | CCGX - swupdate |
 | beaglebone   | jethro     | in use   | Venus GX - swupdate. bbb, bbe, bbg (?), bbw (?) |
-| raspberrypi2 | jethro     | wip      | more info [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
+| raspberrypi2 | jethro     | in use      | more info [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
 | achilles     | jethro     | wip      | iMX based, and custom Victron board. Work in progress. |
 
-Besides building a full images for the machines above, we also build Debian and Raspbian packages out of the recipes in Venus. See [[raspberrypi-install-venus-packages]].
+Besides building a full images for the machines above, we also build some Debian and Raspbian packages out of the recipes in Venus. See [[raspberrypi-install-venus-packages]].
 
 #### Yocto version (Danny/Jethro), branches and repos
 
