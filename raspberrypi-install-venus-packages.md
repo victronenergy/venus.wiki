@@ -50,38 +50,39 @@ First, do a listing of the files in `/dev/serial/by-id`, eg:
     lrwxrwxrwx 1 root root 13 Jul 14 14:36 usb-VictronEnergy_BV_VE_Direct_cable_VE9MRFG-if00-port0 -> ../../ttyUSB0
 
 
-Then edit `/etc/service/vedirect-interface/run` and replace `TTY_DEV` with the value determined in the previous step. It will look something like this:
+Next you have make a copy of the vedirect skeleton service and customise it for your device.
+
+    mkdir /data/services
+    cp -r /opt/victronenergy/vedirect-interface/service /data/services/vedirect00
+    rm /data/services/vedirect00/down
+    rm /data/services/vedirect00/log/down
+
+Edit `/data/services/vedirect00/run` and replace the content with this, also replacing `ttyUSB0` with the relevant port:
 
     #!/bin/sh
-
     exec 2>&1
-    exec /opt/victronenergy/vedirect-interface/start-vedirect.sh /dev/ttyUSB0
+    exec /opt/victronenergy/vedirect-interface/vedirect-dbus -v --log-before 25 --log-after 25 -t30 --banner -s /dev/ttyUSB0
+    
 
-The vedirect-interface package currently contains a small bug in the start-vedirect.sh script that you need to fix before continuing. Open `/opt/victronenergy/vedirect-interface/start-vedirect.sh` in your favourite editor and look for this line:
+Next edit /data/services/vedirect00/log/run and change the log directory to match our service name (`vedirect00`). It will look something like this:
 
-    /opt/color-control/vedirect-interface/vedirect-dbus $verbose -t 3 --banner -s $tty_dev &
+    #!/bin/sh
+    exec 2>&1
+    exec multilog t s99999 n8 /var/log/vedirect00
 
-Replace `color-control` with `victronenergy`:
+Now link the service into `/etc/service/`:
 
-    /opt/victronenergy/vedirect-interface/vedirect-dbus $verbose -t 3 --banner -s $tty_dev &
+    ln -s /data/services/vedirect00 /etc/service/vedirect00
 
-Finally, start it up. First check that daemontools is in fact aware of the service and that it is down:
+This should automatically start it  up. Check that it came up:
 
-    svstat /etc/service/vedirect-interface
-
-This should indicate that the service is down. Bring it up and repeat the previous command to ensure it comes up.
-
-    rm /etc/service/vedirect-interface/down
-    svc -u /etc/service/vedirect-interface
-    svstat /etc/service/vedirect-interface
+    svstat /etc/service/vedirect00
 
 Do the same for the logging process:
 
-    rm /etc/service/vedirect-interface/log/down
-    svc -u /etc/service/vedirect-interface/log
-    svstat /etc/service/vedirect-interface/log
+    svstat /etc/service/vedirect00/log
 
-If you have more than one vedirect device, make a copy of /etc/service/vedirect-interface and edit the `run` file, then set the correct serial port.
+If you have more than one vedirect device, repeat the process using different service names, such as `vedirect01` and so forth.
 
 ## Configure vebus-interface (optional)
 
