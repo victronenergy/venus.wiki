@@ -13,7 +13,7 @@ A subset of the Venus software is available for direct installation on Raspbian 
 
 These packages are available as is, and are not officially supported by Victron. For any questions, see the bottom of the page.
 
-Further more, be aware that it’s also possible to run a complete Venus image on a raspberry pi: [raspberrypi install Venus image].
+Further more, be aware that it’s also possible to run a complete Venus image on a raspberry pi: [[raspberrypi install Venus image]].
 
 # Installation
 
