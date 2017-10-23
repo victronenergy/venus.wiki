@@ -122,6 +122,12 @@ Finally, register on the [VRM site](https://vrm.victronenergy.com/), and then [A
     
 The address following after `link/ether`, with the colons stripped, is the VRM Portal ID. This will be a 12-digit hexadecimal number that looks like this b827eb010101.
 
+Note: If you are running later versions of Raspbian, the network interface might not be called `eth0`. If you type `ifconfig` and none of the devices are named `eth0`, you will have to modify the python code a little to make it work. Edit `/opt/victronenergy/vrmlogger/ext/velib_python/ve_utils.py` and look for this line:
+
+    info = fcntl.ioctl(s.fileno(), 0x8927,  struct.pack('256s', 'eth0'[:15]))
+
+Change `eth0` to reflect the name of your ethernet interface.
+
 ## Further steps and debugging
 
 ### Install dbus-cli
