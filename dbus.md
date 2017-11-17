@@ -174,6 +174,59 @@ Optimized mode without BatteryLife:
 11: Self consumption, SoC is below minimum SoC.
 ```
 
+## Battery monitor
+```
+com.victronenergy.battery
+
+/Dc/0/Voltage               <- V DC
+/Dc/0/Current               <- A DC positive when charged, negative when discharged
+/Dc/0/Power                 <- W    positive when charged, negative when discharged
+/Dc/0/Temperature           <- C or K (?) Battery temperature (BMV-702 configged to read temperature only)
+/Dc/0/MidVoltage            <- V DC Mid voltage (BMV-702 configged to read midvoltage only)
+/Dc/0/MidVoltageDeviation   <- Percentage or voltage (?)
+
+/Dc/1/Voltage               <- V DC - Starter voltage (BMV-702 configged to read started voltage only)
+
+/ConsumedAmphours           <- Ah
+/Soc                        <- 0 to 100 %
+/TimeToGo                   <- ??
+
+/Alarms/Alarm
+/Alarms/LowVoltage
+/Alarms/HighVoltage
+/Alarms/LowStarterVoltage
+/Alarms/HighStarterVoltage
+/Alarms/LowSoc
+/Alarms/LowTemperature
+/Alarms/HighTemperature
+/Alarms/MidVoltage
+
+/Settings/HasTemperature
+/Settings/HasStarterVoltage
+/Settings/HasMidVoltage
+
+/Relay/0/State
+
+/History/DeepestDischarge
+/History/LastDischarge
+/History/AverageDischarge
+/History/ChargeCycles
+/History/FullDischarges
+/History/TotalAhDrawn
+/History/MinimumVoltage
+/History/MaximumVoltage
+/History/TimeSinceLastFullCharge
+/History/AutomaticSyncs
+/History/LowVoltageAlarms
+/History/HighVoltageAlarms
+/History/LowStarterVoltageAlarms
+/History/HighStarterVoltageAlarms
+/History/MinimumStarterVoltage
+/History/MaximumStarterVoltage
+/History/DischargedEnergy
+/History/ChargedEnergy
+``` 
+
 ## PV Inverters
 ```
 com.victronenergy.pvinverter
