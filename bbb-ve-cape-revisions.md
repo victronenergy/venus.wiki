@@ -15,7 +15,7 @@ empty
 ECNs:
 * ECN170418MCO02: complete PCB change and also adds Reset PCBA.
 
-### rev 0.62 (released to production, only schematic: no PCB changes)
+### rev 0.62 (First mass production version)
 
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 * Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE. This is done with a jumper on the header, not yet a PCB change.
@@ -26,11 +26,11 @@ ECNs:
 * ECN161222FHE01: R404 & R402
 * ECN161221FHE06: Place wire bridge between P8.10 & P8.9
 
-### rev 0.61 (released to production, only schematic: no PCB changes)
+### rev 0.61
 
 * Schematic corrected: L400 value 47µH, U204, D501, D502, D503, D514, D515 added rating
 
-### rev 0.6 (released to production)
+### rev 0.6
 
 * Added clear silk screen marking on the BeagleBone I/O headers (P100A, P100B)
 * change names of BB expansion header pins to the same names as used in the [bbb schematic](https://github.com/CircuitCo/BeagleBone-Black/blob/master/BBB_SCH.pdf?raw=true) 
@@ -59,14 +59,14 @@ ECNs:
 ECNs:
 * ECN161111FHE01
 
-### rev 0.5 (No schematic changes): 
+### rev 0.5 
 
 * increase gap for the ethernet connector a little bit so that the three pin serial console behind it on the BBE remains accessible while cape is mounted.(done)
 * increase track width of D401 reverse polarity protection from 0.5 to 0.8mm. It is sufficient now, but has little margin.(done)
  (This V0.5 board will never be produced, only a 2 layer  mechanical sample has been made for mechanical fitment purposes)
 
 
-### rev 0.4:
+### rev 0.4
 
 Samples:
 20 samples have been made. All patched to meet rev 0.6, except for the digital input connector. You'll see some patches on the capes for this connector, but they are not complete.
@@ -92,22 +92,5 @@ Changes:
 ### rev 0.3 
 samples have been made, but making them usable is quite some work
 
-### rev 0.2 ([schematic and pcb pdf](https://github.com/victronenergy/bbb-hardware/raw/master/VE_BBB_Cape_v0.2_released.pdf))
+### rev 0.2
 Ten protos were made, using preprogrammed mk3's that were thereafter keyloaded by jj. Except one, which has been sent to Sancloud. Few of the protos were altered to make the ADC input circuits work (see rev 4)
-
-Changes:
-* ??
-
-Sample status
-```
-1/10
-2/10
-3/10
-4/10
-5/10
-6/10 MVA desk- mk3 keyloaded - adc inputs modded - rtc replaced
-7/10
-8/10
-9/10
-10/10
-```
