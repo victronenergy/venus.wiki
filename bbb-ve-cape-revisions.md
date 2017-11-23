@@ -3,7 +3,7 @@ pdf files of the schematic & pcb are available in the [bbb-hardware repo](https:
 ### cape & hw todo 
 empty
 
-### rev 0.70 (not yet released to production)
+### rev 0.70 (released to production)
 * Added testpads on VE.Direct GND and VDD 
 * Moved Relay2 from P8.10 to P8.9
 * Made test points bigger (space is no problem)
