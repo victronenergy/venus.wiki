@@ -3,7 +3,8 @@ pdf files of the schematic & pcb are available in the [bbb-hardware repo](https:
 ### cape & hw todo 
 empty
 
-### rev 0.70 (released to production ECN170418MCO02)
+### rev 0.70 (released to production)
+
 * Added testpads on VE.Direct GND and VDD 
 * Moved Relay2 from P8.10 to P8.9, production no longer has to put in the jumper.
 * Made test points bigger (space is no problem)
@@ -11,11 +12,19 @@ empty
 * Added 3 pins around U402 and R403 (power supply) to add small reset circuit add-on board
 * modified isolation on PCB
 
+ECNs:
+* ECN170418MCO02: complete PCB change and also adds Reset PCBA.
+
 ### rev 0.62 (released to production, only schematic: no PCB changes)
+
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
 * Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE. This is done with a jumper on the header, not yet a PCB change.
 * To improve EMI behavior: Increase of R402 to 15R
 * To improve 5V regulation: Increase of R404 to 100k
+
+ECNs:
+* ECN161222FHE01: R404 & R402
+* ECN161221FHE06: Place wire bridge between P8.10 & P8.9
 
 ### rev 0.61 (released to production, only schematic: no PCB changes)
 
@@ -47,7 +56,8 @@ empty
 * specify digital Input voltage ranges: 5V. Higher may work, depending on 3V3 current consumption on BBx.
 * temperature test (bbe, full functional software, and in the final enclosure). The temperature rise is influenced by: power supply voltage, output current and ambient temperature. The hottest component Q400 stays at 105degC at 55V supply, 2.5A output and 40degC ambient.
 
-
+ECNs:
+* ECN161111FHE01
 
 ### rev 0.5 (No schematic changes): 
 
