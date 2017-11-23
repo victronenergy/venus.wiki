@@ -5,7 +5,7 @@ empty
 
 ### rev 0.70 (released to production)
 * Added testpads on VE.Direct GND and VDD 
-* Moved Relay2 from P8.10 to P8.9
+* Moved Relay2 from P8.10 to P8.9, production no longer has to put in the jumper.
 * Made test points bigger (space is no problem)
 * Moved tests points. Put on grid and move away from double row header
 * Added 3 pins around U402 and R403 (power supply) to add small reset circuit add-on board
@@ -13,7 +13,7 @@ empty
 
 ### rev 0.62 (released to production, only schematic: no PCB changes)
 * Changed netlabel direction on toplevel schematic of VE.Direct_TX_1 from I/O to OUT. (cosmetic)
-* Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE. This is done with a jumper on the header.
+* Connect Relay_2 to TIMER_5 (P8.9) instead of TIMER_6 because timer_6 is not connected to the header on the BBE. This is done with a jumper on the header, not yet a PCB change.
 * To improve EMI behavior: Increase of R402 to 15R
 * To improve 5V regulation: Increase of R404 to 100k
 
