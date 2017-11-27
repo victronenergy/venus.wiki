@@ -227,6 +227,50 @@ com.victronenergy.battery
 /History/ChargedEnergy
 ``` 
 
+## Solar chargers
+```
+com.victronenergy.solarcharger
+
+
+/HardwareVersion  <- Information regarding hardware revision (if applicable)
+/FirmwareVersion  <- Information regarding firmware version
+/Dc/0/Voltage     <- Current battery voltage
+/Dc/0/Current     <- Current charging current
+/Pv/V             <- PV array voltage
+/Pv/I             <- PV current
+/Yield/Power      <- Power produced
+/Yield/User       <- Total Kwh produced since last user reset
+/Yield/System     <- Total Kwh produced since last firmware update
+/ErrorCode        <- 0=No error
+                     1=Battery temperature too high
+                     2=Battery voltage too high
+                     3=Battery temperature sensor miswired (+)
+                     4=Battery temperature sensor miswired (-)
+                     5=Battery temperature sensor disconnected
+                     6=Battery voltage sense miswired (+)
+                     7=Battery voltage sense miswired (-)
+                     8=Battery voltage sense disconnected
+                     9=Battery voltage wire losses too high
+                     17=Charger temperature too high
+                     18=Charger over-current
+                     19=Charger current polarity reversed
+                     20=Bulk time limit reached
+                     22=Charger temperature sensor miswired
+                     23=Charger temperature sensor disconnected
+                     34=Input current too high
+/State            <- 0=Off
+                     2=Fault
+                     3=Bulk
+                     4=Absorption
+                     5=Float
+                     6=Storage
+                     7=Equalize
+                     252=Hub-1
+/History          <- Contains values about the last month's history
+/Load/State       <- Whether the load is on or off
+/Mode             <- 1=On; 4=Off
+```
+
 ## PV Inverters
 ```
 com.victronenergy.pvinverter
