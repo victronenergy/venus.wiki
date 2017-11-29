@@ -1,4 +1,4 @@
-Venus is short for Victron Unix like distro with a linux kernel. Venus runs on the [Color Control GX](https://www.victronenergy.com/panel-systems-remote-monitoring/color-control) and the [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx). It is also available for several variants of the Beaglebone- and also the RaspberryPi families.
+Venus is short for Victron Unix like distro with a linux kernel. The Venus OS runs on the [Color Control GX](https://www.victronenergy.com/panel-systems-remote-monitoring/color-control) and the [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx). It is also available for several variants of the Beaglebone- and also the RaspberryPi families, and also Nanopi and i.MX6 are underway.
 
 ### Proven & backed
 - Venus OS runs on 10.000+ devices, with 1000+ being added every month.
@@ -16,8 +16,7 @@ Related features:
 ### Reliable & automatic updates
 - Venus can be updated from the internet. One of four feeds can be configured on the device, ranging from untested to fully tested and released: develop, testing, candidate and release
 - Update from an sdcard or usb-stick
-- (new) an update replaces the full rootfs, which is much better than using some package based update system. [why?](https://sbabic.github.io/swupdate/overview.html)
-- (new) Dual rootfs setup: always a backup version available to switch to.
+- By using a dual-rootfs system, system integrity is always ensured. See more info [here](https://sbabic.github.io/swupdate/overview.html).
 
 ### Energy Storage System control
 - Control of grid power. Whenever possible the power taken from the grid will be kept at 0W. Optionally another grid power setpoint can by supplied on the D-Bus.
