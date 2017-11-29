@@ -96,15 +96,42 @@ VE.Bus SOC. See user manual for more info.
 /Control/VebusSoc
 ```
 
+Aggregated System State, used to display and record a more comprehensive view of what the system is doing. This mostly mirrors VE.Bus states, but adds more. It also breaks out separate conditions as flags.
+```
+/SystemState/State                 ->   0: Off
+                                   ->   1: Low power
+                                   ->   2: VE.Bus Fault condition
+                                   ->   3: Bulk charging
+                                   ->   4: Absorption charging
+                                   ->   5: Float charging
+                                   ->   6: Storage mode
+                                   ->   7: Equalisation charging
+                                   ->   8: Passthru
+                                   ->   9: Inverting
+                                   ->  10: Assisting
+                                   -> 256: Discharging
+                                   -> 257: Sustain
+```
+
+System State flags:
+```
+/SystemState/BatteryLife           -> BatteryLife is active (in Settings->ESS->Mode)
+/SystemState/ChargeDisabled        -> BMS has disabled charging
+/SystemState/DischargeDisabled     -> BMS has disabled discharge
+/SystemState/LowSoc                -> Battery at minimum configured SoC (Settings->ESS->Actual state of charge limit)
+/SystemState/SlowCharge            -> Slow-charging from grid (if battery has been left discharged for too long).
+/SystemState/UserChargeLimited     -> User configured a charge limit of 0
+/SystemState/UserDischargeLimited  -> User configured a maximum inverter power of 0
+
+```
+
 Other:
 ```
-/SystemType
-/Hub
-/ProductId
-/ProductName
-/Serial
-/VebusService
-/PvInvertersProductIds
+/SystemType                       -> Text string indicating hub-type corresponding with /Hub
+/Hub                              -> 1: Hub-1, 2: Hub-2, 3: Hub-3, 4: ESS
+/VebusService                     -> Returns the service name of the vebus service
+/PvInvertersProductIds            -> Returns a list of product ids for connected PV-inverters
+/AutoSelectedBatteryMeasurement   -> The service used for battery voltage measurements and V-sense synchronisation.
 ```
 
 ## ESS (formerly called Hub-4)
