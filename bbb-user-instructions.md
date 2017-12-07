@@ -47,32 +47,14 @@ To find the device:
 2. find the ip address. On a windows pc, go to Network. That will list the Beaglebone in the Other devices section. Double click to open the Remote Console
 3. open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
 
+The manual also explains how to use WiFi, but that doesn’t work out of the box when self-installing the image.
+
 ### Wiring the cape:
 See the images in [this powerpoint](https://www.dropbox.com/s/ob9vio70pmmol8y/beaglebonecontroller%20on%20venus%20wiki.pptx?dl=1) for the different connections. 
 
 No cape? Skip this chapter and read below to learn about connecting via USB.
 
-* make sure to power the cape: powering the beaglebone via its usb connector won't work
-* relays: The connections are on the two black 3-pin connectors. Relay 1 is the left one. Relay 2 is the right one. Note that relay 2 is not used by any software yet. On the three pin connectors, pin 1 is on the left when holding the product in front of you and looking at the connectors. Pin layout:
-  * Pin 1 = Normally closed
-  * Pin 2 = Common
-  * Pin 3 = Normally open
-* tank levels work. The inputs are on the green 14 pin connector on the cape:
-  * Tank level 1 goes between pin 9 and 10
-  * Tank level 2 goes between pin 11 and 12
-  * Tank level 3 goes between pin 13 and 14
-* temperature senders: use the temp sensors that come with our Multis. Connect them to the green 14 pin connector on the cape:
-  * Temperature sensor 1 goes between pin 1 and 2. Pin 1 is positive, pin 2 is Ground
-  * Temperature sensor 2 goes between pin 3 and 4. Pin 3 is positive, pin 4 is Ground
-* vecan port works.
-* second canbus port works, but there is no (normal) way to configure the bbb yet to use it.
-* digital inputs: don't use them on cape pcb's earlier than revision 0.6. Also there is no software for it yet, and it is not yet being worked on. There is a pull-up to 3v3, so left floating their value will be 1. Pull down to get a 0. And max pullup voltage is 5V, going over 5V will the damage the beaglebone main microprocessor. RJ-12 wiring:
-  * pin 1: digital input 1
-  * pin 2: digital input 2
-  * pin 3: digital input 3
-  * pin 4: digital input 4
-  * pin 5: ground
-  * pin 6: digital input 5
+* make sure to power the cape: powering the beaglebone via its usb connector won't work well.
 
 ### Generic:
 * The software running on the BeagleBone is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
@@ -80,37 +62,8 @@ No cape? Skip this chapter and read below to learn about connecting via USB.
 * For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Note that the bbb image is a test release, do not contact our service department or sales managers with question about it.
 
 
-### Enabling ssh (developer feature)
-To get access to the bbb via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password yet, just login with username root. To set a root password, follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
-
 ### Connect via WiFi
 See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
-
-### Connecting products
-#### Connecting to a VE.Bus product (Multi, Quattro, etc)
-When using ve-cape: works out of the box for cape hw2 & hw3 samples. Once hw rev 4 is supported, the earlier samples won't work anymore due to a pin change.
-
-With MK3-USB: 
-- modify the /etc/venus/mkx-port file: change the listed tty for the ttyUSB in use by the MK3-USB
-- remove the -i flag from /service/vecan-mk2/run
-- restart the bone, or just the service responsible for the vebus communication.
-- disable the serial-starter, or modify it at least to make sure it doesn't start any other services on the same tty
-
-See the `running` section in the [[mk2-dbus readme]].
-
-With MK2-USB: not supported
-
-#### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
-
-Connected on ve-cape: works
-
-Connected via USB: tested and works. We tested with 8 MPPTs and one BMV connected via USB and works fine: more capacity than the CCGX.
-
-#### Connect to a VE.Can product
-requires ve-cape, works.
-
-#### Connect to a product via Ethernet (Energy meter, Fronius Inverter, etc)
-Works.
 
 ### Connecting to the console (developer feature)
 The console on the beaglebone enhanced is available via the three-pin header on the back of the ethernet socket. Its possible to connect to it while the cape is in place. For below picture, we use the [ADA Fruit serial console]cable(https://www.adafruit.com/product/954). Make sure not to connect the red wire.
