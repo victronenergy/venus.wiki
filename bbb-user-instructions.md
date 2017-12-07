@@ -1,9 +1,9 @@
 ### Intro
-This page explains how to install and work with the Venus image on a BeagleBone. Tested bones are BeagleBone Black and the BeagleBone Enhanced.
+This page explains how to install and work with the Venus image on a BeagleBone. Tested bones are BeagleBone Black and the BeagleBone Enhanced. The latter is also what is in the [Venus GX]() which is also running the exact same firmware available for download below.
 
-The BeagleBone Venus image can be used with and without the ve-cape installed.
+The BeagleBone Venus image can (probably) be used with and without the ve-cape installed. Why only probably? Because we only test and develop for the Venus GX.
 
-For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/d/forum/victron-dev-venus). Note that the beaglebone image is still in the test phase: do not contact our service department or sales managers with question about it.
+For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/d/forum/victron-dev-venus). Note that doing this is outside normal use and warranty of Victron products: do not contact our service department or sales managers with question about it.
 
 For more background info, see the [[project bbb]] home page.
 
