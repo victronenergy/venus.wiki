@@ -1,5 +1,7 @@
 ### Intro
-This page used to explain how to install and work with the Venus image on a BeagleBone. Now there is the normal [Venus GX user manual](https://www.victronenergy.com/live/venus-gx:start) Tested bones are BeagleBone Black and the BeagleBone Enhanced. The latter is also what is in the [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx) which is also running the exact same firmware available for download below.
+This page used to explain how to install and work with the Venus image on a BeagleBone. Now there is the normal [Venus GX user manual](https://www.victronenergy.com/live/venus-gx:start).
+
+Tested bones are BeagleBone Black and the BeagleBone Enhanced. The latter is also what is in the [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx) which is also running the exact same firmware available for download below.
 
 The BeagleBone Venus image can (probably) be used with and without the ve-cape (the other pcb in the Venus GX) installed. Why only probably? Because we only test and develop for the Venus GX.
 
