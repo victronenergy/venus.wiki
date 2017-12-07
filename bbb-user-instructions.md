@@ -11,7 +11,7 @@ For more background info, see the [[project bbb]] home page.
 1. download the latest installer image from the [feed](https://updates.victronenergy.com/feeds/venus/release/images/beaglebone/).
 2. unzip it, or use Etcher: it will unzip it for you.
 3. get an sdcard, put it in your computer
-4. burn the image file (_something_.img) on an sdcard. On windows, use Etcher or win32diskimager. Note that this will reduce the usable size. Especially on Windows it is not so easy to get it back to its original format and size.
+4. burn the image file (_something_.img) on an sdcard. On windows, use Etcher or win32diskimager. Note that this will reduce the usable size of the sdcard. Especially on Windows it is not so easy to get it back to its original format and size.
 5. insert the sdcard in the beaglebone
 6. hold down one of the BOOT buttons while applying power to the device:
   - on the cape it is the only push button there is.
