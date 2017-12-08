@@ -323,6 +323,32 @@ com.victronenergy.pvinverter
 /Position              <- 0=AC input 1; 1=AC output; 2=AC input 2
 /StatusCode            <- 0=Startup 0; 1=Startup 1; 2=Startup 2; 3=Startup 3; 4=Startup 4; 5=Startup 5; 6=Startup 6; 7=Running; 8=Standby; 9=Boot loading; 10=Error
 ```
+## Grid chargers
+```
+com.victronenergy.charger
+
+/Ac/In/L1/I            <- A AC
+/Ac/In/L1/P            <- W
+/Ac/In/CurrentLimit    <- A AC
+
+/NrOfOutputs           <- The actual number of outputs.
+/Dc/0/Voltage          <- V DC
+/Dc/0/Current          <- A DC
+/Dc/0/Temperature      <- 
+/Dc/1/...              <- Same as /Dc/0/...
+/Dc/2/...              <- Same as /Dc/0/...
+
+/State                 <-
+/Mode                  <-
+/ErrorCode             <-
+/Relay/0/State         <-
+/Alarms/LowVoltage     <-
+/Alarms/HighVoltage    <-
+
+/HardwareVersion       <- Information regarding hardware revision (if applicable)
+/FirmwareVersion       <- Information regarding firmware version
+/N2kUniqueNumber       <-
+```
 
 ## Grid meters
 ```
