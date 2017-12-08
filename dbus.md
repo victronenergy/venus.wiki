@@ -285,6 +285,7 @@ com.victronenergy.solarcharger
                      22=Charger temperature sensor miswired
                      23=Charger temperature sensor disconnected
                      34=Input current too high
+                     https://www.victronenergy.com/live/mppt-error-codes
 /State            <- 0=Off
                      2=Fault
                      3=Bulk
