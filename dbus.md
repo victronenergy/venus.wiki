@@ -264,10 +264,12 @@ com.victronenergy.solarcharger
 /Dc/0/Voltage     <- Current battery voltage
 /Dc/0/Current     <- Current charging current
 /Pv/V             <- PV array voltage
-/Pv/I             <- PV current
+/Pv/I             <- PV current (= /Yield/Power divided by /Pv/V)
 /Yield/Power      <- Power produced
 /Yield/User       <- Total Kwh produced since last user reset
 /Yield/System     <- Total Kwh produced since last firmware update
+/Load/State       <- Whether the load is on or off
+/Load/I           <- Current from the load output
 /ErrorCode        <- 0=No error
                      1=Battery temperature too high
                      2=Battery voltage too high
@@ -295,7 +297,6 @@ com.victronenergy.solarcharger
                      7=Equalize
                      252=Hub-1
 /History          <- Contains values about the last month's history
-/Load/State       <- Whether the load is on or off
 /Mode             <- 1=On; 4=Off
 ```
 
