@@ -19,6 +19,8 @@ Disclaimer on the stability of path naming & structure: we give no warranty abou
 /DeviceInstance
 /ProductId
 /Serial
+/HardwareVersion  <- Information regarding hardware revision (if applicable)
+/FirmwareVersion  <- Information regarding firmware version
 ```
 See [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-paths) for details of the generic paths, as well as general specification of Venus D-Bus usage.
 
@@ -258,9 +260,6 @@ com.victronenergy.battery
 ```
 com.victronenergy.solarcharger
 
-
-/HardwareVersion  <- Information regarding hardware revision (if applicable)
-/FirmwareVersion  <- Information regarding firmware version
 /Dc/0/Voltage     <- Current battery voltage
 /Dc/0/Current     <- Current charging current
 /Pv/V             <- PV array voltage
@@ -325,7 +324,7 @@ com.victronenergy.pvinverter
 /Position              <- 0=AC input 1; 1=AC output; 2=AC input 2
 /StatusCode            <- 0=Startup 0; 1=Startup 1; 2=Startup 2; 3=Startup 3; 4=Startup 4; 5=Startup 5; 6=Startup 6; 7=Running; 8=Standby; 9=Boot loading; 10=Error
 ```
-## Grid chargers
+## AC chargers
 ```
 com.victronenergy.charger
 
@@ -346,10 +345,6 @@ com.victronenergy.charger
 /Relay/0/State         <-
 /Alarms/LowVoltage     <-
 /Alarms/HighVoltage    <-
-
-/HardwareVersion       <- Information regarding hardware revision (if applicable)
-/FirmwareVersion       <- Information regarding firmware version
-/N2kUniqueNumber       <-
 ```
 
 ## Grid meters
