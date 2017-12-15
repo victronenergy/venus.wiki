@@ -49,6 +49,9 @@ The interface works somewhat like the CCGX gui:
 * 't': switch between values and texts.
 * ctrl-c or 'q': close the application
 
+Besides above there is also the very cool Favorites
+function. See `f` and `F` in the [Readme](https://github.com/victronenergy/dbus-spy/blob/master/README.md) for details.
+
 Caveat: by default dbus-spy will only show the values of D-Bus services which support a GetValue on '/', because finding all paths without this feature will take a long time, and a lot of D-Bus communication. If you want the content of the other services as well, start dbus-spy with the -i option and be patient.
 
 ### dbus-send examples
