@@ -99,23 +99,26 @@ Connmand Manager
   dbus-send --system --type=signal / com.victronenergy.udev.umount string:$DEVNAME string:"/media/$name"
 ```
 
-==== More commands to have a look at ====
+### Managing services
 
-<code>
+```
 svstat /service/logscript
 svstat /service/*
 svc -d /service/logscript
 svc -u /service/logscript
+```
+
+### Reading log files
+```
 tail -F /log/logscript/current | tai64nlocal
 more /log/mk2/current | tai64nlocal
 tail /log/*/current | tai64nlocal
 dmesg
+cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal
 logread
 grep -h -i "ERROR" /log/*/current | tai64nlocal
 for file in `ls /log/*/current`; do echo "cleared log at `date`" > $file; done
-opkg list-installed
-cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal
-</code>
+```
 
 ### Opkg
 ### See versions of all packages
