@@ -194,3 +194,15 @@ performance
 root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./cpuinfo_cur_freq
 600000
 </code>
+
+### Serial port
+
+First of all, be aware of the `serial-starter`. It is doing the plug-and-play function inside Venus. Basically, for each serial port (tty) that it can find, it runs all possible drivers against it. One by one. The drivers are implemented such that if they can't detect a device at the other end of the line that they support, they exit again. So that serial-starter can try the next one. In reality its a bit smarter: when it sees, by USB id, that the connected device is a `VE.Direct USB interface` it will run only that driver, and then also in a way it tries continuously. Instead of having to re-start the same process over and over again.
+
+More details on the current `serial-starter` implementation are in these issues:
+- https://github.com/victronenergy/venus/issues/129
+- https://github.com/victronenergy/venus/issues/196
+- https://github.com/victronenergy/venus/issues/199
+
+And of course also in the implementation itself, see /opt/victronenergy/serial-starter on your Venus device.
+
