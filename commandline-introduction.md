@@ -206,3 +206,89 @@ More details on the current `serial-starter` implementation are in these issues:
 
 And of course also in the implementation itself, see /opt/victronenergy/serial-starter on your Venus device.
 
+To see serial starter in action, run ps and grep for all services that were passed your serial port
+in the command line. See below list, you'll see all the gps daemon being tried, at several baudrates,
+and also the vedirect-interface driver:
+
+```
+root@raspberrypi2:~# ps | grep ttyUSB0
+ 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
+ 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
+ 1390 root      1580 S    supervise gps-dbus.ttyUSB0
+ 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
+ 5271 root      3048 S    {start-gps.sh} /bin/bash /opt/victronenergy/gps-dbus/start-gps.sh ttyUSB0
+ 5284 root      3144 S    /opt/victronenergy/gps-dbus/gps_dbus -v --banner --dbus system --timeout 2 -s /dev/ttyUSB0 -b 38400
+ 5286 root      2264 S    grep ttyUSB0
+root@raspberrypi2:~# ps | grep ttyUSB0
+ 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
+ 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
+ 1390 root      1580 S    supervise gps-dbus.ttyUSB0
+ 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
+ 5293 root      2264 S    grep ttyUSB0
+root@raspberrypi2:~# ps | grep ttyUSB0
+ 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
+ 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
+ 1390 root      1580 S    supervise gps-dbus.ttyUSB0
+ 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
+ 5321 root      3048 S    {start-vedirect.} /bin/bash /opt/victronenergy/vedirect-interface/start-vedirect.sh ttyUSB0 PRODUCT=P1_Converter_Cable
+ 5323 root      2780 S    /opt/victronenergy/vedirect-interface/vedirect-dbus -v --log-before 25 --log-after 25 -t 3 --banner -s /dev/ttyUSB0
+ 5325 root      2264 S    grep ttyUSB0
+root@raspberrypi2:~# ps | grep ttyUSB0
+ 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
+ 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
+ 1390 root      1580 S    supervise gps-dbus.ttyUSB0
+ 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
+ 5333 root      2264 S    grep ttyUSB0
+root@raspberrypi2:~# ps | grep ttyUSB0
+ 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
+ 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
+ 1390 root      1580 S    supervise gps-dbus.ttyUSB0
+ 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
+ 5361 root      3048 S    {start-gps.sh} /bin/bash /opt/victronenergy/gps-dbus/start-gps.sh ttyUSB0
+ 5363 root      3144 S    /opt/victronenergy/gps-dbus/gps_dbus -v --banner --dbus system --timeout 2 -s /dev/ttyUSB0 -b 4800
+ 5365 root      2264 S    grep ttyUSB0
+```
+
+Now, how to make serial-starter ignore your tty?
+
+One way is if it has a somehow unique `ID_MODEL`-USB propery. Run this code to see the ID for your device:
+`udevadm info --query=property --name=/dev/ttyUSB0 | sed -n s/^ID_MODEL=//p`
+
+Note that ftdi serial converters, and other brands as well I suppose, can programmed with a unique ID. See ft_prog for ftdi.
+
+Then, in case its unique, and you simply want serial-starter to ignore the port, add the id to the ignore statement in serial-starter.sh, in the get-program() function, around line 73:
+
+```
+...
+get_program() {
+    product=$1
+
+    case $product in  
+        builtin-mkx|MK3-USB_Interface)
+            echo mkx
+            ;;   
+        builtin-vedirect|VE_Direct_cable)
+            echo vedirect
+            ;;
+        FT232R_USB_UART)
+            echo cgwacs:gps:vedirect
+            ;;
+        USB-RS485_Cable)
+            echo cgwacs:redflow
+            ;; 
+        USB-Serial_Controller_D)
+            echo cgwacs:gps
+            ;;
+        ignore|P1_Converter_Cable)
+            echo ignore
+            ;;
+        *)
+            echo gps:vedirect
+            ;;
+    esac
+}
+...
+```
+
+In above example, I've added `P1_Converter_Cable`.
+
