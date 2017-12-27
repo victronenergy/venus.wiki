@@ -207,8 +207,7 @@ More details on the current `serial-starter` implementation are in these issues:
 And of course also in the implementation itself, see /opt/victronenergy/serial-starter on your Venus device.
 
 To see serial starter in action, run ps and grep for all services that were passed your serial port
-in the command line. See below list, you'll see all the gps daemon being tried, at several baudrates,
-and also the vedirect-interface driver:
+in the command line. Run it a few times to make sure you catch whats going on.
 
 ```
 root@raspberrypi2:~# ps | grep ttyUSB0
@@ -224,32 +223,14 @@ root@raspberrypi2:~# ps | grep ttyUSB0
  1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
  1390 root      1580 S    supervise gps-dbus.ttyUSB0
  1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
- 5293 root      2264 S    grep ttyUSB0
-root@raspberrypi2:~# ps | grep ttyUSB0
- 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
- 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
- 1390 root      1580 S    supervise gps-dbus.ttyUSB0
- 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
  5321 root      3048 S    {start-vedirect.} /bin/bash /opt/victronenergy/vedirect-interface/start-vedirect.sh ttyUSB0 PRODUCT=P1_Converter_Cable
  5323 root      2780 S    /opt/victronenergy/vedirect-interface/vedirect-dbus -v --log-before 25 --log-after 25 -t 3 --banner -s /dev/ttyUSB0
  5325 root      2264 S    grep ttyUSB0
-root@raspberrypi2:~# ps | grep ttyUSB0
- 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
- 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
- 1390 root      1580 S    supervise gps-dbus.ttyUSB0
- 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
- 5333 root      2264 S    grep ttyUSB0
-root@raspberrypi2:~# ps | grep ttyUSB0
- 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
- 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
- 1390 root      1580 S    supervise gps-dbus.ttyUSB0
- 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
- 5361 root      3048 S    {start-gps.sh} /bin/bash /opt/victronenergy/gps-dbus/start-gps.sh ttyUSB0
- 5363 root      3144 S    /opt/victronenergy/gps-dbus/gps_dbus -v --banner --dbus system --timeout 2 -s /dev/ttyUSB0 -b 4800
- 5365 root      2264 S    grep ttyUSB0
 ```
 
-Now, how to make serial-starter ignore your tty?
+In above example you see first see the gps daemon being started against our tty, at 38400 bps. And there-after the vedirect-interface driver.
+
+#### Now, how to make serial-starter ignore your tty?
 
 One way is if it has a somehow unique `ID_MODEL`-USB propery. Run this code to see the ID for your device:
 `udevadm info --query=property --name=/dev/ttyUSB0 | sed -n s/^ID_MODEL=//p`
@@ -317,35 +298,5 @@ root@raspberrypi2:~# cat /dev/ttyUSB0
 1-3:0.2.8(42)
 0-0:1.0.0(171227232200W)
 0-0:96.1.1(4530303330303033313536383532323135)
-1-0:1.8.1(006985.756*kWh)
-1-0:1.8.2(007582.138*kWh)
-1-0:2.8.1(000000.000*kWh)
-1-0:2.8.2(000000.000*kWh)
-0-0:96.14.0(0001)
-1-0:1.7.0(01.627*kW)
-1-0:2.7.0(00.000*kW)
-0-0:96.7.21(00001)
-0-0:96.7.9(00000)
-1-0:99.97.0(0)(0-0:96.7.19)
-1-0:32.32.0(00000)
-1-0:52.32.0(00001)
-1-0:72.32.0(00001)
-1-0:32.36.0(00000)
-1-0:52.36.0(00000)
-1-0:72.36.0(00000)
-0-0:96.13.1()
-0-0:96.13.0()
-1-0:31.7.0(002*A)
-1-0:51.7.0(004*A)
-1-0:71.7.0(002*A)
-1-0:21.7.0(00.417*kW)
-1-0:41.7.0(00.944*kW)
-1-0:61.7.0(00.265*kW)
-1-0:22.7.0(00.000*kW)
-1-0:42.7.0(00.000*kW)
-1-0:62.7.0(00.000*kW)
-0-1:24.1.0(003)
-0-1:96.1.0(4730303137353931323436313730313135)
-0-1:24.2.1(171227230000W)(13784.021*m3)
-!1EA4
+...
 ```
