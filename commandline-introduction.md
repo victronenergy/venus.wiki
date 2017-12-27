@@ -290,5 +290,62 @@ get_program() {
 ...
 ```
 
-In above example, I've added `P1_Converter_Cable`.
+In above example, I've added `P1_Converter_Cable`. Then restart the serial-starter:
 
+`root@raspberrypi2:~# svc -t /service/serial-starter`
+
+And then run the ps | grep command a few times again to make sure the serial port is left alone:
+
+```
+root@raspberrypi2:~# ps | grep ttyUSB0
+ 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
+ 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
+ 1390 root      1580 S    supervise gps-dbus.ttyUSB0
+ 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
+ 8713 root      2264 S    grep ttyUSB0
+```
+
+above means that its left alone. Those multilog and supervise programs are harmless.
+
+Then, finally, set the baudrate and run cat to see data coming into the serial port:
+
+```
+root@raspberrypi2:~# stty -F /dev/ttyUSB0 115200
+root@raspberrypi2:~# cat /dev/ttyUSB0 
+/XMX5LGBBFG1009224834
+
+1-3:0.2.8(42)
+0-0:1.0.0(171227232200W)
+0-0:96.1.1(4530303330303033313536383532323135)
+1-0:1.8.1(006985.756*kWh)
+1-0:1.8.2(007582.138*kWh)
+1-0:2.8.1(000000.000*kWh)
+1-0:2.8.2(000000.000*kWh)
+0-0:96.14.0(0001)
+1-0:1.7.0(01.627*kW)
+1-0:2.7.0(00.000*kW)
+0-0:96.7.21(00001)
+0-0:96.7.9(00000)
+1-0:99.97.0(0)(0-0:96.7.19)
+1-0:32.32.0(00000)
+1-0:52.32.0(00001)
+1-0:72.32.0(00001)
+1-0:32.36.0(00000)
+1-0:52.36.0(00000)
+1-0:72.36.0(00000)
+0-0:96.13.1()
+0-0:96.13.0()
+1-0:31.7.0(002*A)
+1-0:51.7.0(004*A)
+1-0:71.7.0(002*A)
+1-0:21.7.0(00.417*kW)
+1-0:41.7.0(00.944*kW)
+1-0:61.7.0(00.265*kW)
+1-0:22.7.0(00.000*kW)
+1-0:42.7.0(00.000*kW)
+1-0:62.7.0(00.000*kW)
+0-1:24.1.0(003)
+0-1:96.1.0(4730303137353931323436313730313135)
+0-1:24.2.1(171227230000W)(13784.021*m3)
+!1EA4
+```
