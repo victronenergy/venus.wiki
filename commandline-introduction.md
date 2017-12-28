@@ -197,7 +197,11 @@ root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./cpuinfo_cur_freq
 
 ### Serial port
 
-First of all, be aware of the `serial-starter`. It is doing the plug-and-play function inside Venus. Basically, for each serial port (tty) that it can find, it runs all possible drivers against it. One by one. The drivers are implemented such that if they can't detect a device at the other end of the line that they support, they exit again. So that serial-starter can try the next one. In reality its a bit smarter: when it sees, by USB id, that the connected device is a `VE.Direct USB interface` it will run only that driver, and then also in a way it tries continuously. Instead of having to re-start the same process over and over again.
+First of all, be aware of the `serial-starter`. It is doing the plug-and-play function inside Venus. Basically, for each serial port (tty) that it can find, it runs all available drivers against it. One by one. The drivers are implemented such that if they can't detect a device at the other end of the line that they support, they exit again. Serial-starter will then try the next one, and so forth. Restarting from scratch and forever continuing when none of the drivers sticks.
+
+And in reality its a bit smarter: when it sees, by USB id, that the connected device is a `VE.Direct USB interface` it will run only the driver for the VE.Direct protocol against that port. And then such that the driver does not exit when it can't find a VE.Direct device. Instead it just keeps trying, there is no point in starting/stopping the same process over and over again, it would only create unnecessary (cpu-) load on the system.
+
+Same for other devices that it recognizes in one way or another.
 
 More details on the current `serial-starter` implementation are in these issues:
 - https://github.com/victronenergy/venus/issues/129
