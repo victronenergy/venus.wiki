@@ -36,18 +36,9 @@ tbd  ..
 - for automatically running your new software at startup & not losing it after an update of Venus, see [here](https://www.victronenergy.com/live/ccgx:root_access) and [here](https://github.com/victronenergy/venus/issues/169).
 
 ## Claiming tty or usbtty ports
-(quick cut & paste from an email)
 
-The service that's messing up your port is the so-called serial-starter.
-
-To fix it, you either need to make the serial-starter skip that port, or, add your service to it.
+The service that's messing up your port is the so-called `serial-starter`. To fix it, you either need to make the serial-starter skip that port, or, add your service to it.
 
 More info here:
-
-https://github.com/victronenergy/venus/issues/199
-
-https://github.com/victronenergy/venus/issues/196
-
-And here:
-https://github.com/victronenergy/venus/issues/129
+https://github.com/victronenergy/venus/wiki/commandline-introduction#serial-port
 
