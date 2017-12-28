@@ -275,22 +275,13 @@ get_program() {
 ...
 ```
 
-In above example, I've added `P1_Converter_Cable`. Then restart the Venus devicerestart the serial-starter:
-
-`root@raspberrypi2:~# svc -t /service/serial-starter`
-
-And then run the ps | grep command a few times again to make sure the serial port is left alone:
+In above example, I've added `P1_Converter_Cable`. Then restart the Venus device, and then
+run the ps | grep command a few times again to make sure the serial port is left alone:
 
 ```
 root@raspberrypi2:~# ps | grep ttyUSB0
- 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
- 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
- 1390 root      1580 S    supervise gps-dbus.ttyUSB0
- 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
  8713 root      2264 S    grep ttyUSB0
 ```
-
-above means that its left alone. Those multilog and supervise programs are harmless.
 
 Then, finally, set the baudrate and run cat to see data coming into the serial port:
 
