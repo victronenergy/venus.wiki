@@ -195,7 +195,7 @@ root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./cpuinfo_cur_freq
 600000
 </code>
 
-### Serial port
+### Serial port & serial-starter
 
 First of all, be aware of the `serial-starter`. It is doing the plug-and-play function inside Venus. Basically, for each serial port (tty) that it can find, it runs all available drivers against it. One by one. The drivers are implemented such that if they can't detect a device at the other end of the line that they support, they exit again. Serial-starter will then try the next one, and so forth. Restarting from scratch and forever continuing when none of the drivers sticks.
 
