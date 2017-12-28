@@ -275,7 +275,7 @@ get_program() {
 ...
 ```
 
-In above example, I've added `P1_Converter_Cable`. Then restart the serial-starter:
+In above example, I've added `P1_Converter_Cable`. Then restart the Venus devicerestart the serial-starter:
 
 `root@raspberrypi2:~# svc -t /service/serial-starter`
 
