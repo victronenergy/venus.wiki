@@ -1,5 +1,5 @@
 #### Introduction
-Venus is a the Victron Energy Unix like distro with a linux kernel. Read the [[ sales pitch ]] for its features. Go to the [main readme](https://github.com/victronenergy/venus/blob/master/README) for building.
+Venus is the Victron Energy Unix like distro with a linux kernel. Read the [[ sales pitch ]] for its features. Go to the [main readme](https://github.com/victronenergy/venus/blob/master/README) for building.
 
 There is also a developers [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Besides on this wiki, there is more developers information available on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
