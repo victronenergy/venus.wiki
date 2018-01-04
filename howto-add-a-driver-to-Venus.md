@@ -40,5 +40,5 @@ tbd  ..
 The service that's messing up your port is the so-called `serial-starter`. To fix it, you either need to make the serial-starter skip that port, or, add your service to it.
 
 More info here:
-https://github.com/victronenergy/venus/wiki/commandline-introduction#serial-port
+https://github.com/victronenergy/venus/wiki/commandline-introduction#serial-port--serial-starter
 
