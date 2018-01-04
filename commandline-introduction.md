@@ -295,3 +295,12 @@ root@raspberrypi2:~# cat /dev/ttyUSB0
 0-0:96.1.1(4530303330303033313536383532323135)
 ...
 ```
+
+#### Next level: make serial starter auto start this
+
+1. install (or at least symlink in case you have your code on the data partition) your software in `/opt/victronenergy/` like all the drivers and also other executables.
+2. make sure there is a service directory below that: `/opt/victronenergy/your-program/service`. Look at another driver for an example. The TTY will need to be passed, see vedirect-interface/service for an example.
+3. note that also in the /log/run file there is a TTY placeholder.
+4. add your program to serial-starter.sh. At the top in the list, and also in the `get-program()` case statement.
+5. since USB devices trigger the serial-starter via udev, simply restarting the serial-starter is not enough. So, reboot the device, or replug your USB device to make the magic work.
+6. note (ofcourse) `tail -F /log/serial-starter/current | tai64nlocal`
