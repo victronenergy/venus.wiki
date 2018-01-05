@@ -203,7 +203,7 @@ Optimized mode without BatteryLife:
 11: Self consumption, SoC is below minimum SoC.
 ```
 
-## VE.Bus systems (Multis, Quattros, Inverters with a VE.Bus connection)
+## VE.Bus systems (Multis, Quattros, Inverters)
 ```
 com.victronenergy.vebus
 /Ac/ActiveIn/Connected                        <- 0 when invertering, 1 when connected. Path is not available
