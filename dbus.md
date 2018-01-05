@@ -213,7 +213,8 @@ com.victronenergy.vebus
                                                  below.
 /Ac/ActiveIn/ActiveInput                      <- Active input (1, 2, etc.). Note open issue:
                                                  https://github.com/victronenergy/venus-private/issues/21
-/Ac/In/n/CurrentLimit                         <- R/W for input current limit. Requires VE.Bus 415 or later
+/Ac/In/n/CurrentLimit                         <- R/W for input current limit. Requires
+                                                 VE.Bus 415 or later
 /Ac/In/n/CurrentLimit GetMin                  <- Min input current limit (not implemented!)
 /Ac/In/n/CurrentLimit GetMax                  <- Max input current limit
 
