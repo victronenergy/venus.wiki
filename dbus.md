@@ -8,6 +8,19 @@ Notes:
 
 Disclaimer on the stability of path naming & structure: we give no warranty about these paths and function to be the same for ever. Of course we will not change them often and/or without good reasons.
 
+Index:
+- [generic](#generic-paths)
+- [system](#system)
+- [ess](#ess-formerly-called-hub-4)
+- [settings](#settings)
+- [vebus](#vebus-systems-multis-quattros-inverters)
+- [battery monitors](#battery-monitor)
+- [solar chargers](#solar-chargers)
+- [pvinverters](#pv-inverters)
+- [ac chargers](#ac-chargers)
+- [grid meters](#grid-meters)
+- [tank levels & temperatures (analogue inputs)](#tank-levels--temperatures)
+
 ## Generic paths
 ```
 /ProductName
