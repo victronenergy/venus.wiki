@@ -206,9 +206,11 @@ Optimized mode without BatteryLife:
 ## VE.Bus systems (Multis, Quattros, Inverters)
 ```
 com.victronenergy.vebus
-/Ac/ActiveIn/Connected                        <- 0 when inverting, 1 when connected to an AC in. Path is
-                                                 not available when VE.Bus is connected via VE.Can. And
-                                                 also it will be dropped, see issue 21 below.
+/Ac/ActiveIn/Connected                        <- 0 when inverting, 1 when connected to
+                                                 an AC in. Path is not available when
+                                                 VE.Bus is connected via VE.Can. And
+                                                 also it will be dropped, see issue 21
+                                                 below.
 /Ac/ActiveIn/ActiveInput                      <- Active input (1, 2, etc.). Note open issue:
                                                  https://github.com/victronenergy/venus-private/issues/21
 /Ac/In/n/CurrentLimit                         <- R/W for input current limit. Requires VE.Bus 415 or later
