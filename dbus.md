@@ -46,12 +46,16 @@ com.victronenergy.system
 
 AC related paths:
 ```
-/Ac/ActiveIn/Source             <- The active AC-In source of the multi 0:not available, 1:grid,
-                                   2:genset, 3:shore. This value is based in whether AcIn-1 or
-                                   AcIn-2 is active on the multi, and the type of device assigned
-                                   to both inputs in the settings. Note that when in inverter mode
-                                   the shown value will be wrong (shows last active input). Fix
-                                   is underway:
+/Ac/ActiveIn/Source             <- The active AC-In source of the multi 0:not available,
+                                   1:grid, 2:genset, 3:shore. This value is based on
+                                   whether AcIn-1 or AcIn-2 is active on the multi, and
+                                   then what that input was configured for in the 
+                                   Venus settings. The 0:not available means a config
+                                   error by the user: he configured that input as not
+                                   in use while it is.
+                                   Note that in inverter mode the shown value will show
+                                   the last active input instead of None or inverting.
+                                   Fix is underway:
                                    https://github.com/victronenergy/venus-private/issues/21
 /Ac/Consumption/L1/Power        <- DEPRECATED. Total of /ConsumptionOnInput & /ConsumptionOnOutput
 /Ac/Consumption/L2/Power
