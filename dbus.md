@@ -46,8 +46,13 @@ com.victronenergy.system
 
 AC related paths:
 ```
-/Ac/ActiveIn/Source             <- Enum indicating the active input type (shore,
-                                   generator, etcetera)
+/Ac/ActiveIn/Source             <- The active AC-In source of the multi 0:not available, 1:grid,
+                                   2:genset, 3:shore. This value is based in whether AcIn-1 or
+                                   AcIn-2 is active on the multi, and the type of device assigned
+                                   to both inputs in the settings. Note that when in inverter mode
+                                   the shown value will be wrong (shows last active input). Fix
+                                   is underway:
+                                   https://github.com/victronenergy/venus-private/issues/21
 /Ac/Consumption/L1/Power        <- DEPRECATED. Total of /ConsumptionOnInput & /ConsumptionOnOutput
 /Ac/Consumption/L2/Power
 /Ac/Consumption/L3/Power
