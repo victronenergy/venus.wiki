@@ -44,7 +44,7 @@ https://github.com/raspberrypi/linux
 
 5. Headless vs non-headless gui run script.
 
-6. Double check [machine-conf recipe that creates the files in /etc/venus, which are used runtime](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/recipes-bsp/machine-runtime-conf).
+6. Double check [machine-conf recipe that creates the files in /etc/venus, which are used runtime](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/recipes-bsp/machine-runtime-conf). Especially `get-unique-id` & `hw-revision`.
 
 7. If the board has GPIOs, configure the pins [here](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-venus/recipes-bsp/gpio-export). Add gpio-export as a platform dependency in [packagegroup-venus-machine](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-packagegroups/packagegroup-venus-machine.bb).
 
