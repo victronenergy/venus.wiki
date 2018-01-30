@@ -7,7 +7,7 @@ Venus is used in two of our commercial products:
 * [Color Control GX](https://www.victronenergy.com/panel-systems-remote-monitoring/color-control)
 * [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx)
 
-And it runs on:
+And it also runs on:
 * [RaspberryPi](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image)
 * Beaglebone Black / Enhanced
 
