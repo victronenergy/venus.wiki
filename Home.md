@@ -14,10 +14,10 @@ And it runs on:
 #### Machines
 Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). They are:
 
-| machine      | oe version | statu    | notes |
+| machine      | oe version | status   | notes |
 |--------------|------------|----------|-------|
-| ccgx         | jethro     | in use   | CCGX - swupdate |
-| beaglebone   | jethro     | in use   | Venus GX - swupdate. bbb, bbe, bbg (?), bbw (?) |
+| ccgx         | jethro     | in use   | CCGX  |
+| beaglebone   | jethro     | in use   | Venus GX  |
 | raspberrypi2 | jethro     | in use      | [instructions](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
 | nanopi neo   | jethro     | in progress | onboard emmc |
 
