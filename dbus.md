@@ -390,7 +390,7 @@ com.victronenergy.charger
 /Alarms/HighVoltage    <-
 ```
 
-## Grid meters
+## Grid meter
 ```
 com.victronenergy.grid
 
