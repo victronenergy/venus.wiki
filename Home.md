@@ -24,7 +24,11 @@ Venus can be built for multiple different hardware. The different machines conf 
 Besides building a full images for the machines above, we also build some Debian and Raspbian packages out of the recipes in Venus. See [[raspberrypi-install-venus-packages]].
 
 #### Generic info
-* 
+* [[ commandline introduction ]]
+* [[ swupdate project ]]
+* [root access](https://www.victronenergy.com/live/ccgx:root_access)
+* [[
+
 #### Yocto version (Jethro), branches and repos
 
 See here: [[ repos and their branches ]]
@@ -34,7 +38,7 @@ See here: [[ repos and their branches ]]
 * [[ ccgx serial console ]]
 * [[ ccgx boot log ]]
 * [[ mounting an ubi image ]]
-* [[ swupdate project ]]
+
 
 And there is more [CCGX Information on Victron Live](http://www.victronenergy.com/live/open_source:start#color_control_gx) .
 
