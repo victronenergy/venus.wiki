@@ -18,7 +18,7 @@ Venus can be built for multiple different hardware. The different machines conf 
 |--------------|------------|----------|-------|
 | ccgx         | jethro     | in use   | CCGX - swupdate |
 | beaglebone   | jethro     | in use   | Venus GX - swupdate. bbb, bbe, bbg (?), bbw (?) |
-| raspberrypi2 | jethro     | in use      | more info [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
+| raspberrypi2 | jethro     | in use      | [instructions](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
 | nanopi neo   | jethro     | in progress | onboard emmc |
 
 Besides building a full images for the machines above, we also build some Debian and Raspbian packages out of the recipes in Venus. See [[raspberrypi-install-venus-packages]].
