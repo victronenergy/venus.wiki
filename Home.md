@@ -27,7 +27,8 @@ Besides building a full images for the machines above, we also build some Debian
 * [[ commandline introduction ]]
 * [[ swupdate project ]]
 * [root access](https://www.victronenergy.com/live/ccgx:root_access)
-* [[
+* [[ howto add a driver to Venus ]]
+* 
 
 #### Yocto version (Jethro), branches and repos
 
