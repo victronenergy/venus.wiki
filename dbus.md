@@ -18,7 +18,7 @@ Index:
 - [solar chargers](#solar-chargers)
 - [pvinverters](#pv-inverters)
 - [ac chargers](#ac-chargers)
-- [grid meters](#grid-meters)
+- [grid meter](#grid-meter)
 - [tank levels & temperatures (analogue inputs)](#tank-levels--temperatures)
 
 ## Generic paths
