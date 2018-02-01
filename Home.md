@@ -21,7 +21,8 @@ Venus can be built for multiple different hardware. The different machines conf 
 | raspberrypi2 | jethro     | in use      | [instructions](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
 | nanopi neo   | jethro     | in progress | onboard emmc |
 
-More info in [[ machines ]]
+More info in [[ machines ]].
+
 Besides building a full images for the machines above, we also build some Debian and Raspbian packages out of the recipes in Venus. See [[raspberrypi-install-venus-packages]].
 
 
