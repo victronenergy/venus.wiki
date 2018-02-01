@@ -426,15 +426,9 @@ com.victronenergy.genset
 /Ac/L1/Frequency
 /Ac/L1/Power
 /Ac/L1/Voltage
-/Ac/L2/Current
-/Ac/L2/Frequency
-/Ac/L2/Power
-/Ac/L2/Voltage
-/Ac/L3/Current
-/Ac/L3/Frequency
-/Ac/L3/Power
-/Ac/L3/Voltage
-/NrOfPhases                 <- 1 .. 3
+/Ac/L2/*
+/Ac/L3/*
+/NrOfPhases                 <- 1, 2 or 3
 
 /AutoStart
 /ErrorCode
