@@ -20,6 +20,7 @@ Index:
 - [ac chargers](#ac-chargers)
 - [grid meter](#grid-meter)
 - [tank levels & temperatures (analogue inputs)](#tank-levels--temperatures)
+- [(diesel) generator](#generator)
 
 ## Generic paths
 ```
@@ -416,3 +417,36 @@ See https://github.com/victronenergy/dbus-adc/blob/master/README.md#dbus-paths
 
 ## Pulse meters and digital inputs
 See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#running
+
+## Generator
+```
+com.victronenergy.genset
+
+/Ac/L1/Current
+/Ac/L1/Frequency
+/Ac/L1/Power
+/Ac/L1/Voltage
+/Ac/L2/Current
+/Ac/L2/Frequency
+/Ac/L2/Power
+/Ac/L2/Voltage
+/Ac/L3/Current
+/Ac/L3/Frequency
+/Ac/L3/Power
+/Ac/L3/Voltage
+/NrOfPhases                 <- 1 .. 3
+
+/AutoStart
+/ErrorCode
+/ModuleId
+/Start
+/StarterVoltage
+/StatusCode
+
+/Engine/CoolantTemperature
+/Engine/ExaustTemperature
+/Engine/Load                <- 0 to 100%
+/Engine/OperatingHours      <- in seconds
+/Engine/Speed               <- rpm
+/Engine/WindingTemperature
+```
