@@ -430,12 +430,12 @@ com.victronenergy.genset
 /Ac/L3/*
 /NrOfPhases                 <- 1, 2 or 3
 
-/AutoStart
-/ErrorCode
+/AutoStart                  <- 0=Disabled; 1=Enabled
+/ErrorCode                  <- 166 error codes, originally defined by Fischer Panda
 /ModuleId
 /Start
-/StarterVoltage
-/StatusCode
+/StarterVoltage             <- Starter battery voltage
+/StatusCode                 <- 0=Standby; 1=Startup 1; ...; 7=Startup7; 8=Running; 9=Stopping; 10=Error
 
 /Engine/CoolantTemperature
 /Engine/ExaustTemperature
