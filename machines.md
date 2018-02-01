@@ -33,4 +33,11 @@ devtmpfs                123028         4    123024   0% /dev
 tmpfs                   123116       160    122956   0% /run
 tmpfs                   123116       464    122652   0% /var/volatile
 ubi0:data                29032     11752     15788  43% /data
+
+root@raspberrypi2:~# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/root               487652    188796    269160  41% /
+/dev/mmcblk0p1           40862     12394     28468  30% /u-boot
+/dev/mmcblk0p4          372615      2501    346358   1% /data
+
 ```
