@@ -1,0 +1,34 @@
+# Comparison of machines
+
+|         | ccgx       | beaglebone | raspberrypi2 | nanopi? | canvu500 |
+|---------|------------|------------|--------------|---------|----------|
+| Product | ccgx       | Venus GX   | -            | -       | -        |
+| Flash   |     ~512MB |       ~4GB |              |         |          |
+| Ram     |      256MB |      512MB |              |         |          |
+| Arch.   | cortexa8hf | cortexa8hf | cortexa7hf   |         |          |
+
+
+### Flash size & partitioning
+
+Note that the CCGX has compressed ubifs.
+
+```
+v2.12~30
+
+root@beaglebone:~# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/root               193150    142275     36618  80% /
+devtmpfs                503684         4    503680   0% /dev
+tmpfs                   512012       260    511752   0% /run
+tmpfs                   512012       396    511616   0% /var/volatile
+/dev/mmcblk1p5          122835     11273    102388  10% /data
+/dev/mmcblk1p6         2866496      4368   2696804   0% /scratch
+
+root@ccgx:~# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+ubi0:rootfs2            190680     72392    118288  38% /
+devtmpfs                123028         4    123024   0% /dev
+tmpfs                   123116       160    122956   0% /run
+tmpfs                   123116       464    122652   0% /var/volatile
+ubi0:data                29032     11752     15788  43% /data
+```
