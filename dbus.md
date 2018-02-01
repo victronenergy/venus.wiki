@@ -413,3 +413,6 @@ com.victronenergy.grid
 
 ## Tank levels & temperatures
 See https://github.com/victronenergy/dbus-adc/blob/master/README.md#dbus-paths
+
+## Pulse meters and digital inputs
+See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#running
