@@ -5,7 +5,7 @@
 | Product | ccgx       | Venus GX   | -            | -       |   -        |
 | Flash   |      ~512MB|       ~4GB |              |         |            |
 | Ram     |       256MB|      512MB |          1GB |         |            |
-| SoC     | ti         | ti335x     |      BCM2836 |         | imx6       |
+| SoC     | ti         | ti335x     |      bcm2836 |         | imx6       |
 | Arch.   | cortexa8hf | cortexa8hf |   cortexa7hf |         | cortexa9hf |
 
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
