@@ -49,7 +49,6 @@ And there is more [CCGX Information on Victron Live](http://www.victronenergy.co
 #### Venus GX (BeagleBone)
 * [[ project bbb ]] page <- includes project status
 * [[ bbb hardware spec ]]
-* [[ bbb changelog ]]
 * [[ bbb user instructions ]]
 * details of the different peripherals:
   * [[ bbb adc ]]
