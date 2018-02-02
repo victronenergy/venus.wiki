@@ -373,8 +373,11 @@ com.victronenergy.pvinverter
 /ErrorCode             <- 0=No Error
 /FroniusDeviceType     <- Fronius specific product id list
 /Position              <- 0=AC input 1; 1=AC output; 2=AC input 2
-/StatusCode            <- 0=Startup 0; 1=Startup 1; 2=Startup 2; 3=Startup 3; 4=Startup 4; 5=Startup 5; 6=Startup 6; 7=Running; 8=Standby; 9=Boot loading; 10=Error
+/StatusCode            <- 0=Startup 0; 1=Startup 1; 2=Startup 2; 3=Startup
+                          3; 4=Startup 4; 5=Startup 5; 6=Startup 6; 7=Running;
+                          8=Standby; 9=Boot loading; 10=Error
 ```
+
 ## AC chargers
 ```
 com.victronenergy.charger
