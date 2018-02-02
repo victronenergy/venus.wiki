@@ -60,7 +60,8 @@ AC related paths:
                                    2) 240: inverting/island mode will be added
                                       in version v2.12~26.
                                       https://github.com/victronenergy/venus-private/issues/21
-/Ac/Consumption/L1/Power        <- DEPRECATED. Total of /ConsumptionOnInput & /ConsumptionOnOutput
+/Ac/Consumption/L1/Power        <- DEPRECATED. Total of /ConsumptionOnInput & 
+                                   /ConsumptionOnOutput
 /Ac/Consumption/L2/Power
 /Ac/Consumption/L3/Power
 /Ac/Consumption/NumberOfPhases  <- Either 1 (single phase), 2 (split-phase) or
