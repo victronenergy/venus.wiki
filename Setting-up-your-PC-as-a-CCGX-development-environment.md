@@ -1,4 +1,4 @@
-## 1. Intro 
+## Intro 
 
 This page explains setting up a cross compiling environment for Venus. Cross compiling means that the software is built/compiled on a different system (your computer aka host) than the one on which it is executed (for example your CCGX).
 
@@ -10,14 +10,14 @@ Notes:
   * when looking for ordinary packages, such as git, gdb, or something else, as opposed to your own development, make sure to have a look at all pre-compiled and available packages too. Login to the ccgx and run this command to see available packages: `opkg list`
   * another alternative: compile on the target itself. Use opkg to install git, make and gcc, then checkout whatever source you want to compile. Easier than cross compiling, but can be a bit slower :)
 
-## 2. Getting started 
+## Getting started 
 
 To cross compile, you need to setup an SDK, which contains the gcc compiler, as well as all header files and other setup of the CCGX.
 
 More info about what you are installing can be found [here](http://www.yoctoproject.org/bulk/devday-eu-2014/ypdd14-hudson-sdk.pdf).  
 
 
-### 2.1 Prerequisites 
+### Prerequisites 
 
 This example has been made on Ubuntu.
 
@@ -60,7 +60,7 @@ Now to use this SDK, the following command is to be executed in the terminal whe
 
     . /opt/venus/current/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
 
-### 2.3 Hello world
+### Hello world
 
 Create a file `helloworld.c` with the following content:
     
@@ -89,7 +89,7 @@ This should report something like:
 
     helloworld: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.16, not stripped
 
-### 2.4 Cross compiling QT projects
+### Cross compiling QT projects
 
 QT projects, which are projects using one or more QT libraries, rely on the qmake engine. Compiling such a project works like this:
 
@@ -106,7 +106,7 @@ QT projects, which are projects using one or more QT libraries, rely on the qmak
     make
 
 
-### 2.5 Cross compiling velib projects 
+### Cross compiling velib projects 
 
 (and maybe linux and uboot since they also use CROSS_COMPILE).
 
@@ -134,7 +134,7 @@ Note that, besides above instruction, you'll -as always with a project using the
 
 Now that you have successfully compiled a project from the command-line, time for the next step.
 
-### 0. Install QT Creator 
+### Install QT Creator 
 
     sudo apt-get install qtcreator (or take latest from qt website)
 
@@ -147,17 +147,18 @@ make sure to start it from the same terminal where you typed `. /opt/venus/...` 
     
     qtcreator
 
-## 1. Configuring QT Creator
+## Configuring QT Creator
 
-### 1.1 Add the cross-compiler
+### Add the cross-compiler
 Goto *Options->Build & Run->Compilers*, and press *Add*. Select *GCC* as the type. And point it to:
   
     /opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gcc
 
 Result will look like this:
 {{ :open_source:ccgx:add-compiler.png?direct |}}
+<!--- TODO Screenshot --> 
 
-### 1.2 Add the debugger
+### Add the debugger
 
 Same screen, but one tab to the right: *Debuggers*.  
 Click add and point it to:
@@ -171,19 +172,19 @@ Point it to
     
     /opt/venus/current/sysroots/i686-ve-linux/usr/bin/qmake
 
-### 1.4 Prepare your CCGX
+### Prepare your CCGX
 
   * [[ccgx:root_access|Arrange root access]].  <!--- TODO Link --> 
 
 It's no longer necessary to install gdbserver on the CCGX. It is already installed by default.
 
-### 1.5 Add the device to qtcreator
+### Add the device to qtcreator
 
 Add device, see screenshot. 
 {{:open_source:ccgx:qtcreator_devices.png|}}
 <!--- TODO Screenshot --> 
 
-### 1.6 Add a Kit
+### Add a Kit
 
 Next add a new kit:
 
@@ -194,7 +195,7 @@ End result will look like this:
 {{ :open_source:ccgx:add-kit.png?direct |}}
 <!--- TODO Screenshot --> 
 
-## 2 Try it
+## Try it
 
 Now you are ready to start compiling. Open a QT project file (.pro extension) and chose the *CCGX kit*, and chose *Build->Build Project*. If you get an error message `c: Command not found`, you probably forgot to run the environment script before starting QT Creator. 
 
@@ -205,7 +206,7 @@ After a successful build deploy the executable to the CCGX: *Build->Deploy proje
 Cross-compile run:  
 Executable on device: `/opt/color-control/gui`
 
-## 3 Notes
+## Notes
 
 When working on a velib project, make sure to change these settings in the Kit:
 
