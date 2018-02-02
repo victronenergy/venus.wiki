@@ -14,7 +14,7 @@ Index:
 - [ess](#ess-formerly-called-hub-4)
 - [settings](#settings)
 - [vebus](#vebus-systems-multis-quattros-inverters)
-- [battery monitors](#battery-monitor)
+- [battery](#battery)
 - [solar chargers](#solar-chargers)
 - [pvinverters](#pv-inverters)
 - [ac chargers](#ac-chargers)
@@ -247,7 +247,7 @@ com.victronenergy.vebus
 More VE.Bus D-Bus documentation is on the Victron internal wiki, ccgx/specs/mk2-dbus.
 ```
 
-## Battery monitor
+## Battery
 ```
 com.victronenergy.battery
 
@@ -263,6 +263,12 @@ com.victronenergy.battery
 /ConsumedAmphours           <- Ah
 /Soc                        <- 0 to 100 %
 /TimeToGo                   <- ??
+
+/Info/MaxChargeCurrent      <- aka CCL See DVCC & BOL documentation
+/Info/MaxDischargeCurrent   <- aka DCL See DVCC & BOL documentation
+/Info/MaxChargeVoltage      <-         See DVCC & BOL documentation
+/Info/BatteryLowVoltage     <-         See DVCC & BOL documentation
+                               (note that LowVoltage is not currently ignored)
 
 /Alarms/Alarm
 /Alarms/LowVoltage
