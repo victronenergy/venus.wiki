@@ -442,7 +442,8 @@ com.victronenergy.genset
 /ModuleId
 /Start
 /StarterVoltage             <- Starter battery voltage
-/StatusCode                 <- 0=Standby; 1=Startup 1; ...; 7=Startup7; 8=Running; 9=Stopping; 10=Error
+/StatusCode                 <- 0=Standby; 1=Startup 1; ...; 7=Startup7; 8=Running;
+                               9=Stopping; 10=Error
 
 /Engine/CoolantTemperature
 /Engine/ExaustTemperature
