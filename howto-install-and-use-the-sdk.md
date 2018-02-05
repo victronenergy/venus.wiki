@@ -93,18 +93,19 @@ This should report something like:
 
 QT projects, which are projects using one or more QT libraries, rely on the qmake engine. Compiling such a project works like this:
 
-    # first setup the environment:
-    . /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
+```
+# first setup the environment:
+. /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
 
-    # change directory to the location of the qmake file (.pro extension)
-    cd <path to project file>
+# change directory to the location of the qmake file (.pro extension)
+cd <path to project file>
 
-    # Run qmake to create a makefile. Use the qmake supplied with the SDK!
-    /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/sysroots/x86_64-ve-linux/usr/bin/qmake <project file>.pro
+# Run qmake to create a makefile. Use the qmake supplied with the SDK!
+/opt/venus/jethro-v2.11-arm-cortexa8hf-neon/sysroots/x86_64-ve-linux/usr/bin/qmake <project file>.pro
 
-    # Build the project
-    make
-
+# Build the project
+make
+```
 
 ### Cross compiling velib projects 
 
