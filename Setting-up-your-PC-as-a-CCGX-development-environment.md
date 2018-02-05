@@ -192,8 +192,7 @@ Next add a new kit:
 * select a sysroot: `/opt/venus/current/sysroots/armv7a-vfp-neon-ve-linux-gnueabi`
 
 End result will look like this:
-{{ :open_source:ccgx:add-kit.png?direct |}}
-<!--- TODO Screenshot --> 
+![add kit](https://user-images.githubusercontent.com/3806963/35798637-b05aeba2-0a63-11e8-8b46-734aa3444c1f.png)
 
 ## Try it
 
