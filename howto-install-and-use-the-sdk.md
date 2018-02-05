@@ -1,4 +1,4 @@
-## Intro 
+## 1. Intro 
 
 This page explains setting up a cross compiling environment for Venus. Cross compiling means that the software is built/compiled on a different system (your computer aka host) than the one on which it is executed (for example your CCGX).
 
@@ -10,14 +10,14 @@ Notes:
   * when looking for ordinary packages, such as git, gdb, or something else, as opposed to your own development, make sure to have a look at all pre-compiled and available packages too. Login to the ccgx and run this command to see available packages: `opkg list`
   * another alternative: compile on the target itself. Use opkg to install git, make and gcc, then checkout whatever source you want to compile. Easier than cross compiling, but can be a bit slower :)
 
-## Getting started 
+## 2. Getting started 
 
 To cross compile, you need to setup an SDK, which contains the gcc compiler, as well as all header files and other setup of the CCGX.
 
 More info about what you are installing can be found [here](http://www.yoctoproject.org/bulk/devday-eu-2014/ypdd14-hudson-sdk.pdf).  
 
 
-### Prerequisites 
+### 2.1. Prerequisites 
 
 This example has been made on Ubuntu.
 
@@ -32,7 +32,7 @@ For (X)Ubuntu do:
   
 For other distros, see the [Yocto documentation](https://www.yoctoproject.org/docs/current/yocto-project-qs/yocto-project-qs.html#yp-resources) for the requirements.
 
-### Install the SDK
+### 2.2. Install the SDK
 
 The SDK includes the gcc compiler for the ARM processor, as well as all the needed libraries and header files.
 
@@ -60,7 +60,7 @@ Now to use this SDK, the following command is to be executed in the terminal whe
 
     . /opt/venus/current/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
 
-### Hello world
+### 2.3. Hello world
 
 Create a file `helloworld.c` with the following content:
     
@@ -89,7 +89,7 @@ This should report something like:
 
     helloworld: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.16, not stripped
 
-### Cross compiling QT projects
+### 2.4. Cross compiling QT projects
 
 QT projects, which are projects using one or more QT libraries, rely on the qmake engine. Compiling such a project works like this:
 
@@ -107,7 +107,7 @@ cd <path to project file>
 make
 ```
 
-### Cross compiling velib projects 
+### 2.5. Cross compiling velib projects 
 
 (and maybe linux and uboot since they also use CROSS_COMPILE).
 
@@ -131,11 +131,11 @@ make
 
 Note that, besides above instruction, you'll -as always with a project using the velib make machinery- also need to setup the build after checking a project out. Typically by running `./ext/velib/mk/init_build.sh`
 
-## LUXURY - now that you have done the basics, go for the IDE
+## 3. LUXURY - now that you have done the basics, go for the IDE
 
 Now that you have successfully compiled a project from the command-line, time for the next step.
 
-### Install QT Creator 
+### 3.1. Install QT Creator 
 
     sudo apt-get install qtcreator (or take latest from qt website)
 
@@ -148,9 +148,9 @@ make sure to start it from the same terminal where you typed `. /opt/venus/...` 
     
     qtcreator
 
-## Configuring QT Creator
+## 4. Configuring QT Creator
 
-### Add the cross-compiler
+### 4.1. Add the cross-compiler
 
   * Goto *Options->Build & Run->Compilers*
   * press *Add* Select *GCC->C* as the type
@@ -164,33 +164,33 @@ Then do the same for the C++ compiler:
 Select *GCC->C++* as the type. And point it to `.../arm-ve-linux-gnueabi-g++`
 
 
-### Add the debugger
+### 4.2. Add the debugger
 
 Same screen, but one tab to the right: *Debuggers*.  
 Click add and point it to:
 
     /opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gdb
   
-### Add the Qt version
+### 4.3. Add the Qt version
 
 Same screen, but then one tab to the left, *Qt Versions*.  
 Point it to
     
     /opt/venus/current/sysroots/i686-ve-linux/usr/bin/qmake
 
-### Prepare your CCGX
+### 4.4. Prepare your CCGX
 
   * [Arrange root access](https://www.victronenergy.com/live/ccgx:root_access)
 
 It's no longer necessary to install gdbserver on the CCGX. It is already installed by default.
 
-### Add the device to qtcreator
+### 4.5. Add the device to qtcreator
 
 Add device, see screenshot. 
 ![add device](https://user-images.githubusercontent.com/3806963/35797836-473532ce-0a61-11e8-891b-9222a9a7b873.png)
 
 
-### Add a Kit
+### 4.6. Add a Kit
 
 Next add a new kit:
 
@@ -200,7 +200,7 @@ Next add a new kit:
 End result will look like this:
 ![add kit](https://user-images.githubusercontent.com/3806963/35798637-b05aeba2-0a63-11e8-8b46-734aa3444c1f.png)
 
-## Try it
+## 5. Try it
 
 Now you are ready to start compiling. Open a QT project file (.pro extension) and chose the *CCGX kit*, and chose *Build->Build Project*. If you get an error message `c: Command not found`, you probably forgot to run the environment script before starting QT Creator. 
 
@@ -211,7 +211,7 @@ After a successful build deploy the executable to the CCGX: *Build->Deploy proje
 Cross-compile run:  
 Executable on device: `/opt/color-control/gui`
 
-## Notes
+## 6. Notes
 
 When working on a velib project, make sure to change these settings in the Kit:
 
@@ -229,9 +229,9 @@ End result will look like this:
 ![adjust kit for velib](https://user-images.githubusercontent.com/3806963/35802057-e063438e-0a6e-11e8-86f3-7dfcfa025e77.png)
 
 
-## More bits and pieces that might come in handy
+## 7. More bits and pieces that might come in handy
 
-### Mount CCGX file system locally
+### 7.1. Mount CCGX file system locally
 
 To save yourself some time copying files back and forth between your PC and your CCGX, for example while editing Python code, use sshfs to mount the CCGX drive to your local machine:
     
@@ -241,7 +241,7 @@ To save yourself some time copying files back and forth between your PC and your
 Use `fusermount -u PATH` to unmount it again. or just reboot your machine.
 
 
-### Developing and running on your PC instead of immediately on the target
+### 7.2. Developing and running on your PC instead of immediately on the target
 
 Developing, running, debugging a module on your (Linux) PC is often much faster than first having it uploaded to the CCGX everytime you want to run it. And the good news is that it is perfectly possible.
 
