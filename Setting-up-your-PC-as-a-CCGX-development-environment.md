@@ -151,11 +151,10 @@ make sure to start it from the same terminal where you typed `. /opt/venus/...` 
 
 ### Add the cross-compiler
 
-- Goto *Options->Build & Run->Compilers*
-- press *Add* Select *GCC->C* as the type
-- point it to:
-  
-    /opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gcc
+  * Goto *Options->Build & Run->Compilers*
+  * press *Add* Select *GCC->C* as the type
+  * point it to:  
+    `/opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gcc`
 
 Result will look like this:
 ![add cross-compiler](https://user-images.githubusercontent.com/3806963/35797721-dbb4e134-0a60-11e8-9093-887f292b5222.png)
