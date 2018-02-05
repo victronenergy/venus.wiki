@@ -155,7 +155,7 @@ Goto *Options->Build & Run->Compilers*, and press *Add*. Select *GCC* as the typ
     /opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gcc
 
 Result will look like this:
-![image](https://user-images.githubusercontent.com/3806963/35797721-dbb4e134-0a60-11e8-9093-887f292b5222.png)
+![add cross-compiler](https://user-images.githubusercontent.com/3806963/35797721-dbb4e134-0a60-11e8-9093-887f292b5222.png)
 
 
 ### Add the debugger
@@ -181,8 +181,8 @@ It's no longer necessary to install gdbserver on the CCGX. It is already install
 ### Add the device to qtcreator
 
 Add device, see screenshot. 
-{{:open_source:ccgx:qtcreator_devices.png|}}
-<!--- TODO Screenshot --> 
+![add device](https://user-images.githubusercontent.com/3806963/35797836-473532ce-0a61-11e8-891b-9222a9a7b873.png)
+
 
 ### Add a Kit
 
