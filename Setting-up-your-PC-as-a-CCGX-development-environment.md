@@ -155,8 +155,8 @@ Goto *Options->Build & Run->Compilers*, and press *Add*. Select *GCC* as the typ
     /opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gcc
 
 Result will look like this:
-{{ :open_source:ccgx:add-compiler.png?direct |}}
-<!--- TODO Screenshot --> 
+![image](https://user-images.githubusercontent.com/3806963/35797721-dbb4e134-0a60-11e8-9093-887f292b5222.png)
+
 
 ### Add the debugger
 
