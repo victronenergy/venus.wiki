@@ -22,14 +22,16 @@ More info about what you are installing can be found [here](http://www.yoctoproj
 This example has been made on Ubuntu.
 
 First replace dash with bash:
-
-    sudo dpkg-reconfigure dash   (and choose NO)
-
+```
+sudo dpkg-reconfigure dash   (and choose NO)
+```
 Then install all the prerequisites.  
 For (X)Ubuntu do:
 
-    sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
-  
+```
+sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
+```
+
 For other distros, see the [Yocto documentation](https://www.yoctoproject.org/docs/current/yocto-project-qs/yocto-project-qs.html#yp-resources) for the requirements.
 
 ### 2.2. Install the SDK
@@ -48,43 +50,47 @@ There is no need to worry about it not being the same version as the latest avai
 Only in case we are making a major change in Venus you do need to make sure to use proper sdk. In such case, when developing for a device running a candidate image, then also download the sdk from the candidate feed instead of the release feed linked above.
 
 Then install it. It will ask where you want to have it installed, **make sure to install the ccgx sdk in its default location!** And, in these examples, make sure to replace v2.11 to the version you downloaded:
-    
-    chmod u+x ./venus-jethro-x86_64-arm-cortexa8hf-neon-toolchain-qte-v2.11.sh
-    sudo ./venus-jethro-x86_64-arm-cortexa8hf-neon-toolchain-qte-v2.11.sh
-
+```    
+chmod u+x ./venus-jethro-x86_64-arm-cortexa8hf-neon-toolchain-qte-v2.11.sh
+sudo ./venus-jethro-x86_64-arm-cortexa8hf-neon-toolchain-qte-v2.11.sh
+```
 Make a symlink `/opt/venus/current`
-  
-    sudo ln -s /opt/venus/jethro-v2.11-arm-cortexa8hf-neon /opt/venus/current
-
+```  
+sudo ln -s /opt/venus/jethro-v2.11-arm-cortexa8hf-neon /opt/venus/current
+```
 Now to use this SDK, the following command is to be executed in the terminal where you also call make or start qtcreator. This has to be done every time, but you are free to automate it of course:
 
-    . /opt/venus/current/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
+```
+. /opt/venus/current/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
+```
 
 ### 2.3. Hello world
 
 Create a file `helloworld.c` with the following content:
+```    
+#include <stdio.h>
     
-    #include <stdio.h>
-    
-    int main()
-    {
-    	puts("hello world");
-    	return 0;
-    }
-    
+int main()
+{
+    puts("hello world");
+    return 0;
+}
+```    
 
 The following is needed to compile above for a ccgx
 
-    # first setup the environment:
-    . /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
-    
-    $CC helloworld.c -o helloworld
+```
+# first setup the environment:
+. /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
+
+$CC helloworld.c -o helloworld
+```
     
 The resulting binary is now called `helloworld`.  
 This is an ARM executable, this can be checked with
-
-    file helloworld
-
+```
+file helloworld
+```
 This should report something like:
 
     helloworld: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.16, not stripped
@@ -110,24 +116,24 @@ make
 ### 2.5. Cross compiling velib projects 
 
 (and maybe linux and uboot since they also use CROSS_COMPILE).
-
-    # first setup the environment:
-    . /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
+```
+# first setup the environment:
+. /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
     
-    # unset CROSS_COMPILE
-    # Its related to http://git.yoctoproject.org/cgit.cgi/poky/commit/?id=678e8798ebe0f4fd1bd347db136f1499b8fe00c9
-    # Reason: if CROSS_COMPILE exists, velib make rules will redefine CC. For more info
-    # on that, see README_make.txt in velib.
-    # And, to help the search engines: if you don't do this, --sysroot won't be set,
-    # which leads to a stdint.h missing error in the compiler.
+# unset CROSS_COMPILE
+# Its related to http://git.yoctoproject.org/cgit.cgi/poky/commit/?id=678e8798ebe0f4fd1bd347db136f1499b8fe00c9
+# Reason: if CROSS_COMPILE exists, velib make rules will redefine CC. For more info
+# on that, see README_make.txt in velib.
+# And, to help the search engines: if you don't do this, --sysroot won't be set,
+# which leads to a stdint.h missing error in the compiler.
     
-    # this is not necessary if used velib version includes this patch:
-    # https://github.com/victronenergy/velib/commit/21f0d3a1094874883fedfa91523ae077495ba07b
+# this is not necessary if used velib version includes this patch:
+# https://github.com/victronenergy/velib/commit/21f0d3a1094874883fedfa91523ae077495ba07b
     
-    export CROSS_COMPILE=
+export CROSS_COMPILE=
     
-    make
-
+make
+```
 
 Note that, besides above instruction, you'll -as always with a project using the velib make machinery- also need to setup the build after checking a project out. Typically by running `./ext/velib/mk/init_build.sh`
 
@@ -136,17 +142,20 @@ Note that, besides above instruction, you'll -as always with a project using the
 Now that you have successfully compiled a project from the command-line, time for the next step.
 
 ### 3.1. Install QT Creator 
-
-    sudo apt-get install qtcreator (or take latest from qt website)
+```
+sudo apt-get install qtcreator (or take latest from qt website)
+```
 
 To start QTCreator, start a new terminal, and execute the command
-    
-    . /opt/venus/current/environment-setup-armv7a-vfp-neon-ve-linux-gnueabi
+```    
+. /opt/venus/current/environment-setup-armv7a-vfp-neon-ve-linux-gnueabi
+```
 
 And then start qtcreator:
 make sure to start it from the same terminal where you typed `. /opt/venus/...` !!
-    
-    qtcreator
+```    
+qtcreator
+```
 
 ## 4. Configuring QT Creator
 
@@ -168,15 +177,16 @@ Select *GCC->C++* as the type. And point it to `.../arm-ve-linux-gnueabi-g++`
 
 Same screen, but one tab to the right: *Debuggers*.  
 Click add and point it to:
-
-    /opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gdb
-  
+```
+/opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gdb
+```
 ### 4.3. Add the Qt version
 
 Same screen, but then one tab to the left, *Qt Versions*.  
 Point it to
-    
-    /opt/venus/current/sysroots/i686-ve-linux/usr/bin/qmake
+```    
+/opt/venus/current/sysroots/i686-ve-linux/usr/bin/qmake
+```
 
 ### 4.4. Prepare your CCGX
 
@@ -205,8 +215,10 @@ End result will look like this:
 Now you are ready to start compiling. Open a QT project file (.pro extension) and chose the *CCGX kit*, and chose *Build->Build Project*. If you get an error message `c: Command not found`, you probably forgot to run the environment script before starting QT Creator. 
 
 After a successful build deploy the executable to the CCGX: *Build->Deploy project*. Note that it is not possible to overwrite an executable that is currently running. So, for this gui example, make sure to first stop the gui on the ccgx:
-    
-    svc -d /service/gui
+
+```    
+svc -d /service/gui
+```
 
 Cross-compile run:  
 Executable on device: `/opt/color-control/gui`
@@ -234,10 +246,10 @@ End result will look like this:
 ### 7.1. Mount CCGX file system locally
 
 To save yourself some time copying files back and forth between your PC and your CCGX, for example while editing Python code, use sshfs to mount the CCGX drive to your local machine:
-    
-    mkdir ~/rem
-    sshfs root@ccgx:/opt/color-control ~/rem
-
+```    
+mkdir ~/rem
+sshfs root@ccgx:/opt/color-control ~/rem
+```
 Use `fusermount -u PATH` to unmount it again. or just reboot your machine.
 
 
