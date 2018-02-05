@@ -170,7 +170,7 @@ Click add and point it to:
 
     /opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gdb
   
-### 1.3 Add the Qt version
+### Add the Qt version
 
 Same screen, but then one tab to the left, *Qt Versions*.  
 Point it to
