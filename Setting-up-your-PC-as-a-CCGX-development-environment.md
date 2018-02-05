@@ -150,12 +150,18 @@ make sure to start it from the same terminal where you typed `. /opt/venus/...` 
 ## Configuring QT Creator
 
 ### Add the cross-compiler
-Goto *Options->Build & Run->Compilers*, and press *Add*. Select *GCC* as the type. And point it to:
+
+- Goto *Options->Build & Run->Compilers*
+- press *Add* Select *GCC->C* as the type
+- point it to:
   
     /opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gcc
 
 Result will look like this:
 ![add cross-compiler](https://user-images.githubusercontent.com/3806963/35797721-dbb4e134-0a60-11e8-9093-887f292b5222.png)
+
+Then do the same for the C++ compiler:  
+Select *GCC->C++* as the type. And point it to `.../arm-ve-linux-gnueabi-g++`
 
 
 ### Add the debugger
