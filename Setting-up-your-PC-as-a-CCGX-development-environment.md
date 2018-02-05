@@ -225,8 +225,8 @@ And if you are going to build release builds with qtcreator, do more or less the
 
 End result will look like this:
 
-{{ :open_source:ccgx:project_build_settings.png?direct |}}
-<!--- TODO Screenshot --> 
+![adjust kit for velib](https://user-images.githubusercontent.com/3806963/35802057-e063438e-0a6e-11e8-86f3-7dfcfa025e77.png)
+
 
 ## More bits and pieces that might come in handy
 
