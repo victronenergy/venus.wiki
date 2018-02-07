@@ -355,15 +355,16 @@ com.victronenergy.solarcharger
 com.victronenergy.pvinverter
 
 /Ac/Energy/Forward     <- kWh  - Total produced energy over all phases
-/Ac/Current            <- A AC - Total current of all phases
 /Ac/Power              <- W    - Total power of all phases, preferably real power
-/Ac/Voltage            <- V AC - Deprecated.
 /Ac/L1/Current         <- A AC
 /Ac/L1/Energy/Forward  <- kWh
 /Ac/L1/Power           <- W
 /Ac/L1/Voltage         <- V AC
 /Ac/L2/*               <- same as L1
 /Ac/L3/*               <- same as L1
+
+/Ac/Current            <- A AC - Deprecated
+/Ac/Voltage            <- V AC - Deprecated
 
 /Ac/MaxPower           <- Max rated power (in Watts) of the inverter
 /Ac/PowerLimit         <- Used by the Fronius Zero-feedin feature, see ESS manual.
@@ -407,9 +408,10 @@ com.victronenergy.grid
 
 /Ac/Energy/Forward     <- kWh  - bought energy (total of all phases)
 /Ac/Energy/Reverse     <- kWh  - sold energy (total of all phases)
-/Ac/Current            <- A AC - total of all phases
 /Ac/Power              <- W    - total of all phases, preferably real power
-/Ac/Voltage            <- V AC - Deprecated.
+
+/Ac/Current            <- A AC - Deprecated
+/Ac/Voltage            <- V AC - Deprecated
 
 /Ac/L1/Current         <- A AC
 /Ac/L1/Energy/Forward  <- kWh  - bought
