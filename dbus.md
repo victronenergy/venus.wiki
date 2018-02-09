@@ -255,7 +255,7 @@ com.victronenergy.battery
 /Dc/0/Voltage               <- V DC
 /Dc/0/Current               <- A DC positive when charged, negative when discharged
 /Dc/0/Power                 <- W    positive when charged, negative when discharged
-/Dc/0/Temperature           <- C or K (?) Battery temperature (BMV-702 configged to read temperature only)
+/Dc/0/Temperature           <- °C Battery temperature (BMV-702 configged to read temperature only)
 /Dc/0/MidVoltage            <- V DC Mid voltage (BMV-702 configged to read midvoltage only)
 /Dc/0/MidVoltageDeviation   <- Percentage or voltage (?)
 
