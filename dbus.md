@@ -269,7 +269,7 @@ com.victronenergy.battery
 /Info/MaxDischargeCurrent   <- aka DCL See DVCC & BOL documentation
 /Info/MaxChargeVoltage      <-         See DVCC & BOL documentation
 /Info/BatteryLowVoltage     <-         See DVCC & BOL documentation
-                               (note that LowVoltage is not currently ignored)
+                               (note that LowVoltage is ignored by the system)
 
 /Alarms/Alarm
 /Alarms/LowVoltage
