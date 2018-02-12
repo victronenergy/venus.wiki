@@ -9,7 +9,7 @@ The kernel boot messages are not available on the serial console, as it normally
 Once initialization is completed, there are two options:
 
 - (default) The port is used as a normal VE.Direct port. serialstarter.sh runs all VE.Direct applications against that port until one sticks: a (crude) plug-and-play implementation.
-- vegetty is started for that port. 
+- vegetty is started for that port, to be the serial console.
 
 In case interested in the CCGX serial console, I assume you are also interested in its [[special button functions|ccgx booting and buttons]].
 
@@ -18,10 +18,13 @@ You need to enable the `Serial Console on VE.Direct Port 1` option on the CCGX m
 
 The gui is the application that looks at the setting, and enables and starts vegetty as a daemon service when required.
 
-## Wiring
+## Wiring & baud rate
+
 VE.Direct Port 1 is an isolated port. To make it work, the isolated side needs to be powered externally with anything between 3 to 5V. Normally, when used as a VE.Direct port, it is powered by the connected VE.Direct device.
 
 When powered with 3V3, the RX and TX pins are 3V3 too. When powered with 5V, the RX and TX pins are 5V.
+
+Baud rate is 115200
 
 ### Pin functions 
 
