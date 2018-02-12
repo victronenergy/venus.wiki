@@ -6,21 +6,20 @@ Repros that contain Victron conf files, recipes and bbappend files:
 * [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy): publicly hosted Victron packages
 * [meta-victronenergy-private](https://git.victronenergy.com/ccgx/meta-victronenergy-private): privately hosted Victron packages
 
+In most of above repos the main branch is master. Anything you'll find in other branches is either work in progress, abandoned work, or work pending to be included in master. 
+
 Cloned repos. Note that these repos should only contain commits coming from upstream. Only by exception there can be some commits from us because there is no way to put them somewhere in meta-victronenergy.
 * [openembedded-core](https://github.com/victronenergy/openembedded-core): clone from openembedded/openembedded-core.
 * [meta-openembedded](https://github.com/victronenergy/meta-openembedded): clone from openembedded/meta-openembedded. 
 * [meta-fsl-arm](https://github.com/victronenergy/meta-fsl-arm): clone from Freescale/meta-fsl-arm. 
 
-Lists of used repos and their branches is in [meta-venus/configs](https://github.com/victronenergy/venus/tree/master/configs).
-
-### Branches
-In most of above repos the main branch is master. Anything you'll find in other branches is either work in progress, abandoned work, or work pending to be included in master. 
-
 Only the cloned repos, like openembedded-core and meta-openembedded, have a branch per Yocto version. Currently only jethro_venus. Someday there will be a newer one, for example krogoth_venus. These are regularly rebased onto upstream jethro and then updated with push -f; keeping our own changes on top.
 
-### Danny vs Jethro vs Krogoth
-Danny, Jethro and Krogoth are versions of the Yocto Project. See their [releases page](https://wiki.yoctoproject.org/wiki/Releases) for more info.
+An up to date list of used repos and their branches is in [meta-venus/configs](https://github.com/victronenergy/venus/tree/master/configs).
 
-- Danny was the Yocto version currently used CCGX builds.
+### Danny vs Jethro vs Rocko
+Danny, Jethro and Rocko are versions of the Yocto Project. See their [releases page](https://wiki.yoctoproject.org/wiki/Releases) for more info.
+
+- Danny was the Yocto version we used CCGX builds in the beginning.
 - Jethro is the version that is currently used.
-- Krogoth is a newer version of Yocto.
+- Rocko is a newer version of Yocto.
