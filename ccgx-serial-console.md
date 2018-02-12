@@ -30,7 +30,8 @@ Baud rate is 115200
 
 pin 1 is the one on the left-hand side, when having the keying slot at the top like on this image):
 
-![](http://nl.farnell.com/productimages/standard/en_GB/949243705-40.jpg)
+![image](https://user-images.githubusercontent.com/5200296/36118033-fa83a614-103b-11e8-84f4-1d500c27118d.png)
+
 
 | PIN                 | Function |
 |---------------------|----------|
