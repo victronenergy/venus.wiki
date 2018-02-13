@@ -271,15 +271,16 @@ com.victronenergy.battery
 
 /ConsumedAmphours           <- Ah
 /Soc                        <- 0 to 100 %
-/TimeToGo                   <- ??
+/TimeToGo                   <- ?? (seconds? hours? ?)
 
-/Info/MaxChargeCurrent      <- aka CCL See DVCC & BOL documentation
-/Info/MaxDischargeCurrent   <- aka DCL See DVCC & BOL documentation
-/Info/MaxChargeVoltage      <-         See DVCC & BOL documentation
-/Info/BatteryLowVoltage     <-         See DVCC & BOL documentation
-                               (note that LowVoltage is ignored by the system)
+DVCC & BOL related paths:
+/Info/MaxChargeCurrent      <- aka CCL
+/Info/MaxDischargeCurrent   <- aka DCL
+/Info/MaxChargeVoltage      <-        
+/Info/BatteryLowVoltage     <- Note that Low Voltage is ignored by the system.
 
-/Alarms/Alarm              <- Generic alarm condition (deprecated; ignored by GUI)
+For all alarms: 0=OK; 1=Warning; 2=Alarm
+/Alarms/Alarm              <- Generic alarm condition (deprecated; ignored by GUI & VRM)
 /Alarms/LowVoltage         <- Battery voltage too low
 /Alarms/HighVoltage        <- Battery voltage too high
 /Alarms/LowStarterVoltage  <- Starter battery voltage too low
@@ -288,7 +289,6 @@ com.victronenergy.battery
 /Alarms/LowTemperature     <- Battery temperature too low
 /Alarms/HighTemperature    <- Battery temperature too high
 /Alarms/MidVoltage         <- Midpoint deviation too high (on BMV battery monitors)
-                           (For all alarm paths a value of 1 indicates a warning, and a value of 2 indicates an alarm)
 
 /Settings/HasTemperature
 /Settings/HasStarterVoltage
