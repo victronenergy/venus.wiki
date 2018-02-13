@@ -279,15 +279,16 @@ com.victronenergy.battery
 /Info/BatteryLowVoltage     <-         See DVCC & BOL documentation
                                (note that LowVoltage is ignored by the system)
 
-/Alarms/Alarm
-/Alarms/LowVoltage
-/Alarms/HighVoltage
-/Alarms/LowStarterVoltage
-/Alarms/HighStarterVoltage
-/Alarms/LowSoc
-/Alarms/LowTemperature
-/Alarms/HighTemperature
-/Alarms/MidVoltage
+/Alarms/Alarm              <- Generic alarm condition
+/Alarms/LowVoltage         <- Battery voltage too low
+/Alarms/HighVoltage        <- Battery voltage too high
+/Alarms/LowStarterVoltage  <- Starter battery voltage too low
+/Alarms/HighStarterVoltage <- Starter battery voltage too high
+/Alarms/LowSoc             <- State of Charge is low
+/Alarms/LowTemperature     <- Battery temperature too low
+/Alarms/HighTemperature    <- Battery temperature too high
+/Alarms/MidVoltage         <- Midpoint deviation too high
+                           (For all alarm paths a value of 1 indicates a warning, and a value of 2 indicates an alarm)
 
 /Settings/HasTemperature
 /Settings/HasStarterVoltage
