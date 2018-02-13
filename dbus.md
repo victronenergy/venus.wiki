@@ -263,20 +263,20 @@ com.victronenergy.battery
 /Dc/0/Voltage               <- V DC
 /Dc/0/Current               <- A DC positive when charged, negative when discharged
 /Dc/0/Power                 <- W    positive when charged, negative when discharged
-/Dc/0/Temperature           <- °C Battery temperature (BMV-702 configged to read temperature only)
-/Dc/0/MidVoltage            <- V DC Mid voltage (BMV-702 configged to read midvoltage only)
-/Dc/0/MidVoltageDeviation   <- Percentage or voltage (?)
+/Dc/0/Temperature           <- °C Battery temperature (BMV-702 configured to read temperature only)
+/Dc/0/MidVoltage            <- V DC Mid voltage (BMV-702 configured to read midpoint voltage only)
+/Dc/0/MidVoltageDeviation   <- Percentage deviation
 
-/Dc/1/Voltage               <- V DC - Starter voltage (BMV-702 configged to read started voltage only)
+/Dc/1/Voltage               <- V DC - Starter voltage (BMV-702 configured to read started voltage only)
 
 /ConsumedAmphours           <- Ah
 /Soc                        <- 0 to 100 %
-/TimeToGo                   <- ?? (seconds? hours? ?)
+/TimeToGo                   <- Time to empty in seconds
 
 DVCC & BOL related paths:
-/Info/MaxChargeCurrent      <- aka CCL
-/Info/MaxDischargeCurrent   <- aka DCL
-/Info/MaxChargeVoltage      <-        
+/Info/MaxChargeCurrent      <- aka Charge Current Limit (CCL)
+/Info/MaxDischargeCurrent   <- aka Discharge Current Limit (DCL)
+/Info/MaxChargeVoltage      <- Maximum voltage to charge to
 /Info/BatteryLowVoltage     <- Note that Low Voltage is ignored by the system.
 
 For all alarms: 0=OK; 1=Warning; 2=Alarm
