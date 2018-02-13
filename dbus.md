@@ -287,7 +287,7 @@ com.victronenergy.battery
 /Alarms/LowSoc             <- State of Charge is low
 /Alarms/LowTemperature     <- Battery temperature too low
 /Alarms/HighTemperature    <- Battery temperature too high
-/Alarms/MidVoltage         <- Midpoint deviation too high
+/Alarms/MidVoltage         <- Midpoint deviation too high (on BMV battery monitors)
                            (For all alarm paths a value of 1 indicates a warning, and a value of 2 indicates an alarm)
 
 /Settings/HasTemperature
