@@ -279,7 +279,7 @@ com.victronenergy.battery
 /Info/BatteryLowVoltage     <-         See DVCC & BOL documentation
                                (note that LowVoltage is ignored by the system)
 
-/Alarms/Alarm              <- Generic alarm condition
+/Alarms/Alarm              <- Generic alarm condition (deprecated; ignored by GUI)
 /Alarms/LowVoltage         <- Battery voltage too low
 /Alarms/HighVoltage        <- Battery voltage too high
 /Alarms/LowStarterVoltage  <- Starter battery voltage too low
