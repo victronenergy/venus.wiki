@@ -267,17 +267,22 @@ com.victronenergy.battery
 /Dc/0/MidVoltage            <- V DC Mid voltage (BMV-702 configured to read midpoint voltage only)
 /Dc/0/MidVoltageDeviation   <- Percentage deviation
 
-/Dc/1/Voltage               <- V DC - Starter voltage (BMV-702 configured to read starter battery voltage only)
+/Dc/1/Voltage               <- V DC - Starter voltage
+                               (BMV-702 configured to read starter battery voltage only)
 
 /ConsumedAmphours           <- Ah (BMV, Lynx BMS).
 /Soc                        <- 0 to 100 % (BMV, BYD, Lynx BMS)
 /TimeToGo                   <- Time to empty in seconds (BMV, Lynx BMS)
 
-DVCC & BOL related paths:
-/Info/MaxChargeCurrent      <- Charge Current Limit aka CCL (BYD, Lynx BMS and FreedomWon)
-/Info/MaxDischargeCurrent   <- Discharge Current Limit aka DCL (BYD, Lynx BMS and FreedomWon)
-/Info/MaxChargeVoltage      <- Maximum voltage to charge to (BYD, Lynx BMS and FreedomWon)
-/Info/BatteryLowVoltage     <- Note that Low Voltage is ignored by the system (BYD, Lynx BMS and FreedomWon)
+DVCC & BOL related paths. These are published by batteries.
+/Info/MaxChargeCurrent      <- Charge Current Limit aka CCL 
+                               (BYD, Lynx BMS and FreedomWon)
+/Info/MaxDischargeCurrent   <- Discharge Current Limit aka DCL
+                               (BYD, Lynx BMS and FreedomWon)
+/Info/MaxChargeVoltage      <- Maximum voltage to charge to
+                               (BYD, Lynx BMS and FreedomWon)
+/Info/BatteryLowVoltage     <- Note that Low Voltage is ignored by the system
+                               (BYD, Lynx BMS and FreedomWon)
 
 For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/Alarm              <- Generic alarm condition (deprecated; ignored by GUI & VRM)
