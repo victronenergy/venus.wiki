@@ -293,6 +293,13 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/LowStarterVoltage  <- BMV-702 configured to read starter battery voltage only
 /Alarms/HighStarterVoltage <- BMV-702 configured to read starter battery voltage only
 /Alarms/LowSoc             <- BMV, Lynx BMS
+/Alarms/HighChargeCurrent  <- BYD, FreedomWon
+/Alarms/HighDischargeCurrent <- BYD, FreedomWon
+/Alarms/CellImbalance      <- BYD, FreedomWon
+/Alarms/InternalFailure    <- BYD, FreedomWon
+/Alarms/HighChargeTemperature <- BYD, FreedomWon
+/Alarms/LowChargeTemperature  <- BYD, FreedomWon
+
 /Alarms/LowTemperature     <- BMV, Lynx BMS, BYD, FreedomWon
 /Alarms/HighTemperature    <- BMV, Lynx BMS, BYD, FreedomWon
 /Alarms/MidVoltage         <- Midpoint deviation, BMV only when configured to monitor
