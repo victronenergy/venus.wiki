@@ -262,13 +262,15 @@ com.victronenergy.battery
 
 /Dc/0/Voltage               <- V DC
 /Dc/0/Current               <- A DC positive when charged, negative when discharged
-/Dc/0/Power                 <- W    positive when charged, negative when discharged
-/Dc/0/Temperature           <- °C Battery temperature (BMV-702 configured to read temperature only)
-/Dc/0/MidVoltage            <- V DC Mid voltage (BMV-702 configured to read midpoint voltage only)
+/Dc/0/Power                 <- W positive when charged, negative when discharged
+/Dc/0/Temperature           <- °C Battery temperature (BMV-702 configured to read
+                               temperature only)
+/Dc/0/MidVoltage            <- V DC Mid voltage (BMV-702 configured to read midpoint
+                               voltage only)
 /Dc/0/MidVoltageDeviation   <- Percentage deviation
 
-/Dc/1/Voltage               <- V DC - Starter voltage
-                               (BMV-702 configured to read starter battery voltage only)
+/Dc/1/Voltage               <- V DC - Starter voltage (BMV-702 configured to read starter
+                               battery voltage only)
 
 /ConsumedAmphours           <- Ah (BMV, Lynx BMS).
 /Soc                        <- 0 to 100 % (BMV, BYD, Lynx BMS)
@@ -293,7 +295,8 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/LowSoc             <- BMV, Lynx BMS
 /Alarms/LowTemperature     <- BMV, Lynx BMS, BYD, FreedomWon
 /Alarms/HighTemperature    <- BMV, Lynx BMS, BYD, FreedomWon
-/Alarms/MidVoltage         <- Midpoint deviation, BMV only when configured to monitor the midpoint
+/Alarms/MidVoltage         <- Midpoint deviation, BMV only when configured to monitor
+                              the midpoint.
 
 /Settings/HasTemperature
 /Settings/HasStarterVoltage
