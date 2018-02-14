@@ -267,28 +267,28 @@ com.victronenergy.battery
 /Dc/0/MidVoltage            <- V DC Mid voltage (BMV-702 configured to read midpoint voltage only)
 /Dc/0/MidVoltageDeviation   <- Percentage deviation
 
-/Dc/1/Voltage               <- V DC - Starter voltage (BMV-702 configured to read started voltage only)
+/Dc/1/Voltage               <- V DC - Starter voltage (BMV-702 configured to read starter battery voltage only)
 
-/ConsumedAmphours           <- Ah
-/Soc                        <- 0 to 100 %
-/TimeToGo                   <- Time to empty in seconds
+/ConsumedAmphours           <- Ah (BMV, Lynx BMS).
+/Soc                        <- 0 to 100 % (BMV, BYD, Lynx BMS)
+/TimeToGo                   <- Time to empty in seconds (BMV, Lynx BMS)
 
 DVCC & BOL related paths:
-/Info/MaxChargeCurrent      <- aka Charge Current Limit (CCL)
-/Info/MaxDischargeCurrent   <- aka Discharge Current Limit (DCL)
-/Info/MaxChargeVoltage      <- Maximum voltage to charge to
-/Info/BatteryLowVoltage     <- Note that Low Voltage is ignored by the system.
+/Info/MaxChargeCurrent      <- Charge Current Limit aka CCL (BYD, Lynx BMS and FreedomWon)
+/Info/MaxDischargeCurrent   <- Discharge Current Limit aka DCL (BYD, Lynx BMS and FreedomWon)
+/Info/MaxChargeVoltage      <- Maximum voltage to charge to (BYD, Lynx BMS and FreedomWon)
+/Info/BatteryLowVoltage     <- Note that Low Voltage is ignored by the system (BYD, Lynx BMS and FreedomWon)
 
 For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/Alarm              <- Generic alarm condition (deprecated; ignored by GUI & VRM)
-/Alarms/LowVoltage         <- Battery voltage too low
-/Alarms/HighVoltage        <- Battery voltage too high
-/Alarms/LowStarterVoltage  <- Starter battery voltage too low
-/Alarms/HighStarterVoltage <- Starter battery voltage too high
-/Alarms/LowSoc             <- State of Charge is low
-/Alarms/LowTemperature     <- Battery temperature too low
-/Alarms/HighTemperature    <- Battery temperature too high
-/Alarms/MidVoltage         <- Midpoint deviation too high (on BMV battery monitors)
+/Alarms/LowVoltage         <- BMV, BYD, Lynx BMS, FreedomWon
+/Alarms/HighVoltage        <- BMV, BYD, Lynx BMS, FreedomWon
+/Alarms/LowStarterVoltage  <- BMV-702 configured to read starter battery voltage only
+/Alarms/HighStarterVoltage <- BMV-702 configured to read starter battery voltage only
+/Alarms/LowSoc             <- BMV, Lynx BMS
+/Alarms/LowTemperature     <- BMV, Lynx BMS, BYD, FreedomWon
+/Alarms/HighTemperature    <- BMV, Lynx BMS, BYD, FreedomWon
+/Alarms/MidVoltage         <- Midpoint deviation, BMV only when configured to monitor the midpoint
 
 /Settings/HasTemperature
 /Settings/HasStarterVoltage
