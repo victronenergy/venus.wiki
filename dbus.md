@@ -33,10 +33,9 @@ Index:
 /DeviceInstance
 /ProductId
 /Serial
-/HardwareVersion  <- integer, hardware revision (if applicable)
-/FirmwareVersion  <- integer, firmware version
+/HardwareVersion
+/FirmwareVersion
 ```
-The `*Version` data are integer, usually major version shifted left by 8 bits, plus minor version.
 
 See [Venus D-Bus Interface and Generic paths specification](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-paths) for more details.
 
