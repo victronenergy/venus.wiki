@@ -33,9 +33,11 @@ Index:
 /DeviceInstance
 /ProductId
 /Serial
-/HardwareVersion  <- Information regarding hardware revision (if applicable)
-/FirmwareVersion  <- Information regarding firmware version
+/HardwareVersion  <- integer, hardware revision (if applicable)
+/FirmwareVersion  <- integer, firmware version
 ```
+The `*Version` data are integer, usually major version shifted left by 8 bits, plus minor version.
+
 See [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-paths) for details of the generic paths, as well as general specification of Venus D-Bus usage.
 
 ## System
@@ -117,6 +119,7 @@ Paths related to the Settings -> System setup -> Battery selection menu:
 
 Indicators of various automatic functions such as enhancing or syncing the
 VE.Bus SOC. See user manual for more info.
+
 ```
 /Control/ExtraBatteryCurrent
 /Control/SolarChargeCurrent
