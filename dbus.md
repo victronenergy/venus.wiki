@@ -242,18 +242,21 @@ com.victronenergy.vebus
 /Ac/ActiveIn/ActiveInput                <- Active input: 0 = ACin-1, 1 = ACin-2, etc.
                                            Note open issue:
                                            https://github.com/victronenergy/venus-private/issues/21
-/Ac/In/n/CurrentLimit                   <- R/W for input current limit. Requires
-                                           VE.Bus 415 or later
-/Ac/In/n/CurrentLimit GetMin            <- Min input current limit (not implemented!)
-/Ac/In/n/CurrentLimit GetMax            <- Max input current limit
-/Leds/Mains                             <- Mains       LED: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
-/Leds/Bulk                              <- Bulk        LED: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
-/Leds/Absorption                        <- Absorption  LED: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
-/Leds/Float                             <- Float       LED: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
-/Leds/Inverter                          <- Inverter    LED: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
-/Leds/Overload                          <- Overload    LED: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
-/Leds/LowBattery                        <- LowBattery  LED: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
-/Leds/Temperature                       <- Temperature LED: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
+
+Only available on VE.Bus 415 or later:
+/Ac/In/n/CurrentLimit                   <- R/W for input current limit.
+/Ac/In/n/CurrentLimit GetMin            <- not implemented!)
+/Ac/In/n/CurrentLimit GetMax
+
+LEDs: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
+/Leds/Mains
+/Leds/Bulk
+/Leds/Absorption
+/Leds/Float
+/Leds/Inverter
+/Leds/Overload
+/Leds/LowBattery
+/Leds/Temperature
 
 More VE.Bus D-Bus documentation is on the Victron internal wiki, ccgx/specs/mk2-dbus.
 ```
