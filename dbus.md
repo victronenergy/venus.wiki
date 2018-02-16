@@ -242,11 +242,15 @@ com.victronenergy.vebus
 /Ac/ActiveIn/ActiveInput                <- Active input: 0 = ACin-1, 1 = ACin-2, etc.
                                            Note open issue:
                                            https://github.com/victronenergy/venus-private/issues/21
+/Ac/ActiveIn/CurrentLimit               <- See also GetMin and GetMax
+/Ac/ActiveIn/CurrentLimitIsAdjustable   <- 0 when disabled in VEConfigure, or when
+                                           there is a VE.Bus BMS or DMC, etc.
 
 Only available on VE.Bus 415 or later:
 /Ac/In/n/CurrentLimit                   <- R/W for input current limit.
 /Ac/In/n/CurrentLimit GetMin            <- not implemented!)
 /Ac/In/n/CurrentLimit GetMax
+/Ac/In/n/CurrentLimitIsAdjustable
 
 LEDs: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
 /Leds/Mains
