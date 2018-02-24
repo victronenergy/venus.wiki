@@ -380,6 +380,7 @@ com.victronenergy.solarcharger
                      7=Equalize
                      252=Hub-1
 /History          <- Contains values about the last month's history
+                     (Only for VE.Direct solarchargers)
 /Mode             <- 1=On; 4=Off
 ```
 
