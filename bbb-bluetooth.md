@@ -22,7 +22,20 @@ hciconfig hci0 up
 hcitool dev
 
 # show ble scan output - continuously
-hcitool -i hci0 lescan --duplicates
+# hcitool lescan --duplicates
+LE Scan ...
+C5:67:2F:C3:60:E5 (unknown)
+C5:67:2F:C3:60:E5 (unknown)
+C5:67:2F:C3:60:E5 (unknown)
+C5:67:2F:C3:60:E5 SmartBatterySense HQ1749FGMQ6
+C5:67:2F:C3:60:E5 (unknown)
+C5:67:2F:C3:60:E5 (unknown)
+C5:67:2F:C3:60:E5 SmartBatterySense HQ1749FGMQ6
+C5:67:2F:C3:60:E5 (unknown)
+C5:67:2F:C3:60:E5 (unknown)
+C5:67:2F:C3:60:E5 SmartBatterySense HQ1749FGMQ6
+C5:67:2F:C3:60:E5 (unknown)
+C5:67:2F:C3:60:E5 (unknown)
 ```
 
 ## dbus-ble-networking
