@@ -51,9 +51,9 @@ https://github.com/victronenergy/venus/wiki/commandline-introduction#serial-port
 
 Once officially implemented and added to Venus, the process will be managed by [daemontools](https://cr.yp.to/daemontools.html). And in some cases (when it involves a tty) also under the serial-starter.
 
-Which means: don't code defensively. There is no need to try and handle all sorts of possible exceptions. Instead, keep the code clean, and let the baby-sitters (daemontools & serial-starter) take care of you.
+Which means: don't code too defensively. Don't try to recover in an unrecoverable error situations. Instead, keep the code clean, make sure it exists and let the baby-sitters (daemontools & serial-starter) take care of you.
 
-Do make sure the code does not hang in a weird state, its better that it really crashes.
+Do make sure the code does not hang in a weird state.
 
 In more detail:
 - when the tty disappears: exit/crash. serial-start will fix that, and restart the driver in case the tty comes back.
