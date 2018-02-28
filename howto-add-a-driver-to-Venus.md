@@ -42,3 +42,15 @@ The service that's messing up your port is the so-called `serial-starter`. To fi
 More info here:
 https://github.com/victronenergy/venus/wiki/commandline-introduction#serial-port--serial-starter
 
+## Stability - exceptions handling
+
+Once officially implemented and added to Venus, the process will be managed by daemontools (see Google). And in some cases (when it involves a tty) also under the serial-starter.
+
+Which means: don't code defensively. There is no need to try and handle all sorts of possible exceptions. Instead, keep the code clean, and let the baby-sitters (daemontools & serial-starter) take care of you.
+
+Do make sure the code does not hang in a weird state, its better that it really crashes. For example using Python with threads can be tricky. Without proper precautions, a thread can crashes without taking down the full process with it: not good, a complete crash is better.
+
+In more detail:
+- when the tty disappears: exit/crash. serial-start will fix that, and restart the driver in case the tty comes back.
+- when whatever strange thing happens: exit/crash. daemontools will fix that, and provide for a clean start.
+- when the dbus disappears: doesn't matter what will happen: Venus will reboot anyway in such case. No need to add code to properly exit in such case; and most probably your code will crash anyway. Disappearing dbus-es is not at all a common use case.
