@@ -63,4 +63,4 @@ In more detail:
 #### Notes for Python
 
 - without proper precautions, a thread can crash without taking down the full process with it: not good, a complete crash is better. See `daemon=True`, for Python.
-- when you use `gobject.timeout_add`, then the callback you specify must return `True` if it wants to be rescheduled. But if there is an exception in that callback that is not handled, the callback is not rescheduled. The main thread continues running though; leaving the program hanging. We have something in `ve_utils` (in velib_python), called `exit_on_error` that blanket handles such cases.
+- when you use `gobject.timeout_add`, then the callback you specify must return `True` if it wants to be rescheduled. But if there is an exception in that callback that is not handled, the callback is not rescheduled. The main thread continues running though; leaving the program hanging. We have [exit_on_error()](https://github.com/victronenergy/velib_python/blob/master/ve_utils.py) for that.
