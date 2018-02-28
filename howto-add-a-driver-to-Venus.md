@@ -9,6 +9,11 @@ For questions, use the [mailing list](https://groups.google.com/forum/#!forum/vi
 
 Note that this page refers to Venus devices in General, not only the CCGX or Venus GX.
 
+- [Whats involved](#whats-involved)
+- Details of step 2, the bridge
+- [Claiming tty or usbtty ports](#claiming-tty-or-usbtty-ports)
+- [Stability - exceptions handling](#stability---exceptions-handling)
+
 ## Whats involved
 To show the data on the gui, it first needs to be made available on the D-Bus. D-Bus is the internal databus within Venus. The drivers publish their information on it, and the gui, and also the ModbusTCP bridge for example, take the data from it. Or send messages back on it when you for example change a setting in the device. A schematic overview is given [here](https://www.victronenergy.com/live/open_source:ccgx:start), the specs of how we use D-Bus are [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus), and a list of parameters on D-Bus is here: [[dbus]].
 
