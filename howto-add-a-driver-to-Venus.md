@@ -53,7 +53,7 @@ Once officially implemented and added to Venus, the process will be managed by [
 
 Which means: don't code defensively. There is no need to try and handle all sorts of possible exceptions. Instead, keep the code clean, and let the baby-sitters (daemontools & serial-starter) take care of you.
 
-Do make sure the code does not hang in a weird state, its better that it really crashes. For example using Python with threads can be tricky. Without proper precautions, a thread can crash without taking down the full process with it: not good, a complete crash is better.
+Do make sure the code does not hang in a weird state, its better that it really crashes. For example using Python with threads can be tricky: without proper precautions, a thread can crash without taking down the full process with it: not good, a complete crash is better. See `daemon=True`, for Python.
 
 In more detail:
 - when the tty disappears: exit/crash. serial-start will fix that, and restart the driver in case the tty comes back.
