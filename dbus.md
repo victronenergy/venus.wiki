@@ -338,6 +338,29 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /History/MaximumStarterVoltage
 /History/DischargedEnergy
 /History/ChargedEnergy
+
+Lynx BMS & Lynx Ion Only:
+/State
+/ErrorCode
+/SystemSwitch
+/Balancing
+/System/NrOfBatteries
+/System/BatteriesParallel
+/System/BatteriesSeries
+/System/NrOfCellsPerBattery
+/System/MinCellVoltage
+/System/MaxCellVoltage
+/Diagnostics/ShutDownsDueError
+/Diagnostics/LastErrors/1/Error
+/Diagnostics/LastErrors/2/Error
+/Diagnostics/LastErrors/3/Error
+/Diagnostics/LastErrors/4/Error
+/Io/AllowToCharge
+/Io/AllowToDischarge
+/Io/ExternalRelay
+/History/MinimumCellVoltage
+/History/MaximumCellVoltage
+
 ``` 
 
 ## Solar chargers
