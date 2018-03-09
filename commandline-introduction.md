@@ -197,11 +197,23 @@ root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./cpuinfo_cur_freq
 
 ### Serial port & serial-starter
 
-First of all, be aware of the `serial-starter`. It is doing the plug-and-play function inside Venus. Basically, for each serial port (tty) that it can find, it runs all available drivers against it. One by one. The drivers are implemented such that if they can't detect a device at the other end of the line that they support, they exit again. Serial-starter will then try the next one, and so forth. Restarting from scratch and forever continuing when none of the drivers sticks.
+The serial-starter service is doing the plug-and-play function for devices with a serial connection. 
+The color-control and other Venus devices do not have a hardware serial port, so USB converter cables
+are used. Most serial communication protocols are very simple and do not provide any means of 
+identifying connected devices. To work around this Victron provides USB converter cables which
+are preprogrammed with a special USB-Id (`ID_MODEL`). The serial-starter uses the id to identify the 
+device it connects to. That means that the cables cannot be interchanged arbitrarily!
+In practice, the same USB-Id can be used for several different devices.
 
-And in reality its a bit smarter: when it sees, by USB id, that the connected device is a `VE.Direct USB interface` it will run only the driver for the VE.Direct protocol against that port. And then such that the driver does not exit when it can't find a VE.Direct device. Instead it just keeps trying, there is no point in starting/stopping the same process over and over again, it would only create unnecessary (cpu-) load on the system.
+The serial-starter does the following:
 
-Same for other devices that it recognizes in one way or another.
+- detect all (new) USB devices (`/dev/ttyUSBx`)
+- for each device:
+   - read its `ID_MODEL` using `udevadm info`
+   - look up the device class in `/etc/udev/rules.d/serial-starter.rules`
+   - look up the available drivers in `/etc/venus/serial-starter.conf`
+   - run all available drivers one by one:
+       - The drivers are implemented such that if they can't detect a device at the other end of the line that they support, they exit again. Serial-starter will then try the next one, and so forth. Restarting from scratch and forever continuing when none of the drivers sticks.
 
 More details on the current `serial-starter` implementation are in these issues:
 - https://github.com/victronenergy/venus/issues/129
