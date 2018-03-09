@@ -42,7 +42,11 @@ tbd  ..
 
 ## Claiming tty or usbtty ports
 
-The service that's messing up your port is the so-called `serial-starter`. To fix it, you either need to make the serial-starter skip that port, or, add your service to it.
+The service that's messing up your port is the so-called `serial-starter`. To fix it, you either need to make the serial-starter skip that port, or, add your service to it:
+
+1. determine the device Id of your serial cable: `udevadm info --query=property --name="/dev/ttyUSBx" | sed -n "s/^ID_MODEL=//p"`
+2. add/modify a line in `/etc/udev/rules.d/serial-starter.rules` that maps the Id to a device class. You can reuse an existing id and/or device class, or create new ones.
+3. add/modify a line in `/etc/venus/serial-starter.conf` that maps your device class to your driver (name of driver directory in `/service`). If you want serial starter to ignore that port, use `ignore` as driver name.
 
 More info here:
 https://github.com/victronenergy/venus/wiki/commandline-introduction#serial-port--serial-starter
