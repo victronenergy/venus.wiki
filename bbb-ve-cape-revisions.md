@@ -1,7 +1,7 @@
 pdf files of the schematic & pcb are available in the [venus-hardware repo](https://github.com/victronenergy/venus-hardware)
 
 ### cape & hw todo 
-* Fix rtc: when removing power, the supply voltage to the rtc drops too quickly, giving it no time to switch to battery. Consult Felix from Unipoin.
+* Fix rtc: when removing power, the supply voltage to the rtc drops too quickly, giving it no time to switch to battery. Consult Felix from Unipoin, he made a circuit around the same rtc just now for in the EasySolar.
 * Remove supercap option for rtc
 * Implement reset-pcba onto the main board?
 
