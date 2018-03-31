@@ -4,7 +4,7 @@ The following CAN interface devices have been tested on RPi Venus:
 
 This is a RPi HAT board that connects to the SPI bus via the GPIO header. The RPi Venus image includes kernel drivers for the MCP2515 chip used by the Canberry, as well as a device tree overlay to configure it.
 
-To activate this device, the file /u-boot/configure.txt should have the following lines added at the end:
+To activate this device, the file /u-boot/configure.txt should have the following lines at the end:
 
     [all]
     dtparam=spi=on
