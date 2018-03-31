@@ -6,13 +6,13 @@ This is a RPi HAT board that connects to the SPI bus via the GPIO header. The RP
 
 To activate this device, the file /u-boot/configure.txt should have the following lines added at the end:
 
-[all]<br>
-dtparam=spi=on
-dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=22
+    [all]
+    dtparam=spi=on
+    dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=22
 
 Also a file /data/rcS.local should be created that includes the following line:
 
-ip link set can0 up type can bitrate 250000
+    ip link set can0 up type can bitrate 250000
 
 ### SLCAN
 
