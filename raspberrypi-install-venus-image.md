@@ -70,7 +70,7 @@ Tested with a single MPPT via USB. Works.
 
 #### Connect to a VE.Can product
 
-A number of CAN interface devices have been tested and are detailed here: [RPI CAN]()
+A number of CAN interface devices have been tested and are detailed here: [RPi CAN Interfaces](https://github.com/victronenergy/venus/wiki/RaspberryPi-CAN-Interfaces)
 
 #### Connect to a product via Ethernet (Energy meter, Fronius Inverter, etc)
 
