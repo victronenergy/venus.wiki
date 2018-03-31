@@ -70,7 +70,7 @@ Tested with a single MPPT via USB. Works.
 
 #### Connect to a VE.Can product
 
-Not tested at all, does not work out of the box. Should work in theory if you add a usb-can interface, or an SPI can interface. The [Canberry](http://www.industrialberry.com/canberrydual-v2-1/) as well as certain USB devices are [reported to work](https://groups.google.com/forum/#!msg/victron-dev-venus/YvvZ1HC9lAI/cCYu_MZTEAAJ), though there is no guarantee that it will keep up with a very busy CAN-bus. The image includes kernel drivers for the MCP2515 chip used by the Canberry, as well as a device tree overlay to configure it.
+A number of CAN interface devices have been tested and are detailed here: [RPI CAN]()
 
 #### Connect to a product via Ethernet (Energy meter, Fronius Inverter, etc)
 
