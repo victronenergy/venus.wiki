@@ -283,6 +283,65 @@ root@raspberrypi2:~# cat /dev/ttyUSB0
 ...
 ```
 
+#### Device Probing
+
+The serial-starter will try each possible driver for device class.
+Each driver will try to establish a connection to its corresponding device. If the connection succeeds, the driver will start normal, continuous operation. Otherwise it shuts down and the serial-starter will try with the next driver for the device class.
+
+Each driver will send a certain request to the yet unknown device and verify that it gets the expected response.
+
+The following list shows the requests made by some well known RS485 drivers:
+
+```
+nn: node id, 0x01 to 0xFE
+cc: cyclic redundancy check
+```
+
+##### dbus-cgwac
+```
+baud rate: 9600
+sends: nn 03 00 0b 00 01 cc cc
+    
+    node 1: 01 03 00 0b 00 01 f5 c8
+    node 2: 02 03 00 0b 00 01 f5 fb
+    node 3: 03 03 00 0b 00 01 f4 2a
+    ...
+```
+stop bits etc. depend on velib defaults [TODO]
+
+
+
+##### dbus-fzsonick
+
+usually uses node id 02,
+but may use other ids.
+```
+sends: nn 11 cc cc
+    
+    node 1: 01 11 c0 2c
+    node 2: 02 11 c0 dc
+    node 3: 03 11 c1 4c
+    ...
+
+baud rate : 115200
+parity : odd
+byte size : 8  
+stop bits : 1
+```
+
+
+##### dbus-bornay-windplus
+
+always uses node id 01
+```
+sends: 01 03 13 88 00 1f 80 ac
+
+baud rate : 57600
+byte size : 8
+parity : none
+stop bits : 1
+```
+
 #### Next level: make serial starter auto start this
 
 1. install (or at least symlink in case you have your code on the data partition) your software in `/opt/victronenergy/` like all the drivers and also other executables.
