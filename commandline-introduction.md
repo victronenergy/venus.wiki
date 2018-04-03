@@ -303,6 +303,9 @@ time: time needed to probe and shut down if no device recognized
 ```
 time: [TODO]
 baud rate: 9600
+parity : none
+byte size : 8  
+stop bits : 1
 sends: nn 03 00 0b 00 01 cc cc
     
     node 1: 01 03 00 0b 00 01 f5 c8
@@ -310,8 +313,6 @@ sends: nn 03 00 0b 00 01 cc cc
     node 3: 03 03 00 0b 00 01 f4 2a
     ...
 ```
-stop bits etc. depend on velib defaults [TODO]
-
 
 
 ##### dbus-fzsonick
