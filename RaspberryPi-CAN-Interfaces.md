@@ -26,6 +26,28 @@ The can0 interface is then brought up with:
 
     ip link set can0 up
 
+This process can be automated using udev. Create a file /etc/udev/rules.d/slcan.rules:
+
+    # Lawicel CANUSB module
+    ACTION=="add", ENV{ID_MODEL}=="CANUSB", ENV{SUBSYSTEM}=="tty", RUN+="/usr/bin/logger [udev] Lawicel CANUSB detected - running slcan_add.sh!", RUN+="/usr/local/bin/slcan_add.sh $kernel"
+    ACTION=="remove", ENV{ID_MODEL}=="CANUSB", ENV{SUBSYSTEM}=="usb", RUN+="/usr/bin/logger [udev] Lawicel CANUSB removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
+
+and the two shell files:
+
+In /usr/local/bin/slcan_add.sh:
+
+    #!/bin/sh
+    # Bind the USBCAN device
+    slcand -o -c -f -s5 /dev/$1 can0
+    sleep 5
+    ip link set can0 up
+
+and in /usr/local/bin/slcan_remove.sh:
+
+    #!/bin/sh
+    # Remove the USBCAN device
+    pkill slcand
+
 ### [Peak PCAN-USB](https://www.peak-system.com/PCAN-USB.199.0.html?&L=1) (Also [Victron CANUSB Interface](https://www.victronenergy.com/accessories/canusb-interface))
 
 The Peak driver is included in the RPi Venus image. To bring it up, a file /data/rcS.local should be created that includes the following line:
