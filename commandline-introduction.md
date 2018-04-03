@@ -295,10 +295,13 @@ The following list shows the requests made by some well known RS485 drivers:
 ```
 nn: node id, 0x01 to 0xFE
 cc: cyclic redundancy check
+sends: data sent to probe device
+time: time needed to probe and shut down if no device recognized
 ```
 
 ##### dbus-cgwac
 ```
+time: [TODO]
 baud rate: 9600
 sends: nn 03 00 0b 00 01 cc cc
     
@@ -316,6 +319,7 @@ stop bits etc. depend on velib defaults [TODO]
 usually uses node id 02,
 but may use other ids.
 ```
+time: < 2s
 sends: nn 11 cc cc
     
     node 1: 01 11 c0 2c
@@ -334,6 +338,7 @@ stop bits : 1
 
 always uses node id 01
 ```
+time: [TODO]
 sends: 01 03 13 88 00 1f 80 ac
 
 baud rate : 57600
