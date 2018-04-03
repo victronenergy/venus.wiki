@@ -285,7 +285,7 @@ root@raspberrypi2:~# cat /dev/ttyUSB0
 
 #### Device Probing
 
-The serial-starter will try each possible driver for device class.
+The serial-starter will try each possible driver for a device class.
 Each driver will try to establish a connection to its corresponding device. If the connection succeeds, the driver will start normal, continuous operation. Otherwise it shuts down and the serial-starter will try with the next driver for the device class.
 
 Each driver will send a certain request to the yet unknown device and verify that it gets the expected response.
