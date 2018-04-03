@@ -248,46 +248,21 @@ In above example you see first see the gps daemon being started against our tty,
 
 #### Now, how to make serial-starter ignore your tty?
 
-One way is if it has a somehow unique `ID_MODEL`-USB propery. Run this code to see the ID for your device:
+##### Unique Cable Id
+
+The easiest solution is if your USB cable has a unique `ID_MODEL` propery (i.e. not listed in `serial-starter.rules`)  
+Run this code to see the ID for your device:  
 `udevadm info --query=property --name=/dev/ttyUSB0 | sed -n s/^ID_MODEL=//p`
 
-Note that ftdi serial converters, and other brands as well I suppose, can programmed with a unique ID. See ft_prog for ftdi.
+Ftdi serial converters, and other brands as well I suppose, can be programmed with a unique ID. See ft_prog for ftdi.
 
-Then, in case its unique, and you simply want serial-starter to ignore the port, add the id to the ignore statement in serial-starter.sh, in the get-program() function, around line 73:
-
+If the cable name is unique and you want serial-starter to ignore it, add the following line to `serial-starter.rules`
 ```
-...
-get_program() {
-    product=$1
-
-    case $product in  
-        builtin-mkx|MK3-USB_Interface)
-            echo mkx
-            ;;   
-        builtin-vedirect|VE_Direct_cable)
-            echo vedirect
-            ;;
-        FT232R_USB_UART)
-            echo cgwacs:gps:vedirect
-            ;;
-        USB-RS485_Cable)
-            echo cgwacs:redflow
-            ;; 
-        USB-Serial_Controller_D)
-            echo cgwacs:gps
-            ;;
-        ignore|P1_Converter_Cable)
-            echo ignore
-            ;;
-        *)
-            echo gps:vedirect
-            ;;
-    esac
-}
-...
+ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="MY_UNIQUE_ID", ENV{VE_SERVICE}="ignore"
 ```
+(replace `MY_UNIQUE_ID`)
 
-In above example, I've added `P1_Converter_Cable`. Then restart the Venus device, and then
+In above example, I've added `P1_Converter_Cable`. Then restarted the Venus device, and then
 run the ps | grep command a few times again to make sure the serial port is left alone:
 
 ```
