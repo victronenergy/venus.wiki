@@ -1,6 +1,6 @@
 Looking for the Beaglebone project instead? See [[project bbb]].
 
-Venus can be run on different hardware. Already it runs on the CCGX (TI / Technexxion TAM), a beaglebone, and also adding the raspberrypi2 is quite far underway.
+Venus can be run on different hardware. Already it runs on the CCGX (TI / Technexxion TAM), a beaglebone, and the some members of the raspberrypi family.
 
 The intention of below list is to give some starting points on how to add a new machine.
 
@@ -40,7 +40,7 @@ https://github.com/raspberrypi/linux
 
     That initramfs will be included when bitbaking the venus-install-sdcard image. Which then partitions and formats the nand/flash/whichever on your machine. And then installs the dual rootfs setup.
 
-    Note that this part is optional for boards without onboard eMMC, notably boards that boot from external media such as an sdcard. For those boards, you should instead build an image that can be flashed directly to bootable media. See [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/classes/sdcard_image-rpi.bbclass).
+    Note that this part is for boards with onboard eMMC. Boards that boot from external media such as an sdcard dont need it. For those boards, you should instead build an image that can be flashed directly to bootable media. See [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/classes/sdcard_image-rpi.bbclass).
 
 5. Headless vs non-headless gui run script.
 
