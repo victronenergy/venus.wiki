@@ -98,6 +98,8 @@ To add your own driver:
 2. add/modify a line in `/etc/udev/rules.d/serial-starter.rules` that maps that ID_MODEL to a device class.
 3. add/modify a line in `/etc/venus/serial-starter.conf` that maps your device class to your driver (name of driver directory in `/service`). If you want serial starter to ignore that port, use `ignore` as driver name.
 
+Also:
+
 1. install (or at least symlink in case you have your code on the data partition) your software in `/opt/victronenergy/` like all the drivers and also other executables are.
 2. make sure there is a service directory below that: `/opt/victronenergy/your-program/service`. Look at another driver for an example. The TTY will need to be passed, see vedirect-interface/service for an example.
 3. note that also in the /log/run file there is a TTY placeholder.
