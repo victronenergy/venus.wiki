@@ -199,80 +199,14 @@ root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./cpuinfo_cur_freq
 
 The serial starter takes care of starting the drivers for built-in ttys (VE.Direct and VE.Bus ports), as well as all serial devices that are connected through USB, ie the plug-and-play work.
 
-The color-control and other Venus devices do not have a hardware serial port, so USB converter cables
-are used. Most serial communication protocols are very simple and do not provide any means of 
-identifying connected devices. To work around this Victron provides USB converter cables which
-are preprogrammed with a special USB-Id (`ID_MODEL`). The serial-starter uses the id to identify the 
-device it connects to. That means that the cables cannot be interchanged arbitrarily!
-In practice, the same USB-Id can be used for several different devices.
-
-The serial-starter does the following:
-
-- detect all (new) USB devices (`/dev/ttyUSBx`)
-- for each device:
-   - read its `ID_MODEL` using `udevadm info`
-   - look up the device class in `/etc/udev/rules.d/serial-starter.rules`
-   - look up the available drivers in `/etc/venus/serial-starter.conf`
-   - run all available drivers one by one:
-       - The drivers are implemented such that if they can't detect a device at the other end of the line that they support, they exit again. Serial-starter will then try the next one, and so forth. Restarting from scratch and forever continuing when none of the drivers sticks.
-
-More details on the current `serial-starter` implementation are in these issues:
-- https://github.com/victronenergy/venus/issues/129
-- https://github.com/victronenergy/venus/issues/196
-- https://github.com/victronenergy/venus/issues/199
-
-And of course also in the implementation itself, see /opt/victronenergy/serial-starter on your Venus device.
-
-To see serial starter in action, run ps and grep for all services that were passed your serial port
-in the command line. Run it a few times to make sure you catch whats going on.
+To work on a port yourself, you need to tell serial-starter to leave a tty alone. These commands exist for that purpose:
 
 ```
-root@raspberrypi2:~# ps | grep ttyUSB0
- 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
- 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
- 1390 root      1580 S    supervise gps-dbus.ttyUSB0
- 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
- 5271 root      3048 S    {start-gps.sh} /bin/bash /opt/victronenergy/gps-dbus/start-gps.sh ttyUSB0
- 5284 root      3144 S    /opt/victronenergy/gps-dbus/gps_dbus -v --banner --dbus system --timeout 2 -s /dev/ttyUSB0 -b 38400
- 5286 root      2264 S    grep ttyUSB0
-root@raspberrypi2:~# ps | grep ttyUSB0
- 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
- 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
- 1390 root      1580 S    supervise gps-dbus.ttyUSB0
- 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
- 5321 root      3048 S    {start-vedirect.} /bin/bash /opt/victronenergy/vedirect-interface/start-vedirect.sh ttyUSB0 PRODUCT=P1_Converter_Cable
- 5323 root      2780 S    /opt/victronenergy/vedirect-interface/vedirect-dbus -v --log-before 25 --log-after 25 -t 3 --banner -s /dev/ttyUSB0
- 5325 root      2264 S    grep ttyUSB0
+/opt/victronenergy/serial-starter/stop-tty.sh ttyUSB0
+/opt/victronenergy/serial-starter/start-tty.sh ttyUSB0
 ```
 
-In above example you see first see the gps daemon being started against our tty, at 38400 bps. And there-after the vedirect-interface driver.
-
-#### Now, how to make serial-starter ignore your tty?
-
-##### Unique Cable Id
-
-The easiest solution is if your USB cable has a unique `ID_MODEL` propery (i.e. not listed in `serial-starter.rules`)  
-Run this code to see the ID for your device:  
-`udevadm info --query=property --name=/dev/ttyUSB0 | sed -n s/^ID_MODEL=//p`
-
-Ftdi serial converters, and other brands as well I suppose, can be programmed with a unique ID. See ft_prog for ftdi.
-
-If the cable name is unique and you want serial-starter to ignore it, add the following line to `serial-starter.rules`
-```
-ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="MY_UNIQUE_ID", ENV{VE_SERVICE}="ignore"
-```
-(replace `MY_UNIQUE_ID`)
-
-In above example, I've added `P1_Converter_Cable`. Then restarted the Venus device, and then
-run the ps | grep command a few times again to make sure the serial port is left alone:
-
-```
-root@raspberrypi2:~# ps | grep ttyUSB0
- 8713 root      2264 S    grep ttyUSB0
-```
-
-Then, finally, set the baudrate and run cat to see data coming into the serial port:
-
+Once serial-starter has backed off (tip: use ps to make sure), some example commands that can be used to see the output are these:
 ```
 root@raspberrypi2:~# stty -F /dev/ttyUSB0 115200
 root@raspberrypi2:~# cat /dev/ttyUSB0 
@@ -284,13 +218,4 @@ root@raspberrypi2:~# cat /dev/ttyUSB0
 ...
 ```
 
-
-
-#### Next level: make serial starter auto start this
-
-1. install (or at least symlink in case you have your code on the data partition) your software in `/opt/victronenergy/` like all the drivers and also other executables.
-2. make sure there is a service directory below that: `/opt/victronenergy/your-program/service`. Look at another driver for an example. The TTY will need to be passed, see vedirect-interface/service for an example.
-3. note that also in the /log/run file there is a TTY placeholder.
-4. add your program to serial-starter.sh. At the top in the list, and also in the `get-program()` case statement.
-5. since USB devices trigger the serial-starter via udev, simply restarting the serial-starter is not enough. So, reboot the device, or replug your USB device to make the magic work.
-6. note (ofcourse) `tail -F /log/serial-starter/current | tai64nlocal`
+More detail information is in the [[Howto add a driver to Venus]] document.
