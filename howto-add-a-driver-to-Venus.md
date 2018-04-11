@@ -69,21 +69,20 @@ Alternative to stopping it manually, add a line in `/etc/udev/rules/serial-start
 Run this code to see the ID for your device:  
 `udevadm info --query=property --name=/dev/ttyUSB0 | sed -n s/^ID_MODEL=//p`
 
-Ftdi serial converters, and other brands as well I suppose, can be programmed with a unique ID. See ft_prog for ftdi.
+Ftdi serial converters, and other brands as well I suppose, can be programmed with a unique ID_MODEL. See ft_prog for ftdi.
 
-If the cable name is unique and you want serial-starter to ignore it, add the following line to `serial-starter.rules`
+If it is unique and you want serial-starter to ignore it, add the following line to `serial-starter.rules`
 ```
-ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="MY_UNIQUE_ID", ENV{VE_SERVICE}="ignore"
+ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="MY_UNIQUE_ID_MODEL", ENV{VE_SERVICE}="ignore"
 ```
-(replace `MY_UNIQUE_ID`)
+(replace `MY_UNIQUE_ID_MODLE`)
 
-In above example, I've added `P1_Converter_Cable`. Then restarted the Venus device, and then
-run the ps | grep command a few times again to make sure the serial port is left alone:
+Then restarted the Venus device, or just unplug and replug the USB cable, and then run the ps | grep command a few times again to make sure the serial port is left alone. And/or check the serial-starter log files.
 
 #### Howto add a driver to serial-starter
 Once your driver is completed, and you want plug-and-play to work; you'll need to add your device & driver to the serial-starter.
 
-In brief, the serial-starter & udev do the following for each serial-device detected on the USB:
+In brief, the udev & serial-starter do the following for each serial-device detected on the USB:
 
 1. read its `ID_MODEL`
 2. look up the device class in `/etc/udev/rules.d/serial-starter.rules`
@@ -92,19 +91,20 @@ In brief, the serial-starter & udev do the following for each serial-device dete
 
 The drivers are implemented such that if they can't detect a device at the other end of the line that they support, they exit again. Serial-starter will then try the next one, and so forth. Restarting from scratch and forever continuing when none of the drivers sticks.
 
-To add your own driver:
+Incomplete pointers explaining how to add your own driver:
+
+Prerequisites:
+
+1. install (or at least symlink in case you have your code on the data partition) your software in `/opt/victronenergy/` like all the drivers and also other executables are.
+2. make sure there is a service directory below that: `/opt/victronenergy/your-program/service`. Look at another driver, for example vedirect-interface/service. Note the TTY placeholder in the run file and /log/run file. Also check its start.sh.
+5. since USB devices trigger the serial-starter via udev, simply restarting the serial-starter is not enough. So, reboot the device, or replug your USB device to make the magic work.
+6. and check logs: `tail -F /log/serial-starter/current | tai64nlocal`
+
+Then: 
 
 1. determine the device Id of your serial cable: `udevadm info --query=property --name="/dev/ttyUSB0" | sed -n "s/^ID_MODEL=//p"`
 2. add/modify a line in `/etc/udev/rules.d/serial-starter.rules` that maps that ID_MODEL to a device class.
-3. add/modify a line in `/etc/venus/serial-starter.conf` that maps your device class to your driver (name of driver directory in `/service`). If you want serial starter to ignore that port, use `ignore` as driver name.
-
-Also:
-
-1. install (or at least symlink in case you have your code on the data partition) your software in `/opt/victronenergy/` like all the drivers and also other executables are.
-2. make sure there is a service directory below that: `/opt/victronenergy/your-program/service`. Look at another driver for an example. The TTY will need to be passed, see vedirect-interface/service for an example.
-3. note that also in the /log/run file there is a TTY placeholder.
-5. since USB devices trigger the serial-starter via udev, simply restarting the serial-starter is not enough. So, reboot the device, or replug your USB device to make the magic work.
-6. and check logs: `tail -F /log/serial-starter/current | tai64nlocal`
+3. add/modify a line in `/etc/venus/serial-starter.conf` that maps your device class to your driver (name of driver directory in `/service`).
 
 ## 4. Stability - exceptions handling
 
