@@ -40,7 +40,7 @@ tbd  ..
 - in case there are settings that cannot be stored on the sensor itself, see [localsettings](https://github.com/victronenergy/localsettings) for storing them in Venus.
 - for automatically running your new software at startup & not losing it after an update of Venus, see [here](https://www.victronenergy.com/live/ccgx:root_access) and [here](https://github.com/victronenergy/venus/issues/169).
 
-## 3. Serial-starter: plug and play for tty or usbtty ports
+## 3. serial-starter: plug and play for serial devices
 
 The service that's messing up your port is the so-called `serial-starter`. To see serial starter in action, try these command. You might want to run it a few times.
 
