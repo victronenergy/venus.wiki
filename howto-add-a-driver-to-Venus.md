@@ -42,7 +42,7 @@ tbd  ..
 
 ## 3. serial-starter: plug and play for serial devices
 
-The service that's messing up your port is the so-called `serial-starter`. To see serial starter in action, try these command. You might want to run it a few times.
+The service that's messing up your port is the so-called `serial-starter`. To see serial starter in action, run ps while grepping for your port. You might want to run it a few times.
 
 ```
 root@raspberrypi2:~# ps | grep ttyUSB0
