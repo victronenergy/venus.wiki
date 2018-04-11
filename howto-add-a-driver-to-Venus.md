@@ -42,14 +42,67 @@ tbd  ..
 
 ## Claiming tty or usbtty ports
 
-The service that's messing up your port is the so-called `serial-starter`. To fix it, you either need to make the serial-starter skip that port, or, add your service to it:
+The service that's messing up your port is the so-called `serial-starter`. To see serial starter in action, try these command. You might want to run it a few times.
 
-1. determine the device Id of your serial cable: `udevadm info --query=property --name="/dev/ttyUSBx" | sed -n "s/^ID_MODEL=//p"`
-2. add/modify a line in `/etc/udev/rules.d/serial-starter.rules` that maps the Id to a device class. You can reuse an existing id and/or device class, or create new ones.
+```
+root@raspberrypi2:~# ps | grep ttyUSB0
+ 1300 root      1580 S    supervise vedirect-interface.ttyUSB0
+ 1308 root      1596 S    multilog t s99999 n8 /var/log/vedirect.ttyUSB0
+ 1390 root      1580 S    supervise gps-dbus.ttyUSB0
+ 1402 root      1596 S    multilog t s99999 n8 /var/log/gps-dbus.ttyUSB0
+ 5271 root      3048 S    {start-gps.sh} /bin/bash /opt/victronenergy/gps-dbus/start-gps.sh ttyUSB0
+ 5284 root      3144 S    /opt/victronenergy/gps-dbus/gps_dbus -v --banner --dbus system --timeout 2 -s /dev/ttyUSB0 -b 38400
+```
+
+In above example you see the gps daemon being started against ttyUSB0, at 38400 bps. All lines showing supervise and multilog can be ignored.
+
+#### Howto remove a port from serial-starter
+While developing a driver, just tell serial-starter to skip that port:
+
+```
+/opt/victronenergy/serial-starter/stop-tty.sh ttyUSB0
+``` 
+
+#### Howto make serial-starter ignore certain USB types
+Alternative to stopping it manually, add a line in `/etc/udev/rules/serial-starter.rules` to make serial-starter ignore the type:
+
+Run this code to see the ID for your device:  
+`udevadm info --query=property --name=/dev/ttyUSB0 | sed -n s/^ID_MODEL=//p`
+
+Ftdi serial converters, and other brands as well I suppose, can be programmed with a unique ID. See ft_prog for ftdi.
+
+If the cable name is unique and you want serial-starter to ignore it, add the following line to `serial-starter.rules`
+```
+ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="MY_UNIQUE_ID", ENV{VE_SERVICE}="ignore"
+```
+(replace `MY_UNIQUE_ID`)
+
+In above example, I've added `P1_Converter_Cable`. Then restarted the Venus device, and then
+run the ps | grep command a few times again to make sure the serial port is left alone:
+
+#### Howto add a driver to serial-starter
+Once your driver is completed, and you want plug-and-play to work; you'll need to add your device & driver to the serial-starter.
+
+In brief, the serial-starter & udev do the following for each serial-device detected on the USB:
+
+1. read its `ID_MODEL`
+2. look up the device class in `/etc/udev/rules.d/serial-starter.rules`
+3. look up the available drivers in `/etc/venus/serial-starter.conf`
+4. run all available drivers one by one. 
+
+The drivers are implemented such that if they can't detect a device at the other end of the line that they support, they exit again. Serial-starter will then try the next one, and so forth. Restarting from scratch and forever continuing when none of the drivers sticks.
+
+To add your own driver:
+
+1. determine the device Id of your serial cable: `udevadm info --query=property --name="/dev/ttyUSB0" | sed -n "s/^ID_MODEL=//p"`
+2. add/modify a line in `/etc/udev/rules.d/serial-starter.rules` that maps that ID_MODEL to a device class.
 3. add/modify a line in `/etc/venus/serial-starter.conf` that maps your device class to your driver (name of driver directory in `/service`). If you want serial starter to ignore that port, use `ignore` as driver name.
 
-More info here:
-https://github.com/victronenergy/venus/wiki/commandline-introduction#serial-port--serial-starter
+1. install (or at least symlink in case you have your code on the data partition) your software in `/opt/victronenergy/` like all the drivers and also other executables are.
+2. make sure there is a service directory below that: `/opt/victronenergy/your-program/service`. Look at another driver for an example. The TTY will need to be passed, see vedirect-interface/service for an example.
+3. note that also in the /log/run file there is a TTY placeholder.
+5. since USB devices trigger the serial-starter via udev, simply restarting the serial-starter is not enough. So, reboot the device, or replug your USB device to make the magic work.
+6. and check logs: `tail -F /log/serial-starter/current | tai64nlocal`
 
 ## Stability - exceptions handling
 
