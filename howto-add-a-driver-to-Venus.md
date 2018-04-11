@@ -9,27 +9,27 @@ For questions, use the [mailing list](https://groups.google.com/forum/#!forum/vi
 
 Note that this page refers to Venus devices in General, not only the CCGX or Venus GX.
 
-- [Whats involved](#whats-involved)
-- Details of step 2, the bridge
-- [Claiming tty or usbtty ports](#claiming-tty-or-usbtty-ports)
-- [Stability - exceptions handling](#stability---exceptions-handling)
+- [1. Whats involved](#1-whats-involved)
+- [2. Developing a driver](#2-developing-a-driver)
+- [3. serial-starter: plug and play for serial devices](#3-serial-starter-plug-and-play-for-serial-devices)
+- [4. Stability - exceptions handling](#4-stability---exceptions-handling)
 
-## Whats involved
+## 1. Whats involved
 To show the data on the gui, it first needs to be made available on the D-Bus. D-Bus is the internal databus within Venus. The drivers publish their information on it, and the gui, and also the ModbusTCP bridge for example, take the data from it. Or send messages back on it when you for example change a setting in the device. A schematic overview is given [here](https://www.victronenergy.com/live/open_source:ccgx:start), the specs of how we use D-Bus are [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus), and a list of parameters on D-Bus is here: [[dbus]].
 
 So, with that in mind, adding a new sensor (for example a tank sender) or reading a new device (for example a generator) involves the following steps:
 
 1. Choose a protocol: uart (the VE.Direct ports), tcp/ip, canbus, bluetooth, rs485 (requires a usb-rs485 converter) or any other use of usb.
-2. Implement a process that interfaces between the comm port and publishes the data on the D-Bus: the bridge
+2. Implement a process that interfaces between the comm port and publishes the data on the D-Bus: the driver
 3. Modify the GUI, adding pages for the new data
 4. Modify vrmlogger & the vrmportal, to make the new data available on the [VRM Portal](https://vrm.victronenergy.com)
 5. Modify dbus-modbustcp, to make the new data available on ModbusTCP. See github.com/victronenergy/dbus-modbustcp project, especially attributes.csv.
 
-If you use a protocol/message set that is already supported by one of the many existing bridges, then steps 2 and beyond won't be necessary.
+If you use a protocol/message set that is already supported by one of the many existing drivers, then steps 2 and beyond won't be necessary.
 
-Similarly, if you do need to implement a bridge, but its for data set that is already supported by the gui, then steps 3 and beyond won't be necessary. And example for this would be a tank sensor that sends its data via the VE.Direct ports (effectively they are galvanically isolated uarts): we already have tank sensor data within Venus. Its data coming from the built-in ports in the Venus GX, see dbus-adc bridge process](https://github.com/victronenergy/dbus-adc) for sources. And also we have tank sensor data coming in via canbus, which is in NMEA2000 format. The sources for that bridge are not publicly available.
+Similarly, if you do need to implement a driver, but its for data set that is already supported by the gui, then steps 3 and beyond won't be necessary. And example for this would be a tank sensor that sends its data via the VE.Direct ports (effectively they are galvanically isolated uarts): we already have tank sensor data within Venus. Its data coming from the built-in ports in the Venus GX, see dbus-adc process](https://github.com/victronenergy/dbus-adc) for sources. And also we have tank sensor data coming in via canbus, which is in NMEA2000 format. The sources for that driver are not publicly available.
 
-## Details of step 2, the bridge
+## 2. Developing a driver
 
 tbd  ..
 
@@ -40,7 +40,7 @@ tbd  ..
 - in case there are settings that cannot be stored on the sensor itself, see [localsettings](https://github.com/victronenergy/localsettings) for storing them in Venus.
 - for automatically running your new software at startup & not losing it after an update of Venus, see [here](https://www.victronenergy.com/live/ccgx:root_access) and [here](https://github.com/victronenergy/venus/issues/169).
 
-## Claiming tty or usbtty ports
+## 3. Serial-starter: plug and play for tty or usbtty ports
 
 The service that's messing up your port is the so-called `serial-starter`. To see serial starter in action, try these command. You might want to run it a few times.
 
@@ -56,7 +56,7 @@ root@raspberrypi2:~# ps | grep ttyUSB0
 
 In above example you see the gps daemon being started against ttyUSB0, at 38400 bps. All lines showing supervise and multilog can be ignored.
 
-#### Howto remove a port from serial-starter
+#### Howto stop serial-starter on a tty port
 While developing a driver, just tell serial-starter to skip that port:
 
 ```
@@ -64,7 +64,7 @@ While developing a driver, just tell serial-starter to skip that port:
 ``` 
 
 #### Howto make serial-starter ignore certain USB types
-Alternative to stopping it manually, add a line in `/etc/udev/rules/serial-starter.rules` to make serial-starter ignore the type:
+Alternative to stopping it manually, add a line in `/etc/udev/rules/serial-starter.rules` to make serial-starter ignore the type every time its plugged in:
 
 Run this code to see the ID for your device:  
 `udevadm info --query=property --name=/dev/ttyUSB0 | sed -n s/^ID_MODEL=//p`
@@ -104,7 +104,7 @@ To add your own driver:
 5. since USB devices trigger the serial-starter via udev, simply restarting the serial-starter is not enough. So, reboot the device, or replug your USB device to make the magic work.
 6. and check logs: `tail -F /log/serial-starter/current | tai64nlocal`
 
-## Stability - exceptions handling
+## 4. Stability - exceptions handling
 
 Once officially implemented and added to Venus, the process will be managed by [daemontools](https://cr.yp.to/daemontools.html). And in some cases (when it involves a tty) also under the serial-starter.
 
