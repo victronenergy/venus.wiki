@@ -16,7 +16,7 @@ Also a file /data/rcS.local should be created that includes the following line:
 
     ip link set can0 up type can bitrate 250000
 
-### [SLCAN](http://www.can232.com/?page_id=16)
+### [SLCAN](https://www.can232.com/?page_id=16)
 
 There are a number of SLCAN devices on the market, most of which are clones of the Lawicel CANUSB. This device requires the utility `slcand` which is part of the can-utils package included in the RPi Venus image. The device presents a normal USB serial interface and will appear as /dev/ttyUSBx. To activate, `slcand` is run with the following arguments:
 
@@ -29,12 +29,12 @@ The can0 interface is then brought up with:
 This process can be automated using udev. Create a file /etc/udev/rules.d/slcan.rules:
 
     # Lawicel CANUSB module
-    ACTION=="add", ENV{ID_MODEL}=="CANUSB", ENV{SUBSYSTEM}=="tty", RUN+="/usr/bin/logger [udev] Lawicel CANUSB detected - running slcan_add.sh!", RUN+="/usr/local/bin/slcan_add.sh $kernel"
-    ACTION=="remove", ENV{ID_MODEL}=="CANUSB", ENV{SUBSYSTEM}=="usb", RUN+="/usr/bin/logger [udev] Lawicel CANUSB removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
+    ACTION=="add", ENV{ID_MODEL}=="CANUSB", ENV{ID_BUS}=="usb", RUN+="/usr/bin/logger [udev] Lawicel CANUSB detected - running canusb_add.sh!", RUN+="/usr/local/bin/canusb_add.sh $kernel"
+    ACTION=="remove", ENV{ID_MODEL}=="CANUSB", ENV{ID_BUS}=="usb", RUN+="/usr/bin/logger [udev] Lawicel CANUSB removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
 
 and the two shell files:
 
-In /usr/local/bin/slcan_add.sh:
+In /usr/local/bin/canusb_add.sh:
 
     #!/bin/sh
     # Bind the USBCAN device
@@ -46,7 +46,28 @@ and in /usr/local/bin/slcan_remove.sh:
 
     #!/bin/sh
     # Remove the USBCAN device
-    pkill slcand
+    killall slcand
+
+### [VScom USB-CAN+](https://http://www.vscom.de/usb-can-plus.html)
+
+This is another device that runs with `slcand`, but requires different aguments:
+
+    slcand -o -s5 -t hw -S 3000000 /dev/ttyUSBx can0
+
+Its udev rules:
+
+    # VScom USB-CAN+ module
+    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus detected - running vscan_add.sh!", RUN+="/usr/local/bin/vscan_add.sh $kernel"
+    ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
+
+Its startup script:
+
+    #!/bin/sh
+    # Bind the VScom CAN device
+    slcand -o -s5 -t hw -S 3000000 /dev/$1 can0
+    sleep 5
+    ip link set can0 up
+
 
 ### [Peak PCAN-USB](https://www.peak-system.com/PCAN-USB.199.0.html?&L=1) (Also [Victron CANUSB Interface](https://www.victronenergy.com/accessories/canusb-interface))
 
