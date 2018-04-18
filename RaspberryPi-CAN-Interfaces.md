@@ -48,7 +48,7 @@ and in /usr/local/bin/slcan_remove.sh:
     # Remove the USBCAN device
     killall slcand
 
-### [VScom USB-CAN+](https://http://www.vscom.de/usb-can-plus.html)
+### [VScom USB-CAN+](http://www.vscom.de/usb-can-plus.html)
 
 This is another device that runs with `slcand`, but requires different aguments:
 
