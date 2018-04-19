@@ -29,7 +29,7 @@ The can0 interface is then brought up with:
 This process can be automated using udev. Create a file /etc/udev/rules.d/slcan.rules:
 
     # Lawicel CANUSB module
-    ACTION=="add", ENV{ID_MODEL}=="CANUSB", ENV{ID_BUS}=="usb", RUN+="/usr/bin/logger [udev] Lawicel CANUSB detected - running canusb_add.sh!", RUN+="/usr/local/bin/canusb_add.sh $kernel"
+    ACTION=="add", ENV{ID_MODEL}=="CANUSB", ENV{ID_BUS}=="usb", RUN+="/usr/bin/logger [udev] Lawicel CANUSB detected - running canusb_add.sh!", RUN+="/usr/local/bin/canusb_add.sh $kernel", ENV{VE_SERVICE}="ignore"
     ACTION=="remove", ENV{ID_MODEL}=="CANUSB", ENV{ID_BUS}=="usb", RUN+="/usr/bin/logger [udev] Lawicel CANUSB removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
 
 and the two shell files:
@@ -57,7 +57,7 @@ This is another device that runs with `slcand`, but requires different aguments:
 Its udev rules:
 
     # VScom USB-CAN+ module
-    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus detected - running vscan_add.sh!", RUN+="/usr/local/bin/vscan_add.sh $kernel"
+    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus detected - running vscan_add.sh!", RUN+="/usr/local/bin/vscan_add.sh $kernel", ENV{VE_SERVICE}="ignore"
     ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
 
 Its startup script (/usr/local/bin/vscan_add.sh):
