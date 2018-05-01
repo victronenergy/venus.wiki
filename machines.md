@@ -26,6 +26,13 @@ tmpfs                   512012       396    511616   0% /var/volatile
 /dev/mmcblk1p5          122835     11273    102388  10% /data
 /dev/mmcblk1p6         2866496      4368   2696804   0% /scratch
 
+Note: rootfs size is increased in v2.20~23
+* Venus GX: increate rootfs size. the rootfs was automatically sized
+to have 20% of free space (36MB on v2.12). And now takes the full
+partition: 145MB of free space.
+https://github.com/victronenergy/meta-victronenergy/tree/mans/rootfs-size
+
+
 root@ccgx:~# df
 Filesystem           1K-blocks      Used Available Use% Mounted on
 ubi0:rootfs2            190680     72392    118288  38% /
