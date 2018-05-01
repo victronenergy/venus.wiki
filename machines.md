@@ -30,7 +30,6 @@ Note: rootfs size is increased in v2.20~1
 * Venus GX: increate rootfs size. the rootfs was automatically sized
 to have 20% of free space (36MB on v2.12). And now takes the full
 partition: 145MB of free space.
-https://github.com/victronenergy/meta-victronenergy/tree/mans/rootfs-size
 
 
 root@ccgx:~# df
