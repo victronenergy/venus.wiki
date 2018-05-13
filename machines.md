@@ -12,7 +12,8 @@
 
 ### Flash size & partitioning
 
-Note that the CCGX has compressed ubifs.
+- the CCGX has compressed ubifs.
+- the filesystem size not always uses the full partion. See /opt/victronenergy/swupdate/resize2fs.sh, and the [relating commit](https://github.com/victronenergy/meta-victronenergy/commit/e23104476881b999808c0312a0180422527968d6) for details.
 
 ```
 v2.12~30
