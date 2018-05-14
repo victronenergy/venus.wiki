@@ -496,7 +496,7 @@ com.victronenergy.temperature
 /TemperatureType    0=battery; 1=fridge; 2=generic
 ```
 
-## Tank level
+## Tank levels
 ```
 com.victronenergy.tank
 
