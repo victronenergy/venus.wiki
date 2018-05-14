@@ -19,7 +19,8 @@ Index:
 - [pvinverters](#pv-inverters)
 - [ac chargers](#ac-chargers)
 - [grid meter](#grid-meter)
-- [tank levels & temperatures (analogue inputs)](#tank-levels--temperatures)
+- [temperatures](#temperatures)
+- [tank levels](#tank-levels)
 - [(diesel) generator](#generator)
 
 ## Generic paths
@@ -484,8 +485,30 @@ com.victronenergy.grid
 /ErrorCode
 ```
 
-## Tank levels & temperatures
-See https://github.com/victronenergy/dbus-adc/blob/master/README.md#dbus-paths
+## Temperatures
+```
+com.victronenergy.temperature
+
+/Temperature        degrees Celcius
+/Status             0=Ok; 1=Disconnected; 2=Short circuited; 3=Reverse polarity; 4=Unknown
+/Scale              <- normally not necessary! devices should be calibrated.
+/Offset             <- normally not necessary! devices should be calibrated.
+/TemperatureType    0=battery; 1=fridge; 2=generic
+```
+
+## Tank level
+```
+com.victronenergy.tank
+
+/Level              0 to 100%
+/Remaining          m3
+/Status             0=Ok; 1=Disconnected; 2=Short circuited; 3=Unknown
+/Capacity           m3
+/FluidType          0=Fuel; 1=Fresh water; 2=Waste water; 3=Live well; 4=Oil; 5=Black water (sewage)
+/Standard           0=European; 1=USA
+
+Note that the FluidType enumeration is kept in sync with NMEA2000 definitions.
+```
 
 ## Pulse meters and digital inputs
 See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#running
