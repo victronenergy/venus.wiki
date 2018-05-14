@@ -1,9 +1,12 @@
 pdf files of the schematic & pcb are available in the [venus-hardware repo](https://github.com/victronenergy/venus-hardware)
 
 ### cape & hw todo 
+* -
+
+### rev 0.80 (sent to production for samples)
 * Fix rtc: when removing power, the supply voltage to the rtc drops too quickly, giving it no time to switch to battery.
 * Remove (unpopulated) supercap option for rtc
-* Implement reset-pcba onto the main board?
+* Implement reset-pcba (for powersupply) onto the main board?
 
 ### rev 0.70 (released to production)
 
