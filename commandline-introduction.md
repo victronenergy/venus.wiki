@@ -219,3 +219,18 @@ root@raspberrypi2:~# cat /dev/ttyUSB0
 ```
 
 More detail information is in the [[Howto add a driver to Venus]] document.
+
+
+### modem
+
+the trick is to leave dbus-modem running, since it resets the watchdog; kill it, and you'll loose the modem
+all the time.
+
+So instead, stop ppp, and use its interface:
+
+```
+svc -d /service/ppp
+screen /dev/modem
+```
+
+To get out of screen, use ctrl-a d to get back into the shell. And then don't forget to kill screen if you're done.
