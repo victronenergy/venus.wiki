@@ -6,7 +6,7 @@ Notes:
 
   * rebuilding the whole rootfs and image from scratch is something entirely different, explained [here]( https://github.com/victronenergy/venus).
   * this page assumes your host pc/vm runs linux
-  * it is often faster to do most development and debugging of software on your pc first. So no cross-compiling required at first. See [here](https://github.com/victronenergy/venus/wiki/Setting-up-your-PC-as-a-CCGX-development-environment/_edit#developing-and-running-on-your-pc-instead-of-immediately-on-the-target).
+  * it is often faster to do most development and debugging of software on your pc first. So no cross-compiling required at first. See below.
   * when looking for ordinary packages, such as git, gdb, or something else, as opposed to your own development, make sure to have a look at all pre-compiled and available packages too. Login to the ccgx and run this command to see available packages: `opkg list`
   * another alternative: compile on the target itself. Use opkg to install git, make and gcc, then checkout whatever source you want to compile. Easier than cross compiling, but can be a bit slower :)
 
