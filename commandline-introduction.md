@@ -233,4 +233,4 @@ svc -d /service/ppp
 screen /dev/modem
 ```
 
-To get out of screen, use ctrl-a d to get back into the shell. And then don't forget to kill screen if you're done. Or kill it, with ctrl-a \
+To get out of screen, use ctrl-a d to get back into the shell. And then don't forget to kill screen if you're done. Or kill it, with ctrl-a, ctrl \, y.
