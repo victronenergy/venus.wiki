@@ -1,13 +1,14 @@
 # Comparison of machines
 
-|         | ccgx       | beaglebone | raspberrypi2 | nanopi? |   canvu500 |
-|---------|:----------:|:----------:|:------------:|:-------:|:----------:|
-| Product | ccgx       | Venus GX   | -            | -       |   -        |
-| Flash   |      ~512MB|       ~4GB |              |         |            |
-| Ram     |       256MB|      512MB |          1GB |         |            |
-| SoC     | ti         | ti335x     |      bcm2836 |         | imx6       |
-| Arch.   | cortexa8hf | cortexa8hf |   cortexa7hf |         | cortexa9hf |
-
+| machine      | products   | flash     | RAM   | SoC    | Arch.      | Module              |
+|--------------|:----------:|:---------:|:-----:|:------:|:----------:|:-------------------:|
+| ccgx         | CCGX       | ~512MB    | 256MB | ti     | cortexa8hf | TAM??               |
+| beaglebone   | Venus GX   | 4GB / 8GB | 512MB | ti335x | cortexa8hf | bbe                 |
+| beaglebone   | Octo GX    | 4GB / 8GB | 512MB | ti335x | cortexa8hf | BEAGLECORE BCM1.STR |
+| canvu500     |            |           |       |        |            |                     |
+| raspberrypi2 |            |           |       |        | cortexa7hf |                     |       
+| nanopi       |            | 8GB?      |       |        |            |                     |
+ 
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
 
 ### Flash size & partitioning
