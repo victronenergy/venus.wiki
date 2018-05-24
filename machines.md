@@ -3,13 +3,15 @@
 | machine      | products   | flash     | RAM   | SoC    | Arch.      | Module              |
 |--------------|:----------:|:---------:|:-----:|:------:|:----------:|:-------------------:|
 | ccgx         | CCGX       | ~512MB    | 256MB | ti     | cortexa8hf | TAM??               |
-| beaglebone   | Venus_GX   | 4~8GB     | 512MB | ti335x | cortexa8hf | bbe                 |
-| beaglebone   | Octo GX    | 4~8GB     | 512MB | ti335x | cortexa8hf | BEAGLECORE BCM1.STR |
+| beaglebone   | Venus_GX   | 4GB (1)   | 512MB | ti335x | cortexa8hf | bbe                 |
+| beaglebone   | Octo GX    | 4GB (1)   | 512MB | ti335x | cortexa8hf | BEAGLECORE BCM1.STR |
 | canvu500     |            |           |       |        |            |                     |
 | raspberrypi2 |            |           |       |        | cortexa7hf |                     |       
 | nanopi       |            | 8GB?      |       |        |            |                     |
  
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
+
+1. Some devices might actually have 8GB, because thats what is used when the supply of 4GB ICs is short.
 
 ### Flash size & partitioning
 
