@@ -11,7 +11,7 @@
  
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
 
-1. Some devices might actually have 8GB, because thats what is used when the supply of 4GB ICs is short.
+Note (1): Some devices might actually have 8GB, because thats what is used when the supply of 4GB ICs is short.
 
 ### Flash size & partitioning
 
