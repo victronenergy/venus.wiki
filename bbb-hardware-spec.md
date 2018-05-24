@@ -21,7 +21,8 @@ Similar to this BeagleBone Enhanced, there are also these products available on 
 - Seeedsudio's [BeagleBone Green Wireless](http://wiki.seeed.cc/BeagleBone_Green_Wireless/) is similar to the [BeagleBone Green](http://wiki.seeed.cc/BeagleBone_Green/). However, it has no ethernet, 4 USB ports, wifi and ble.
 
 
-###CAN bus
+### CAN bus
+
 |CAN Bus|Port|isolation|
 |----|---|-----|
 |VE.Can|CAN1|YES|
@@ -32,7 +33,8 @@ VE.Can port will be isolated, and includes a small isolated power supply for the
 
 The second port is not isolated.
 
-###UARTS
+### UARTS
+
 |Function|Port|Isolation|tty|
 |-------| -------|---|---|
 |Debugging Console|UART0|NO|/dev/ttyO0|
@@ -49,7 +51,7 @@ The second port is not isolated.
 * MK3 RST driven by BBB
 * MK3 BRK driven by BBB (Provisional, expected not to be needed in future)
 
-###RTC
+### RTC
 PCF8523T on I2C2.
 
 ### eeprom 
