@@ -16,7 +16,7 @@ Release:
 
 Lastly, when we give the green light, the version is shortened to the format for official releases, see for example [here](). A new build is triggered and then tested (from the develop feed); and thereafter pushed to testing, candidate and release.
 
-## Merge cycle
+## merge cycle
 
 An example to show the full process.
 
