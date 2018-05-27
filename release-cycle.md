@@ -18,7 +18,8 @@ Lastly, when we give the green light, the version is shortened to the format for
 
 ## merge cycle
 
-An example to show the full process.
+An example to show the full process. Starting with a change in one of the many projects in Venus, up
+to a new release of Venus.
 
 1. The fix has been implemented
 2. It’s reviewed, and pushed to the master branch of the project. [example](https://github.com/victronenergy/dbus_generator/commit/a905f42096037dfc6b249ee2fe64d2ff82dd6e08)
