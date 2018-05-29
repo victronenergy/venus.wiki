@@ -18,7 +18,7 @@ Also a file /data/rcS.local should be created that includes the following line:
 
 ### [SLCAN](https://www.can232.com/?page_id=16)
 
-There are a number of SLCAN devices on the market, most of which are clones of the Lawicel CANUSB. This device requires the utility `slcand` which is part of the can-utils package included in the RPi Venus image. The device presents a normal USB serial interface and will appear as /dev/ttyUSBx. To activate, `slcand` is run with the following arguments:
+There are a number of SLCAN devices on the market, most of which are clones of the Lawicel CANUSB. This device requires the utility `slcand` which is part of the can-utils package included in the RPi Venus image. The device presents a normal USB serial interface and will appear as /dev/ttyUSBx. To activate, `slcand` is run with the following arguments (NB: These examples assume 250kb/s CAN bus. Change the -s value for other speeds):
 
     slcand -o -c -f -s5 /dev/ttyUSBx can0
 
@@ -48,7 +48,7 @@ and in /usr/local/bin/slcan_remove.sh:
     # Remove the USBCAN device
     killall slcand
 
-### [VScom USB-CAN+](http://www.vscom.de/usb-can-plus.html) ([Also CANtact](http://linklayer.github.io/cantact/))
+### [VScom USB-CAN+](http://www.vscom.de/usb-can-plus.html) (Also [CANtact](http://linklayer.github.io/cantact/))
 
 This is another device that runs with `slcand`, but requires different aguments:
 
