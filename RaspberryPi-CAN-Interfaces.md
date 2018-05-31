@@ -50,20 +50,26 @@ and in /usr/local/bin/slcan_remove.sh:
 
 ### [VScom USB-CAN+](http://www.vscom.de/usb-can-plus.html) (Also [CANtact](http://linklayer.github.io/cantact/))
 
-This is another device that runs with `slcand`, but requires different aguments:
+These devices run with `slcand`, but requires different aguments:
 
     slcand -o -s5 -t hw -S 3000000 /dev/ttyUSBx can0
 
-Its udev rules:
+VScom udev rules:
 
     # VScom USB-CAN+ module
     ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus detected - running vscan_add.sh!", RUN+="/usr/local/bin/vscan_add.sh $kernel", ENV{VE_SERVICE}="ignore"
     ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
 
-Its startup script (/usr/local/bin/vscan_add.sh):
+CANtact udev rules:
+
+    # CANtact USB module
+    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="CANtact_b20", RUN+="/usr/bin/logger [udev] CANtact detected - running vscan_add.sh!", RUN+="/usr/local/bin/vscan_add.sh $kernel", ENV{VE_SERVICE}="ignore"
+    ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="CANtact_b20", RUN+="/usr/bin/logger [udev] CANtact removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
+
+Their startup scripts (/usr/local/bin/vscan_add.sh):
 
     #!/bin/sh
-    # Bind the VScom CAN device
+    # Bind the VScom/CANtact CAN device
     slcand -o -s5 -t hw -S 3000000 /dev/$1 can0
     sleep 5
     ip link set can0 up
