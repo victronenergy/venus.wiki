@@ -50,7 +50,7 @@ and in /usr/local/bin/slcan_remove.sh:
 
 ### [VScom USB-CAN+](http://www.vscom.de/usb-can-plus.html) (Also [CANtact](http://linklayer.github.io/cantact/))
 
-These devices run with `slcand`, but requires different aguments:
+These devices run with `slcand`, but require different arguments:
 
     slcand -o -s5 -t hw -S 3000000 /dev/ttyUSBx can0
 
