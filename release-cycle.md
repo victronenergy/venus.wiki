@@ -41,7 +41,7 @@ to a new release of Venus.
 5. Venus maintainer changes the bitbake recipe to the new version. [example](https://github.com/victronenergy/meta-victronenergy/commit/263557e0b2d6ccfe50847307151881b046aba39b)
 6. And possibly also includes other changes.
 7. Venus maintainer increases the build number (v2.20\~12 to v2.20\~13 for example); and triggers a build. [example](https://github.com/victronenergy/meta-victronenergy/commit/b98381134bad99a3d12f4cc791e304b5e06a644f)
-8. The build is now in the Develop-feed. Maintainer tests it and pushes to testing-feed.
+8. The build is now in the Develop-feed. Maintainer tests it and there after pushes to testing-feed.
 9. All contributors test the version in testing for their changes: are they properly included and all OK?
 10. When all Ok, maintainer pushes to candidate
 
