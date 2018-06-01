@@ -37,7 +37,7 @@ to a new release of Venus.
 1. The fix has been implemented
 2. It’s reviewed, and pushed to the master branch of the project. [example](https://github.com/victronenergy/dbus_generator/commit/a905f42096037dfc6b249ee2fe64d2ff82dd6e08)
 3. A new version of gps-dbus is released (version no changes in codes, tagged and pushed). [example](https://github.com/victronenergy/dbus_generator/commit/5e23821c32d6cb2f0d5bda8e9e5088ff5afdee4f)
-4. The change is listed on the Todo page; in the section that holds the queue for the Venus maintainer. Including link to an issue, if there is one, and a description. When it’s a bugfix, then include the version number at which the bug was introduced.
+4. The change is listed on the Venus-Todo page for inclusion; List it in the section that holds the queue for the Venus maintainer. Include a link to an issue, if there is one, and a description. When it’s a bugfix, then include the version number at which the bug was introduced.
 5. Venus maintainer changes the bitbake recipe to the new version. [example](https://github.com/victronenergy/meta-victronenergy/commit/263557e0b2d6ccfe50847307151881b046aba39b)
 6. And possibly also includes other changes.
 7. Venus maintainer increases the build number (v2.20\~12 to v2.20\~13 for example); and triggers a build. [example](https://github.com/victronenergy/meta-victronenergy/commit/b98381134bad99a3d12f4cc791e304b5e06a644f)
