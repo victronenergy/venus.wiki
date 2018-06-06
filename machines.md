@@ -1,13 +1,13 @@
 # Comparison of machines
 
-| machine      | products   | flash     | RAM   | SoC    | Arch.      | Module              |
-|--------------|:----------:|:---------:|:-----:|:------:|:----------:|:-------------------:|
-| ccgx         | CCGX       | ~512MB    | 256MB | ti     | cortexa8hf | TAM??               |
-| beaglebone   | Venus_GX   | 4GB (1)   | 512MB | ti335x | cortexa8hf | bbe                 |
-| beaglebone   | Octo GX    | 4GB (1)   | 512MB | ti335x | cortexa8hf | BEAGLECORE BCM1.STR |
-| canvu500     |            |           |       |        |            |                     |
-| raspberrypi2 |            |           |       |        | cortexa7hf |                     |       
-| nanopi       |            | 8GB?      |       |        |            |                     |
+| machine      | products   | flash     | RAM         | SoC          | Arch.      | Module              |
+|--------------|:----------:|:---------:|:-----------:|:------------:|:----------:|:-------------------:|
+| ccgx         | CCGX       | ~512MB    | 256MB       | ti           | cortexa8hf | TAM??               |
+| beaglebone   | Venus_GX   | 4GB (1)   | 512MB       | ti335x       | cortexa8hf | bbe                 |
+| beaglebone   | Octo GX    | 4GB (1)   | 512MB       | ti335x       | cortexa8hf | BEAGLECORE BCM1.STR |
+| canvu500     |            |           |             |              |            |                     |
+| raspberrypi2 |            |           |             |              | cortexa7hf |                     |       
+| nanopi       |            | 4GB/8GB  | 256MB/512MB | Allwinner H3 | cortexa7hf | NanoPi Neo Core-LTS |
  
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
 
