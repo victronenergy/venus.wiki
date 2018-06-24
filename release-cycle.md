@@ -1,5 +1,8 @@
 A new release is, on average, made every two months. Note that those two months are not strict: we take an opportunistic approach.
 
+## Release timing
+Early in the week (Monday or Tuesday) and in the morning. So needs building in the evening.
+
 ## The feeds: develop, testing, candidate and release
 
 #### Develop:
