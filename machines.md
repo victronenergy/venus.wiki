@@ -2,7 +2,7 @@
 
 | machine      | products   | flash     | RAM         | SoC          | Arch.      | Module              |
 |--------------|:----------:|:---------:|:-----------:|:------------:|:----------:|:-------------------:|
-| ccgx         | CCGX       | ~512MB    | 256MB       | ti           | cortexa8hf | TAM??               |
+| ccgx         | CCGX       | ~512MB    | 256MB       | ti           | cortexa8hf | TAM3517             |
 | beaglebone   | Venus_GX   | 4GB (1)   | 512MB       | ti335x       | cortexa8hf | bbe                 |
 | beaglebone   | Octo GX    | 4GB (1)   | 512MB       | ti335x       | cortexa8hf | BEAGLECORE BCM1.STR |
 | canvu500     |            |           |             |              |            |                     |
