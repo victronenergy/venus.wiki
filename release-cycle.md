@@ -1,13 +1,13 @@
 A new release is, on average, made every two months. Note that those two months are not strict: we take an opportunistic approach.
 
 ## Release timing
-Early in the week (Monday or Tuesday) and in the morning. So needs building & lat verification in the evening.
+Early in the week (Monday or Tuesday) and in the morning. Note that this requires the building & last verification to be done latest in the prior evening.
 
 ## The feeds: develop, testing, candidate and release
 
 #### Develop:
 
-Once all is in master, the maintainer triggers an automatic build; done on the build server. When successful,
+Once all is in master, the maintainer (Jeroen H.) triggers an automatic build; done on the build server. When successful,
 all output is uploaded to [the develop feed](https://updates.victronenergy.com/feeds/venus/develop/).
 
 A small number of inhouse test systems is set to use the develop feed. The maintainer tests this; and once OK for further testing, forwards to the Testing feed.
