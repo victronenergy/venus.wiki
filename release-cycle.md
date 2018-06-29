@@ -8,15 +8,15 @@ Early in the week (Monday or Tuesday) and in the morning. Note that this require
 #### Develop:
 
 Once all is in master, the maintainer (Jeroen H.) triggers an automatic build; done on the build server. When successful,
-all output is uploaded to [the develop feed](https://updates.victronenergy.com/feeds/venus/develop/).
+the result uploaded to [the develop feed](https://updates.victronenergy.com/feeds/venus/develop/). And there its available for download by the Venus devices.
 
-A small number of inhouse test systems is set to use the develop feed. The maintainer tests this; and once OK for further testing, forwards to the Testing feed.
+A small number of inhouse test systems are setup to use this feed for their automatic updates. The maintainer uses them to test the build; and once OK for further testing, forwards to the Testing feed.
 
 #### Testing:
 
-To be used by other developers, to test if their changes work OK in the latest release.
+To be used by other developers that contributed. The must test if their changes are included OK and work OK.
 
-Once all testing has been completed; they inform the Venus-maintainer, and he then pushed onwards, to the Candidate feed:
+Once completed; they inform the Venus-maintainer, and he then pushes it onward:
 
 #### Candidate:
 
@@ -24,13 +24,13 @@ A few hundred customer systems are configured to automatically update to this fe
 
 #### Release:
 
-Lastly, when we give the green light, the version is shortened to the format for official releases, see for example [here](). A new build is triggered and then tested (from the develop feed); and thereafter pushed to testing, candidate and release.
+Finally, when all lights are green, one last small change is made: the version number is shortened to the format for official releases (v2.20~23 -> v2.20). And then a new build is triggered and tested (from the develop feed); and thereafter pushed to testing, candidate and release at the same moment.
 
 ## The todo-list
 
-Besides todos, [this list](https://github.com/victronenergy/venus-private/wiki/todo) also shows the status of each change; and holds the detailed change-log of the release thats being worked on.
+Besides todos, [this list](https://github.com/victronenergy/venus-private/wiki/todo) also shows the status of each change; and holds the detailed change-log of the release under way.
 
-Note that the list is not public.
+The todo list is not public.
 
 ## Merge cycle example
 
