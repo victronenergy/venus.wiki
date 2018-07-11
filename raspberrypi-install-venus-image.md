@@ -12,7 +12,6 @@ More background about the project [here](https://www.victronenergy.com/blog/2017
 * Raspberry Pi Zero W & WH: same thing: we don't know.
 * Raspberry Pi 3 B: supported, including on-board WiFi, but without bluetooth (or so we've heard, please try)
 * Raspberry Pi 3 B+: limited support. [Networking issues](https://groups.google.com/forum/#!topic/victron-dev-venus/nZuRN96PJHQ). And [WiFi issues](https://github.com/victronenergy/venus/issues/284).
-* Raspberry Pi 
 
 ### Getting started:
 1. Download the latest image from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/)
