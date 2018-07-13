@@ -247,6 +247,11 @@ com.victronenergy.vebus
 /Ac/ActiveIn/CurrentLimitIsAdjustable   <- 0 when disabled in VEConfigure, or when
                                            there is a VE.Bus BMS or DMC, etc.
 
+/Mode                                   <- Position of the switch.
+                                           1=Charger Only;2=Inverter Only;3=On;4=Off
+                                           Make sure to read CCGX manual, and limitations
+                                           of this switch, for example when using a VE.Bus BMS.
+
 Only available on VE.Bus 415 or later:
 /Ac/In/n/CurrentLimit                   <- R/W for input current limit.
 /Ac/In/n/CurrentLimit GetMin            <- not implemented!)
@@ -263,7 +268,12 @@ LEDs: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
 /Leds/LowBattery
 /Leds/Temperature
 
-More VE.Bus D-Bus documentation is on the Victron internal wiki, ccgx/specs/mk2-dbus.
+A full list of commonly used operational paths is available as
+the modbusexcelsheet. See whitepaper section on our website.
+
+More VE.Bus D-Bus documentation about ESS control and various
+other more complex features is on the Victron internal wiki,
+ccgx/specs/mk2-dbus.
 ```
 
 ## Battery
