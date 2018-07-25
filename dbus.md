@@ -479,7 +479,7 @@ com.victronenergy.grid
 
 /Ac/Energy/Forward     <- kWh  - bought energy (total of all phases)
 /Ac/Energy/Reverse     <- kWh  - sold energy (total of all phases)
-/Ac/Power              <- W    - total of all phases, preferably real power
+/Ac/Power              <- W    - total of all phases, real power
 
 /Ac/Current            <- A AC - Deprecated
 /Ac/Voltage            <- V AC - Deprecated
@@ -487,7 +487,7 @@ com.victronenergy.grid
 /Ac/L1/Current         <- A AC
 /Ac/L1/Energy/Forward  <- kWh  - bought
 /Ac/L1/Energy/Reverse  <- kWh  - sold
-/Ac/L1/Power           <- W
+/Ac/L1/Power           <- W, real power
 /Ac/L1/Voltage         <- V AC
 /Ac/L2/*               <- same as L1
 /Ac/L3/*               <- same as L1
