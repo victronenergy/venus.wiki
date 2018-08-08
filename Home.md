@@ -9,7 +9,7 @@ Venus is used in two of our commercial products:
 
 And it also runs on micro PCs such as:
 * [RaspberryPi](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image)
-* [Beaglebone Black](https://beagleboard.org/black) / Enhanced
+* [Beaglebone Black](https://github.com/victronenergy/venus/wiki/bbb-user-instructions) / Enhanced
 
 #### Machines
 Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). They are:
