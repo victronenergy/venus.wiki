@@ -72,7 +72,7 @@ Hardware related:
 | 17    | Watchdog reboot                              |  x   | x          |        |          |
 
 * For the nanopi we do use the watchdog in the SoC, but its driver doesn't export a boot type.
-
+* https://github.com/victronenergy/venus/issues/10
 
 ### More details
 
