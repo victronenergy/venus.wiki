@@ -28,6 +28,8 @@ root@ccgx:~# cat /tmp/last_boot_type.orig
 30253
 ```
 
+`/data/log/watchdog_processlist.txt`
+
 And then there is also /data/wtmp, see man page.
 
 ### Reporting to VRM
