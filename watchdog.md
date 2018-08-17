@@ -17,6 +17,8 @@ Be aware that are multiple things, that one could all call watchdog: the watchdo
   * (in progress) check that connectivity to the VRM servers is up. https://github.com/victronenergy/venus/issues/287
 * The watchdog-process will append a line to /data/wtmp in case of a repair.
 
+### Files used for reporting
+
 When logged in a system that rebooted, you might well see this (TODO UPDATE THIS ONCE FIXED. THAT 53 IS WRONG):
 ```
 root@ccgx:~# cat /tmp/last_boot_type
@@ -26,7 +28,7 @@ root@ccgx:~# cat /tmp/last_boot_type.orig
 30253
 ```
 
-The 53 was first written to that file, and at the same time the previous version was  Then when reading that, [vrmlogger added -3 in front of it](https://git.victronenergy.com/ccgx/dbus_vrm/blob/master/vrmlogger.py#L103).
+And then there is also /data/wtmp, see man page.
 
 ### Reporting to VRM
 
