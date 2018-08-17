@@ -12,10 +12,11 @@ And on the boards hosting a nanopi, there is also an external watchdog, added be
   * What about nanopi? A20?
 * The watchdog-process [is configured](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/watchdog.conf) to
   * watch for max free memory as well as watch average system load.
-  * (attempt to) write the reason to stop to a file, for VRM. See below
-  * (attempt to) write the process list to `/data/log/watchdog_processlist.txt`
   * (in progress) check that connectivity to the VRM servers is up. https://github.com/victronenergy/venus/issues/287
-* The watchdog-process will append a line to /data/wtmp in case of a repair.
+* In case the watchdog-process sees a problem, it will make sure the system reboots and will also attempt to:
+  * write the reason to stop to a file, for VRM. See below
+  * write the process list to `/data/log/watchdog_processlist.txt`
+  * The watchdog-process will append a line to /data/wtmp in case of a repair.
 
 ### Boot type codes as sent to VRM
 
