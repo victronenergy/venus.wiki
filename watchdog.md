@@ -42,4 +42,7 @@ From watch_err.h in the software watchdog project (note, 255 -> 30253
 #define EDONTKNOW	245	/* unknown, not "no error" (i.e. success) but implies test still running */
 ```
 
-Getting a list from the database: `select nameEnum, count(*) as nr_of_sites, min(l.secondsAgo), max(l.secondsAgo) from vwLastLogData l where idDataAttribute = 237 group by nameEnum ;`
+Getting a list from the database:
+```
+select nameEnum, count(*) as nr_of_sites, min(l.secondsAgo), max(l.secondsAgo) from vwLastLogData l where idDataAttribute = 237 group by nameEnum ;
+```
