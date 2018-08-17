@@ -24,3 +24,22 @@ The code we want to go to VRM is selected [here](https://github.com/victronenerg
 
 Vrmlogger reads the code, sends it, and then writes -3 in it, `tmp file already read`. Seeing that on VRM usually means that vrmlogger has restarted either on purpose or because it crashed. In case it can't read the file it will report -2.
 
+### Error codes
+
+
+```
+From watch_err.h in the software watchdog project (note, 255 -> 30253
+#define EREBOOT		255	/* unconditional reboot (255 = -1 as unsigned 8-bit) */
+#define ERESET		254	/* unconditional hard reset */
+#define EMAXLOAD	253	/* load average too high */
+#define ETOOHOT		252	/* too hot inside */
+#define ENOLOAD		251	/* /proc/loadavg contains no data */
+#define ENOCHANGE	250	/* file wasn't changed in the given interval */
+#define EINVMEM		249	/* /proc/meminfo contains invalid data */
+#define ECHKILL		248	/* child was killed by signal */
+#define ETOOLONG	247	/* child didn't return in time */
+#define EUSERVALUE	246	/* reserved for user error code */
+#define EDONTKNOW	245	/* unknown, not "no error" (i.e. success) but implies test still running */
+```
+
+Getting a list from the database: `select nameEnum, count(*) as nr_of_sites, min(l.secondsAgo), max(l.secondsAgo) from vwLastLogData l where idDataAttribute = 237 group by nameEnum ;`
