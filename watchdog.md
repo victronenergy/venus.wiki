@@ -36,7 +36,7 @@ Hardware related:
 
 | code  | description                                  | ccgx | beaglebone | nanopi | CANvu500 |
 |-------|----------------------------------------------|------|------|------|------|
-| 0     | Old kernel, no boottype support              |  x   |            | x      | x        |
+| 0     | Hw without boottype support or old ccgx kernel              |  x   |            | x      | x        |
 | 1     | Cold boot or reboot                          |  x   |            |        |          |
 | 2     | Unreproducable reset on CCGX                 |  x   |            |        |          |
 | 3     | Reset button                                 |      | x          |        |          |
