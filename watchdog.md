@@ -19,6 +19,6 @@ Be aware that are two levels that can generate the reason for a reset. First the
 
 If the watchdog process decided to reboot, we are interested in its reason, and otherwise we are interested in the data in the microprocessor register.
 
-The code we want to go to VRM is selected [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/init#L25), an written to `/tmp/last_boot_type`.
+The code we want to go to VRM is selected [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/init#L25), and written to `/tmp/last_boot_type`.
 
 Vrmlogger reads the code, sends it, and then writes -3 in it, `tmp file already read`. Seeing that on VRM usually means that vrmlogger has restarted either on purpose or because it crashed.
