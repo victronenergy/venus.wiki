@@ -45,9 +45,35 @@ The code we want to go to VRM is selected [here](https://github.com/victronenerg
 Vrmlogger reads the code, sends it, and then writes -3 in top of the  file, meaning `tmp file already read`. Seeing that on VRM usually means that vrmlogger has restarted either on purpose or because it crashed. In case it can't read the file it will report -2 to vrm.
 
 
-
-
 ### Error codes
+
+Software originated, hence available on all machines:
+
+| code  | description                                  | origin           |
+|-------|----------------------------------------------|------------------|
+| -3    | tmp file already read, vrmlogger restarted!? | vrmlogger        |
+| -2    | Reading tmp file failed                      | vrmlogger        |
+| -1    | Reading watchdog register failed             | get_boot_type.c  |
+| 29997 | Max load avg exceeded                        | watchdog-process |
+| 30012 | watchdog-ENOMEM                              | watchdog-process |
+| 30253 | watchdog-EMAXLOAD                            | watchdog-process |
+
+
+Hardware related:
+
+| code  | description                                  | ccgx | beaglebone | nanopi | CANvu500 |
+|-------|----------------------------------------------|------|------|------|------|
+| 0     | Old kernel, no boottype support              |  x   |            | x      | x        |
+| 1     | Cold boot or reboot                          |  x   |            |        |          |
+| 2     | Unreproducable reset on CCGX                 |  x   |            |        |          |
+| 3     | Reset button                                 |      | x          |        |          |
+| 4     | Cold boot                                    |      | x          |        |          |
+| 5     | Reboot command                               |      | x          |        |          |
+| 17    | Watchdog reboot                              |  x   | x          |        |          |
+
+* For the nanopi we do use the watchdog in the SoC, but its driver doesn't export a boot type.
+
+
 
 
 ```
