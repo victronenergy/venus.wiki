@@ -1,6 +1,8 @@
 The watchdog is used to ensure that the system never locks up.
 
-Be aware that are multiple things, that one could all call watchdog: the watchdog-driver in the kernel, the watchdog-process in userland and also the watchdog-module in the silicium.
+Be aware that are multiple things, that one could all call watchdog: watchdog counter in the silicium/SoC, the watchdog-driver in the kernel, and the watchdog-process in userland.
+
+And on the boards hosting a nanopi, there is also an external watchdog, added that because bad power supply can wedge the entire SoC including the watchdog.
 
 ### Details on how its configured
 
