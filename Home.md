@@ -33,6 +33,7 @@ Besides building a full images for the machines above, we also build some Debian
 * [[ howto add a driver to Venus ]]
 * [[ howto add a new machine to venus ]]
 * [[ release cycle ]]
+* [[ watchdog ]]
 
 #### Yocto version (Jethro), branches and repos
 
