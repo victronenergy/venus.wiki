@@ -65,5 +65,5 @@ From watch_err.h in the software watchdog project (note, 255 -> 30253
 
 Getting a list from the database:
 ```
-select nameEnum, count(*) as nr_of_sites, min(l.secondsAgo), max(l.secondsAgo) from vwLastLogData l where idDataAttribute = 237 group by nameEnum ;
+select valueEnum, nameEnum, count(*) as nr_of_sites, min(l.secondsAgo) / 60 as min_minutes_ago, max(l.secondsAgo) / 60 as max_minutes_ago from vwLastLogData l where idDataAttribute = 237 group by valueEnum;
 ```
