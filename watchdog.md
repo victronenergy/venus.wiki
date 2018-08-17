@@ -1,28 +1,45 @@
 The watchdog is used to ensure that the system never locks up.
 
+Be aware that are multiple things, that one could all call watchdog: the watchdog-driver in the kernel, the watchdog-process in userland and also the watchdog-module in the silicium.
+
 ### Details on how its configured
 
-* Our kernels are configured with CONFIG_WATCHDOG_NOWAYOUT. This ensures that also accidentally stopping the watchdog process, which normally stops the hardware timer: disabling the watchdog function, will never lead to locked up system.
-* (in progress) During the reboot, the watchdog process is stopped first. To make sure that anything later step during the reboot process can never lead to a system hang. https://github.com/victronenergy/venus/issues/312
-* The watchdog is stopped under certain special conditions, to make sure the system resets (dbus daemon, anything else?)
-* The watchdog is started early, to also watch the system during boot.
-* [Its configured](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/watchdog.conf) to
+* Our kernels are configured with CONFIG_WATCHDOG_NOWAYOUT. This ensures that also accidentally stopping the watchdog-process will never lead to locked up system.
+* (in progress) During the reboot, the watchdog-process is stopped first. To make sure that anything later step during the reboot process can never lead to a system hang. https://github.com/victronenergy/venus/issues/312
+* The watchdog-process is stopped/killed under certain special conditions, to make sure the system resets (dbus daemon, anything else?)
+* The watchdog is started early, to watch over the system already during boot.
+  * But perhaps not for the CCGX? https://github.com/victronenergy/venus/issues/74
+  * What about nanopi? A20?
+* The watchdog-process [is configured](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/watchdog.conf) to
   * watch for max free memory as well as watch average system load.
   * (attempt to) write the reason to stop to a file, for VRM. See below
   * (attempt to) write the process list to `/data/log/watchdog_processlist.txt`
   * (in progress) check that connectivity to the VRM servers is up. https://github.com/victronenergy/venus/issues/287
+* The watchdog-process will append a line to /data/wtmp in case of a repair.
+
+When logged in a system that rebooted, you might well see this (TODO UPDATE THIS ONCE FIXED. THAT 53 IS WRONG):
+```
+root@ccgx:~# cat /tmp/last_boot_type
+-3
+53
+root@ccgx:~# cat /tmp/last_boot_type.orig 
+30253
+```
+
+The 53 was first written to that file, and at the same time the previous version was  Then when reading that, [vrmlogger added -3 in front of it](https://git.victronenergy.com/ccgx/dbus_vrm/blob/master/vrmlogger.py#L103).
 
 ### Reporting to VRM
 
 In the VRM Portal we want to store the reason for a (re)boot, for diagnostics purposes.
 
-Be aware that are two levels that can generate the reason for a reset. First there is `watchdog` the userland process, and then there is the watchdog unit in the microprocessor, controlled by the kernel driver.
-
-If the watchdog process decided to reboot, we are interested in its reason, and otherwise we are interested in the data in the microprocessor register.
+If the watchdog-process decided to reboot, we are interested in its reason, and otherwise we are interested in the data in the microprocessor register.
 
 The code we want to go to VRM is selected [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/init#L25), and written to `/tmp/last_boot_type`.
 
-Vrmlogger reads the code, sends it, and then writes -3 in it, `tmp file already read`. Seeing that on VRM usually means that vrmlogger has restarted either on purpose or because it crashed. In case it can't read the file it will report -2.
+Vrmlogger reads the code, sends it, and then writes -3 in top of the  file, meaning `tmp file already read`. Seeing that on VRM usually means that vrmlogger has restarted either on purpose or because it crashed. In case it can't read the file it will report -2 to vrm.
+
+
+
 
 ### Error codes
 
