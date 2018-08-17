@@ -5,7 +5,7 @@ And on the boards hosting a nanopi, there is also an external watchdog, added be
 ### Configuration
 
 * Our kernels are configured with CONFIG_WATCHDOG_NOWAYOUT. This ensures that also accidentally stopping the watchdog-process will never lead to locked up system.
-* (in progress) During the reboot, the watchdog-process is stopped first. To make sure that anything later step during the reboot process can never lead to a system hang. https://github.com/victronenergy/venus/issues/312
+* When initiation a reboot, the watchdog-process is stopped first. To make sure that anything later step during the reboot process can never lead to a system hang. (in progress: https://github.com/victronenergy/venus/issues/312)
 * The watchdog-process is stopped/killed under certain special conditions, to make sure the system resets (dbus daemon, anything else?)
 * The watchdog is started early, to watch over the system already during boot.
   * But perhaps not for the CCGX? https://github.com/victronenergy/venus/issues/74
