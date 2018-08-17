@@ -8,7 +8,8 @@ The watchdog is used to ensure that the system never locks up.
 * The watchdog is started early, to also watch the system during boot.
 * [Its configured](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/watchdog.conf) to
   * watch for max free memory as well as watch average system load.
-  * (attempt to) write certain data to logs in case of a reboot for later diagnostics.
+  * (attempt to) write the reason to stop to a file, for VRM. See below
+  * (attempt to) write the process list to `/data/log/watchdog_processlist.txt`
   * (in progress) check that connectivity to the VRM servers is up. https://github.com/victronenergy/venus/issues/287
 
 ### Reporting to VRM
