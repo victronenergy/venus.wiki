@@ -45,7 +45,7 @@ The code we want to go to VRM is selected [here](https://github.com/victronenerg
 Vrmlogger reads the code, sends it, and then writes -3 in top of the  file, meaning `tmp file already read`. Seeing that on VRM usually means that vrmlogger has restarted either on purpose or because it crashed. In case it can't read the file it will report -2 to vrm.
 
 
-### Error codes
+### Boot type codes as sent to VRM
 
 Software originated, hence available on all machines:
 
@@ -74,7 +74,7 @@ Hardware related:
 * For the nanopi we do use the watchdog in the SoC, but its driver doesn't export a boot type.
 
 
-
+### More details
 
 ```
 From watch_err.h in the software watchdog project (note, 255 -> 30253
