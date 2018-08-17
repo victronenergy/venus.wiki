@@ -15,8 +15,10 @@ The watchdog is used to ensure that the system never locks up.
 
 In the VRM Portal we want to store the reason for a (re)boot, for diagnostics purposes.
 
-There are two levels that can generate the reason for a reset:
-1. There is a boot reason register in the microprocessor
-2. the userland watchdog process, in case its decides to reboot because of no network, low memory, high load, and so forth.
+Be aware that are two levels that can generate the reason for a reset. First there is `watchdog` the userland process, and then there is the watchdog unit in the microprocessor, controlled by the kernel driver.
 
-In case the watchdog process stops, it writes a code to `
+If the watchdog process decided to reboot, we are interested in its reason, and otherwise we are interested in the data in the microprocessor register.
+
+The code we want to go to VRM is selected [here[(https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/init#L25), an written to `/tmp/last_boot_type`.
+
+Vrmlogger reads the code, sends it, and then writes -3 in it, `tmp file already read`. Seeing that on VRM usually means that vrmlogger has restarted either on purpose or because it crashed.
