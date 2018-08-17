@@ -1,10 +1,8 @@
-The watchdog is used to ensure that the system never locks up.
-
-Be aware that are multiple things, that one could all call watchdog: watchdog counter in the silicium/SoC, the watchdog-driver in the kernel, and the watchdog-process in userland.
+Be aware that are multiple things that can all be refered to as a 'watchdog': the watchdog counter in the silicium/SoC, the watchdog-driver in the kernel, and the watchdog-process in userland.
 
 And on the boards hosting a nanopi, there is also an external watchdog, added that because bad power supply can wedge the entire SoC including the watchdog.
 
-### Details on how its configured
+### Configuration
 
 * Our kernels are configured with CONFIG_WATCHDOG_NOWAYOUT. This ensures that also accidentally stopping the watchdog-process will never lead to locked up system.
 * (in progress) During the reboot, the watchdog-process is stopped first. To make sure that anything later step during the reboot process can never lead to a system hang. https://github.com/victronenergy/venus/issues/312
@@ -18,32 +16,6 @@ And on the boards hosting a nanopi, there is also an external watchdog, added th
   * (attempt to) write the process list to `/data/log/watchdog_processlist.txt`
   * (in progress) check that connectivity to the VRM servers is up. https://github.com/victronenergy/venus/issues/287
 * The watchdog-process will append a line to /data/wtmp in case of a repair.
-
-### Files used for reporting
-
-When logged in a system that rebooted, you might well see this (TODO UPDATE THIS ONCE FIXED. THAT 53 IS WRONG):
-```
-root@ccgx:~# cat /tmp/last_boot_type
--3
-53
-root@ccgx:~# cat /tmp/last_boot_type.orig 
-30253
-```
-
-`/data/log/watchdog_processlist.txt`
-
-And then there is also /data/wtmp, see man page.
-
-### Reporting to VRM
-
-In the VRM Portal we want to store the reason for a (re)boot, for diagnostics purposes.
-
-If the watchdog-process decided to reboot, we are interested in its reason, and otherwise we are interested in the data in the microprocessor register.
-
-The code we want to go to VRM is selected [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/init#L25), and written to `/tmp/last_boot_type`.
-
-Vrmlogger reads the code, sends it, and then writes -3 in top of the  file, meaning `tmp file already read`. Seeing that on VRM usually means that vrmlogger has restarted either on purpose or because it crashed. In case it can't read the file it will report -2 to vrm.
-
 
 ### Boot type codes as sent to VRM
 
@@ -73,6 +45,32 @@ Hardware related:
 
 * For the nanopi we do use the watchdog in the SoC, but its driver doesn't export a boot type.
 * https://github.com/victronenergy/venus/issues/10
+
+### Files available for diagnostics
+
+When logged in a system that rebooted, you might well see this (TODO UPDATE THIS ONCE FIXED. THAT 53 IS WRONG):
+```
+root@ccgx:~# cat /tmp/last_boot_type
+-3
+53
+root@ccgx:~# cat /tmp/last_boot_type.orig 
+30253
+```
+
+`/data/log/watchdog_processlist.txt`
+
+And then there is also /data/wtmp, see man page.
+
+### Details on how the reporting to VRM works
+
+In the VRM Portal we want to store the reason for a (re)boot, for diagnostics purposes.
+
+If the watchdog-process decided to reboot, we are interested in its reason, and otherwise we are interested in the data in the microprocessor register.
+
+The code we want to go to VRM is selected [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/init#L25), and written to `/tmp/last_boot_type`.
+
+Vrmlogger reads the code, sends it, and then writes -3 in top of the  file, meaning `tmp file already read`. Seeing that on VRM usually means that vrmlogger has restarted either on purpose or because it crashed. In case it can't read the file it will report -2 to vrm.
+
 
 ### More details
 
