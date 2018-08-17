@@ -40,20 +40,6 @@ From watch_err.h in the software watchdog project (note, 255 -> 30253
 #define ETOOLONG	247	/* child didn't return in time */
 #define EUSERVALUE	246	/* reserved for user error code */
 #define EDONTKNOW	245	/* unknown, not "no error" (i.e. success) but implies test still running */
-
-and some extra info from errorcodes.c:
-		case ENOERR:		str = "no error"; break;
-		case EREBOOT:		str = "unconditional reboot requested"; break;
-		case ERESET:		str = "unconditional hard reset requested"; break;
-		case EMAXLOAD:		str = "load average too high"; break;
-		case ETOOHOT:		str = "too hot"; break;
-		case ENOLOAD:		str = "loadavg contains no data"; break;
-		case ENOCHANGE:		str = "file was not changed in the given interval"; break;
-		case EINVMEM:		str = "meminfo contains invalid data"; break;
-		case ECHKILL:		str = "child process was killed by signal"; break;
-		case ETOOLONG:		str = "child process did not return in time"; break;
-		case EUSERVALUE:	str = "user-reserved code"; break;
-		case EDONTKNOW:		str = "unknown (neither good nor bad)"; break;
 ```
 
 Getting a list from the database:
