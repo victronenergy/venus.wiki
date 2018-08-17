@@ -115,7 +115,7 @@ Which means: don't code too defensively. Don't try to recover from an unrecovera
 Do make sure the code does not hang in a weird state.
 
 In more detail:
-- when the tty disappears: just exit. serial-start restart the driver in case the tty comes back.
+- when the tty disappears: just exit. serial-starter will restart the driver in case the tty comes back.
 - when whatever strange thing happens: just exit. daemontools will fix that, and provide for a clean start.
 - when the dbus disappears: doesn't matter what will happen: Venus will reboot anyway in such case. No need to add code to properly exit in such case; and most probably your code will crash anyway. Disappearing dbus-es is not an use case.
 
