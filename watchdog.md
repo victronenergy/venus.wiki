@@ -1,4 +1,9 @@
-Be aware that are multiple things that can all be referred to as a 'watchdog': the watchdog-counter in the silicium/SoC, the watchdog-driver in the kernel, and the watchdog-process in userland.
+Be aware that are multiple things that can all be referred to as a 'watchdog':
+
+1. the watchdog-counter in the silicium/SoC
+2. the watchdog-driver, loaded in the kernel
+3. the watchdog kernel module
+4. the watchdog-process in userland.
 
 And on the boards hosting a nanopi, there is also an external watchdog. That was added because a bad power supply can wedge the entire SoC including the watchdog.
 
