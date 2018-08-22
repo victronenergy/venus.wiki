@@ -1,4 +1,4 @@
-pdf files of the schematic & pcb are available in the [venus-hardware repo](https://github.com/victronenergy/venus-hardware)
+pdf files of the schematic & pcb are available in the [venus-hardware repo](https://github.com/victronenergy/venus-hardware).
 
 ### todo 
 * empty
