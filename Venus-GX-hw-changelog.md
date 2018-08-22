@@ -1,7 +1,7 @@
 pdf files of the schematic & pcb are available in the [venus-hardware repo](https://github.com/victronenergy/venus-hardware)
 
-### cape & hw todo 
-* -
+### todo 
+* empty
 
 ### rev 0.80 (released to production 2/07/2018)
 * Fix rtc: when removing power, the supply voltage to the rtc drops too quickly, giving it no time to switch to battery.
