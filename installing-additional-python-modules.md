@@ -1,5 +1,7 @@
 There seems to be an almost unlimited supply of python modules floating around on the web, of which only a small fraction is installed / available in Venus. While more modules can be added to it, it is often easier to build them first on the target to check if they are useful at all. Below instructions install setuptools and pip which seems commonly used by python modules. Be patient when a modules actually needs to be compiled!
 
+NOTE: don't be surprised if this makes a complete mess of your python modules!
+
 ### update the opkg repository
 
 ```
@@ -37,5 +39,3 @@ python setup.py install
 ```
 pip install ndg-httpsclient pyasn1
 ```
-
-*** NOTE: don't be surprised if this makes a complete mess of your python modules! ***
