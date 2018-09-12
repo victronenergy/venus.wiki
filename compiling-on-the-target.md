@@ -1,6 +1,4 @@
-Sometimes it can be useful to compile simple programs on the target or check a program without having to spend time to figure out how to cross compile it. It needs some patients though...
-
-First of all, make sure there is free space on the rootfs, see [machines](https://github.com/victronenergy/venus/wiki/machines). Available space can be checked with `df -h`
+Sometimes it can be useful to compile simple programs on the target or check a program without having to spend time to figure out how to cross compile it. It needs some patients though and a target with enough free space, see [machines](https://github.com/victronenergy/venus/wiki/machines). Available space can be checked with `df -h`
 ```
 /opt/victronenergy/swupdate/resize2fs.sh
 ```
