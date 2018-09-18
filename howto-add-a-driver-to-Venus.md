@@ -11,7 +11,7 @@ Note that this page refers to Venus devices in General, not only the CCGX or Ven
 
 - [1. Whats involved](#1-whats-involved)
 - [2. Developing a driver](#2-developing-a-driver)
-- [3. serial-starter: plug and play for serial devices](#3-serial-starter-plug-and-play-for-serial-devices)
+- [3. Installing a driver](#3-installing-a-driver)
 - [4. Stability - exceptions handling](#4-stability---exceptions-handling)
 
 ## 1. Whats involved
@@ -40,7 +40,11 @@ tbd  ..
 - in case there are settings that cannot be stored on the sensor itself, see [localsettings](https://github.com/victronenergy/localsettings) for storing them in Venus.
 - for automatically running your new software at startup & not losing it after an update of Venus, see [here](https://www.victronenergy.com/live/ccgx:root_access) and [here](https://github.com/victronenergy/venus/issues/169).
 
-## 3. serial-starter: plug and play for serial devices
+## 3. Installing a driver
+
+There are two related ways to "install" a driver.  Most drivers are tied to a serial port and thus can be set up to be invoked by `serial-starter`.  For other drivers, see the second technique below.
+
+###  serial-starter: installing a plug-and-play driver that is tied to a serial port
 
 The service that's messing up your port is the so-called `serial-starter`. To see serial starter in action, run ps while grepping for your port. You might want to run it a few times.
 
@@ -106,6 +110,18 @@ Then:
 2. add/modify a line in `/etc/udev/rules.d/serial-starter.rules` that maps that ID_MODEL to a device class.
 3. add/modify a line in `/etc/venus/serial-starter.conf` that maps your device class to your driver (name of driver directory in `/service`).
 
+###  Installing a driver that doesn't depend on a serial port
+
+You may wish to add a driver that doesn't connect to a serial port and, thus, is not something that would be invoked by `serial-starter` as described above.  For example, like the dummy dbus service example, you may wish to publish a set of objects to the D-Bus that are writeable by an external service, to surface data onto Venus from somewhere else.  Another example might be a driver that filters or re-processes some of the existing sensor data on the D-Bus into a new service, e.g., smoothing the data coming from a tank level sender.  
+
+For these situations, follow these steps:
+
+1. Set up your new driver under the `/data` disk so that it will survive software updates.
+2. Add a `run` script in your service's directory that `daemon-tools` can use to invoke your service.
+3. Optionally, add a `log/run` script that `daemon-tools` can use to turn on log management for your service.  See the daemon-tools FAQ or another Venus service for an example of how to do this.
+4. Symlink your service directory to `/service` so that it will be invoked automatically at startup.
+5. Optionally, add some shell script logic to `/data/rc.local` to re-symlink your service if the symlink goes missing.  `rc.local` is invoked at system startup and survives new Venus updates, whereas your symlink will not survive.  By adding a check in `rc.local` you can ensure your service will be scheduled to start again after upgrade.
+ 
 ## 4. Stability - exceptions handling
 
 Once officially implemented and added to Venus, the process will be managed by [daemontools](https://cr.yp.to/daemontools.html). And in some cases (when it involves a tty) also under the serial-starter.
