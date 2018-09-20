@@ -31,10 +31,7 @@ tmpfs                   512012       396    511616   0% /var/volatile
 /dev/mmcblk1p5          122835     11273    102388  10% /data
 /dev/mmcblk1p6         2866496      4368   2696804   0% /scratch
 
-Note: rootfs size is increased in v2.20~1
-* Venus GX: increate rootfs size. the rootfs was automatically sized
-to have 20% of free space (36MB on v2.12). And now takes the full
-partition: 145MB of free space.
+Note: that partition sizes for Venus GX have been increased in v2.17 (and v2.20). From 145MB orso to 1.3GB for the roots-es; and also data partition is much larger.
 
 
 root@ccgx:~# df
