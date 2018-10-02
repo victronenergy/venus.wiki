@@ -32,7 +32,7 @@ com.victronenergy.battery.ttyO1  /Devices/0/ProductId
 When requested over MQTT, the JSON result will be:
 [
   {
-     "id": "com.victronenergy.vecan.can1/Devices/x",     <- for VictronConnect this
+     "id": "com.victronenergy.vecan.can1/Devices/x",     <- for VictronConnect this is
                                                             one string. No parsing!
      "data": {"/ProductId": xxx, "/FirmwareVersion": xxx, ... }
   }
