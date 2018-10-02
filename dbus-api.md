@@ -8,7 +8,9 @@ Needs to be moved here.
 
 ### Read/write VREGS -> the VregLink Interface
 
-in progress.
+Purpose of this API is to make settings on devices (BMVs, Solar Chargers, and-so-forth) available via Venus; in a transparent way. For definition of the VREGs available per device, see whitepapers on our website.
+
+Implementation in progress, both in the various D-Bus drivers, and in mqtt-rpc.
 
 #### Scanning:
 
