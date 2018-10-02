@@ -1,0 +1,89 @@
+### Spec for main & paths interface:
+
+See documentation on Victron Live here:
+https://www.victronenergy.com/live/open_source:ccgx:d-bus
+
+Needs to be moved here.
+
+
+### Read/write VREGS -> the VregLink Interface
+
+in progress.
+
+#### Scanning:
+
+Iterate over all dbus service and list all devices under /Devices for each of them. Returns a list:
+
+```
+com.victronenergy.vecan.can1     /Devices/x/ProductId
+                                 /Devices/x/FirmwareVersion
+                                 /Devices/x/Instance
+                                 ..
+                                 /Devices/y/ProductId
+                                 etc.
+                                 
+com.victronenergy.battery.ttyO1  /Devices/0/ProductId
+                                 /Devices/0/FirmwareVersion
+                                 /Devices/0/Instance
+                                 /Devices/0/VregLink
+                                         
+When requested over MQTT, the JSON result will be:
+[
+  {
+     "id": "com.victronenergy.vecan.can1/Devices/x",     <- for VictronConnect this one string. No parsing!
+     "data": {"/ProductId": xxx, "/FirmwareVersion": xxx, ... }
+  }
+]
+```
+
+#### Setting and getting
+```
+Send a VREG:
+dbus -y com.victronenergy.vecan.can1 /Devices/x/VregLink SetVreg [VREG] [DATA]
+
+Request a VREG:
+dbus -y com.victronenergy.vecan.can1 /Devices/x/VregLink GetVreg [VREG] [DATA]
+
+VREG: UInt16
+DATA: Byte array
+
+When requested over MQTT, the JSON format wil be:
+[
+   {
+      id: "com.victronenergy.vecan.can1/Devices/x"
+      vregs: [{
+                  vregid: [vregid],
+                  action: [get/set],
+                  data: [byte array]
+              }, ... ]
+   },
+   {
+       next device
+   }
+]
+
+Replies per VREG:
+[
+   {
+      id: "com.victronenergy.vecan.can1/Devices/x"
+      vregs: [{
+                  "result": [error code, 0 = OK],
+                  "vreg": [vregid]
+                  "data": [byte array]
+              }, ... ]
+    },
+    {
+        next device
+    }
+]
+
+If there is a problem half way, return the result of executed commands.
+
+Error codes:
+0 = OK
+...    <- existing VE.Interface list and/or VE.Can, includes:
+          x = Device is gone, can't talk to it.
+0x8000
+...    <- device specific list of error codes
+0xFFFF
+```
