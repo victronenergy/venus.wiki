@@ -12,6 +12,11 @@ Purpose of this API is to make settings on devices (BMVs, Solar Chargers, and-so
 
 Implementation in progress, both in the various D-Bus drivers, and in mqtt-rpc.
 
+Some notes:
+- Will mqtt-rpc actively keep informing whoever is on the other side (VictronConnect) that a device as found or a device is gone? Probably not.
+- How to handle VREGs that have multiple responses: don't support those (?)
+- Can D-Bus, (and its implementations!) handle a delayed response, which can also be out of sync? Ie we need to check (for example) the python-dbus implementation to see if it can handle D-Bus method calls that don't instantaneously reply with a result.
+
 #### Scanning:
 
 Iterate over all dbus service and list all devices under /Devices for each of them. Returns a list:
