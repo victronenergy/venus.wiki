@@ -240,7 +240,8 @@ com.victronenergy.vebus
                                            VE.Bus is connected via VE.Can. And
                                            also it will be dropped, see issue 21
                                            below.
-/Ac/ActiveIn/ActiveInput                <- Active input: 0 = ACin-1, 1 = ACin-2, etc.
+/Ac/ActiveIn/ActiveInput                <- Active input: 0 = ACin-1, 1 = ACin-2,
+                                           240 is none (inverting).
                                            Note open issue:
                                            https://github.com/victronenergy/venus-private/issues/21
 /Ac/ActiveIn/CurrentLimit               <- See also GetMin and GetMax
