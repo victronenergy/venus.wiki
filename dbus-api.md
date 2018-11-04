@@ -1,9 +1,9 @@
 ### Spec for main & paths interface:
 
-See documentation on Victron Live here:
+This is documented on Victron Live:
 https://www.victronenergy.com/live/open_source:ccgx:d-bus
 
-Needs to be moved here.
+And needs to be moved here.
 
 
 ### The VregLink Interface
