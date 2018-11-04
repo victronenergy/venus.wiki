@@ -6,9 +6,11 @@ https://www.victronenergy.com/live/open_source:ccgx:d-bus
 Needs to be moved here.
 
 
-### Spec to read/write VREGS -> the VregLink Interface
+### The VregLink Interface
 
-Purpose of this API is to make settings on devices (BMVs, Solar Chargers, and-so-forth) available via Venus; in a transparent way. For definition of the VREGs available per device, see whitepapers on our website.
+Purpose of this D-Bus Interface  is to make settings on devices (BMVs, Solar Chargers, and-so-forth) available via Venus; in a transparent way: get and set VREGs, ie.
+
+For a definition of the VREGs available per device, see whitepapers on our website.
 
 Implementation in progress, both in the various D-Bus drivers, and in mqtt-rpc.
 
