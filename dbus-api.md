@@ -12,7 +12,11 @@ Purpose of this D-Bus Interface  is to make settings on devices (BMVs, Solar Cha
 
 For a definition of the VREGs available per device, see whitepapers on our website.
 
-Implementation in progress, both in the various D-Bus drivers, and in mqtt-rpc.
+Implementation in progress, it’s first being added to the vedirect-interface driver; later to the canbus driver and possibly also the vebus-interface driver to allow changing VE.Bus device settings remotely from within VictronConnect.
+
+Also it’s implemented in [mqtt-rpc](https://github.com/victronenergy/mqtt-rpc/blob/master/README.md#vreg-device-list), which exposes the VregLink interface on MQTT.
+
+At the same time, VictronConnect is being modified to use these features, for remotely changing settings. See [this VictronConnect issue](https://github.com/victronenergy/victronconnect/issues/3), and the [mqtt-rpc-client-qt repo](https://github.com/victronenergy/mqtt-rpc-client-qt).
 
 Some notes:
 - Will mqtt-rpc actively keep informing whoever is on the other side (VictronConnect) that a device as found or a device is gone? Probably not.
