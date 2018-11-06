@@ -19,85 +19,36 @@ Also it’s implemented in [mqtt-rpc](https://github.com/victronenergy/mqtt-rpc/
 At the same time, VictronConnect is being modified to use these features, for remotely changing settings. See [this VictronConnect issue](https://github.com/victronenergy/victronconnect/issues/3), and the [mqtt-rpc-client-qt repo](https://github.com/victronenergy/mqtt-rpc-client-qt).
 
 Some notes:
-- Will mqtt-rpc actively keep informing whoever is on the other side (VictronConnect) that a device as found or a device is gone? Probably not.
-- How to handle VREGs that have multiple responses: don't support those (?)
-- Can D-Bus, (and its implementations!) handle a delayed response, which can also be out of sync? Ie we need to check (for example) the python-dbus implementation to see if it can handle D-Bus method calls that don't instantaneously reply with a result.
-
-#### Scanning:
-
-Iterate over all dbus service and list all devices under /Devices for each of them. Returns a list:
-
-```
-com.victronenergy.vecan.can1     /Devices/x/ProductId
-                                 /Devices/x/FirmwareVersion
-                                 /Devices/x/Instance
-                                 ..
-                                 /Devices/y/ProductId
-                                 etc.
-                                 
-com.victronenergy.battery.ttyO1  /Devices/0/ProductId
-                                 /Devices/0/FirmwareVersion
-                                 /Devices/0/Instance
-                                 /Devices/0/VregLink
-                                         
-When requested over MQTT, the JSON result will be:
-[
-  {
-     "id": "com.victronenergy.vecan.can1/Devices/x",     <- for VictronConnect this is
-                                                            one string. No parsing!
-     "data": {"/ProductId": xxx, "/FirmwareVersion": xxx, ... }
-  }
-]
-```
+* Will mqtt-rpc actively keep informing whoever is on the other side (VictronConnect) that a device as found or a device is gone?
+  * No.
+* How to handle VREGs that have multiple responses?
+  * For now those are not supported.
+* Can D-Bus, (and its implementations!) handle a delayed response, which can also be out of sync?
+  * This is not a problem because dbus already implements remote calls asynchronously and libraries can handle this in either a blocking or non-blocking manner. The caveat is the response has to be faster than the default dbus timeout of 25 seconds.
 
 #### Setting and getting
+
+In the examples below, `[VREG]` is an unsigned 16-bit integer.
+
+##### Send a VREG
 ```
-Send a VREG:
 dbus -y com.victronenergy.vecan.can1 /Devices/x/VregLink SetVreg [VREG] [DATA]
+```
 
-Request a VREG:
-dbus -y com.victronenergy.vecan.can1 /Devices/x/VregLink GetVreg [VREG] [DATA]
+##### Request a VREG
+```
+dbus -y com.victronenergy.vecan.can1 /Devices/x/VregLink GetVreg [VREG]
+```
 
-VREG: UInt16
-DATA: Byte array
+##### Return value
+For both SetVreg and GetVreg calls an error value and a byte array with the requested data will be returned.
 
-When requested over MQTT, the JSON format wil be:
-[
-   {
-      id: "com.victronenergy.vecan.can1/Devices/x"
-      vregs: [{
-                  vregid: [vregid],
-                  action: [get/set],
-                  data: [byte array]
-              }, ... ]
-   },
-   {
-       next device
-   }
-]
+##### Error codes
 
-Replies per VREG:
-[
-   {
-      id: "com.victronenergy.vecan.can1/Devices/x"
-      vregs: [{
-                  "result": [error code, 0 = OK],
-                  "vreg": [vregid]
-                  "data": [byte array]
-              }, ... ]
-    },
-    {
-        next device
-    }
-]
+If there is a problem fetching the Vreg the error value will be non-zero. A list of errors are:
 
-If there is a problem half way, return the result of executed commands.
-
-Error codes:
+```
 0 = OK
-...    <- existing VE.Interface list and/or VE.Can, includes:
-          x = Device is gone, can't talk to it.
-0x8000
-...    <- device specific list of error codes
-0xFFFF
+0x8100 = VREG is not supported
+0x8300 = Data written with SetVreg is invalid or out of range.
 ```
