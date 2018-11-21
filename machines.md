@@ -5,7 +5,7 @@
 | ccgx         | CCGX       | ~512MB    | 256MB       | ti            | cortexa8hf     | TAM3517                |
 | beaglebone   | Venus_GX   | 4GB (1)   | 512MB       | ti335x        | cortexa8hf     | bbe                    |
 | beaglebone   | Octo GX    | 4GB (1)   | 512MB       | ti335x        | cortexa8hf     | BEAGLECORE BCM1.STR    |
-| canvu500     |            |           |             | iMX           | a9 single core |                        |
+| canvu500     |            |           |             | imx6xx        | a9 single core |                        |
 | raspberrypi2 |            |           |             |               | cortexa7hf     |                        |       
 | nanopi       |            | 4GB or 8GB   | 256MB or 512MB | Allwinner H3  | cortexa7hf    | NanoPi Neo Core-LTS    |
 | A20          |            | 4GB       | 1GB         | Allwinner A20 | cortexa7(hf?) dual core | CubieTech Einstein A20 |
