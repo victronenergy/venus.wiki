@@ -5,7 +5,7 @@
 | ccgx         | CCGX       | ~512MB    | 256MB       | ti            | cortexa8hf     | TAM3517                |
 | beaglebone   | Venus_GX   | 4GB (1)   | 512MB       | ti335x        | cortexa8hf     | bbe                    |
 | beaglebone   | Octo GX    | 4GB (1)   | 512MB       | ti335x        | cortexa8hf     | BEAGLECORE BCM1.STR    |
-| canvu500     |            |           |             | imx6sx i.MX_6SoloX       | a9 single core |                        |
+| canvu500     | CANvu GX   | 256MB     | 256MB       | imx6sx i.MX_6SoloX       | a9 single core |                        |
 | raspberrypi2 |            |           |             |               | cortexa7hf     |                        |       
 | nanopi       |            | 4GB or 8GB   | 256MB or 512MB | Allwinner H3  | cortexa7hf    | NanoPi Neo Core-LTS    |
 | A20          |            | 4GB       | 1GB         | Allwinner A20 | cortexa7(hf?) dual core | CubieTech Einstein A20 |
@@ -50,4 +50,11 @@ Filesystem           1K-blocks      Used Available Use% Mounted on
 /dev/mmcblk0p1           40862     12394     28468  30% /u-boot
 /dev/mmcblk0p4          372615      2501    346358   1% /data
 
+root@canvu500:~# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+ubi0:rootfs2            188888    132436     56452  70% /
+devtmpfs                117264         4    117260   0% /dev
+tmpfs                   125968       192    125776   0% /run
+tmpfs                   125968       528    125440   0% /var/volatile
+ubi0:data                27280     10700     15140  41% /data
 ```
