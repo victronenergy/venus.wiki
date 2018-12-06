@@ -249,7 +249,9 @@ cross-compiling and remote debugging".
 
 For Eclipse, there is a OE Yocto plug-in that works with the SDK.
 
-For the OE Yocto version that we use today (Rocko, aka 2.4); the Eclipse plugins can be downloaded here:
+First double check what OE version is used in the current builds of Venus. See [here](https://github.com/victronenergy/venus/wiki/repos-and-their-branches#danny-vs-jethro-vs-rocko) for what that means.
+
+Then, find the right url. For OE/Yocto version Rocko, aka 2.4, it is this:
 
 http://downloads.yoctoproject.org/releases/eclipse-plugin/2.4/
 
