@@ -21,5 +21,7 @@ An up to date list of used repos and their branches is in [meta-venus/configs](h
 Danny, Jethro and Rocko are versions of the Yocto Project. See their [releases page](https://wiki.yoctoproject.org/wiki/Releases) for more info.
 
 - Danny was the Yocto version we used CCGX builds in the beginning.
-- Jethro is the version that is currently used.
-- Rocko is a newer version of Yocto.
+- Jethro is the version that was used thereafter.
+- Rocko is the version used thereafter.
+
+See the venus repo to check what version we use now. And note that in case we are transitioning to a newer version of OE / Yocto, there might be a difference between what you find in the release folders vs candidate folders.
