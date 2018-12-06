@@ -211,7 +211,7 @@ Next add a new kit:
 End result will look like this:
 ![add kit](https://user-images.githubusercontent.com/3806963/35798637-b05aeba2-0a63-11e8-8b46-734aa3444c1f.png)
 
-## 5. Try it
+## 4.7. Try it
 
 Now you are ready to start compiling. Open a QT project file (.pro extension) and chose the *CCGX kit*, and chose *Build->Build Project*. If you get an error message `c: Command not found`, you probably forgot to run the environment script before starting QT Creator. 
 
@@ -224,7 +224,7 @@ svc -d /service/gui
 Cross-compile run:  
 Executable on device: `/opt/color-control/gui`
 
-## 6. Notes
+## 4.8. Notes about velib projects
 
 When working on a velib project, make sure to change these settings in the Kit:
 
@@ -240,6 +240,26 @@ And if you are going to build release builds with qtcreator, do more or less the
 End result will look like this:
 
 ![adjust kit for velib](https://user-images.githubusercontent.com/3806963/35802057-e063438e-0a6e-11e8-86f3-7dfcfa025e77.png)
+
+## 5. Working with Eclipse
+
+First of all, note that we work with QtCreator, so start with asking yourself the question "why am I not
+using QtCreator, instead of doing something else instead risking endless loss of time on setting up
+cross-compiling and remote debugging".
+
+For Eclipse, there is a OE Yocto plug-in that works with the SDK.
+
+For the OE Yocto version that we use today (Rocko, aka 2.4); the Eclipse plugins can be downloaded here:
+
+http://downloads.yoctoproject.org/releases/eclipse-plugin/2.4/
+
+The subdirectories that you see there (Neon, Mars, Oxygen) pertain to different versions of Eclipse. So, now find out which one you need.
+
+Thereafter follow instructions here: https://www.yoctoproject.org/docs/2.4/sdk-manual/sdk-manual.html#adt-eclipse.
+
+Chapter 5.2.3.2.1.
+
+Success! We never tried this at home.
 
 
 ## 7. More bits and pieces that might come in handy
