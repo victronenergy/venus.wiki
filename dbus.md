@@ -13,7 +13,7 @@ Index:
 - [system](#system)
 - [ess](#ess-formerly-called-hub-4)
 - [settings](#settings)
-- [vebus](#vebus-systems-multis-quattros-inverters)
+- [vebus](#vebus-systems-multis-quattros-inverters)  (inverter/charger)
 - [battery](#battery)
 - [solar chargers](#solar-chargers)
 - [pvinverters](#pv-inverters)
