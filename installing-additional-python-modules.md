@@ -8,7 +8,7 @@ NOTE: don't be surprised if this makes a complete mess of your python modules!
 opkg update
 
 # note that, when running a candidate version instead of a release version, you
-# first need to run `/opt/victronenergy/swupdate/set-feed.sh candidate` before
+# first need to run `/opt/victronenergy/swupdate-scripts/set-feed.sh candidate` before
 # the opkg update command.
 ```
 
