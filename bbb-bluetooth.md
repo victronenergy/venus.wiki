@@ -15,6 +15,9 @@ hci0:	Type: BR/EDR  Bus: USB
 	DOWN 
 	RX bytes:467 acl:0 sco:0 events:18 errors:0
 
+# enable Bluetooth
+connmanctl enable bluetooth
+
 # enable the device
 hciconfig hci0 up
 
