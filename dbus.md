@@ -14,6 +14,7 @@ Index:
 - [ess](#ess-formerly-called-hub-4)
 - [settings](#settings)
 - [vebus](#vebus-systems-multis-quattros-inverters)  (inverter/charger)
+- [inverter](#inverter-vedirect-inverters) (VE.Direct inverters)
 - [battery](#battery)
 - [solar chargers](#solar-chargers)
 - [pvinverters](#pv-inverters)
@@ -275,6 +276,26 @@ the modbusexcelsheet. See whitepaper section on our website.
 More VE.Bus D-Bus documentation about ESS control and various
 other more complex features is on the Victron internal wiki,
 ccgx/specs/mk2-dbus.
+```
+## Inverter (vedirect inverters)
+```
+com.victronenergy.inverter
+/Alarms/LowVoltage          <- 0=No Alarm; 1=Warning; 2=Alarm
+/Alarms/HighVoltage
+/Alarms/LowTemperature
+/Alarms/HighTemperature
+/Alarms/Overload
+/Alarms/Ripple
+/Alarms/LowVoltageAcOut
+/Alarms/HighVoltageAcOut
+
+/Dc/0/Voltage             <- Battery voltage
+/Ac/Out/L1/V              <- AC Output voltage
+/Ac/Out/L1/I              <- AC Output current
+/Ac/Out/L1/P              <- Not used on vedirect inverters 
+/Mode                     <- Switch position: 2=Inverter on, 4=Off
+/State                    <- 0=Off; 9=Inverting
+/Relay/0/State            <- Not used on vedirect inverters
 ```
 
 ## Battery
