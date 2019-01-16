@@ -293,8 +293,8 @@ com.victronenergy.inverter
 /Ac/Out/L1/V              <- AC Output voltage
 /Ac/Out/L1/I              <- AC Output current
 /Ac/Out/L1/P              <- Not used on vedirect inverters 
-/Mode                     <- Switch position: 2=Inverter on, 4=Off
-/State                    <- 0=Off; 9=Inverting
+/Mode                     <- Switch position: 2=Inverter on; 4=Off; 5=Low Power/ECO
+/State                    <- 0=Off; 1=Low Power; 9=Inverting
 /Relay/0/State            <- Not used on vedirect inverters
 ```
 
