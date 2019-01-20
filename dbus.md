@@ -90,7 +90,7 @@ DC & battery related paths:
 /Dc/Battery/Power
 /Dc/Battery/Soc
 /Dc/Battery/State
-/Dc/Battery/TimeToGo
+/Dc/Battery/TimeToGo           <- in seconds, until battery SOC reaches "SOC relay/discharge floor" value.  Capped at 864000 (10 days) when battery is not discharging
 /Dc/Battery/Voltage
 /Dc/Charger/Power
 /Dc/Pv/Current                 <- total output current of all
@@ -316,7 +316,7 @@ com.victronenergy.battery
 
 /ConsumedAmphours           <- Ah (BMV, Lynx BMS).
 /Soc                        <- 0 to 100 % (BMV, BYD, Lynx BMS)
-/TimeToGo                   <- Time to empty in seconds (BMV, Lynx BMS)
+/TimeToGo                   <- Time to in seconds (BMV "SOC relay/discharge floor" value, Lynx BMS).  Max value 864,000 when battery is not discharging.
 
 DVCC & BOL related paths. These are published by batteries.
 /Info/MaxChargeCurrent      <- Charge Current Limit aka CCL 
