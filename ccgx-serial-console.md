@@ -4,7 +4,7 @@ During a normal boot-up, only SPL/MLO writes one line of data to the serial cons
 
     U-Boot SPL 2013.01.01 (Feb 18 2015 - 09:13:12)
 
-The kernel boot messages are not available on the serial console, as it normally expects a VE.Direct device to be connected.
+The kernel boot messages are not available on the serial console by default, as it normally expects a VE.Direct device to be connected. (See **"Enable kernel boot messages"** below)
 
 Once initialization is completed, there are two options:
 
@@ -41,3 +41,11 @@ pin 1 is the one on the left-hand side, when having the keying slot at the top l
 | pin 4               | V+       |
 
 At Victron we modify our standard VE.Direct USB cables for that. 
+
+### Enable kernel boot messages 
+Kernel boot messages can be printed though the serial console by adding `console=ttyO0,115200` to the U-Boot `miscargs` environmental variable. 
+
+Steps:
+1. Enter U-Boot. See [Buttons that modify the boot process](https://github.com/victronenergy/venus/wiki/ccgx-booting-and-buttons)
+2. `setenv miscargs 'omapdss.def_disp=lcd omapfb.vram=0:2M@0x8fe00000 fbskip fbcon=vc:64 console=ttyO0,115200'`
+3. `run bootcmd`
