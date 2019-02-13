@@ -587,30 +587,33 @@ Note that the FluidType enumeration is kept in sync with NMEA2000 definitions.
 ## Pulse meters and digital inputs
 See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#running
 
-## Generator
+## Generator 
+Below paths apply to Fischer Panda generators only.
 ```
 com.victronenergy.genset
 
-/Ac/L1/Current
-/Ac/L1/Frequency
-/Ac/L1/Power
-/Ac/L1/Voltage
-/Ac/L2/*
-/Ac/L3/*
+/Ac/L1/Current              <- A AC
+/Ac/L1/Frequency            <- Hz
+/Ac/L1/Power                <- W
+/Ac/L1/Voltage              <- V AC
+/Ac/L2/*                    <- Same as /Ac/L1/*
+/Ac/L3/*                    <- Same as /Ac/L1/*
 /NrOfPhases                 <- 1, 2 or 3
 
-/AutoStart                  <- 0=Disabled; 1=Enabled
+/AutoStart                  <- 0=Disabled; 1=Enabled (read-only)
+                               Needs to be 1 in order to start generator using the /Start path.
+                               The autostart feature can only be enabled from the Fischer Panda contol panel.
+                               See the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda#troubleshooting) for more information.
 /ErrorCode                  <- 166 error codes, originally defined by Fischer Panda
-/ModuleId
-/Start
+/ModuleId                   <- Internal Fischer Panda module Id
+/Start                      <- Start genset; 0=Stop; 1=Start; /AutoStart must be 1
 /StarterVoltage             <- Starter battery voltage
-/StatusCode                 <- 0=Standby; 1=Startup 1; ...; 7=Startup7; 8=Running;
-                               9=Stopping; 10=Error
+/StatusCode                 <- 0=Standby; 1..7=Startup; 8=Running; 9=Stopping; 10=Error
 
-/Engine/CoolantTemperature
-/Engine/ExaustTemperature
+/Engine/CoolantTemperature  <- °C
+/Engine/ExaustTemperature   <- °C
 /Engine/Load                <- 0 to 100%
 /Engine/OperatingHours      <- in seconds
 /Engine/Speed               <- rpm
-/Engine/WindingTemperature
+/Engine/WindingTemperature  <- °C
 ```
