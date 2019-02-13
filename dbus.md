@@ -404,9 +404,9 @@ com.victronenergy.solarcharger
 /Dc/0/Current     <- Current charging current
 /Pv/V             <- PV array voltage
 /Pv/I             <- PV current (= /Yield/Power divided by /Pv/V)
-/Yield/Power      <- Power produced
-/Yield/User       <- Total kWh produced since last user reset
-/Yield/System     <- Total kWh produced since last firmware update
+/Yield/Power      <- Output power (Watts)
+/Yield/User       <- Total kWh produced (user resettable)
+/Yield/System     <- Total kWh produced (not resettable)
 /Load/State       <- Whether the load is on or off
 /Load/I           <- Current from the load output
 /ErrorCode        <- 0=No error
