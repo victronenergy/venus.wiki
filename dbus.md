@@ -255,10 +255,12 @@ com.victronenergy.vebus
                                            of this switch, for example when using a VE.Bus BMS.
 
 Only available on VE.Bus 415 or later:
-/Ac/In/n/CurrentLimit                   <- R/W for input current limit.
-/Ac/In/n/CurrentLimit GetMin            <- not implemented!)
-/Ac/In/n/CurrentLimit GetMax
-/Ac/In/n/CurrentLimitIsAdjustable
+/Ac/In/1/CurrentLimit                   <- R/W for input current limit.
+/Ac/In/1/CurrentLimit GetMin            <- not implemented!)
+/Ac/In/1/CurrentLimit GetMax
+/Ac/In/1/CurrentLimitIsAdjustable
+/Ac/In/2/*                              <- same
+
 
 LEDs: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
 /Leds/Mains
