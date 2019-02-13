@@ -490,16 +490,45 @@ com.victronenergy.charger
 /NrOfOutputs           <- The actual number of outputs.
 /Dc/0/Voltage          <- V DC
 /Dc/0/Current          <- A DC
-/Dc/0/Temperature      <- 
+/Dc/0/Temperature      <- °C - Battery temperature
 /Dc/1/...              <- Same as /Dc/0/...
 /Dc/2/...              <- Same as /Dc/0/...
 
-/State                 <-
-/Mode                  <-
-/ErrorCode             <-
-/Relay/0/State         <-
-/Alarms/LowVoltage     <-
-/Alarms/HighVoltage    <-
+/State                 <- 0=Off
+                          2=Fault
+                          3=Bulk
+                          4=Absorption
+                          5=Float
+                          6=Storage
+                          7=Equalize (manual)
+                          0x0B=Power supply mode
+                          0xF6=Repeated absorption
+                          0xF7=Auto equalize/Recondition
+                          0xF8=BatterySafe
+/Mode                  <- 1=On; 4=Off
+/ErrorCode             <- 0=No error
+                          1=Battery temperature too high
+                          2=Battery voltage too high
+                          3=Battery temperature sensor miswired (+)
+                          4=Battery temperature sensor miswired (-)
+                          5=Battery temperature sensor disconnected
+                          6=Battery voltage sense miswired (+)
+                          7=Battery voltage sense miswired (-)
+                          8=Battery voltage sense disconnected
+                          9=Battery voltage wire losses too high
+                          17=Charger temperature too high
+                          18=Charger over-current
+                          19=Charger current polarity reversed
+                          20=Bulk time limit reached
+                          22=Charger temperature sensor miswired
+                          23=Charger temperature sensor disconnected
+                          34=Input current too high
+                          115=Calibration data lost
+                          119=Settings invalid/corrupted
+                          120=Internal reference voltage failure
+/Relay/0/State         <- 0=Disengaged; 1=Engaged
+/Alarms/LowVoltage     <- 0=Inactive; 1=Active
+/Alarms/HighVoltage    <- 0=Inactive; 1=Active
 ```
 
 ## Grid meter
