@@ -238,21 +238,22 @@ Optimized mode without BatteryLife:
 com.victronenergy.vebus
 /Ac/ActiveIn/Connected                  <- 0 when inverting, 1 when connected to
                                            an AC in. Path is not available when
-                                           VE.Bus is connected via VE.Can. And
-                                           also it will be dropped, see issue 21
-                                           below.
+                                           VE.Bus is connected via VE.Can.
+                                           DEPRECATED in favor of /ActieInput
 /Ac/ActiveIn/ActiveInput                <- Active input: 0 = ACin-1, 1 = ACin-2,
                                            240 is none (inverting).
                                            Note open issue:
                                            https://github.com/victronenergy/venus-private/issues/21
-/Ac/ActiveIn/CurrentLimit               <- See also GetMin and GetMax
-/Ac/ActiveIn/CurrentLimitIsAdjustable   <- 0 when disabled in VEConfigure, or when
+/Ac/ActiveIn/CurrentLimit               <- DEPRECATED in favor of /Ac/In/[1 and 2] paths
+/Ac/ActiveIn/CurrentLimitIsAdjustable   <- DEPRECATED in favor of /Ac/In/[1 and 2] paths
+                                           0 when disabled in VEConfigure, or when
                                            there is a VE.Bus BMS or DMC, etc.
 
 /Mode                                   <- Position of the switch.
                                            1=Charger Only;2=Inverter Only;3=On;4=Off
                                            Make sure to read CCGX manual, and limitations
                                            of this switch, for example when using a VE.Bus BMS.
+/ModeIsAdjustable
 
 Only available on VE.Bus 415 or later:
 /Ac/In/1/CurrentLimit                   <- R/W for input current limit.
