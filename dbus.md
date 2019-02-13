@@ -588,6 +588,7 @@ Note that the FluidType enumeration is kept in sync with NMEA2000 definitions.
 See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#running
 
 ## Generator 
+### Fischer Panda generator
 Below paths apply to Fischer Panda generators only.
 For more information see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda) for more information.
 ```
