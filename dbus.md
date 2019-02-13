@@ -435,12 +435,16 @@ com.victronenergy.solarcharger
                      6=Storage
                      7=Equalize
                      252=Hub-1
-/History          <- Contains values about the last month's history
+/History/*        <- Contains values about the last month's history
                      (Only for VE.Direct solarchargers)
 /Mode             <- 1=On; 4=Off
                      Writeable for both VE.Direct & VE.Can solar chargers
                      BUT: for VE.Can solar chargers it doesn't seem to work
                      (mva 2018-02-24)
+
+/MppOperationMode <- 0 = Off
+                     1 = Voltage or Current limited
+                     2 = MPPT Tracker active
 ```
 
 ## PV Inverters
