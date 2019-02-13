@@ -400,11 +400,11 @@ Lynx BMS & Lynx Ion Only:
 ```
 com.victronenergy.solarcharger
 
-/Dc/0/Voltage     <- Current battery voltage
-/Dc/0/Current     <- Current charging current
+/Dc/0/Voltage     <- Actual battery voltage
+/Dc/0/Current     <- Actual charging current
 /Pv/V             <- PV array voltage
 /Pv/I             <- PV current (= /Yield/Power divided by /Pv/V)
-/Yield/Power      <- Output power (Watts)
+/Yield/Power      <- Actual input power (Watts)
 /Yield/User       <- Total kWh produced (user resettable)
 /Yield/System     <- Total kWh produced (not resettable)
 /Load/State       <- Whether the load is on or off
