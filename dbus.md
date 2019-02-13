@@ -501,10 +501,10 @@ com.victronenergy.charger
                           5=Float
                           6=Storage
                           7=Equalize (manual)
-                          0x0B=Power supply mode
-                          0xF6=Repeated absorption
-                          0xF7=Auto equalize/Recondition
-                          0xF8=BatterySafe
+                          11=Power supply mode
+                          246=Repeated absorption
+                          247=Auto equalize/Recondition
+                          248=BatterySafe
 /Mode                  <- 1=On; 4=Off
 /ErrorCode             <- 0=No error 
                           1=Battery temperature too high
@@ -518,15 +518,18 @@ com.victronenergy.charger
                           9=Battery voltage wire losses too high
                           17=Charger temperature too high
                           18=Charger over-current
-                          19=Charger current polarity reversed
                           20=Bulk time limit reached
-                          22=Charger temperature sensor miswired
-                          23=Charger temperature sensor disconnected
-                          34=Input current too high
+                          34=Internal error
+                          37=No input voltage
                           65=Device disappeared during parallel operation 
                           66=Incompatible device encountered for parallel operation 
                           67=BMS connection lost 
-                          115=Calibration data lost
+                          113=Internal error
+                          114=Internal error
+                          115=Communication lost
+                          116=Internal error
+                          117=Internal error
+                          118=Internal error
                           119=Settings invalid/corrupted
                           120=Internal reference voltage failure
 /Relay/0/State         <- 0=Disengaged; 1=Engaged
