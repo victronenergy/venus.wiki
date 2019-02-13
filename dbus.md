@@ -506,7 +506,7 @@ com.victronenergy.charger
                           0xF7=Auto equalize/Recondition
                           0xF8=BatterySafe
 /Mode                  <- 1=On; 4=Off
-/ErrorCode             <- 0=No error
+/ErrorCode             <- 0=No error 
                           1=Battery temperature too high
                           2=Battery voltage too high
                           3=Battery temperature sensor miswired (+)
@@ -523,6 +523,9 @@ com.victronenergy.charger
                           22=Charger temperature sensor miswired
                           23=Charger temperature sensor disconnected
                           34=Input current too high
+                          65=Device disappeared during parallel operation 
+                          66=Incompatible device encountered for parallel operation 
+                          67=BMS connection lost 
                           115=Calibration data lost
                           119=Settings invalid/corrupted
                           120=Internal reference voltage failure
