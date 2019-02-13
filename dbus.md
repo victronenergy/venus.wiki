@@ -589,6 +589,7 @@ See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#ru
 
 ## Generator 
 Below paths apply to Fischer Panda generators only.
+For more information see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda) for more information.
 ```
 com.victronenergy.genset
 
@@ -603,7 +604,6 @@ com.victronenergy.genset
 /AutoStart                  <- 0=Disabled; 1=Enabled (read-only)
                                Needs to be 1 in order to start generator using the /Start path.
                                The autostart feature can only be enabled from the Fischer Panda contol panel.
-                               See the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda#troubleshooting) for more information.
 /ErrorCode                  <- 166 error codes, originally defined by Fischer Panda
 /ModuleId                   <- Internal Fischer Panda module Id
 /Start                      <- Start genset; 0=Stop; 1=Start; /AutoStart must be 1
