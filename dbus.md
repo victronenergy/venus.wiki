@@ -254,8 +254,16 @@ com.victronenergy.vebus
                                            Make sure to read CCGX manual, and limitations
                                            of this switch, for example when using a VE.Bus BMS.
 /ModeIsAdjustable
+/VebusSetChargeState                    <- 1. Force to Equalise. 1 hour 1, 2 or 4 V above
+                                              absorption (12/24/48V). Charge current is limited
+                                              to 1/4 of normal value. Will be followed by a normal
+                                              24-hour float state.
+                                           2. Force to Absorption, for maximum absorption time.
+                                              Will be followed by a normal 24-hour float state.
+                                           3. Force to Float, for 24 hours. 
+                                           (from "Interfacing with VE.Bus products – MK2 Protocol" doc)
 
-Only available on VE.Bus 415 or later:
+The new CurrentLimit paths, only available on VE.Bus 415 or later:
 /Ac/In/1/CurrentLimit                   <- R/W for input current limit.
 /Ac/In/1/CurrentLimit GetMin            <- not implemented!)
 /Ac/In/1/CurrentLimit GetMax
