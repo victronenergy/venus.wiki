@@ -249,6 +249,11 @@ com.victronenergy.vebus
                                            0 when disabled in VEConfigure, or when
                                            there is a VE.Bus BMS or DMC, etc.
 
+/Dc/0/Voltage                           <- Battery Voltage
+/Dc/0/Current                           <- Battery current in Ampere, positive when charging
+/Dc/0/Power                             <- Battery power in Watts, positive when charging
+/Dc/0/Temperature                       <- Battery temperature in degrees Celsius
+
 /Mode                                   <- Position of the switch.
                                            1=Charger Only;2=Inverter Only;3=On;4=Off
                                            Make sure to read CCGX manual, and limitations
@@ -352,7 +357,7 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/InternalFailure    <- BYD, FreedomWon
 /Alarms/HighChargeTemperature <- BYD, FreedomWon
 /Alarms/LowChargeTemperature  <- BYD, FreedomWon
-
+/Alarms/LowCellVoltage     <- Lynx BMS
 /Alarms/LowTemperature     <- BMV, Lynx BMS, BYD, FreedomWon
 /Alarms/HighTemperature    <- BMV, Lynx BMS, BYD, FreedomWon
 /Alarms/MidVoltage         <- Midpoint deviation, BMV only when configured to monitor
