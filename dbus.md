@@ -157,6 +157,12 @@ System State flags:
 
 ```
 
+MFD related paths:
+```
+/AvailableBatteries               -> JSON-encoded information about available battery measurements
+/Batteries                        -> Battery Measurements for integration with MFDs
+```
+
 Other:
 ```
 /SystemType                       -> Text string indicating hub-type corresponding with /Hub
