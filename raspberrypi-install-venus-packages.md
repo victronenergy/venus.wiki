@@ -4,7 +4,6 @@ A subset of the Venus software is available for direct installation on Raspbian 
 
  * Fronius Inverters (connecting via Ethernet or WiFi)
  * Quby AC Sensors
- * Redflow Zinc Bromide batteries
  * USB/Serial GPS
  * VEDirect MPPTs
  * BMV 700/702 battery monitors
@@ -203,4 +202,4 @@ The instructions above assume that hardware will always be detected in the same 
 
 ## Contact
 
-If you have any trouble, contact [me](https://github.com/izak), or send email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
+If you have any trouble, send email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
