@@ -7,6 +7,8 @@
 
 ## Pinning:
 
+Implementation in source code is [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-bsp/gpio-export/files/beaglebone/gpio_list).
+
 | Name                | Cape Pin | TI AM355x PIN    | Linux GPIO | Remark |
 |---------------------|----------|------------------|------------|--------|
 | Relay 1             | P8.8     | GPIO 2_3         | 67         |        |
@@ -30,6 +32,8 @@
 2. in pcb rev 0.4, the led was on some other pins, but didn't work. All rev 4 sample capes have been reworked.
 3. in pcb rev 0.4, digital input 2, 3 and 5 were on GPIO1_5, GPIO1_1 and GPIO1_31. But those had conflicts.
 4. in pcb rev 0.6, the pins 2 and 3 of the RJ-12 socket will be swapped to be less conflicting with the BMV RJ-12 pinout: in the new situation, RJ-12 pin 2 will be digital input 2, and RJ-12 pin 3 will be ground.
+
+Full hardware change log is [here](https://github.com/victronenergy/venus/wiki/Venus-GX-hw-changelog).
 
 ## Making the digital inputs work
 
