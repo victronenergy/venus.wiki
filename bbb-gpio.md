@@ -60,15 +60,15 @@ And 0x2F = 101111. The bit 4 being 1, meaning that pullup/down is disabled.
 
 Example of toggling relay 1 from the command line:
 ```
-echo 68 > /sys/class/gpio/export
-echo "out" > /sys/class/gpio/gpio68/direction
-echo 1 > /sys/class/gpio/gpio68/value
-echo 0 > /sys/class/gpio/gpio68/value
+echo 67 > /sys/class/gpio/export
+echo "out" > /sys/class/gpio/gpio67/direction
+echo 1 > /sys/class/gpio/gpio67/value
+echo 0 > /sys/class/gpio/gpio67/value
 ```
 
 And finally unexport the gpio pin to release it back to driver control in case you'd want that:
 ```
-echo 68 > /sys/class/gpio/unexport
+echo 67 > /sys/class/gpio/unexport
 ```
 
 ## Pulse counting with the digital inputs
