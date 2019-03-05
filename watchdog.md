@@ -9,13 +9,15 @@ And on the boards hosting a nanopi, there is also an external watchdog. That was
 
 ### Configuration
 
+* The watchdog is started early, to watch over the system already during boot.
+  * For the CCGX, [it is enabled in u-boot](https://github.com/victronenergy/meta-victronenergy/commit/d9c63d95c3253e6beeb5046836db93152edc8a39)
+  * For the CANvu, [it is enabled in u-boot](https://github.com/victronenergy/u-boot/commit/c7afe6db1b4e0016b81b5a8898dd1c45740b8090)
+  * For the Beaglebone?
+  * What about nanopi? A20?
+* When starting up, the kernel normally checks if the watchdog is already running and in such case automatically keeps updating it. Which is a feature we do not want: we want to start the watchdog with a long time out (fe. 60 seconds) in u-boot, and then expect the device to reboot in case the kernel fails to load. Per kernel version 4.13, a new config option was added to disable this automatic updating. So to use that, any kernels with version 4.13 or later need `# CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED is not set` in their config. And yes, thats a confusing way to disable a feature, but thats just how its done.
 * Our kernels are configured with CONFIG_WATCHDOG_NOWAYOUT. This ensures that also accidentally stopping the watchdog-process will never lead to locked up system.
-* In kernel version 4.13, a new feature was added: when the watchdog is already running when starting the kernel (as is our policy: enable watchdog in u-boot), it will ping the watchdog device while loading the kernel. This new feature is enabled by default. So, any kernels with version 4.13 or later need `# CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED is not set` in their config. And yes, thats a confusing way to disable a feature, but thats just how its done.
 * When initiation a reboot, [the watchdog-process is stopped first](https://github.com/victronenergy/meta-victronenergy/commit/7e48c8182dac8f0b57b7decfabcb0f858a7cff41). To make sure that a problem during a subsequent step in the reboot process can never lead to a system hang.
 * The watchdog-process is stopped/killed under certain special conditions, to make sure the system resets (dbus daemon, connman, anything else?)
-* The watchdog is started early, to watch over the system already during boot.
-  * But perhaps not for the CCGX? https://github.com/victronenergy/venus/issues/74
-  * What about nanopi? A20?
 * The watchdog-process [is configured](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-extended/watchdog/files/watchdog.conf) to
   * watch for max free memory as well as watch average system load.
   * (in progress) check that connectivity to the VRM servers is up. https://github.com/victronenergy/venus/issues/287
