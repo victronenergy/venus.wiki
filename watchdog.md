@@ -10,6 +10,7 @@ And on the boards hosting a nanopi, there is also an external watchdog. That was
 ### Configuration
 
 * Our kernels are configured with CONFIG_WATCHDOG_NOWAYOUT. This ensures that also accidentally stopping the watchdog-process will never lead to locked up system.
+* In kernel version 4.13, a new feature was added: when the watchdog is already running when starting the kernel (as is our policy: enable watchdog in u-boot), it will ping the watchdog device while loading the kernel. This new feature is enabled by default. So, any kernels with version 4.13 or later need `# CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED is not set` in their config. And yes, thats a confusing way to disable a feature, but thats just how its done.
 * When initiation a reboot, [the watchdog-process is stopped first](https://github.com/victronenergy/meta-victronenergy/commit/7e48c8182dac8f0b57b7decfabcb0f858a7cff41). To make sure that a problem during a subsequent step in the reboot process can never lead to a system hang.
 * The watchdog-process is stopped/killed under certain special conditions, to make sure the system resets (dbus daemon, connman, anything else?)
 * The watchdog is started early, to watch over the system already during boot.
