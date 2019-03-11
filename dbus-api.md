@@ -1,4 +1,4 @@
-### Spec for main & paths interface:
+### Main specs & paths interface:
 
 This is documented on Victron Live:
 https://www.victronenergy.com/live/open_source:ccgx:d-bus
@@ -8,7 +8,9 @@ And needs to be moved here.
 
 ### The VregLink Interface
 
-Purpose of this D-Bus Interface  is to make settings on devices (BMVs, Solar Chargers, and-so-forth) available via Venus; in a transparent way: get and set VREGs, ie.
+The purpose of this D-Bus Interface  is to make settings on devices (BMVs, Solar Chargers, and-so-forth) available via Venus; in a transparent way: get and set VREGs.
+
+It will be used by VictronConnect toballow remotely changing settings.
 
 For a definition of the VREGs available per device, see whitepapers on our website.
 
