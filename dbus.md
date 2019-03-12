@@ -456,7 +456,7 @@ com.victronenergy.solarcharger
                      5=Float
                      6=Storage
                      7=Equalize
-                     252=Hub-1
+                     252=External control
 /History/*        <- Contains values about the last month's history
                      (Only for VE.Direct solarchargers)
 /Mode             <- 1=On; 4=Off
