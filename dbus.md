@@ -223,7 +223,7 @@ com.victronenergy.settings
 
 **ESS state:**
 ```
-0: Used if in External control.
+0: No longer used.
 Optimized mode with BatteryLife:
 1: Value set by the GUI when BatteryLife is enabled. Hub4Control uses it to find the right BatteryLife state (values 2-7) based on system state
 2: Self consumption
@@ -232,11 +232,13 @@ Optimized mode with BatteryLife:
 5: SoC below BatteryLife dynamic SoC limit
 6: SoC has been below SoC limit for more than 24 hours. Charging with battery with 5amps
 7: Multi/Quattro is in sustain
+8: Recharge, SOC dropped 5% or more below MinSOC.
 Keep batteries charged mode:
 9: 'Keep batteries charged' mode enabled
 Optimized mode without BatteryLife:
 10: Self consumption
-11: Self consumption, SoC is below minimum SoC.
+11: Self consumption, SoC is below minimum SoC
+12: Recharge, SOC dropped 5% or more below MinSOC
 ```
 
 ## VE.Bus systems (Multis, Quattros, Inverters)
