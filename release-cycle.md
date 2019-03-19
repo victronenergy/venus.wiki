@@ -22,13 +22,19 @@ To be used by other developers that contributed. They must test if their changes
 
 Once completed; they inform the Venus-maintainer, and he then pushes it onward, to the Candidate-feed.
 
+[https://updates.victronenergy.com/feeds/venus/testing/](https://updates.victronenergy.com/feeds/venus/testing/)
+
 #### Candidate:
 
 This is also known as the beta-testing feed. A few hundred customer systems are configured to automatically update to this feed. More information about the beta-testing program is [here](https://www.victronenergy.com/live/ccgx:beta-testing).
 
+[https://updates.victronenergy.com/feeds/venus/candidate/](https://updates.victronenergy.com/feeds/venus/candidate/)
+
 #### Release:
 
 Finally, when all lights are green, one last small change is made: the version number is shortened to the format for official releases (v2.20~23 -> v2.20). And then a new build is triggered and tested (from the develop feed); and thereafter pushed to testing, candidate and release at the same moment.
+
+[https://updates.victronenergy.com/feeds/venus/release/](https://updates.victronenergy.com/feeds/venus/release/)
 
 ## The todo-list
 
