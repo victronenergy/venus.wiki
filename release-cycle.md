@@ -5,14 +5,18 @@ Early in the week (Monday or Tuesday) and in the morning. Note that this require
 
 ## The feeds: develop, testing, candidate and release
 
-#### Develop (never use this; unless your name is Jeroen):
+#### Develop:
+
+(never use this; unless your name is Jeroen H.)
 
 Once all is in master, the maintainer (Jeroen H.) triggers an automatic build; done on the build server. When successful,
 the result is uploaded to [the develop feed](https://updates.victronenergy.com/feeds/venus/develop/).
 
 A small number of inhouse test systems are setup to use this feed for their automatic updates. The maintainer uses them to test the build; and once OK for further testing, forwards to the Testing feed.
 
-#### Testing (never use this, unless you've been told to do so):
+#### Testing:
+
+(never use this, unless you've been told to do so)
 
 To be used by other developers that contributed. They must test if their changes are included OK and work OK.
 
