@@ -5,6 +5,8 @@ Early in the week (Monday or Tuesday) and in the morning. Note that this require
 
 ## The feeds: develop, testing, candidate and release
 
+The feeds are where Venus OS downloads a new version. You can also manually download the installer as well as update (`.swu`) files there.
+
 #### Develop:
 
 (never use this; unless your name is Jeroen H.)
