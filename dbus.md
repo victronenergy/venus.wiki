@@ -222,6 +222,10 @@ com.victronenergy.settings
 ```
 
 **ESS state:**
+
+Although `/Settings/CGwacs/BatteryLife/State` can be written to, only some values have a sensible effect. Please note the distinction below.
+
+For reading the ESS state:
 ```
 0: No longer used.
 Optimized mode with BatteryLife:
@@ -240,6 +244,12 @@ Optimized mode without BatteryLife:
 11: Self consumption, SoC is below minimum SoC
 12: Recharge, SOC dropped 5% or more below MinSOC
 ```
+
+For changing the ESS state:
+```
+1:  Change the ESS mode to "Self Consumption (with BatteryLife)"
+9:  Change the ESS mode to "Keep Batteries Charged"
+10: Change the ESS mode to "Self Consumption (without BatteryLife)"
 
 ## VE.Bus systems (Multis, Quattros, Inverters)
 ```
