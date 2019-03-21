@@ -247,9 +247,9 @@ Optimized mode without BatteryLife:
 
 For changing the ESS state:
 ```
-1:  Change the ESS mode to "Self Consumption (with BatteryLife)"
+1:  Change the ESS mode to "Optimized (with BatteryLife)"
 9:  Change the ESS mode to "Keep Batteries Charged"
-10: Change the ESS mode to "Self Consumption (without BatteryLife)"
+10: Change the ESS mode to "Optimized (without BatteryLife)"
 
 ## VE.Bus systems (Multis, Quattros, Inverters)
 ```
