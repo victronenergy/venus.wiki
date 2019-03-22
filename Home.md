@@ -35,7 +35,7 @@ Besides building a full images for the machines above, we also build some Debian
 * [[ release cycle ]]
 * [[ watchdog ]]
 
-#### Yocto version (Jethro), branches and repos
+#### Open embedded version (Rocko), branches and repos
 
 See here: [[ repos and their branches ]]
 
