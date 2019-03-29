@@ -22,18 +22,30 @@ Note (1): Some units might actually have 8GB, because thats what is used when th
 ```
 v2.12~30
 
+root@beaglebone:~# df - Venus GX old style (with Scratch)
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/root               275519    207484     49290  81% /
+devtmpfs                247184         4    247180   0% /dev
+tmpfs                   255888       256    255632   0% /run
+tmpfs                   255888       240    255648   0% /var/volatile
+/dev/mmcblk1p5          122835      5152    108509   5% /data
+/dev/mmcblk1p6         2906768      4440   2734956   0% /scratch
+root@beaglebone:~# cat /data/venus/installer-version 
+v2.11
+Victron Energy
+
+
+
 root@beaglebone:~# df
 Filesystem           1K-blocks      Used Available Use% Mounted on
-/dev/root               193150    142275     36618  80% /
-devtmpfs                503684         4    503680   0% /dev
-tmpfs                   512012       260    511752   0% /run
-tmpfs                   512012       396    511616   0% /var/volatile
-/dev/mmcblk1p5          122835     11273    102388  10% /data
-/dev/mmcblk1p6         2866496      4368   2696804   0% /scratch
+/dev/root               275519    207484     49290  81% /
+devtmpfs                247184         4    247180   0% /dev
+tmpfs                   255888       256    255632   0% /run
+tmpfs                   255888       240    255648   0% /var/volatile
+/dev/mmcblk1p5          122835      5152    108509   5% /data
+/dev/mmcblk1p6         2906768      4440   2734956   0% /scratch
 
-Note: that partition sizes for Venus GX have been increased
-in v2.17 (and v2.20). From 145MB orso to 1.3GB for the roots-es;
-and also data partition is much larger.
+
 
 
 root@ccgx:~# df
