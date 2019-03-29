@@ -32,6 +32,29 @@ root@beaglebone:~# cat /data/venus/installer-version
 v2.11
 Victron Energy
 
+
+root@beaglebone:~# /opt/victronenergy/swupdate-scripts/resize2fs.sh 
+resizing /dev/mmcblk1p2
+resize2fs 1.43.5 (04-Aug-2017)
+Filesystem at /dev/mmcblk1p2 is mounted on /; on-line resizing required
+old_desc_blocks = 2, new_desc_blocks = 5
+The filesystem on /dev/mmcblk1p2 is now 1310720 (1k) blocks long.
+
+root@beaglebone:~# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/root              1261181    316027    883950  26% /
+devtmpfs                247184         4    247180   0% /dev
+tmpfs                   255888       212    255676   0% /run
+tmpfs                   255888       452    255436   0% /var/volatile
+/dev/mmcblk1p5          499656     76652    386308  17% /data
+/dev/mmcblk1p6         4374280      8824   4123536   0% /scratch
+root@beaglebone:~# cat /data/venus/installer-version 
+v2.21~2
+Victron Energy
+20181116002731
+root@beaglebone:~# 
+
+
 root@ccgx:~# df
 Filesystem           1K-blocks      Used Available Use% Mounted on
 ubi0:rootfs2            190680     72392    118288  38% /
