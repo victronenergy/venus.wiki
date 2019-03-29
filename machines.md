@@ -20,8 +20,6 @@ Note (1): Some units might actually have 8GB, because thats what is used when th
 - the filesystem size not always uses the full partion. See /opt/victronenergy/swupdate/resize2fs.sh, and the [relating commit](https://github.com/victronenergy/meta-victronenergy/commit/e23104476881b999808c0312a0180422527968d6) for details.
 
 ```
-v2.12~30
-
 root@beaglebone:~# df - Venus GX old style (with Scratch)
 Filesystem           1K-blocks      Used Available Use% Mounted on
 /dev/root               275519    207484     49290  81% /
@@ -33,20 +31,6 @@ tmpfs                   255888       240    255648   0% /var/volatile
 root@beaglebone:~# cat /data/venus/installer-version 
 v2.11
 Victron Energy
-
-
-
-root@beaglebone:~# df
-Filesystem           1K-blocks      Used Available Use% Mounted on
-/dev/root               275519    207484     49290  81% /
-devtmpfs                247184         4    247180   0% /dev
-tmpfs                   255888       256    255632   0% /run
-tmpfs                   255888       240    255648   0% /var/volatile
-/dev/mmcblk1p5          122835      5152    108509   5% /data
-/dev/mmcblk1p6         2906768      4440   2734956   0% /scratch
-
-
-
 
 root@ccgx:~# df
 Filesystem           1K-blocks      Used Available Use% Mounted on
