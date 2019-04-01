@@ -214,20 +214,21 @@ com.victronenergy.settings
 /Settings/CGwacs/RunWithoutGridMeter              <- User setting: Control without grid meter
 ```
 
-**ESS mode:**
+**ESS mode (/Settings/CGwacs/Hub4Mode):**
 ```
 1: Optimized mode or 'keep batteries charged' and phase compensation enabled 
 2: Optimized mode or 'keep batteries charged' and phase compensation disabled
 3: External control
 ```
 
-**ESS state:**
+**ESS state (/Settings/CGwacs/BatteryLife/State):**
 
-Although `/Settings/CGwacs/BatteryLife/State` can be written to, only some values have a sensible effect. Please note the distinction below.
+This path can both be read from, and written to.
 
 For reading the ESS state:
 ```
 0: No longer used.
+
 Optimized mode with BatteryLife:
 1: Value set by the GUI when BatteryLife is enabled. Hub4Control uses it to find the right BatteryLife state (values 2-7) based on system state
 2: Self consumption
@@ -237,12 +238,14 @@ Optimized mode with BatteryLife:
 6: SoC has been below SoC limit for more than 24 hours. Charging with battery with 5amps
 7: Multi/Quattro is in sustain
 8: Recharge, SOC dropped 5% or more below MinSOC.
+
 Keep batteries charged mode:
 9: 'Keep batteries charged' mode enabled
+
 Optimized mode without BatteryLife:
-10: Self consumption
+10: Self consumption, SoC at or above minimum SoC
 11: Self consumption, SoC is below minimum SoC
-12: Recharge, SOC dropped 5% or more below MinSOC
+12: Recharge, SOC dropped 5% or more below minimum SoC
 ```
 
 For changing the ESS state:
@@ -250,6 +253,20 @@ For changing the ESS state:
 1:  Change the ESS mode to "Optimized (with BatteryLife)"
 9:  Change the ESS mode to "Keep Batteries Charged"
 10: Change the ESS mode to "Optimized (without BatteryLife)"
+```
+
+So to summarise:
+```
+To set the system to External Control:
+- write 3 to /Settings/CGwacs/Hub4Mode
+
+To set the system to Keep Batteries charged:
+- write 9 to /Settings/CGwacs/BatteryLife/State
+- write 1 or 2 to /Settings/CGwacs/Hub4Mode (1 enabled phase compensation; 2 disables it).
+
+To set the system to Optimized
+- write 1 or 10 to /Settings/CGwacs/BatteryLife/State (1 for BatteryLife, 10 for without).
+- write 1 or 2 to /Settings/CGwacs/Hub4Mode (1 enabled phase compensation; 2 disables it).
 ```
 
 ## VE.Bus systems (Multis, Quattros, Inverters)
