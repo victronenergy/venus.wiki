@@ -201,17 +201,17 @@ com.victronenergy.settings
 /Settings/CGwacs/BatteryLife/DischargedSoc        <- Deprecated
 /Settings/CGwacs/BatteryLife/DischargedTime       <- Internal
 /Settings/CGwacs/BatteryLife/Flags                <- Internal
-/Settings/CGwacs/BatteryLife/MinimumSocLimit      <- User setting
-/Settings/CGwacs/BatteryLife/SocLimit             <- Result of the BatteryLife algorithm
-/Settings/CGwacs/BatteryLife/State                <- ESS state (see below)
-/Settings/CGwacs/Hub4Mode                         <- ESS mode (see below)
+/Settings/CGwacs/BatteryLife/MinimumSocLimit      <- User setting: Minimum Discharge SOC
+/Settings/CGwacs/BatteryLife/SocLimit             <- Output of the BatteryLife algorithm (read only)
+/Settings/CGwacs/BatteryLife/State                <- ESS state (read & write, see below)
+/Settings/CGwacs/Hub4Mode                         <- ESS mode (read & write, see below)
 /Settings/CGwacs/MaxChargePercentage              <- Deprecated
-/Settings/CGwacs/MaxChargePower                   <- User setting
+/Settings/CGwacs/MaxChargePower                   <- User setting: Max Charge Power
 /Settings/CGwacs/MaxDischargePercentage           <- Deprecated
-/Settings/CGwacs/MaxDischargePower                <- Max inverter power in the GUI
-/Settings/CGwacs/OvervoltageFeedIn                <- User setting: Feedback solar charger excess power
-/Settings/CGwacs/PreventFeedback                  <- User setting: Fronius Zero Feed-in
-/Settings/CGwacs/RunWithoutGridMeter              <- User setting: Control without grid meter
+/Settings/CGwacs/MaxDischargePower                <- User setting: Max Inverter Power
+/Settings/CGwacs/OvervoltageFeedIn                <- User setting: Feed-in excess solar charger power (yes/no)
+/Settings/CGwacs/PreventFeedback                  <- User setting: PV Inverter Zero Feed-in (on/off)
+/Settings/CGwacs/RunWithoutGridMeter              <- User setting: Grid meter installed (on/off)
 ```
 
 **ESS mode (/Settings/CGwacs/Hub4Mode):**
