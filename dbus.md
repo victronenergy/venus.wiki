@@ -261,12 +261,12 @@ To set the system to External Control:
 - write 3 to /Settings/CGwacs/Hub4Mode
 
 To set the system to Keep Batteries charged:
-- write 9 to /Settings/CGwacs/BatteryLife/State
 - write 1 or 2 to /Settings/CGwacs/Hub4Mode (1 enabled phase compensation; 2 disables it).
+- write 9 to /Settings/CGwacs/BatteryLife/State
 
 To set the system to Optimized
-- write 1 or 10 to /Settings/CGwacs/BatteryLife/State (1 for BatteryLife, 10 for without).
 - write 1 or 2 to /Settings/CGwacs/Hub4Mode (1 enabled phase compensation; 2 disables it).
+- write 1 or 10 to /Settings/CGwacs/BatteryLife/State (1 for BatteryLife, 10 for without).
 ```
 
 ## VE.Bus systems (Multis, Quattros, Inverters)
