@@ -285,6 +285,21 @@ com.victronenergy.vebus
                                            0 when disabled in VEConfigure, or when
                                            there is a VE.Bus BMS or DMC, etc.
 
+For all alarms: 0=OK; 1=Warning; 2=Alarm
+Generic alarms:
+/Alarms/LowBattery                       
+/Alarms/PhaseRotation                   <- 0=OK, 1=Warning when AC input phase rotation direction is wrong 
+/Alarms/Ripple
+/Alarms/TemperatureSensor               <- Battery temperature sensor alarm
+ 
+Phase specific alarms:
+/Alarms/L1/HighTemperature              <- inverter/charger high temperature alarm
+/Alarms/L1/LowBattery
+/Alarms/L1/Overload
+/Alarms/L1/Ripple
+/Alarms/L2/*                            <- same
+/Alarms/L3/*                            <- same
+      
 /Dc/0/Voltage                           <- Battery Voltage
 /Dc/0/Current                           <- Battery current in Ampere, positive when charging
 /Dc/0/Power                             <- Battery power in Watts, positive when charging
