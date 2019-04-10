@@ -57,11 +57,10 @@ Hardware related:
 
 ### Files available for diagnostics
 
-When logged in a system that rebooted, you might well see this (TODO UPDATE THIS ONCE FIXED. THAT 53 IS WRONG):
+When logged in a system that rebooted, you might well see this:
 ```
 root@ccgx:~# cat /tmp/last_boot_type
 -3
-53
 root@ccgx:~# cat /tmp/last_boot_type.orig 
 30253
 ```
