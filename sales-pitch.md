@@ -50,8 +50,10 @@ Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqt
 - Remote Support
 
 ### Companies that adopted Venus
-- Smartflower (add image of their modified ccgx gui)
+- Smartflower
+  - Modified the GUI to their own colors; and added windspeed meter and a few more devices.
 - Oceanvolt electric drive systems
+  - Modified various things
 
 ### Community
 - mailing list
