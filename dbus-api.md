@@ -40,6 +40,11 @@ dbus -y com.victronenergy.vecan.can1 /Devices/x/VregLink SetVreg [VREG] [DATA]
 ##### Request a VREG
 ```
 dbus -y com.victronenergy.vecan.can1 /Devices/x/VregLink GetVreg [VREG]
+
+For example:
+dbus -y com.victronenergy.battery.ttyO4 /Devices/0/VregLink GetVreg %0x010C
+error = 0
+data = [0]
 ```
 
 ##### Return value
