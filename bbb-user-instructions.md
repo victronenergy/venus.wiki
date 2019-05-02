@@ -61,4 +61,9 @@ Note, if you do use some soft of cape, make sure to power the whole device: powe
 ### Connecting to the console (developer feature)
 The console on the beaglebone enhanced is available via the three-pin header on the back of the ethernet socket. Its possible to connect to it while the cape is in place. For below picture, we use the [ADA Fruit serial console]cable(https://www.adafruit.com/product/954). Make sure not to connect the red wire.
 
+From left to right in below photo:
+- White: TX of the Beaglebone - connect to RX on your cable
+- Black: ground
+- Green: RX of the Beaglebone - connect to TX on your cable
+
 ![image](https://cloud.githubusercontent.com/assets/5200296/24097806/cfe60ce4-0d67-11e7-8955-121abb3cb96d.png)
