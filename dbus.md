@@ -163,6 +163,14 @@ MFD related paths:
 /Batteries                        -> Battery Measurements for integration with MFDs
 ```
 
+Timers:
+```
+/Timers/TimeOnGrid      -> Time spent connect to the grid since last reboot (in seconds)
+/Timers/TimeOnGenerator -> Time spent on generator power since last reboot (in seconds)
+/Timers/TimeOnInverter  -> Time spent inverting (grid disconnected) since last reboot (in seconds)
+/Timers/TimeOff         -> Time that the inverter was off since last reboot (in seconds)
+```
+
 Other:
 ```
 /SystemType                       -> Text string indicating hub-type corresponding with /Hub
