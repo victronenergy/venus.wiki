@@ -10,7 +10,7 @@ And needs to be moved here.
 
 The purpose of this D-Bus Interface  is to make settings on devices (BMVs, Solar Chargers, and-so-forth) available via Venus; in a transparent way: get and set VREGs.
 
-It will be used by VictronConnect toballow remotely changing settings.
+It will be used by VictronConnect to allow remotely changing settings.
 
 For a definition of the VREGs available per device, see whitepapers on our website.
 
