@@ -19,6 +19,7 @@ Note (1): Some units might actually have 8GB, because thats what is used when th
 - the CCGX has compressed ubifs.
 - the filesystem size not always uses the full partion. See /opt/victronenergy/swupdate/resize2fs.sh, and the [relating commit](https://github.com/victronenergy/meta-victronenergy/commit/e23104476881b999808c0312a0180422527968d6) for details.
 
+Venus GX
 ```
 root@beaglebone:~# df - Venus GX old style (with Scratch)
 Filesystem           1K-blocks      Used Available Use% Mounted on
@@ -31,7 +32,6 @@ tmpfs                   255888       240    255648   0% /var/volatile
 root@beaglebone:~# cat /data/venus/installer-version 
 v2.11
 Victron Energy
-
 
 root@beaglebone:~# /opt/victronenergy/swupdate-scripts/resize2fs.sh 
 resizing /dev/mmcblk1p2
@@ -52,9 +52,10 @@ root@beaglebone:~# cat /data/venus/installer-version
 v2.21~2
 Victron Energy
 20181116002731
-root@beaglebone:~# 
+```
 
-
+CCGX
+```
 root@ccgx:~# df
 Filesystem           1K-blocks      Used Available Use% Mounted on
 ubi0:rootfs2            190680     72392    118288  38% /
@@ -62,13 +63,19 @@ devtmpfs                123028         4    123024   0% /dev
 tmpfs                   123116       160    122956   0% /run
 tmpfs                   123116       464    122652   0% /var/volatile
 ubi0:data                29032     11752     15788  43% /data
+```
 
+Rasperrypi2
+```
 root@raspberrypi2:~# df
 Filesystem           1K-blocks      Used Available Use% Mounted on
 /dev/root               487652    188796    269160  41% /
 /dev/mmcblk0p1           40862     12394     28468  30% /u-boot
 /dev/mmcblk0p4          372615      2501    346358   1% /data
+```
 
+CANvu500
+```
 root@canvu500:~# df
 Filesystem           1K-blocks      Used Available Use% Mounted on
 ubi0:rootfs2            188888    132436     56452  70% /
@@ -76,4 +83,28 @@ devtmpfs                117264         4    117260   0% /dev
 tmpfs                   125968       192    125776   0% /run
 tmpfs                   125968       528    125440   0% /var/volatile
 ubi0:data                27280     10700     15140  41% /data
+```
+
+NanoPi in MultiPlus-II GX
+```
+root@nanopi:~# /opt/victronenergy/swupdate-scripts/resize2fs.sh 
+resizing /dev/mmcblk1p2
+resize2fs 1.43.5 (04-Aug-2017)
+Filesystem at /dev/mmcblk1p2 is mounted on /; on-line resizing required
+old_desc_blocks = 2, new_desc_blocks = 8
+The filesystem on /dev/mmcblk1p2 is now 2097152 (1k) blocks long.
+
+root@nanopi:~# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/root              2024083    205427   1728070  11% /
+devtmpfs                189180         4    189176   0% /dev
+tmpfs                   255228       276    254952   0% /run
+tmpfs                   255228       292    254936   0% /var/volatile
+/dev/mmcblk1p5         1998672      8332   1869100   0% /data
+/dev/mmcblk1p6         1278464      1968   1193504   0% /scratch
+
+root@nanopi:~# cat /data/venus/installer-version 
+v2.20~70
+Victron Energy
+20180928125901
 ```
