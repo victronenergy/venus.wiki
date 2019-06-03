@@ -34,6 +34,7 @@ Besides building a full images for the machines above, we also build some Debian
 * [[ howto add a new machine to venus ]]
 * [[ release cycle ]]
 * [[ watchdog ]]
+* [[ data partition ]]
 
 #### Open embedded version (Rocko), branches and repos
 
