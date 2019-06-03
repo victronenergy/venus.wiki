@@ -9,6 +9,7 @@
 - Log files: We have around 40 processes that always run and log. In v2.23; the maximum space that the logfiles for a particular process takes are 4 files of 25kB each, 100kB. So in total; this amounts to 4.000kB. Details in commit [9ce14ef1e](https://github.com/victronenergy/meta-victronenergy/commit/9ce14ef1e92dcc5db33324b65e6388f9c50108f6).
 - Firmware & settings file cache (mqtt-rpc)
 - Settings
+- Factory installed files (negligible from a size point of view)
 
 ## 2. Factory installed files on the data partition
 ```
