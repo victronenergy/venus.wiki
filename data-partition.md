@@ -30,7 +30,7 @@ BPP900400100
 In the same folder there is also one other file, which is auto generated:
 ```
 # cat /data/venus/unique-id  
-985dad8153a1
+985dxxxxx3a1
 ```
 
 ## 3. Handling failures related to the data partition
