@@ -1,13 +1,13 @@
 #### Introduction
 Venus OS is the Victron Energy Unix open source software distribution with a linux kernel. Read the [[ sales pitch ]] for its features. Go to the [main readme](https://github.com/victronenergy/venus/blob/master/README.md) for building.
 
-There is also a [developers mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Besides on this wiki, there is more developers information available on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
+There is also a [developers mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and communicate with other developers and users on [Community/Modifications](https://community.victronenergy.com/spaces/31/index.html).
 
-Venus is used in two of our commercial products: 
-* [Color Control GX](https://www.victronenergy.com/panel-systems-remote-monitoring/color-control)
-* [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx)
+Besides there and on this wiki, there is more general Victron information for developers on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
-And it also runs on micro PCs such as:
+Venus OS is the software on our [GX Product family](https://www.victronenergy.com/live/venus-os:start).
+
+And we also make it available to install on micro PCs such as:
 * [RaspberryPi](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image)
 * [Beaglebone Black](https://github.com/victronenergy/venus/wiki/bbb-user-instructions) / Enhanced
 
