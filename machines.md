@@ -14,6 +14,8 @@
 
 Note (1): Some units might actually have 8GB, because thats what is used when the supply of 4GB ICs is short.
 
+See also the public [GX Product overview page](https://www.victronenergy.com/live/venus-os:start).
+
 ### Flash size & partitioning
 
 - the CCGX has compressed ubifs.
