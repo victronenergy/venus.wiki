@@ -12,7 +12,7 @@ To activate this device, the file /u-boot/config.txt should have the following l
     dtparam=spi=on
     dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=22
 
-Also a file /data/rcS.local should be created that includes the following line:
+Also an executable file /data/rcS.local should be created that includes the following line:
 
     ip link set can0 up type can bitrate 250000
 
@@ -77,6 +77,6 @@ Their startup scripts (/usr/local/bin/vscan_add.sh):
 
 ### [Peak PCAN-USB](https://www.peak-system.com/PCAN-USB.199.0.html?&L=1) (Also [Victron CANUSB Interface](https://www.victronenergy.com/accessories/canusb-interface))
 
-The Peak driver is included in the RPi Venus image. To bring it up, a file /data/rcS.local should be created that includes the following line:
+The Peak driver is included in the RPi Venus image. To bring it up, an executable file /data/rcS.local should be created that includes the following line:
 
     ip link set can0 up type can bitrate 250000
