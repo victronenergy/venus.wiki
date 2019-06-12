@@ -14,7 +14,7 @@ The feeds are where Venus OS downloads a new version. You can also manually down
 Once all is in master, the maintainer (Jeroen H.) triggers an automatic build; done on the build server. When successful,
 the result is uploaded to [the develop feed](https://updates.victronenergy.com/feeds/venus/develop/).
 
-A small number of inhouse test systems are setup to use this feed for their automatic updates. The maintainer uses them to test the build; and once OK for further testing, forwards to the Testing feed.
+Immediately after the building, the CI starts automatic tests. Once passed, it pushes the build results to the Testing feed:
 
 #### Testing:
 
