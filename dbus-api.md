@@ -14,7 +14,10 @@ It will be used by VictronConnect to allow remotely changing settings.
 
 For a definition of the VREGs available per device, see whitepapers on our website.
 
-Implementation in progress, it’s first being added to the vedirect-interface driver; later to the canbus driver and possibly also the vebus-interface driver to allow changing VE.Bus device settings remotely from within VictronConnect.
+Implementation in progress:
+- [x] add it to the vedirect-interface driver (done in v2.31 or before already)
+- [ ] add it do the dbus-vecan driver.
+- [ ] add it to the vebus interface driver (mk2-dbus)
 
 Also it’s implemented in [mqtt-rpc](https://github.com/victronenergy/mqtt-rpc/blob/master/README.md#vreg-device-list) (private repo), which exposes the VregLink interface on MQTT.
 
@@ -30,7 +33,8 @@ Some notes:
 
 #### Setting and getting
 
-In the examples below, `[VREG]` is an unsigned 16-bit integer.
+- `[VREG]` is always an unsigned 16-bit integer. Its the VREG number
+- `[DATA]` is variable length; its length must match the definition of that VREG. Some are two bytes, some 4, some longer, such as a serial number.
 
 ##### Send a VREG
 ```
