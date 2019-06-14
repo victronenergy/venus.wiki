@@ -15,7 +15,7 @@ It will be used by VictronConnect to allow remotely changing settings.
 For a definition of the VREGs available per device, see whitepapers on our website.
 
 Implementation in progress:
-- [x] add it to the vedirect-interface driver (done in v2.31 or before already)
+- [x] add it to the vedirect-interface driver (done in Venus OS v2.31 or before already)
 - [ ] add it do the dbus-vecan driver.
 - [ ] add it to the vebus interface driver (mk2-dbus)
 
