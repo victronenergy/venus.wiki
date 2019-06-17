@@ -21,7 +21,7 @@ To activate this device, the file /u-boot/config.txt should have the following l
     dtparam=spi=on
     dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=22
 
-Also an executable file /data/rcS.local should be created that includes the following line:
+To bring it up for testing prior to configuring the services, type the command:
 
     ip link set can0 up type can bitrate 250000
 
@@ -48,8 +48,6 @@ In /usr/local/bin/canusb_add.sh:
     #!/bin/sh
     # Bind the USBCAN device
     slcand -o -c -f -s5 /dev/$1 can0
-    sleep 5
-    ip link set can0 up
 
 and in /usr/local/bin/slcan_remove.sh:
 
@@ -80,8 +78,6 @@ Their startup scripts (/usr/local/bin/vscan_add.sh):
     #!/bin/sh
     # Bind the VScom/CANtact CAN device
     slcand -o -s5 -t hw -S 3000000 /dev/$1 can0
-    sleep 5
-    ip link set can0 up
 
 
 ### [Peak PCAN-USB](https://www.peak-system.com/PCAN-USB.199.0.html?&L=1) (Also [Victron CANUSB Interface](https://www.victronenergy.com/accessories/canusb-interface))
