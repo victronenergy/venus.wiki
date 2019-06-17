@@ -3,11 +3,9 @@ The RPi Venus image comes with a number of drivers and utilities that enable sev
 To connect `can0` to the Venus system the following should be added:
 1. Create a file `etc/venus/canbus_ports` that contains the entry `can0`
 2. Copy the directory `/opt/victronenergy/can-bus-bms/service` to `/service/can-bus-bms.can0`
-3. Edit the file `/service/can-bus-bms.can0/run` to replace `DEV` with `can0`
-4. Edit the file `/service/can-bus-bms.can0/log/run` to replace `DEV` with `can0`
-5. Copy the directory `/opt/victronenergy/vecan-dbus/service/` to `/service/vecan-dbus.can0`
-6. Edit the file `/service/vecan-dbus.can0/run` to replace `DEV` with `can0`
-7. Edit the file `/service/vecan-dbus.can0/log/run` to replace `DEV` with `can0`
+3. Copy the directory `/opt/victronenergy/vecan-dbus/service/` to `/service/vecan-dbus.can0`
+4. Copy the directory `/opt/victronenergy/mqtt-n2k/service/` to `/service/mqtt-n2k.can0`
+5. In all three of those `/service/` directories change `DEV` to `can0` in the `run` and `log/run` files.
 
 The following CAN interface devices have been tested on RPi Venus:
 
