@@ -1,6 +1,11 @@
-A new release is, on average, made every two months. Note that those two months are not strict: we take an opportunistic approach.
+## Major vs maintenance releases
 
-## Release timing
+A new major release is, on average, made every two months. Note that those two months are not strict: we take an opportunistic approach. The major releases are numbered with v2.10, v2.20, v2.30, and-so-forth.
+
+In case there are urgents things to fix, we make intermediate smaller releases, called a `maintenance release`. For these, only the last digit increases, for example v2.21, v2.22, v2.23. More information about how thats done, is in [venus/README.md](https://github.com/victronenergy/venus/blob/master/README.md#maintenance-releases).
+
+## Release early in the week
+
 Early in the week (Monday or Tuesday) and in the morning. Note that this requires the building & last verification to be done latest in the prior evening.
 
 ## The feeds: develop, testing, candidate and release
