@@ -2,8 +2,12 @@ The RPi Venus image comes with a number of drivers and utilities that enable sev
 
 To connect `can0` to the Venus system the following should be added:
 1. Create a file `etc/venus/canbus_ports` that contains the entry `can0`
-2. Edit the file `/opt/victronenergy/can-bus-bms/service/run` to replace `DEV` with `can0`
-3. Make a symbolic link to `/opt/victronenergy/can-bus-bms/service` named `/service/can-bus-bms.can0`
+2. Copy the directory `/opt/victronenergy/can-bus-bms/service` to `/service/can-bus-bms.can0`
+3. Edit the file `/service/can-bus-bms.can0/run` to replace `DEV` with `can0`
+4. Edit the file `/service/can-bus-bms.can0/log/run` to replace `DEV` with `can0`
+5. Copy the directory `/opt/victronenergy/vecan-dbus/service/` to `/service/vecan-dbus.can0`
+6. Edit the file `/service/vecan-dbus.can0/run` to replace `DEV` with `can0`
+7. Edit the file `/service/vecan-dbus.can0/log/run` to replace `DEV` with `can0`
 
 The following CAN interface devices have been tested on RPi Venus:
 
@@ -82,6 +86,6 @@ Their startup scripts (/usr/local/bin/vscan_add.sh):
 
 ### [Peak PCAN-USB](https://www.peak-system.com/PCAN-USB.199.0.html?&L=1) (Also [Victron CANUSB Interface](https://www.victronenergy.com/accessories/canusb-interface))
 
-The Peak driver is included in the RPi Venus image. To bring it up, an executable file /data/rcS.local should be created that includes the following line:
+The Peak driver is included in the RPi Venus image. To bring it up for testing prior to configuring the services, type the command:
 
     ip link set can0 up type can bitrate 250000
