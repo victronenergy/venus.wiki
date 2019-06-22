@@ -44,6 +44,10 @@ Besides building a full images for the machines above, we also build some Debian
 * [[ data partition ]]
 * [[ swupdate project ]]
 
+#### D-Bus
+* [[ dbus-api]] - the interface specification
+* [[ dbus ]] - description of data available on the Venus OS D-Bus
+
 #### Open embedded version (Rocko), branches and repos
 
 See here: [[ repos and their branches ]]
