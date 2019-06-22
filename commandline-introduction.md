@@ -1,6 +1,6 @@
 This page explains the software development oriented tools, tricks & tips. 
 
-There are also more operational commands, see [here](https://www.victronenergy.com/live/open_source:ccgx:commandline).
+There are also more operational commands, see [the Venus OS commandline operational manual](https://www.victronenergy.com/live/open_source:ccgx:commandline).
 
 ### Working with D-Bus
 Note that below examples use [DbusCli](http://code.google.com/p/dbus-tools/wiki/DBusCli) (executable name: dbus). It is pre-installed on the CCGX, and can also be installed on your development computer. There are alternatives as well, see dbus-send.
