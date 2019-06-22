@@ -11,6 +11,12 @@ And we also make it available to install on micro PCs such as:
 * [RaspberryPi](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image)
 * [Beaglebone Black](https://github.com/victronenergy/venus/wiki/bbb-user-instructions) / Enhanced
 
+#### Open source / want to contribute?
+
+Some parts of Venus OS are open source, in that case available on our github account. Some parts are not.
+
+Before starting to write code, we recommend to outline what you want to do and why on a post on community, see above link.
+
 #### Machines
 Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). They are:
 
