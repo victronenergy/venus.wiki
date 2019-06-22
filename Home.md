@@ -45,6 +45,7 @@ See here: [[ repos and their branches ]]
 * [[ ccgx serial console ]]
 * [[ ccgx boot log ]]
 * [[ mounting an ubi image ]]
+* [Introduction to the CCGX Hardware](https://www.victronenergy.com/live/open_source:ccgx:start)
 
 
 And there is more [CCGX Information on Victron Live](http://www.victronenergy.com/live/open_source:start#color_control_gx).
