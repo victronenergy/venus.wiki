@@ -27,14 +27,15 @@ Besides building a full images for the machines above, we also build some Debian
 
 
 #### Generic info
-* [[ commandline introduction ]]
-* [[ swupdate project ]]
+* [commandline - operational](https://www.victronenergy.com/live/open_source:ccgx:commandline)
+* [commandline - for software development](https://github.com/victronenergy/venus/wiki/commandline-introduction)
 * [root access](https://www.victronenergy.com/live/ccgx:root_access)
 * [[ howto add a driver to Venus ]]
 * [[ howto add a new machine to venus ]]
 * [[ release cycle ]]
 * [[ watchdog ]]
 * [[ data partition ]]
+* [[ swupdate project ]]
 
 #### Open embedded version (Rocko), branches and repos
 
