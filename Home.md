@@ -59,9 +59,6 @@ See here: [[ repos and their branches ]]
 * [[ mounting an ubi image ]]
 * [Introduction to the CCGX Hardware](https://www.victronenergy.com/live/open_source:ccgx:start)
 
-
-And there is more [CCGX Information on Victron Live](http://www.victronenergy.com/live/open_source:start#color_control_gx).
-
 #### Venus GX (BeagleBone)
 * [[ project bbb ]] page <- includes project status
 * [[ bbb hardware spec ]]
