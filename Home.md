@@ -11,6 +11,22 @@ And we also make it available to install on micro PCs such as:
 * [RaspberryPi](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image)
 * [Beaglebone Black](https://github.com/victronenergy/venus/wiki/bbb-user-instructions) / Enhanced
 
+#### For who is this information?
+
+The information here is intended for software developers. Normal Victron end-users,
+installers, dealers or distributors do not need this information. Its not part of the
+normal installation and user documentation.
+
+Some examples to explain for who this information is:
+
+0. End-users that want to save a buck, and even though not covered by warranty or support,
+want to run Venus OS on a [RaspberryPi](https://www.raspberrypi.org/).
+1. End-users with a software engineering or IT background that want to make their
+Victron installation do something extra or special.
+2. People wanting to add a driver, for example for a particular brand of Generator
+controller for which we not already have a communication driver.
+3. Companies making hardware, using Victron equipment in their product, and that want
+ 
 #### Open source / want to contribute?
 
 Some parts of Venus OS are open source, in that case available on our github account. Some parts are not.
