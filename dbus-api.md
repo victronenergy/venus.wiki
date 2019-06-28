@@ -1,10 +1,13 @@
-### Main specs & paths interface:
+### Specification of the interface and & paths structure:
 
 This is documented on Victron Live:
 https://www.victronenergy.com/live/open_source:ccgx:d-bus
 
 And needs to be moved here.
 
+### List of available services and their paths
+
+[[ dbus ]]
 
 ### The VregLink Interface
 
