@@ -1,4 +1,6 @@
-This page documents the data available on the Venus OS D-Bus.
+# List of available services and their paths
+
+This documents lists data available on the Venus OS D-Bus.
 
 The data is published by multiple services. For example each solar charger will have its own service on the D-Bus. As will a VE.Bus inverter/charger system, and-so-forth.
 
