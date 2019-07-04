@@ -5,7 +5,10 @@
 D-Bus is used as the main data exchange, to share values such as voltages, as well as settings and other data, between all the processes running on the CCGX. D-Bus is a common linux inter process communication mechanism, see google and the [D-Bus page on wikipedia](http://en.wikipedia.org/wiki/D-Bus) for more information. 
 
 Below diagram gives a good overview on the CCGX:
+
+
 [[images/dbus_overview.png]]
+
 
 ## Basics
 
