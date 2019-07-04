@@ -268,7 +268,8 @@ Minimum and maximum are ignored when both are specified as 0 (zero).
 
 (String data) Introspect() \
 Returns the introspection data in XML format.
-Interface org.freedesktop.DBus.Properties \
+Interface org.freedesktop.DBus.Properties
+
 (Variant value) Get(String interface, String property) \
 Returns the value of specified interface and property. For example the interface com.victronenergy.BusItem and the property Valid.
 
