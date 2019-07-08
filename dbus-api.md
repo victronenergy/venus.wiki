@@ -323,14 +323,24 @@ data = [0]
 ```
 
 ##### Return value
-For both SetVreg and GetVreg calls an error value and a byte array with the requested data will be returned.
+For both SetVreg and GetVreg calls a 16-bit error value and a byte array with the requested data will be returned.
 
 ##### Error codes
 
-If there is a problem fetching the Vreg the error value will be non-zero. A list of errors are:
+If there is a problem fetching the Vreg the error value will be non-zero. The error numbers follow the same rules as for VE.Can, where the upper byte indicates the error, while the lower byte can contain more information about the error. A list of errors (upper byte only) are:
 
 ```
-0 = OK
-0x8100 = VREG is not supported
-0x8300 = Data written with SetVreg is invalid or out of range.
+0    = OK
+0x81 = VREG is not supported
+0x83 = Data written with SetVreg is invalid or out of range.
 ```
+
+For VE.Direct, the lower byte may contain:
+
+```
+0x01 = VREG does not exist
+0x02 = Attempt to write a read-only value
+0x04 = Value out of range or inconsistent
+```
+
+In practice this means that you will receive one of `0x00` (no error), `0x8101`, `0x8302` or `0x8304` from a VE.Direct device.
