@@ -9,7 +9,7 @@ To connect `can0` to the Venus system the following should be added:
 
 The following CAN interface devices have been tested on RPi Venus:
 
-### [Canberry](http://www.industrialberry.com/canberrydual-v2-1/)
+### [Canberry](https://www.industrialberry.com/canberrydual-v2-1/)
 
 This is a RPi HAT board that connects to the SPI bus via the GPIO header. The RPi Venus image includes kernel drivers for the MCP2515 chip used by the Canberry, as well as a device tree overlay to configure it.
 
@@ -53,28 +53,30 @@ and in /usr/local/bin/slcan_remove.sh:
     # Remove the USBCAN device
     killall slcand
 
-### [VScom USB-CAN+](http://www.vscom.de/usb-can-plus.html) (Also [CANtact](http://linklayer.github.io/cantact/))
+### [CANable](https://www.canable.io) and [CANtact](https://linklayer.github.io/cantact/)
 
-These devices run with `slcand`, but require different arguments:
+These devices are very similar to SLCAN devices and use the above shell commands & files, but require the following udev rules:
+
+    # CANtact/CANable USB module
+    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="ad50", ENV{ID_MODEL_ID}=="60c4", SYMLINK+="ttycan0", RUN+="/usr/bin/logger [udev] CANtact detected - running canusb_add.sh!", RUN+="/usr/local/bin/canusb_add.sh $kernel", ENV{VE_SERVICE}="ignore"
+    ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="ad50", ENV{ID_MODEL_ID}=="60c4", RUN+="/usr/bin/logger [udev] CANtact removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
+
+### [VScom USB-CAN+](https://www.vscom.de/usb-can-plus.html)
+
+This device runs with `slcand`, but requires different arguments:
 
     slcand -o -s5 -t hw -S 3000000 /dev/ttyUSBx can0
 
 VScom udev rules:
 
     # VScom USB-CAN+ module
-    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus detected - running vscan_add.sh!", RUN+="/usr/local/bin/vscan_add.sh $kernel", ENV{VE_SERVICE}="ignore"
+    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", SYMLINK+="ttycan0", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus detected - running vscan_add.sh!", RUN+="/usr/local/bin/vscan_add.sh $kernel", ENV{VE_SERVICE}="ignore"
     ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
 
-CANtact udev rules:
-
-    # CANtact USB module
-    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="CANtact_b20", RUN+="/usr/bin/logger [udev] CANtact detected - running vscan_add.sh!", RUN+="/usr/local/bin/vscan_add.sh $kernel", ENV{VE_SERVICE}="ignore"
-    ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="CANtact_b20", RUN+="/usr/bin/logger [udev] CANtact removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
-
-Their startup scripts (/usr/local/bin/vscan_add.sh):
+The startup scripts (/usr/local/bin/vscan_add.sh):
 
     #!/bin/sh
-    # Bind the VScom/CANtact CAN device
+    # Bind the VScom CAN device
     slcand -o -s5 -t hw -S 3000000 /dev/$1 can0
 
 
