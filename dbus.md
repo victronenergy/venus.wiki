@@ -324,6 +324,14 @@ Phase specific alarms:
                                            Make sure to read CCGX manual, and limitations
                                            of this switch, for example when using a VE.Bus BMS.
 /ModeIsAdjustable
+/VebusChargeState                       <- 1. Bulk
+                                           2. Absorption
+                                           3. Float
+                                           4. Storage
+                                           5. Repeat absorption
+                                           6. Forced absorption
+                                           7. Equalise
+                                           8. Bulk stopped
 /VebusSetChargeState                    <- 1. Force to Equalise. 1 hour 1, 2 or 4 V above
                                               absorption (12/24/48V). Charge current is limited
                                               to 1/4 of normal value. Will be followed by a normal
