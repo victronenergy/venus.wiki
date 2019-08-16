@@ -1,6 +1,4 @@
-
-
-# Installation and Config of the MPI3501 Display in VENUS
+# Setup a MPI3501 Display on Venus rpi
 
 ### grab the bits we need and go to the right folder.
 ```
