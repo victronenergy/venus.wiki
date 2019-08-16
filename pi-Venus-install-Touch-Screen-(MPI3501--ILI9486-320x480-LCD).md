@@ -60,7 +60,7 @@ Touch the screen appropriately (after first buying it dinner and drinks, and get
 
 
 ### edit the start gui script
-nano /opt/victronenergy/gui/start-gui.sh
+```nano /opt/victronenergy/gui/start-gui.sh```
 
 #Add the following lines right after the  "when headfull "comment block
 #Note that these require you to have calibrated the screen, saving the various calibration files as above.
