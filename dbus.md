@@ -419,20 +419,20 @@ DVCC & BOL related paths. These are published by batteries.
 
 For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/Alarm              <- Generic alarm condition (deprecated; ignored by GUI & VRM)
-/Alarms/LowVoltage         <- BMV, BYD, Lynx BMS, FreedomWon
-/Alarms/HighVoltage        <- BMV, BYD, Lynx BMS, FreedomWon
+/Alarms/LowVoltage         <- BMV, BYD, Lynx BMS
+/Alarms/HighVoltage        <- BMV, BYD, Lynx BMS
 /Alarms/LowStarterVoltage  <- BMV-702 configured to read starter battery voltage only
 /Alarms/HighStarterVoltage <- BMV-702 configured to read starter battery voltage only
 /Alarms/LowSoc             <- BMV, Lynx BMS
-/Alarms/HighChargeCurrent  <- BYD, FreedomWon
-/Alarms/HighDischargeCurrent <- BYD, FreedomWon
-/Alarms/CellImbalance      <- BYD, FreedomWon
-/Alarms/InternalFailure    <- BYD, FreedomWon
-/Alarms/HighChargeTemperature <- BYD, FreedomWon
-/Alarms/LowChargeTemperature  <- BYD, FreedomWon
+/Alarms/HighChargeCurrent  <- BYD
+/Alarms/HighDischargeCurrent <- BYD
+/Alarms/CellImbalance      <- BYD
+/Alarms/InternalFailure    <- BYD
+/Alarms/HighChargeTemperature <- BYD
+/Alarms/LowChargeTemperature  <- BYD
 /Alarms/LowCellVoltage     <- Lynx BMS
-/Alarms/LowTemperature     <- BMV, Lynx BMS, BYD, FreedomWon
-/Alarms/HighTemperature    <- BMV, Lynx BMS, BYD, FreedomWon
+/Alarms/LowTemperature     <- BMV, Lynx BMS, BYD
+/Alarms/HighTemperature    <- BMV, Lynx BMS, BYD
 /Alarms/MidVoltage         <- Midpoint deviation, BMV only when configured to monitor
                               the midpoint.
 
