@@ -50,9 +50,9 @@ In VRM; this status is saved as dataAttribute `dps`; its different values are:
 ```
 0 fine
 1 failed-once
-2 recovered
-3 failed
-4 failed-to-mount
+2 recovered        : this value is sent by vrmlogger; when a failure during runtime was subsequently fixed by a reboot.
+3 failed           :
+4 failed-to-mount  : 
 ```
 
 To analyse status in the field; there is a [Grafana dashboard](https://grafana.victronenergy.com/d/pyBDBKfmz/venus-data-partition?orgId=1).
