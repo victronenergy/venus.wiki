@@ -49,10 +49,14 @@ In VRM; this status is saved as dataAttribute `dps`; its different values are:
 
 ```
 0 fine
-1 failed-once
-2 recovered        : this value is sent by vrmlogger; when a failure during runtime was subsequently fixed by a reboot.
-3 failed           :
-4 failed-to-mount  : 
+1 failed-once      : Set on device reboot; A run-time read-only remount occurred and was stored in u-boot var `data-failed-count` and a second fail was not detected.
+2 recovered        : This follows a 'failed-once', after 24 hours of no failure.
+3 failed           : This is set on device reboot on a second run-time read-only remount, based on the u-boot var `data-failed-count`
+4 failed-to-mount  : If `/data` wasn't even mounted at boot. It will mount a tmpfs for `/var/log`. 
 ```
+
+Primary reporting is done with [report-data-failure.sh](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-core/initscripts/files/report-data-failure.sh), where it ends up in the `eventLog` MySQL table. VRM logger also reportes the state of `/run/data-partition-state`, but `failed` and `failed-to-mount` are not (reliably) sent by vrmlogger. See [report-data-failure.sh](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-core/initscripts/files/report-data-failure.sh). This is because vrmlogger won't operate properly with a malfunctioning `/data`.
+
+The [test-data-partition.sh](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-core/initscripts/files/test-data-partition.sh) script contains more explanation of how the conclusions are reached.
 
 To analyse status in the field; there is a [Grafana dashboard](https://grafana.victronenergy.com/d/pyBDBKfmz/venus-data-partition?orgId=1).
