@@ -60,3 +60,5 @@ Primary reporting is done with [report-data-failure.sh](https://github.com/victr
 The [test-data-partition.sh](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-core/initscripts/files/test-data-partition.sh) script contains more explanation of how the conclusions are reached.
 
 To analyse status in the field; there is a [Grafana dashboard](https://grafana.victronenergy.com/d/pyBDBKfmz/venus-data-partition?orgId=1).
+
+Note: there is no authoritative status of which Venus/GX Devices are broken. As it stands, the curl script reports 'broken' events but no recovery, and vrmlogger doesn't report 'failed' and 'failed-to-mount'. Changes in VRM logger are underway to be able to handle `/data` getting read-only, after which we no longer need the curl reporting.
