@@ -4,6 +4,14 @@ A new major release is, on average, made every two months. Note that those two m
 
 In case there are urgents things to fix, we make intermediate smaller releases, called a `maintenance release`. For these, only the last digit increases, for example v2.21, v2.22, v2.23. More information about how thats done, is in [venus/README.md](https://github.com/victronenergy/venus/blob/master/README.md#maintenance-releases).
 
+## Version number formatting
+
+Official releases have a clean version number, ie v2.06, or v2.10.
+
+Version with a tilde in their version number, are either internal test versions, or beta versions.
+
+For example, v2.06~12 is test version number 12 of version v2.06. The next build will be v2.06~13, and so forth. When releasing the final version of v2.06, the tilde and test number are removed, and the firmware is officially released as v2.06.
+
 ## Release early in the week
 
 Early in the week (Monday or Tuesday) and in the morning. Note that this requires the building & last verification to be done latest in the prior evening.
