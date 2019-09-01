@@ -220,7 +220,9 @@ root@raspberrypi2:~# cat /dev/ttyUSB0
 
 More detailed information about serial start is in the [[Howto add a driver to Venus]] document.
 
-Sniffing a serial port. Google socat and tee for details; here a small reminder for myself:
+#### Sniffing a serial port.
+
+Google socat and tee for more details; here a small reminder for myself:
 
 Create two interlinked virtual serial ports
 
