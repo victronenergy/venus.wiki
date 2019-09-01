@@ -1,3 +1,5 @@
+## Introduction
+
 The main canbus driver in the Linux world is Socketcan. Which is the one we use in Venus. Userland applications such as our VE.Can driver (`vecan-dbus`) as well as firmware update commandline executables all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
 
 For our GX devices, we use two types of canbus hardware: controllers native in the System on Chip (SoC), and external can controllers, connected to the SoC over serial port, on a real uart or over USB; and then we use [the slcan driver](https://github.com/torvalds/linux/commits/master/drivers/net/can/slcan.c).
@@ -13,6 +15,8 @@ All of it is managed by the gui: depending on what baudrate & profile chosen by 
 Setting the baudrate is done by calling the [can-set-rate script](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-connectivity/can-utils/files/can-set-rate).
 
 For slcan, there is some further magic in udev. And then there are the /etc/venus/canbus_ports* configuration files.
+
+## Debugging
 
 Here is a few examples for how to see details on available interfaces (look for can0 and can1):
 ```
@@ -50,4 +54,32 @@ $ ip -details -statistics link show can0
     1021893    127741   0       7       0       0       
     TX: bytes  packets  errors  dropped carrier collsns 
     117056     16067    0       0       0       0       
+```
+
+```
+root@nanopi:/sys/class/net/can1# grep '.*' ./statistics/*
+./statistics/collisions:0
+./statistics/multicast:0
+./statistics/rx_bytes:861984
+./statistics/rx_compressed:0
+./statistics/rx_crc_errors:0
+./statistics/rx_dropped:0
+./statistics/rx_errors:0
+./statistics/rx_fifo_errors:0
+./statistics/rx_frame_errors:0
+./statistics/rx_length_errors:0
+./statistics/rx_missed_errors:0
+./statistics/rx_nohandler:0
+./statistics/rx_over_errors:0
+./statistics/rx_packets:109058
+./statistics/tx_aborted_errors:0
+./statistics/tx_bytes:351
+./statistics/tx_carrier_errors:0
+./statistics/tx_compressed:0
+./statistics/tx_dropped:0
+./statistics/tx_errors:0
+./statistics/tx_fifo_errors:0
+./statistics/tx_heartbeat_errors:0
+./statistics/tx_packets:62
+./statistics/tx_window_errors:0
 ```
