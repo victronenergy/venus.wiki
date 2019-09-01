@@ -195,7 +195,7 @@ root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./cpuinfo_cur_freq
 600000
 </code>
 
-### Serial port & serial-starter
+### ttys, serial port & serial-starter
 
 The serial starter takes care of starting the drivers for built-in ttys (VE.Direct and VE.Bus ports), as well as all serial devices that are connected through USB, ie the plug-and-play work.
 
@@ -218,7 +218,34 @@ root@raspberrypi2:~# cat /dev/ttyUSB0
 ...
 ```
 
-More detail information is in the [[Howto add a driver to Venus]] document.
+More detailed information about serial start is in the [[Howto add a driver to Venus]] document.
+
+Sniffing a serial port. Google socat and tee for details; here a small reminder for myself:
+
+Create two interlinked virtual serial ports
+
+```
+$ socat -d -d pty,raw,echo=0 pty,raw,echo=0
+2019/09/01 19:16:18 socat[20448] N PTY is /dev/pts/4
+2019/09/01 19:16:18 socat[20448] N PTY is /dev/pts/6
+2019/09/01 19:16:18 socat[20448] N starting data transfer loop with FDs [5,5] and [7,7]
+```
+
+In another terminal, link the outside port to one of them; and to a file.
+```
+cat /dev/ttycan1 | tee /dev/pts/4 incoming.txt
+```
+
+In yet another, the other way around:
+```
+cat /dev/pts/4 | tee /dev/ttycan1 outgoing.txt
+```
+
+Lastly, start the userland program on the other pty. In my case, I was
+testing the slcan driver:
+```
+slcand -o -f -t hw -s 5 /dev/pts/6 can1
+```
 
 
 ### modem
