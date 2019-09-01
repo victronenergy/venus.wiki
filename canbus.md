@@ -1,4 +1,4 @@
-The main canbus driver in Linux is Socketcan. Which is the one we use in Venus: userland applications such as our VE.Can driver (`vecan-dbus`) as well as firmware update commandline executables all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
+The main canbus driver in the Linux world is Socketcan. Which is the one we use in Venus. Userland applications such as our VE.Can driver (`vecan-dbus`) as well as firmware update commandline executables all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
 
 For our GX devices, we use two types of canbus hardware: controllers native in the System on Chip (SoC), and external can controllers, connected to the SoC over serial port, on a real uart or over USB; and then we use [the slcan driver](https://github.com/torvalds/linux/commits/master/drivers/net/can/slcan.c).
 
