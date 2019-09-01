@@ -1,5 +1,6 @@
-The main canbus driver in Linux is Socketcan. Which is the one we use in Venus: userland application such as our VE.Can driver as well as firmware update commandline executables all connect to the socketcan driver. For details, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
+The main canbus driver in Linux is Socketcan. Which is the one we use in Venus: userland application such as our VE.Can driver as well as firmware update commandline executables all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
 
+Here is a few examples for how to see details on available interfaces (look for can0 and can1):
 ```
 $ ip link show
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
