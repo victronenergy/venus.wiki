@@ -1,4 +1,18 @@
-The main canbus driver in Linux is Socketcan. Which is the one we use in Venus: userland application such as our VE.Can driver as well as firmware update commandline executables all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
+The main canbus driver in Linux is Socketcan. Which is the one we use in Venus: userland applications such as our VE.Can driver (`vecan-dbus`) as well as firmware update commandline executables all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
+
+For our GX devices, we use two types of canbus hardware: controllers native in the System on Chip (SoC), and external can controllers, connected to the SoC over serial port, on a real uart or over USB; and then we use [the slcan driver](https://github.com/torvalds/linux/commits/master/drivers/net/can/slcan.c).
+
+On the userland side, there are various services & commandline executables used:
+
+- vecan_dbus: the VE.Can driver; used for NMEA2000 & VE.Can.
+- canbms-bms: the driver for canbus-bms-es like BYD, Pylon & Freedomwon.
+- vup: commandline firmware updating; its used by the VRM Remote Firmware feature.
+
+All of it is managed by the gui: depending on what baudrate & profile chosen by the user, the gui executable will start the right driver against the right can-interface(s); as well as set the proper baudrate on that interface.
+
+Setting the baudrate is done by calling the [can-set-rate script](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-connectivity/can-utils/files/can-set-rate).
+
+For slcan, there is some further magic in udev. And then there are the /etc/venus/canbus_ports* configuration files.
 
 Here is a few examples for how to see details on available interfaces (look for can0 and can1):
 ```
@@ -19,7 +33,6 @@ $ ip link show
     link/can 
 ```
 
-In Venus we typically have two types: drives for the controllers native in the SoCs we use. So thats a TI HECC driver and others. And, we use external can controllers, connected to the SoC over serial port, on a real uart or over USB; and then we use [the slcan driver](https://github.com/torvalds/linux/commits/master/drivers/net/can/slcan.c).
 
 This command shows the details of a canbus. Note that not all info might be meaningfull: not all drivers perse support or fields:
 ```
