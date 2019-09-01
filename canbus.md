@@ -18,13 +18,11 @@ $ ip link show
     link/can 
 ```
 
-Only the interfaces that are up show up in ifconfig.
-
 In Venus we typically have two types: drives for the controllers native in the SoCs we use. So thats a TI HECC driver and others. And, we use external can controllers, connected to the SoC over serial port, on a real uart or over USB; and then we use [the slcan driver](https://github.com/torvalds/linux/commits/master/drivers/net/can/slcan.c).
 
 This command shows the details of a canbus. Note that not all info might be meaningfull: not all drivers perse support or fields:
 ```
-ip -details -statistics link show can0
+$ ip -details -statistics link show can0
 5: can0: <NOARP,UP,LOWER_UP,ECHO> mtu 16 qdisc pfifo_fast state UNKNOWN mode DEFAULT group default qlen 10
     link/can  promiscuity 0 
     can state ERROR-ACTIVE restart-ms 100 
