@@ -148,6 +148,29 @@ Test by:
 
 tbd
 
+Background info:
+
+Messages can be dropped in multiple places. First of all, make sure they are properly
+sent on the bus, by hooking some known 100% working device up and checking its reads.
+
+Then, in the slcan example, the whole pipe looks like this:
+
+```
+msg -> CAN-Controller -> uC -> uC-UART ->Linux-UART ->slcan -> socketcan -> userland.
+```
+
+Now, messages can be dropped in lots of places. And for different reasons. The obvious buffer full.
+But also a parity error on the uart for example.
+
+In the case of slcan, everything dropped on slcan level is visible as a rx-error on ifconfig output.
+
+Socketcan will also drop messages: it does so in case the userland application isn't keeping up with the in flow. How to debug, and more info here:
+
+1. https://marc.info/?l=linux-can&m=152447184508310&w=2 (missing frames (but no errors))
+2. http://socket-can.996257.n3.nabble.com/Frame-Loss-during-RX-td2828.html
+
+(the socket-can mailinglist was moved in 2011 to linux-can)
+
 ### 6. All messages must arrive in the same sequence as sent: no re-ordering
 
 tbd
