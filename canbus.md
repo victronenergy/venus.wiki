@@ -162,6 +162,10 @@ msg -> CAN-Controller -> uC -> uC-UART ->Linux-UART ->slcan -> socketcan -> user
 Now, messages can be dropped in lots of places. And for different reasons. The obvious buffer full.
 But also a parity error on the uart for example.
 
+As far as I understood:
+- anything dropped in the uC is not normally visible. Perhaps via querying the slcand driver.
+- anything dropped in the Linux-UART, tty system will be visible as RX error on the ifconfig output.
+- anything dropped by socketcan (only reason for that would be that the connected userland application didn't read from the queue in time) *is* readable, for example by using `candump -d`. See also [3].
 In the case of slcan, everything dropped on slcan level is visible as a rx-error on ifconfig output.
 
 Socketcan will also drop messages: it does so in case the userland application isn't keeping up with the in flow. How to debug, and more info here:
