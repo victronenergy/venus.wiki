@@ -132,6 +132,15 @@ Querying devices
 985.025 { 6.0.0.EE.FF.F0| 0x4B 0x01 0xC0 0x2C 0x00 0x82 0x32 0xC0
 001.012 < 6.0.0.EE.FF.E0| 0x64 0x00 0xC0 0x2C 0x00 0x82 0xF0 0xC0
 001.145 < 7.0.0.EF.FF.E0| 0x66 0x99 0x01 0x20 0xFF 0xFF 0x00 0x00
+
+dumpMsg(gw, (J1939Msg*) rawCanMsg, rawCanMsg->flags & VE_CAN_RTR ? "[" :
+							rawCanMsg->flags & VE_CAN_IS_LOOP ? "{" :
+							rawCanMsg->flags & VE_CAN_LOCALHOST ? "[" : "<"
+						);
+
+dumpMsg(gw, (J1939Msg*) rawCanMsg, (rawCanMsg->flags & VE_CAN_RTR ? "]" : ">"));
+	
+From canhw_driver.c
 ```
 
 ### 4. No TX messages lost
