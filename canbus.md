@@ -168,6 +168,7 @@ Socketcan will also drop messages: it does so in case the userland application i
 
 1. https://marc.info/?l=linux-can&m=152447184508310&w=2 (missing frames (but no errors))
 2. http://socket-can.996257.n3.nabble.com/Frame-Loss-during-RX-td2828.html
+3. http://socket-can.996257.n3.nabble.com/ANNOUNCE-new-socket-level-option-to-report-number-of-rx-queue-overflows-td1929.html
 
 (the socket-can mailinglist was moved in 2011 to linux-can)
 
