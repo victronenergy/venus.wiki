@@ -163,7 +163,7 @@ Now, messages can be dropped in lots of places. And for different reasons. The o
 But also a parity error on the uart for example.
 
 As far as I understood:
-- anything dropped in the uC is not normally visible. Perhaps via querying the slcand driver.
+- anything dropped in the uC is not normally visible. There is no feature for it in the slcan protocol; nor in the slcan.c driver. Perhaps it could be done by using slcand to query the CAN Adapter, though I don't see how you can do it without causing an interruption.
 - anything dropped in the Linux-UART, tty system will be visible as RX error on the ifconfig output.
 - anything dropped by socketcan (only reason for that would be that the connected userland application didn't read from the queue in time) *is* readable, for example by using `candump -d`. See also [3].
 In the case of slcan, everything dropped on slcan level is visible as a rx-error on ifconfig output.
