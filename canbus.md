@@ -83,3 +83,41 @@ root@nanopi:/sys/class/net/can1# grep '.*' ./statistics/*
 ./statistics/tx_packets:62
 ./statistics/tx_window_errors:0
 ```
+
+## Testing
+
+### 1. Going to, and auto-recovery from, error passive
+
+By unplugging it, ie. no other device to talk to (or ack), the controller goes into error-passive.
+
+Test that:
+1a) it really went into error passive
+1b) that it auto recovers from that.
+
+### 2. Auto-recovery from bus-off mode
+After x amount of issues, a can controller goes bus off: it no longer transmits on the bus. It will need a command from the CPU to get going again. See google for more info.
+
+How to get a bus-off is not 100% clear. We can try putting another device on the same bus on a wrong bit rate.
+
+Test that:
+2a) it really went in to bus off
+2b) that it auto-recovers. In Venus OS; we use the `restart-ms 100` setting for that, see socketcan documentation.
+
+### 3. Check that the loopback works
+A working loopback is a requirement of our userland applications. An application that sends data needs to receive its own messages back, as well as messages sent out by others (on other sockets) on the same can interface.
+
+Test by:
+4a) when you send a message; its also received back on the same socket. (vup -d: you should see each sent message twice, once sent and once received)
+4b) sending a message on another socket is looped back. (run vup & candump on the same socket).
+
+### 4. No TX messages lost
+
+Never ever under no circumstance (other than time-outs) should it be possible for a driver to accept a TX message from a userland application and then later in the process drop it, before putting it out on the canbus.
+
+Userland applications rely on this behaviour: they'll keep pushing frames into the socket, expecting all of them to be sent, until told to stop & wait first;
+
+Test by:
+
+### 5. No RX messages lost
+
+....
