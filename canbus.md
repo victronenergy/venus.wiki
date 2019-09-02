@@ -86,7 +86,7 @@ root@nanopi:/sys/class/net/can1# grep '.*' ./statistics/*
 
 ## Testing
 
-### 1. Going to, and auto-recovery from, error passive
+### 1. Going to, and auto-recovery from- error passive
 
 By unplugging it, ie. no other device to talk to (or ack), the controller goes into error-passive.
 
