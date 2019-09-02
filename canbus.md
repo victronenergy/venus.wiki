@@ -1,13 +1,13 @@
 ## Introduction
 
-The main canbus driver in the Linux world is Socketcan. Which is the one we use in Venus. Userland applications such as our VE.Can driver (`vecan-dbus`) as well as firmware update commandline executables all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
+The main canbus driver in the Linux world is Socketcan. Which is the one we use in Venus. Userland applications such as our VE.Can driver (`vecan-dbus`) as well as firmware update commandline executables (`vup`) all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
 
 For our GX devices, we use two types of canbus hardware: controllers native in the System on Chip (SoC), and external can controllers, connected to the SoC over serial port, on a real uart or over USB; and then we use [the slcan driver](https://github.com/torvalds/linux/commits/master/drivers/net/can/slcan.c).
 
-On the userland side, there are various services & commandline executables used:
+On the userland side, these are the main services & commandline executables used:
 
-- vecan_dbus: the VE.Can driver; used for NMEA2000 & VE.Can.
-- canbms-bms: the driver for canbus-bms-es like BYD, Pylon & Freedomwon.
+- vecan_dbus: interfaces between the canbus and D-Bus using the NMEA2000/VE.Can protocol.
+- canbms-bms: interfaces between the canbus and D-Bus using the canbus-bms protoco, as used by BYD, Pylon & Freedomwon and more.
 - vup: commandline firmware updating; its used by the VRM Remote Firmware feature.
 
 All of it is managed by the gui: depending on what baudrate & profile chosen by the user, the gui executable will start the right driver against the right can-interface(s); as well as set the proper baudrate on that interface.
