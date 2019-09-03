@@ -162,7 +162,8 @@ Test by:
 
 ### 5. No RX messages lost
 
-tbd
+- make sure to stop the victron can processes (svc -t, both vecan-dbus and dbus-can-bms)
+- connect two devices together in the test; not more
 
 Background info:
 
