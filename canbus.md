@@ -133,14 +133,21 @@ Querying devices
 001.012 < 6.0.0.EE.FF.E0| 0x64 0x00 0xC0 0x2C 0x00 0x82 0xF0 0xC0
 001.145 < 7.0.0.EF.FF.E0| 0x66 0x99 0x01 0x20 0xFF 0xFF 0x00 0x00
 
-dumpMsg(gw, (J1939Msg*) rawCanMsg, rawCanMsg->flags & VE_CAN_RTR ? "[" :
-							rawCanMsg->flags & VE_CAN_IS_LOOP ? "{" :
-							rawCanMsg->flags & VE_CAN_LOCALHOST ? "[" : "<"
-						);
+**** Explanation of used characters ****
 
-dumpMsg(gw, (J1939Msg*) rawCanMsg, (rawCanMsg->flags & VE_CAN_RTR ? "]" : ">"));
-	
-From canhw_driver.c
+>                    -> Frame was sent by us.
+<                    -> Frame was received from other device.
+{ = VE_CAN_IS_LOOP   -> Frame is a looped back frame sent out on same socket.
+                        So, in above example, sent by ourselves == vup.
+[ = VE_CAN_LOCALHOST -> Frame was sent by someone on the same device but on
+                        another socket.
+
+Source: https://github.com/victronenergy/velib/blob/master/src/canhw/canhw_driver.c#L886
+Note that the source also lists [ as a VE_CAN_RTR, but thats not used in our application, and
+messages with the RTR bit set are dropped, see [1] & [2].
+
+[1] https://git.victronenergy.com/can/can-bus-bms/blob/master/src/task.c#L459
+[2] (add same link for velib application)
 ```
 
 ### 4. No TX messages lost
