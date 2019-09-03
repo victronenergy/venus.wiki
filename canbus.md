@@ -152,7 +152,7 @@ messages with the RTR bit set are dropped, see [1] & [2].
 
 ### 4. No TX messages lost
 
-Never ever under no circumstance (other than time-outs) should it be possible for a driver to accept a TX message from a userland application and then later in the process drop it, before putting it out on the canbus.
+Never ever under no circumstance should it be possible for a driver to accept a TX message from a userland application and then later in the process drop it, before putting it out on the canbus.
 
 Userland applications rely on this behaviour: they'll keep pushing frames into the socket, expecting all of them to be sent, until told to stop & wait first;
 
