@@ -84,7 +84,17 @@ root@nanopi:/sys/class/net/can1# grep '.*' ./statistics/*
 ./statistics/tx_window_errors:0
 ```
 
+
 ## Testing
+
+### 0. Summary of the requirements
+
+1) a real loopback function
+2) auto recovery from bus-off (ie. bus-off event to linux & controllable; unlike slcan looks like to be)
+3) TX: no frames dropping ever
+4) RX: no frames dropping under certain conditions: 250kBits, dlc=8, preferably 500kbps as well to make sure.
+5) RX: no frames reordering under same conditions as (4).
+6) Preferably proper error reporting, like bus-off events etc.
 
 ### 1. Going to, and auto-recovery from- error passive
 
