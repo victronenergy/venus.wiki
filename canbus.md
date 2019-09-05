@@ -224,6 +224,31 @@ Socketcan will also drop messages: it does so in case the userland application i
 
 (the socket-can mailinglist was moved in 2011 to linux-can)
 
+#### Using cansequence
+
+For testing, we use cansequence, see [pengutronix/can-utils](https://git.pengutronix.de/cgit/tools/canutils/tree/).
+
+#### To poll or not to poll
+
+Running cansequence only works when using the -p option, which makes it use poll.
+
+Set the tx_queue_length to 1000 or so, to make sure it works when testing.
+
+The reason:
+Tthe CAN-bus has a low tx_queue_len (which is good, otherwise there are piority inversion issues, respond delays etc) 
+
+poll on the other hand expects a rather large buffer.
+
+see https://rtime.felk.cvut.cz/can/socketcan-qdisc-final.pdf paragraph 3.4, and here is more about it, http://socket-can.996257.n3.nabble.com/Solving-ENOBUFS-returned-by-write-td2886.html
+
+(but the patch is never accepted)
+
+
+
+
+
+
+
 ### 6. All messages must arrive in the same sequence as sent: no re-ordering
 
 tbd
