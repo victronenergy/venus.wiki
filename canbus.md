@@ -112,6 +112,8 @@ The loopback is used for at least two cases:
 
 Note: this can be done on a per message bases, see VE_CAN_DO_LOOP, but linux doesn't support that.
 
+VE_CAN_LOCALHOST is used to filter out devices with are forwarded to the can-bus. E.g. if there is a battery monitor connected to usb and its data is also send to the CAN-bus, vup should not report it again as another device otherwise it will be found twice.
+
 Tests:
 
 - 3a - driver supports loopback: fallback in PF_CAN is *not* good enough
