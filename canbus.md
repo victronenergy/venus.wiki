@@ -108,7 +108,7 @@ A working loopback is a requirement of our userland applications. An application
 
 The loopback is used for at least two cases:
 - Determine if a message is actually send to the bus
-- Handle broadcast request, when asking all nodes to respond, the requesting node itself should answer as well.
+- Handle broadcast request, when asking all nodes to respond, the requesting node itself should answer as well. (and for completeness all other processes)
 
 Note: this can be done on a per message bases, see VE_CAN_DO_LOOP, but linux doesn't support that.
 
