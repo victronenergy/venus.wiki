@@ -110,7 +110,7 @@ The loopback is used for at least two cases:
 - Determine if a message is actually send to the bus
 - Handle broadcast request, when asking all nodes to respond, the requesting node itself should answer as well.
 
-Note: this can be done a per message bases, see VE_CAN_DO_LOOP, but linux doesn't support that.
+Note: this can be done on a per message bases, see VE_CAN_DO_LOOP, but linux doesn't support that.
 
 Tests:
 
