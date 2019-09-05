@@ -104,7 +104,7 @@ Test that:
 2b) that it auto-recovers. In Venus OS; we use the `restart-ms 100` setting for that, see socketcan documentation.
 
 ### 3. Check that the loopback works OK
-A working loopback is a requirement of our userland applications. An application that sends data needs to receive its own messages back, as well as messages sent out by others (on other sockets) on the same can interface. And (preferably) in the sane order; otherwise data obtained via e.g. candump will in different order as the order in which userland applications receive the frames, when having multiple applications send at the same time [1, chapter 6.2].
+A working loopback is a requirement of our userland applications. An application that sends data needs to receive its own messages back, as well as messages sent out by others (on other sockets) on the same can interface. And in the same order; otherwise data obtained via e.g. candump will in different order as the order in which userland applications receive the frames, when having multiple applications send at the same time [1, chapter 6.2].
 
 Tests:
 
@@ -112,7 +112,7 @@ Tests:
 - 3b - when you send a message; its also received back on the same socket.
 - 3c - sending a message on another socket is looped back. (run vup & candump on the same socket).
 
-#### 3a 
+#### 3a loopback sequence order
 
 ```
  6.2 local loopback of sent frames
@@ -127,12 +127,10 @@ Tests:
 ```
 From https://www.kernel.org/doc/Documentation/networking/can.txt
 
-* slcan does not support proper loopback: 
-https://github.com/torvalds/linux/blob/master/drivers/net/can/slcan.c#L449
 * sunxi does: https://github.com/torvalds/linux/blob/master/drivers/net/can/sun4i_can.c#L812
 * ti_hecc does: https://github.com/torvalds/linux/blob/master/drivers/net/can/ti_hecc.c#L952
-
-
+* slcan does not support proper loopback: 
+https://github.com/torvalds/linux/blob/master/drivers/net/can/slcan.c#L449. Because of that ... tbd
 
 #### 3b & c
 
