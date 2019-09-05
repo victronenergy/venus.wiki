@@ -106,6 +106,12 @@ Test that:
 ### 3. Check that the loopback works OK
 A working loopback is a requirement of our userland applications. An application that sends data needs to receive its own messages back, as well as messages sent out by others (on other sockets) on the same can interface. And in the same order; otherwise data obtained via e.g. candump will in different order as the order in which userland applications receive the frames, when having multiple applications send at the same time [1, chapter 6.2].
 
+The loopback is used for at least two cases:
+- Determine if a message is actually send to the bus
+- Handle broadcast request, when asking all nodes to respond, the requesting node itself should answer as well.
+
+Note: this can be done a per message bases, see VE_CAN_DO_LOOP, but linux doesn't support that.
+
 Tests:
 
 - 3a - driver supports loopback: fallback in PF_CAN is *not* good enough
