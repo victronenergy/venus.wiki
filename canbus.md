@@ -28,7 +28,7 @@ For slcan, there is some further magic in udev. And then there are the /etc/venu
 ### 0. Summary of the requirements
 
 1) a real loopback function
-2) auto recovery from bus-off (ie. bus-off event to linux & controllable; unlike slcan looks like to be)
+2) auto recovery from bus-off (usually done by Linux; driver needs to support it)
 3) TX: no frames dropping ever
 4) RX: no frames dropping under certain conditions: 250kBits, dlc=8, preferably 500kbps as well to make sure.
 5) RX: no frames reordering under same conditions as (4).
