@@ -103,13 +103,38 @@ Test that:
 2a) it really went in to bus off
 2b) that it auto-recovers. In Venus OS; we use the `restart-ms 100` setting for that, see socketcan documentation.
 
-### 3. Check that the loopback works
-A working loopback is a requirement of our userland applications. An application that sends data needs to receive its own messages back, as well as messages sent out by others (on other sockets) on the same can interface.
+### 3. Check that the loopback works OK
+A working loopback is a requirement of our userland applications. An application that sends data needs to receive its own messages back, as well as messages sent out by others (on other sockets) on the same can interface. And (preferably) in the sane order; otherwise data obtained via e.g. candump will in different order as the order in which userland applications receive the frames, when having multiple applications send at the same time [1, chapter 6.2].
 
 Tests:
 
-- 3a - when you send a message; its also received back on the same socket.
-- 3b - sending a message on another socket is looped back. (run vup & candump on the same socket).
+- 3a - driver supports loopback: fallback in PF_CAN is *not* good enough
+- 3b - when you send a message; its also received back on the same socket.
+- 3c - sending a message on another socket is looped back. (run vup & candump on the same socket).
+
+#### 3a 
+
+```
+ 6.2 local loopback of sent frames
+
+  As described in chapter 3.2 the CAN network device driver should
+  support a local loopback functionality similar to the local echo
+  e.g. of tty devices. In this case the driver flag IFF_ECHO has to be
+  set to prevent the PF_CAN core from locally echoing sent frames
+  (aka loopback) as fallback solution:
+
+    dev->flags = (IFF_NOARP | IFF_ECHO);
+```
+From https://www.kernel.org/doc/Documentation/networking/can.txt
+
+* slcan does not support proper loopback: 
+https://github.com/torvalds/linux/blob/master/drivers/net/can/slcan.c#L449
+* sunxi does: https://github.com/torvalds/linux/blob/master/drivers/net/can/sun4i_can.c#L812
+* ti_hecc does: https://github.com/torvalds/linux/blob/master/drivers/net/can/ti_hecc.c#L952
+
+
+
+#### 3b & c
 
 On a CCGX, a vup output looks like this:
 ```
