@@ -128,10 +128,15 @@ Indicators of various automatic functions such as enhancing or syncing the
 VE.Bus SOC. See user manual for more info.
 
 ```
-/Control/ExtraBatteryCurrent
-/Control/SolarChargeCurrent
-/Control/SolarChargeVoltage
-/Control/VebusSoc
+/Control/ExtraBatteryCurrent -> 0: no syncing, 1: solar charger current synced with Multi to improve SOC
+/Control/SolarChargeCurrent  -> 0: no limiting, 1: solar charger limited by user setting or intelligent battery
+/Control/SolarChargeVoltage  -> 0: no control, 1: solar charger voltage is controlled by intelligent battery or Multi
+/Control/VebusSoc            -> 0: no syncing, 1: battery SOC is synced with the Multi
+/Control/BatteryCurrentSense -> 0: Disabled (battery current is NOT sent to solar chargers).
+                                1: Disabled because ESS is used.
+                                2: Disabled because there are no compatible solar chargers.
+                                3: Disabled because a suitable battery monitor is not available.
+                                4: Enabled (battery current is sent to solar chargers to improve tail detection).
 ```
 
 Aggregated System State, used to display and record a more comprehensive view of what the system is doing. This mostly mirrors VE.Bus states, but adds more. It also breaks out separate conditions as flags.
