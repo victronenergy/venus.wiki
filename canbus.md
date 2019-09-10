@@ -17,9 +17,9 @@ On the userland side, these are the main services & commandline executables used
 - canbms-bms: interfaces between the canbus and D-Bus using the canbus-bms protoco, as used by BYD, Pylon & Freedomwon and more.
 - vup: commandline firmware updating; its used by the VRM Remote Firmware feature.
 
-All of it is managed by the gui: depending on what baudrate & profile chosen by the user, the gui executable will start the right driver against the right can-interface(s); as well as set the proper baudrate on that interface.
+All of it is managed by the gui: depending on what bitrate & profile chosen by the user, the gui executable will start the right driver against the right can-interface(s); as well as set the proper bitrate on that interface.
 
-Setting the baudrate is done by calling the [can-set-rate script](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-connectivity/can-utils/files/can-set-rate).
+Setting the bitrate is done by calling the [can-set-rate script](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-connectivity/can-utils/files/can-set-rate).
 
 For slcan, there is some further magic in udev. And then there are the /etc/venus/canbus_ports* configuration files.
 
