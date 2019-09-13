@@ -133,7 +133,7 @@ VE.Bus SOC. See user manual for more info.
 /Control/SolarChargeVoltage  -> 0: no control, 1: solar charger voltage is controlled by intelligent battery or Multi
 /Control/VebusSoc            -> 0: no syncing, 1: battery SOC is synced with the Multi
 /Control/BatteryCurrentSense -> 0: Disabled (battery current is NOT sent to solar chargers).
-                                1: Disabled because ESS is used.
+                                1: Disabled because External control (ESS or intelligent battery) is used.
                                 2: Disabled because there are no compatible solar chargers.
                                 3: Disabled because a suitable battery monitor is not available.
                                 4: Enabled (battery current is sent to solar chargers to improve tail detection).
