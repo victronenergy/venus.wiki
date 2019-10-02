@@ -7,7 +7,7 @@
 | beaglebone   | Octo GX    | 4GB (1)   | 512MB       | ti335x        | cortexa8hf     | BEAGLECORE BCM1.STR    |
 | canvu500     | CANvu GX   | 256MB     | 256MB       | imx6sx i.MX_6SoloX       | a9 single core |                        |
 | raspberrypi2 |            |           |             |               | cortexa7hf     |                        |       
-| sunxi        |            | 4GB or 8GB   | 256MB or 512MB | Allwinner H3  | cortexa7hf quad core   | NanoPi Neo Core-LTS    |
+| nanopi        |            | 4GB or 8GB   | 256MB or 512MB | Allwinner H3  | cortexa7hf quad core   | NanoPi Neo Core-LTS    |
 | einstein     |            | 4GB        | 1GB         | Allwinner A20 | cortexa7(hf?) dual core | CubieTech Einstein A20 |
 
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
