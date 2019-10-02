@@ -1,13 +1,13 @@
 # Comparison of machines
 
-| name         | products   | flash     | RAM         | SoC           | Arch.          | Module                 |
+| name in OE       | products   | flash     | RAM         | SoC           | Arch.          | Module                 |
 |--------------|:----------:|:---------:|:-----------:|:-------------:|:--------------:|:----------------------:|
 | ccgx         | CCGX       | ~512MB    | 256MB       | ti            | cortexa8hf     | TAM3517                |
 | beaglebone   | Venus_GX   | 4GB (1)   | 512MB       | ti335x        | cortexa8hf     | bbe                    |
 | beaglebone   | Octo GX    | 4GB (1)   | 512MB       | ti335x        | cortexa8hf     | BEAGLECORE BCM1.STR    |
 | canvu500     | CANvu GX   | 256MB     | 256MB       | imx6sx i.MX_6SoloX       | a9 single core |                        |
 | raspberrypi2 |            |           |             |               | cortexa7hf     |                        |       
-| nanopi        | MP-II GX and ES-II GX   | 4GB or 8GB   | 256MB or 512MB | Allwinner H3  | cortexa7hf quad core   | NanoPi Neo Core-LTS    |
+| nanopi        | GX Card in MP-II, Maxi GX and ES-II | 4GB or 8GB   | 256MB or 512MB | Allwinner H3  | cortexa7hf quad core   | NanoPi Neo Core-LTS    |
 | einstein     | Cerbo GX  | 4GB        | 1GB         | Allwinner A20 | cortexa7(hf?) dual core | CubieTech Einstein A20 |
 
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
