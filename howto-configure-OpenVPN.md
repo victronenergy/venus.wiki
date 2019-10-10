@@ -1,11 +1,12 @@
-TODO WRITE A FEW LINES WHY YOU'D WANT THIS.
+# Why
+Adding an OpenVPN client to VenusOS allows secure remote access to VenusOS which will work in all but the most restrictive environments regardless of what routers/firewalls are in place at the remote location. OpenVPN would not only allow secure remote access to VenusOS but also to devices on the local network, such as PV inverters via ssh tunnels and port forwarding.
 
-This page describes how you can set up an OpenVPN client on VenusOS. It assumes you are familiar with OpenVPN. There are many articles online describing how to set up OpenVPN servers and clients. OpenVPN documentation can be found [here.](https://openvpn.net/community-resources/) 
+# Prerequisites
+This page assumes you are familiar with OpenVPN servers and clients and network topology. You will need to set up an OpenVPN server to which the OpenVPN client on VenusOS will connect. This page describes how you can set up an OpenVPN client on VenusOS. There are many articles online describing how to set up OpenVPN servers and clients. OpenVPN documentation can be found [here.](https://openvpn.net/community-resources/) 
 
+TODO: BELOW INSTRUCTION DOESN'T DO ANYTHING TO MAKE THIS SURVIVE A FIRMWARE UPDATE: FULL ROOTFS WILL BE WIPED. SEE ROOTFS INSTRUCTION FOR HOW TO MAKE SOMETHING THAT SURVIVES A ROOTFS UPDATE.
 
-TODO: THIS INSTALLATION INSTRUCTION WILL BE DIFFERENT ONCE v2.40~35 IS AVAILABLE: BY THEN YOU CAN INSTALL IT USING opkg update & opkg install openvpn command.
-
-TODO: BELOW INSTRUCTION DOESN'T DO ANYTHING TO MAKE THIS SURVIVE A FIRMWRAE UPDATE: FULL ROOTFS WILL BE WIPED. SEE ROOTFS INSTRUCTION FOR HOW TO MAKE SOMETHING THAT SURVIVES A ROOTFS UPDATE.
+# Installation
 
 1. Create a directory on the persistent data volume: `mkdir /data/openvpn`
 
@@ -17,19 +18,29 @@ TODO: BELOW INSTRUCTION DOESN'T DO ANYTHING TO MAKE THIS SURVIVE A FIRMWRAE UPDA
 ```
 #!/bin/bash
 
+OPENVPN=/data/openvpn
 INSTALLED=$(opkg list_installed | grep openvpn | wc -l)
-CONFIG=[your OpenVPN client configuration file here]
+CONFIG=YSL.vpn.OSL.conf
+PACKAGE=openvpn_2.4.3-r0_cortexa7hf-neon-vfpv4.ipk
 
 if [ $INSTALLED -eq 0 ]
 then
-	opkg install /data/openvpn/openvpn_2.4.3-r0_cortexa7hf-neon-vfpv4.ipk
-	mkdir /etc/openvpn
+	opkg update
+	IN_REPO=$(opkg list openvpn | wc -l)
+	if [ $IN_REPO -eq 0 ]
+	then
+		if [ -f $OPENVPN/$PACKAGE ]; then opkg install $OPENVPN/$PACKAGE; fi
+	else
+		opkg install openvpn
+	fi
+	if [ ! -d /etc/openvpn ]; then mkdir /etc/openvpn; fi
 fi
 
-if [ ! -h /etc/openvpn/$CONFIG ]; then ln -s /data/openvpn/$CONFIG	/etc/openvpn/$CONFIG; fi
-if [ ! -h /etc/default/openvpn ]; then ln -s /data/openvpn/openvpn	/etc/default/openvpn; fi
+if [ ! -h /etc/openvpn/$CONFIG ]; then ln -s $OPENVPN/$CONFIG	/etc/openvpn/$CONFIG; fi
+if [ ! -h /etc/default/openvpn ]; then ln -s $OPENVPN/openvpn	/etc/default/openvpn; fi
 
 /etc/init.d/openvpn start
+
 ```
 5. Edit the script so the CONFIG variable refers to your VPN configuration file.
 
