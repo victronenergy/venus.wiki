@@ -1,8 +1,8 @@
 # Why
-Adding an OpenVPN client to VenusOS allows secure remote access to VenusOS which will work in all but the most restrictive environments regardless of what routers/firewalls are in place at the remote location. OpenVPN would not only allow secure remote access to VenusOS but also to devices on the local network, such as PV inverters via ssh tunnels and port forwarding.
+Adding an OpenVPN client to VenusOS allows secure remote access to VenusOS which will work in all but the most restrictive environments without the need to modify routers or firewalls at the remote location. OpenVPN not only allows secure remote access to VenusOS but also to devices on the remote network, such as PV inverters, via ssh tunnels and port forwarding.
 
 # Prerequisites
-This page assumes you are familiar with OpenVPN servers and clients and network topology. You will need to set up an OpenVPN server to which the OpenVPN client on VenusOS will connect. This page describes how you can set up an OpenVPN client on VenusOS. There are many articles online describing how to set up OpenVPN servers and clients. OpenVPN documentation can be found [here.](https://openvpn.net/community-resources/) 
+This page assumes you are familiar with OpenVPN servers and clients. You will need to set up an OpenVPN server to which the OpenVPN client on VenusOS connects. This page describes how you can set up an OpenVPN client on VenusOS. There are many articles online describing how to set up OpenVPN servers and clients. OpenVPN documentation can be found [here.](https://openvpn.net/community-resources/) 
 
 TODO: BELOW INSTRUCTION DOESN'T DO ANYTHING TO MAKE THIS SURVIVE A FIRMWARE UPDATE: FULL ROOTFS WILL BE WIPED. SEE ROOTFS INSTRUCTION FOR HOW TO MAKE SOMETHING THAT SURVIVES A ROOTFS UPDATE.
 
