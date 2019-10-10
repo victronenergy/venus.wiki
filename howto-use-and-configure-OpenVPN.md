@@ -1,4 +1,11 @@
+TODO WRITE A FEW LINES WHY YOU'D WANT THIS.
+
 This page describes how you can set up an OpenVPN client on VenusOS. It assumes you are familiar with OpenVPN. There are many articles online describing how to set up OpenVPN servers and clients. OpenVPN documentation can be found [here.](https://openvpn.net/community-resources/) 
+
+
+TODO: THIS INSTALLATION INSTRUCTION WILL BE DIFFERENT ONCE v2.40~35 IS AVAILABLE: BY THEN YOU CAN INSTALL IT USING opkg update & opkg install openvpn command.
+
+TODO: BELOW INSTRUCTION DOESN'T DO ANYTHING TO MAKE THIS SURVIVE A FIRMWRAE UPDATE: FULL ROOTFS WILL BE WIPED. SEE ROOTFS INSTRUCTION FOR HOW TO MAKE SOMETHING THAT SURVIVES A ROOTFS UPDATE.
 
 1. Create a directory on the persistent data volume: `mkdir /data/openvpn`
 
