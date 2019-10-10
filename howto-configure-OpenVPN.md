@@ -33,15 +33,21 @@ then
 	else
 		opkg install openvpn
 	fi
-	if [ ! -d /etc/openvpn ]; then mkdir /etc/openvpn; fi
 fi
 
-if [ ! -h /etc/openvpn/$CONFIG ]; then ln -s $OPENVPN/$CONFIG	/etc/openvpn/$CONFIG; fi
-if [ ! -h /etc/default/openvpn ]; then ln -s $OPENVPN/openvpn	/etc/default/openvpn; fi
+# We may not have been able to install OpenVPN so let's see...
+INSTALLED=$(opkg list_installed | grep openvpn | wc -l)
 
-/etc/init.d/openvpn start
+if [ $INSTALLED -eq 1 ]
+then
+	if [ ! -d /etc/openvpn ]; then mkdir /etc/openvpn; fi
+	if [ ! -h /etc/openvpn/$CONFIG ]; then ln -s $OPENVPN/$CONFIG	/etc/openvpn/$CONFIG; fi
+	if [ ! -h /etc/default/openvpn ]; then ln -s $OPENVPN/openvpn	/etc/default/openvpn; fi
 
+	/etc/init.d/openvpn start
+fi
 ```
+
 5. Edit the script so the CONFIG variable refers to your VPN configuration file.
 
 6. Copy and paste the following text into `/data/openvpn/openvpn`:
