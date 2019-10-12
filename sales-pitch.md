@@ -1,4 +1,4 @@
-Venus is short for Victron Unix like distro with a linux kernel. The Venus OS runs on the [Color Control GX](https://www.victronenergy.com/panel-systems-remote-monitoring/color-control) and the [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx). It is also available for several variants of the Beaglebone- and also the RaspberryPi families, and also Nanopi and i.MX6 are underway.
+Venus is short for Victron Unix like distro with a linux kernel. The Venus OS runs on the [Color Control GX](https://www.victronenergy.com/panel-systems-remote-monitoring/color-control) and the [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx). It is also available for several variants of the Beaglebone- and also the RaspberryPi families and Allwinner and i.MX6 platforms.
 
 ### Proven & backed
 - Venus OS runs on 50.000+ devices, with 2000+ being added every month.
