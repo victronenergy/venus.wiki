@@ -57,6 +57,8 @@ Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqt
   - Modified the GUI to their own colors; and added windspeed meter and a few more devices.
 - Oceanvolt electric drive systems
   - Modified various things
+- Moixa
+- Greenrock
 
 ### Community
 - mailing list
