@@ -4,8 +4,6 @@ Adding an OpenVPN client to VenusOS allows secure remote access to VenusOS which
 # Prerequisites
 This page assumes you are familiar with OpenVPN servers and clients and IP networks. You will need to set up an OpenVPN server to which the OpenVPN client on VenusOS connects. This page describes how you can set up an OpenVPN client on VenusOS. There are many articles online describing how to set up OpenVPN servers and clients. OpenVPN documentation can be found [here.](https://openvpn.net/community-resources/) 
 
-TODO: BELOW INSTRUCTION DOESN'T DO ANYTHING TO MAKE THIS SURVIVE A FIRMWARE UPDATE: FULL ROOTFS WILL BE WIPED. SEE ROOTFS INSTRUCTION FOR HOW TO MAKE SOMETHING THAT SURVIVES A ROOTFS UPDATE.
-
 # Installation
 
 1. Create a directory on the persistent data volume: `mkdir /data/openvpn`
