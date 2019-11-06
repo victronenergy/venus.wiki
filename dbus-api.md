@@ -171,12 +171,11 @@ For VE.Direct, this is mapped to the VE_REG_DESCRIPTION1,
 __/Devices/…__\
 Initially, the  Devices object path was intented for products that operate in parallel or group mode; and because of that had only one service on the D-Bus. The /Devices path could then be used to address them individually. Examples of products operating in parallel mode are VE.Bus products (Inverters, Multi’s, Quattro’s), Skylla-i’s and MPPT 150/70’s. The first device will report under /Devices/0/… , the second device under /Devices/1/…. Etcetera. When relevant this numbering is kept equal to bus numbering. For example MK2-addressing.
 
-Per 2019, this has changed: for solar chargers we are no longer grouping the data on one D-Bus service, instead each solar charger will go on the D-Bus with its own service. Still we use the /Devices path, but then to have a generic API to find all devices. This is used by the VregLink API: the mqtt-rpc vreg-device-list method scans each d-bus service for its entries on the /Devices sub-tree and returns the assembled data.
+While put on the D-Bus, there was very little code actually using it. Per 2019, this has changed,
+VictonConnect is using the /Devices path to enumerate all devices to show as being connected to a GX Device. Part of adding 'GX over MQTT' to VictronConnect. And once listed, it users the VregLink (see below) for the Remote settings feature for solar chargers and other devices. The [mqtt-rpc vreg-device-list method](https://github.com/victronenergy/mqtt-rpc/blob/master/vregops.py#L4) scans each d-bus service for its entries on the /Devices sub-tree and returns the assembled data.
 
-Some examples: 
-
-	
-	vedirect_interface will publish only one entry per service. 
+vedirect_interface example. Note that vedirect_interface will publish only one entry per service, since
+there is also only one device connected.
 	
 	com.victronenergy.battery.ttyO2:
 	/Devices/0/CustomName        my-bmv
@@ -187,8 +186,9 @@ Some examples:
 	/Devices/0/ServiceName       com.victronenergy.battery.ttyO2
 	/Devices/0/VregLink          (API)
 	
-	vecan-dbus example, first item is a 1st generation solar charger (which has a grouped entry on D-Bus).
-and the second one a 2nd generation solar charger; which are all uniquely on D-Bus:
+vecan-dbus example. The first item is a 1st generation solar charger (which has a grouped entry on D-Bus).
+The second one is a 2nd generation solar charger; which are all uniquely on D-Bus. And for the VregLink
+they are found on the com.victronenergy.can0 service on D-Bus. **Not** under their individual entry on D-Bus.
 	
 	com.victronenergy.vecan.can0:
 	/Devices/2CC03E5D/CustomName        east-facing-array
@@ -201,6 +201,8 @@ and the second one a 2nd generation solar charger; which are all uniquely on D-B
 	/Devices/2CC03E5D/Serial            0015965 HQ1905944QQ               <- we could consider splitting this up.
 	/Devices/2CC03E5D/ServiceName       com.victronenergy.solarcharger.something
 	/Devices/2CC03E5D/VregLink          (API)
+
+	The second one:
 	/Devices/3DD03E5D/CustomName        east-facing-array
 	/Devices/3DD03E5D/DeviceInstance    0
 	/Devices/3DD03E5D/FirmwareVersion   v2.04
@@ -210,9 +212,10 @@ and the second one a 2nd generation solar charger; which are all uniquely on D-B
 	/Devices/3DD03E5D/ProductName       MPPT 150/70 Smart something
 	/Devices/3DD03E5D/Serial            0021124 HQ1250944QQ
 	/Devices/3DD03E5D/VregLink          (API)
+
+	(Note that above doesn't seem to fully match reality. Login to a system, ie hub-1 to see
+	what paths are available for real).
 	
-	Note that for the second entry, there is no ServiceName entered,
-since because of the grouping there is not necessarily a group item.
 
 __/Interfaces/...__ \
 The Interfaces object path is used when access to a certain product goes via known interfaces. For VE.Bus products for example you could find the MK2 in /Interfaces/, or the mk2-can and the mk2. The reasons to do this are:
