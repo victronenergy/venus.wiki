@@ -171,7 +171,7 @@ For VE.Direct, this is mapped to the VE_REG_DESCRIPTION1,
 __/Devices/…__\
 Initially, the  Devices object path was intented for products that operate in parallel or group mode; and because of that had only one service on the D-Bus. The /Devices path could then be used to address them individually. Examples of products operating in parallel mode are VE.Bus products (Inverters, Multi’s, Quattro’s), Skylla-i’s and MPPT 150/70’s. The first device will report under /Devices/0/… , the second device under /Devices/1/…. Etcetera. When relevant this numbering is kept equal to bus numbering. For example MK2-addressing.
 
-While put on the D-Bus, there was very little code actually using it. Per 2019, this has changed,
+Even though available on the D-Bus, there was very little code actually using these paths. Per 2019, this has changed,
 VictonConnect is using the /Devices path to enumerate all devices to show as being connected to a GX Device. Part of adding 'GX over MQTT' to VictronConnect. And once listed, it users the VregLink (see below) for the Remote settings feature for solar chargers and other devices. The [mqtt-rpc vreg-device-list method](https://github.com/victronenergy/mqtt-rpc/blob/master/vregops.py#L4) scans each d-bus service for its entries on the /Devices sub-tree and returns the assembled data.
 
 The paths used & required by VictronConnect are:
