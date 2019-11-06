@@ -8,6 +8,9 @@ pdf files of the schematic & pcb are available in the [venus-hardware repo](http
 * Remove (unpopulated) supercap option for rtc
 * Implement reset-pcba (for powersupply) onto the main board?
 
+ECNS:
+* ECN191017FHE03: R205 & R208 specified as pulse proof type resistors (28/10/2019)
+
 ### rev 0.70 (released to production)
 
 * Added testpads on VE.Direct GND and VDD 
