@@ -174,6 +174,16 @@ Initially, the  Devices object path was intented for products that operate in pa
 While put on the D-Bus, there was very little code actually using it. Per 2019, this has changed,
 VictonConnect is using the /Devices path to enumerate all devices to show as being connected to a GX Device. Part of adding 'GX over MQTT' to VictronConnect. And once listed, it users the VregLink (see below) for the Remote settings feature for solar chargers and other devices. The [mqtt-rpc vreg-device-list method](https://github.com/victronenergy/mqtt-rpc/blob/master/vregops.py#L4) scans each d-bus service for its entries on the /Devices sub-tree and returns the assembled data.
 
+The paths used & required by VictronConnect are:
+
+	/Devices/0/CustomName        my-bmv    <- used, but non mandatory, falls back to /ProductName
+	/Devices/0/DeviceInstance    258       <- used to subscribe to proper path from dbus-mqtt publishes
+	/Devices/0/FirmwareVersion   v2.06     <- not used; if needed, then fetched via VREG instead
+	/Devices/0/ProductId         0x0201    <- used to define the icon, mandatory
+	/Devices/0/ProductName       BMV-700   <- used but non mandatory: falls back to hardcoded list based on productids
+	/Devices/0/ServiceName       com.victronenergy.battery.ttyO2   <- used to do a firmware update
+	/Devices/0/VregLink          (API)
+
 vedirect_interface example. Note that vedirect_interface will publish only one entry per service, since
 there is also only one device connected.
 	
