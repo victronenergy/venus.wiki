@@ -142,11 +142,7 @@ If you have more than one vedirect device, repeat the process using different se
 
 This is the data producer that reads from the vebus, using the mk3-usb. Its predecessor, the mk2-usb is not supported. 
 
-    apt-get install libevent-pthreads-2.0-5 libevent-2.0-5
-    dpkg -i vebus-interface_2.30-r1.0_armhf.deb
-
-
-Warning: this package is not yet publicly available. Once it is; you need to do use a commandline option: `mk2-dbus -t mk3`
+    apt-get install mk2-dbus
 
 Once again, do a listing of the files in `/dev/serial/by-id`, eg:
 
