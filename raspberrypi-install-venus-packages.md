@@ -6,7 +6,7 @@ A subset of the Venus software is available for direct installation on Raspbian 
  * VEDirect MPPTs
  * BMV 700/702 battery monitors
 
-**Installing on a different release then [available](http://updates.victronenergy.com/feeds/venus/release/packages/) will likely cause problems.**
+**Installing on a different release the ones [available](http://updates.victronenergy.com/feeds/venus/release/packages/) will likely cause problems.**
 
 Make sure you run a supported release, e.g [Raspbian Jessie](https://downloads.raspberrypi.org/raspbian/images/raspbian-2017-07-05/).
 
