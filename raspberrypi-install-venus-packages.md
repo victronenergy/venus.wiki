@@ -171,9 +171,9 @@ Bring it up and check that it came up:
 
 Finally, register on the [VRM site](https://vrm.victronenergy.com/), and then [Add a site](https://vrm.victronenergy.com/site/add). The VRM Portal ID for your Raspberry Pi is the hardware address of the ethernet interface, which you may obtain by running this command:
 
-    ip link ls dev eth0 | grep ether
+    ip link ls dev eth0 | grep ether | awk '{print $2}' | sed 's/://g'
     
-The address following after `link/ether`, with the colons stripped, is the VRM Portal ID. This will be a 12-digit hexadecimal number that looks like this b827eb010101.
+This should return a 12-digit hexadecimal number that looks like this b827eb010101.
 
 Note: If you are running later versions of Raspbian, the network interface might not be called `eth0`. If you type `ifconfig` and none of the devices are named `eth0`, you will have to modify the python code a little to make it work. Edit `/opt/victronenergy/vrmlogger/ext/velib_python/ve_utils.py` and look for this line:
 
