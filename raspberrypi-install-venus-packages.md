@@ -201,6 +201,7 @@ For more details on dbus, refer to the [CCGX documentation](https://www.victrone
 
 ### Other packages
 A list of available packages can be obtained with:
+
     grep ^Package /var/lib/apt/lists/updates.victronenergy.com_feeds_venus_release_packages_raspbian-jessie_dists_jessie_main_binary-armhf_Packages | grep "^Package:"
 
 ### Hardware detection order
