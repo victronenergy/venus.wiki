@@ -176,7 +176,7 @@ This should return a 12-digit hexadecimal number that looks like this b827eb0101
 ### Other packages
 A list of available packages can be obtained with:
 
-    grep ^Package /var/lib/apt/lists/updates.victronenergy.com_feeds_venus_release_packages_raspbian-jessie_dists_jessie_main_binary-armhf_Packages | grep "^Package:"
+     grep -e "^Package:" /var/lib/apt/lists/updates.victronenergy.com_feeds_venus_release_packages_raspbian-jessie_dists_jessie_main_binary-armhf_Packages
 
 ### Hardware detection order
 
