@@ -26,11 +26,6 @@ All the steps below assume that you are `root`. If not, you need to use sudo to 
 
     sudo -i
 
-First you have to install an add-on for apt so it can handle https urls:
-
-    apt-get update
-    apt-get install apt-transport-https
-
 Then configure apt by adding a stub in sources.list.d.
 
     echo "deb https://updates.victronenergy.com/feeds/venus/release/packages/raspbian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
