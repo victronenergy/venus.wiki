@@ -58,8 +58,6 @@ Using https is preferred but you can disable the use of https with this command.
 
 ### Add the required CA certificate
 
-All steps to be performed as the root user.
-
 Copy the content below into a file named `/usr/local/share/ca-certificates/ccgx-ca.crt`:
 
 ```
