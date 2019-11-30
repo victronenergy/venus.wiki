@@ -173,12 +173,6 @@ Finally, register on the [VRM site](https://vrm.victronenergy.com/), and then [A
     
 This should return a 12-digit hexadecimal number that looks like this b827eb010101.
 
-## Further steps and debugging
-
-### Install dbus-cli
-
-For more details on dbus, refer to the [CCGX documentation](https://www.victronenergy.com/live/open_source:ccgx:commandline).
-
 ### Other packages
 A list of available packages can be obtained with:
 
