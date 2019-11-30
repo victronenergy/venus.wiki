@@ -38,7 +38,7 @@ Raspbian:
 
     echo "deb https://updates.victronenergy.com/feeds/venus/release/packages/raspbian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
 
-There after:
+Thereafter:
 
     apt-get update
 
