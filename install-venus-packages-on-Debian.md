@@ -93,6 +93,14 @@ Then run:
 
     update-ca-certificates
 
+## Register on the VRM site
+
+Finally, register on the [VRM site](https://vrm.victronenergy.com/), and then [Add a site](https://vrm.victronenergy.com/site/add). The VRM Portal ID for your Raspberry Pi is the hardware address of the ethernet interface, which you may obtain by running this command:
+
+    ip link ls dev eth0 | grep ether | awk '{print $2}' | sed 's/://g'
+    
+This should return a 12-digit hexadecimal number that looks like this b827eb010101.
+
 ## Configure vedirect-interface (optional)
 
 If you have equipment that use the VE.Direct serial protocol -- such as a BMV or MPPT charge controller -- you need to configure an instance of vedirect_interface for each one.
@@ -164,14 +172,6 @@ Bring it up and check that it came up:
     rm /etc/service/vebus-interface/log/down
     svc -u /etc/service/vebus-interface/log
     svstat /etc/service/vebus-interface/log
-
-## Register on the VRM site
-
-Finally, register on the [VRM site](https://vrm.victronenergy.com/), and then [Add a site](https://vrm.victronenergy.com/site/add). The VRM Portal ID for your Raspberry Pi is the hardware address of the ethernet interface, which you may obtain by running this command:
-
-    ip link ls dev eth0 | grep ether | awk '{print $2}' | sed 's/://g'
-    
-This should return a 12-digit hexadecimal number that looks like this b827eb010101.
 
 ### Other packages
 A list of available packages can be obtained with:
