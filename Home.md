@@ -19,8 +19,7 @@ normal installation and user documentation.
 
 Some examples to explain for who this information is:
 
-0. End-users that want to save a buck, and even though not covered by warranty or support,
-want to run Venus OS on a [RaspberryPi](https://www.raspberrypi.org/).
+0. End-users who want to run Venus OS on a [RaspberryPi](https://www.raspberrypi.org/), not covered by warranty or support.
 1. End-users with a software engineering or IT background that want to make their
 Victron installation do something extra or special.
 2. People wanting to add a driver, for example for a particular brand of Generator
