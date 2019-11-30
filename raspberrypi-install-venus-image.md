@@ -66,18 +66,13 @@ See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX
 If you need to enable WiFi but you lack an ethernet connection and cannot access the gui, you can use `connmanctl` to enable it. Follow [these instructions](https://wiki.archlinux.org/index.php/Connman#Wi-Fi).
 
 ### Connecting products
+#### Connecting products should work similar to Venus devices, besides:
+
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
 
 Since there is no onboard MK3 on the Pi, nor is there an expansion board available, a MK3-USB needs to be used. Plugging in the MK3 should work out of the box, no additional configuration is required. The mk2-usb is not supported.
-
-#### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
-
-Tested with a single MPPT via USB. Works.
 
 #### Connect to a VE.Can product
 
 A number of CAN interface devices have been tested and are detailed here: [RPi CAN Interfaces](https://github.com/victronenergy/venus/wiki/RaspberryPi-CAN-Interfaces)
 
-#### Connect to a product via Ethernet (Energy meter, Fronius Inverter, etc)
-
-Untested, but should work.
