@@ -18,7 +18,7 @@ Further more, be aware that it’s also possible to run a complete Venus image o
 
 # Installation
 
-These steps document the process for Rasbian Jessie. The process for Debian (armhf) is similar.
+These steps document the process to install packages on Debian (armhf).
 
 ## Preliminary preparation
 
