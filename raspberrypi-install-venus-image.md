@@ -49,7 +49,7 @@ DO NOT USE THE 5V SUPPLY!
 * For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Note that the Raspberry Pi image is a test release, do not contact our service department or sales managers with question about it.
 
 ### Enabling ssh (developer feature)
-To get access to the raspberry pi via ssh, enable the Remote support function. Find it under Settings -> General. The current test versions don't have a root password set, root login is effectively disabled for security reasons. To set a root password, follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
+Follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
 
 ### Rooting the image without a network connection
 If you don't have a wired network connection available, you will not be able to access the console and set a root password. You can however still set the password manually using the debug console.
