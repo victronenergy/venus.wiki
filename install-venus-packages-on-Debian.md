@@ -178,10 +178,6 @@ A list of available packages can be obtained with:
 
      grep -e "^Package:" /var/lib/apt/lists/updates.victronenergy.com_feeds_venus_release_packages_raspbian-jessie_dists_jessie_main_binary-armhf_Packages
 
-### Hardware detection order
-
-The instructions above assume that hardware will always be detected in the same order. In our experience this is usually the case, but if you experience different behaviour, please contact us on the mailing list.
-
 ## Contact
 
 If you have any trouble, send email to the [venus mailing list](https://groups.google.com/forum/m/#!forum/victron-dev-venus).
