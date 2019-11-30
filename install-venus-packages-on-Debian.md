@@ -54,7 +54,7 @@ By default vrmlogger is configured to use https for logging data to VRM. This wi
 
 Using https is preferred but you can disable the use of https with this command.
 
-    dbus -y com.victronenergy.settings /Settings/Vrmlogger/HttpsEnabled SetValue 0
+    dbus-send --print-reply --system --dest=com.victronenergy.settings /Settings/Vrmlogger/HttpsEnabled com.victronenergy.BusItem.SetValue variant:int32:0
 
 ### Add the required CA certificate
 
@@ -176,16 +176,6 @@ This should return a 12-digit hexadecimal number that looks like this b827eb0101
 ## Further steps and debugging
 
 ### Install dbus-cli
-
-For ease of use, and because this is what the CCGX documentation recommends, you may want to install dbus-cli. This will hopefully be incorporated into the main repo at some stage, but in the interim I made a binary package to make this simple.
-
-    apt-get install python-lxml libxslt1.1
-    wget https://github.com/izak/dbus-tools/releases/download/v0.1/dbus-cli_0.1_all.deb
-    dpkg -i dbus-cli_0.1_all.deb
-
-This should allow you to communicate with dbus and query the settings. It is also useful for testing that things are working. For example, to list all Victron Energy services:
-
-    dbus -y | grep com.victronenergy
 
 For more details on dbus, refer to the [CCGX documentation](https://www.victronenergy.com/live/open_source:ccgx:commandline).
 
