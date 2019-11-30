@@ -24,7 +24,7 @@ Some examples to explain for who this information is:
 Victron installation do something extra or special.
 2. People wanting to add a driver, for example for a particular brand of Generator
 controller for which we not already have a communication driver.
-3. Companies making hardware, using Victron equipment in their product, and that want
+3. Companies making hardware, using Victron equipment in their product.
  
 #### Open source / want to contribute?
 
