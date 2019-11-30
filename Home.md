@@ -33,16 +33,7 @@ Some parts of Venus OS are open source, in that case available on our github acc
 Before starting to write code, we recommend to outline what you want to do and why on a post on community, see above link.
 
 #### Machines
-Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). They are:
-
-| machine      | oe version | status   | notes |
-|--------------|------------|----------|-------|
-| ccgx         | jethro     | in use   | CCGX  |
-| beaglebone   | jethro     | in use   | Venus GX  |
-| raspberrypi2 | jethro     | in use      | [instructions](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image) |
-| nanopi neo   | jethro     | in progress | onboard emmc |
-
-More info in [[ machines ]].
+Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). More info in [[ machines ]].
 
 Besides building a full images for the machines above, we also build some Debian and Raspbian packages out of the recipes in Venus. See [[raspberrypi-install-venus-packages]].
 
