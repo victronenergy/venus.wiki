@@ -1,6 +1,6 @@
 # Purpose
 
-A subset of the Venus software is available for direct installation on Raspbian Jessie and Debian Jessie. This allows support for the following products:
+A subset of the Venus software is available for direct installation on Debian Jessie (and derived, Raspbian). This allows support for the following products:
 
  * USB/Serial GPS
  * VEDirect MPPTs
