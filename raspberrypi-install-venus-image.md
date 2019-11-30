@@ -66,7 +66,7 @@ See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX
 If you need to enable WiFi but you lack an ethernet connection and cannot access the gui, you can use `connmanctl` to enable it. Follow [these instructions](https://wiki.archlinux.org/index.php/Connman#Wi-Fi).
 
 ### Connecting products
-#### Connecting products should work similar to Venus devices, besides:
+Connecting products works similar as Venus devices, besides:
 
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
 
