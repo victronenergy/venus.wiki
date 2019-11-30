@@ -68,9 +68,7 @@ If you need to enable WiFi but you lack an ethernet connection and cannot access
 ### Connecting products
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
 
-Since there is no onboard MK3 on the Pi, nor is there an expansion board available, a MK3-USB needs to be used. Plugging in the MK3 should work out of the box, no additional configuration is required.
-
-The mk2-usb is not supported. A firmware update is required for the mk2, and the mk2-usb lacks some required features to successfully complete a firmware update.
+Since there is no onboard MK3 on the Pi, nor is there an expansion board available, a MK3-USB needs to be used. Plugging in the MK3 should work out of the box, no additional configuration is required. The mk2-usb is not supported.
 
 #### Connecting to a VE.Direct product (BMV, VE.Direct Solar Charger, etc)
 
