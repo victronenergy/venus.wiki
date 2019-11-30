@@ -14,7 +14,7 @@ Make sure you run a supported release, e.g [Raspbian Jessie](https://downloads.r
 
 These packages are available AS IS and are not supported by Victron. For any questions, see the bottom of the page.
 
-Further more, be aware that it’s also possible to run a complete Venus image on a raspberry pi: [[raspberrypi install Venus image]].
+Further more, be aware that it’s also possible to run a complete Venus image on some raspberry pi's: [[raspberrypi install Venus image]].
 
 # Installation
 
