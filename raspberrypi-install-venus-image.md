@@ -5,11 +5,11 @@ More background about the project [here](https://www.victronenergy.com/blog/2017
 
 ### Supported platforms
 
-* Raspberry Pi A+: not supported
-* Raspberry Pi B: not supported
-* Raspberry Pi 2: supported
 * Raspberry Pi Zero: not supported
 * Raspberry Pi Zero W & WH: not supported
+* Raspberry Pi 1 A+: not supported
+* Raspberry Pi 1 B: not supported
+* Raspberry Pi 2: supported
 * Raspberry Pi 3 B: supported, including on-board WiFi, but without bluetooth (or so we've heard, please try)
 * Raspberry Pi 3 B+: same as the B. Requires v2.30~16 or later for the WiFi to work.
 * Raspberry Pi 4: not supported
