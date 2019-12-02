@@ -1,15 +1,13 @@
 #### Introduction
-Venus OS is the Victron Energy Unix open source software distribution with a linux kernel. Read the [[ sales pitch ]] for its features. Go to the [main readme](https://github.com/victronenergy/venus/blob/master/README.md) for building.
-
-There is also a [developers mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) and communicate with other developers and users on [Community/Modifications](https://community.victronenergy.com/spaces/31/index.html).
-
-Besides there and on this wiki, there is more general Victron information for developers on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
-
 Venus OS is the software on our [GX Product family](https://www.victronenergy.com/live/venus-os:start).
 
-And we also make it available to install on micro PCs such as:
+From a more technical perspective, Venus OS is the Victron Energy Unix open source software distribution with a linux kernel. Read the [[ sales pitch ]] for its features. Go to the [main readme](https://github.com/victronenergy/venus/blob/master/README.md) for building.
+
+Venus OS is also available as a (free) download and available to install on micro PCs such as:
 * [RaspberryPi](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image)
 * [Beaglebone Black](https://github.com/victronenergy/venus/wiki/bbb-user-instructions) / Enhanced
+
+Besides there and on this wiki, there is more general Victron information for developers on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
 #### For who is this information?
 
@@ -25,7 +23,13 @@ Victron installation do something extra or special.
 2. People wanting to add a driver, for example for a particular brand of Generator
 controller for which we not already have a communication driver.
 3. Companies making hardware, using Victron equipment in their product.
- 
+
+#### Mailing list and Community
+
+The [victron-dev-venus mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) is intended for developers that are working on Venus OS itself. To discuss patches and changes, for example relating to supporting Raspberrypi hardware.
+
+For support, ie how to install on a rpi, or how to use a GPS or this or that other thing, please use [the Modifications section on Victron Community](https://community.victronenergy.com/spaces/31/index.html).
+
 #### Open source / want to contribute?
 
 Some parts of Venus OS are open source, in that case available on our github account. Some parts are not.
