@@ -46,5 +46,5 @@ usbethaddr=b8:27:eb:43:6d:af
 Environment size: 1035/16380 bytes
 ```
 
-This boot fine:
+This boots fine:
 ```  setenv fdt_high 3000000```
