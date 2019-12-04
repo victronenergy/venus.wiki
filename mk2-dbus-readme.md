@@ -12,7 +12,7 @@ checking out that submodule you'll find it in:
 There are a few build targets:
 - PC: assumes USB-MK2: no reset control of mk2-ic)
 - CCGX: assumes onboard mk2: control of MK2 through several IO lines
-- Achilles: (similar to ccgx but different hardware)
+- Venus: any board supported by venus (besided the ccgx)
 - mk2-vecan: embedded product (no OS) with vebus socket on one side, and canbus
 on the other. consists of two microprocessors: the mk2-ic and the micro running
 this code. 
