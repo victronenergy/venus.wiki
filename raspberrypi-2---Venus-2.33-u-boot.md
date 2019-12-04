@@ -46,5 +46,14 @@ usbethaddr=b8:27:eb:43:6d:af
 Environment size: 1035/16380 bytes
 ```
 
+```
+Kernel image @ 0x1000000 [ 0x000000 - 0x4668f0 ]
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x000100
+   reserving fdt memory region: addr=0 size=1000
+   Loading Device Tree to 3af55000, end 3af5ca15 ... OK
+```
+Note that it relocates the device tree...
+
 This boots fine:
 ```  setenv fdt_high 3000000```
