@@ -1,7 +1,7 @@
 We're comparing different single board computers, the BeagleBone Black and ODROID-C2, as these are most wide-spread, have the largest communities and offer most features and power for the price. 
 
 **Conclusion so far:**
-For the CCGX to run, both the ODROID-C2 and the BeagleBone Black could be used.
+For Venus to run, both the ODROID-C2 and the BeagleBone Black could be used.
 
 Both are very similar in cost, for the BBB a USB hub must be added, for the ODROID-C2 a CAN controller.
 
