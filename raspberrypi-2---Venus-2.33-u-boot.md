@@ -100,4 +100,4 @@ Starting kernel ...
 [    1.876393] bcm2835-aux-uart 3f215040.serial: irq not found - -517
 ```
 
-Won't boot, so I guess there is no other choice then force re-installation to get updates, since we cannot reliable update the firmware.
+Won't boot, so I guess there is no other choice then force re-installation to get updates, since we cannot reliable update the binary blobs.
