@@ -34,8 +34,6 @@ Debian:
 
 Raspbian:
 
-> **WARNING**: The packages are compiled for armv7, they won't work on a rpi zero or rpi one!
-
     echo "deb https://updates.victronenergy.com/feeds/venus/release/packages/raspbian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
 
 Thereafter:
