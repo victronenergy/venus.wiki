@@ -54,7 +54,7 @@ Latest available files:
 
 #### 6. First usage & configuring
 
-Open a web browser, and go to http://192.168.178.122:3000; there you'll find the admin ui.
+Open a web browser, and go to the SignalK Dashboard by navigating to http://192.168.178.122:3000 (replace the ip address by the ip of your GX Device).
 
 Further documentation about that is ... (some link to singalk-node documentation?)
 
@@ -68,5 +68,7 @@ Note that once configured in SignalK, for example a USB-serial port, that port i
 
 #### 7. Configuring can-bus connections
 
-For the Venus GX, SignalK comes preconfigured with a NMEA2000 listener for the VE.Can ports.
+For the Venus GX, SignalK comes pre-configured with a NMEA2000 listener for the VE.Can ports.
+
+Note that, to keep that operational, that port must be configured as a 250kbit VE.Can & NMEA2000 port in the Remote Console.
 
