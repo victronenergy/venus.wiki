@@ -1,12 +1,12 @@
 (draft)
 
-#### 1. Introduction
+### 1. Introduction
 
-##### 1.1 What is Signalk?
+#### 1.1 What is Signalk?
 
 TODO: add Signalk Introduction and link to further info here. Use the word Marine; to distinguish from many other Victron areas of use.
 
-##### 1.2 Considerations on type of SignalK install
+#### 1.2 Considerations on type of SignalK install
 
 The type of install described in this document, ie running Venus OS including SignalK, has these advantages: TODO elaborate. Doing this was born out of a wish to make SignalK more mainstream, less of a rapsberrypi / hobbieists/tinkerers product.
 
@@ -24,22 +24,22 @@ SignalK Slack, or https://community.victronenergy.com and then the Modifications
 
 whatever you do, don't contact normal victron support for any help on SignalK. Its based on community support, not official support.
 
-#### 3. Requirements & SignalK details
+### 3. Requirements & SignalK details
 
-##### 3.1 Hardware requirements
+#### 3.1 Hardware requirements
 
 A Venus GX, or one of the support RaspberryPi models. SignalK is not available for any other GX devices. It will be available for the soon coming new product, [Cerbo GX](https://www.victronenergy.com/panel-systems-remote-monitoring/cerbo-gx).
 
-##### 3.2 SignalK details
+#### 3.2 SignalK details
 
 Currently used Signalk-node version is 1.18.0. Installed plugins are:
 
 - Node-red plugin, v2.8.0, contains Node-red version ???
 - Victron Venus Plugin, v1.10.0
 
-#### 4. First install
+### 4. First install
 
-##### 4.1 Installing on a Venus GX
+#### 4.1 Installing on a Venus GX
 
 - Step 1. Disable auto updates. See Settings -> Firmware -> Online updates in Remote Console. 
 - Step 2. Download below .swu file, and install it using [the offline install method](https://www.victronenergy.com/live/ccgx:firmware_updating).
@@ -49,7 +49,7 @@ File:
 
 TODO: Add note on what to do on a Venus GX of serial number xyz or earlier, because partition are is too small. Answer is here: https://github.com/SignalK/signalk-server-node/issues/517
 
-##### 4.2 Installing on a RaspberryPi
+#### 4.2 Installing on a RaspberryPi
 
 To install Venus OS + Signalk on an sdcard for a rasperrypi; follow [these instructions](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image); but then using below file instead of the one mentioned in the instructions:
 
@@ -58,7 +58,7 @@ To install Venus OS + Signalk on an sdcard for a rasperrypi; follow [these instr
 Once completed, disable automatic updates, to prevent the SignalK image to be replaced by a normal one; which don't have SignalK.
 
 
-#### 5. Updating to a new version
+### 5. Updating to a new version
 
 To update to a newer version, download the latest available .swu file for your device (Venus GX, raspberrypi), and install it using the [offline install method](https://www.victronenergy.com/live/ccgx:firmware_updating).
 
@@ -68,15 +68,15 @@ Latest available files:
 - Venus GX: [venus-swu-beaglebone-20190114084804-v2.30~23-signalk.swu](https://www.dropbox.com/s/i76js695hayylgs/venus-swu-beaglebone-20190114084804-v2.30~23-signalk.swu?dl=0).
 - RaspberryPis: [venus-swu-raspberrypi2-20190114184322-v2.30~23-signalk.swu](https://www.dropbox.com/s/k4c07l6qdiakjx9/venus-swu-raspberrypi2-20190114184322-v2.30~23-signalk.swu?dl=0)
 
-#### 6. First usage & configuring
+### 6. First usage & configuring
 
-##### 6.1 Opening the dashboard
+#### 6.1 Opening the dashboard
 
 Open a web browser, and go to the SignalK Dashboard by navigating to http://192.168.178.122:3000 (replace the ip address by the ip of your GX Device).
 
 Further documentation about that is ... (some link to singalk-node documentation?)
 
-##### 6.2 Configuring serial connections
+#### 6.2 Configuring serial connections
 
 Use this to, for example, configure a USB-connected NMEA0183 connection in SignalK. To do so, go to the dashboard (http://0.0.0.0:3000), and there to Server -> Connections.
 
@@ -84,19 +84,19 @@ Make sure to not add a connecting using any of the built-in serial ports (/dev/t
 
 Note that once configured in SignalK, for example a USB-serial port, that port is no longer normally available in Venus OS. For example, when plugging in a USB-GPS; and then adding a connection for its corresponding tty in the SignalK, makes for that GPS to be no longer be recognised and available in Venus OS.
 
-##### 6.3 Configuring can-bus connections
+#### 6.3 Configuring can-bus connections
 
 For the Venus GX, SignalK comes pre-configured with a NMEA2000 listener for the VE.Can ports, its named "n2k-on-ve.can-socket", and uses the canboatjs.
 
 Note that, to keep that operational, that port must be configured as a 250kbit VE.Can & NMEA2000 port in the Remote Console.
 
-##### 6.4 Installing more Signalk Plugins or Webapps
+#### 6.4 Installing more Signalk Plugins or Webapps
 
 TODO: explain & warn about data partition size & space (since thats where plugins are installed by signalk on Venus OS). FIlling up the datapartition can corrupt Venus OS. More information about data partition on Venus OS here: https://github.com/victronenergy/venus/wiki/data-partition
 
-#### 7. FAQ
+### 7. FAQ
 
-##### 7.1 How to best handle & install a GPS
+#### 7.1 How to best handle & install a GPS
 
 You want the data available in SignalK and in Venus OS, so that it gets to VRM. And preferably a quality GPS.
 
