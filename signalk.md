@@ -2,9 +2,11 @@
 
 #### 1. What is Signalk?
 
-TODO, add: Signalk Introduction and link to further info here.
+TODO: add Signalk Introduction and link to further info here.
 
 #### 2. Where to find support?
+
+TODO: word this in proper english.
 
 SignalK Slack, or https://community.victronenergy.com and then the Modifications space.
 
@@ -14,7 +16,7 @@ whatever you do, don't contact normal victron support for any help on SignalK. I
 
 ##### 3.1 Hardware requirements
 
-A Venus GX, or one of the support RaspberryPi models. SignalK is not available for any other GX devices.
+A Venus GX, or one of the support RaspberryPi models. SignalK is not available for any other GX devices. It will be available for the soon coming new product, [Cerbo GX](https://www.victronenergy.com/panel-systems-remote-monitoring/cerbo-gx).
 
 ##### 3.2 SignalK details
 
