@@ -8,9 +8,9 @@ TODO: add Signalk Introduction and link to further info here. Use the word Marin
 
 #### 1.2 Considerations on type of SignalK install
 
-The type of install described in this document, ie running Venus OS including SignalK, has these advantages: TODO elaborate. Doing this was born out of a wish to make SignalK more mainstream, less of a rapsberrypi / hobbieists/tinkerers product.
+The type of install described in this document, running Venus OS including SignalK, has these advantages: TODO elaborate. Doing this was born out of a wish to make SignalK more mainstream, less of a rapsberrypi / hobbieists/tinkerers product.
 
-The other common type of SignalK install, installed on a RaspberryPi running Raspbian, has the advantages or more flexibility, and ease of installing extra components such as Grafana or Influx. The disadvantage is that your basically setting up a Linux computer yourself, which you’ll also have to maintain yourself. Whereas the Venus OS type is more of a complete product; no need to bother about keeping individual components up to date and worrying about their compatibility.
+The other common type of SignalK install, installed on a RaspberryPi running Raspbian, has the advantages of more flexibility, and ease of installing extra components such as Grafana or Influx. The disadvantage is that you are basically setting up a Linux computer yourself, which you’ll also have to maintain yourself. Whereas the Venus OS type is more of a complete product; no need to bother about keeping individual components up to date and worrying about their compatibility.
 
 There is no one right way for everyone to do this; the best solution will depend on the requirement.
 
