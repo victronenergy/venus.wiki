@@ -56,11 +56,13 @@ Latest available files:
 
 #### 6. First usage & configuring
 
+##### 6.1 Opening the dashboard
+
 Open a web browser, and go to the SignalK Dashboard by navigating to http://192.168.178.122:3000 (replace the ip address by the ip of your GX Device).
 
 Further documentation about that is ... (some link to singalk-node documentation?)
 
-#### 6. Configuring serial connections
+##### 6.2 Configuring serial connections
 
 Use this to, for example, configure a USB-connected NMEA0183 connection in SignalK. To do so, go to the dashboard (http://0.0.0.0:3000), and there to Server -> Connections.
 
@@ -68,13 +70,13 @@ Make sure to not add a connecting using any of the built-in serial ports (/dev/t
 
 Note that once configured in SignalK, for example a USB-serial port, that port is no longer normally available in Venus OS. For example, when plugging in a USB-GPS; and then adding a connection for its corresponding tty in the SignalK, makes for that GPS to be no longer be recognised and available in Venus OS.
 
-#### 7. Configuring can-bus connections
+##### 6.3 Configuring can-bus connections
 
 For the Venus GX, SignalK comes pre-configured with a NMEA2000 listener for the VE.Can ports, its named "n2k-on-ve.can-socket", and uses the canboatjs.
 
 Note that, to keep that operational, that port must be configured as a 250kbit VE.Can & NMEA2000 port in the Remote Console.
 
-#### 8. Installing more plugins
+##### 7. Installing more plugins
 
 TODO: explain & warn about data partition size & space (since thats where plugins are installed by signalk on Venus OS). FIlling up the datapartition can corrupt Venus OS. More information about data partition on Venus OS here: https://github.com/victronenergy/venus/wiki/data-partition
 
