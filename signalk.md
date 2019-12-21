@@ -68,7 +68,11 @@ Note that once configured in SignalK, for example a USB-serial port, that port i
 
 #### 7. Configuring can-bus connections
 
-For the Venus GX, SignalK comes pre-configured with a NMEA2000 listener for the VE.Can ports.
+For the Venus GX, SignalK comes pre-configured with a NMEA2000 listener for the VE.Can ports, its named "n2k-on-ve.can-socket", and uses the canboatjs.
 
 Note that, to keep that operational, that port must be configured as a 250kbit VE.Can & NMEA2000 port in the Remote Console.
+
+#### 8. Installing more plugins
+
+explain & warn about data partition size & space (since thats where plugins are installed by signalk on Venus OS). FIlling up the datapartition can corrupt Venus OS. More information about data partition on Venus OS here: https://github.com/victronenergy/venus/wiki/data-partition
 
