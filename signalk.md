@@ -76,7 +76,7 @@ For the Venus GX, SignalK comes pre-configured with a NMEA2000 listener for the 
 
 Note that, to keep that operational, that port must be configured as a 250kbit VE.Can & NMEA2000 port in the Remote Console.
 
-##### 7. Installing more plugins
+##### 6.4 Installing more Signalk Plugins or Webapps
 
 TODO: explain & warn about data partition size & space (since thats where plugins are installed by signalk on Venus OS). FIlling up the datapartition can corrupt Venus OS. More information about data partition on Venus OS here: https://github.com/victronenergy/venus/wiki/data-partition
 
