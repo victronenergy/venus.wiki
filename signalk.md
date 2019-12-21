@@ -4,7 +4,7 @@
 
 ##### 1.1 What is Signalk?
 
-TODO: add Signalk Introduction and link to further info here.
+TODO: add Signalk Introduction and link to further info here. Use the word Marine; to distinguish from many other Victron areas of use.
 
 ##### 1.2 Considerations on type of SignalK install
 
