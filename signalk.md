@@ -42,10 +42,7 @@ Currently used Signalk-node version is 1.18.0. Installed plugins are:
 #### 4.1 Installing on a Venus GX
 
 - Step 1. Disable auto updates. See Settings -> Firmware -> Online updates in Remote Console. 
-- Step 2. Download below .swu file, and install it using [the offline install method](https://www.victronenergy.com/live/ccgx:firmware_updating).
-
-File:
-- [venus-swu-beaglebone-20190114084804-v2.30~23-signalk.swu](https://www.dropbox.com/s/i76js695hayylgs/venus-swu-beaglebone-20190114084804-v2.30~23-signalk.swu?dl=0).
+- Step 2. Download below .swu file, see chapter 5, and install it using [the offline install method](https://www.victronenergy.com/live/ccgx:firmware_updating).
 
 TODO: Add note on what to do on a Venus GX of serial number xyz or earlier, because partition are is too small. Answer is here: https://github.com/SignalK/signalk-server-node/issues/517
 
@@ -53,7 +50,7 @@ TODO: Add note on what to do on a Venus GX of serial number xyz or earlier, beca
 
 To install Venus OS + Signalk on an sdcard for a rasperrypi; follow [these instructions](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image); but then using below file instead of the one mentioned in the instructions:
 
-- [venus-image-raspberrypi2-20190114184322-v2.30~23-signalk.rootfs.rpi-sdimg.zip](https://www.dropbox.com/s/5p4huv06v6jfwj7/venus-image-raspberrypi2-20190114184322-v2.30~23-signalk.rootfs.rpi-sdimg.zip?dl=0)
+- [venus-image-raspberrypi2-20191221133738-v2.50~2-signalk-1.rootfs.rpi-sdimg.zip](https://www.dropbox.com/s/9m9723egafrjs9m/venus-image-raspberrypi2-20191221133738-v2.50~2-signalk-1.rootfs.rpi-sdimg.zip?dl=0)
 
 Once completed, disable automatic updates, to prevent the SignalK image to be replaced by a normal one; which don't have SignalK.
 
@@ -65,8 +62,8 @@ To update to a newer version, download the latest available .swu file for your d
 Note for the raspberrypis that it is not necessary, nor recommended to reinstall a full image on an sdcard. Doing so will also remove all configuration and stored data.
 
 Latest available files:
-- Venus GX: [venus-swu-beaglebone-20190114084804-v2.30~23-signalk.swu](https://www.dropbox.com/s/i76js695hayylgs/venus-swu-beaglebone-20190114084804-v2.30~23-signalk.swu?dl=0).
-- RaspberryPis: [venus-swu-raspberrypi2-20190114184322-v2.30~23-signalk.swu](https://www.dropbox.com/s/k4c07l6qdiakjx9/venus-swu-raspberrypi2-20190114184322-v2.30~23-signalk.swu?dl=0)
+- Venus GX: [venus-swu-beaglebone-20191221131757-v2.50~2-signalk-1.swu](https://www.dropbox.com/s/2n9kstcj5zsuy6a/venus-swu-beaglebone-20191221131757-v2.50~2-signalk-1.swu?dl=0).
+- RaspberryPis: [venus-swu-raspberrypi2-20191221133738-v2.50~2-signalk-1.swu](https://www.dropbox.com/s/7ynq8rpnwvui0sg/venus-swu-raspberrypi2-20191221133738-v2.50~2-signalk-1.swu?dl=0)
 
 ### 6. First usage & configuring
 
