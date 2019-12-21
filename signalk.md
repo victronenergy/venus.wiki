@@ -16,7 +16,7 @@ There is no one right way for everyone to do this; the best solution will depend
 
 For raspberrypi owners, note that its very easy to try both methods and change between them: simply have two sdcards.
 
-#### 2. Where to find support?
+### 2. Where to find support?
 
 TODO: word this in proper english.
 
