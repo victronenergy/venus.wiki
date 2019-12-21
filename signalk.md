@@ -35,6 +35,8 @@ Currently used Signalk-node version is 1.18.0. Installed plugins are:
 File:
 - [venus-swu-beaglebone-20190114084804-v2.30~23-signalk.swu](https://www.dropbox.com/s/i76js695hayylgs/venus-swu-beaglebone-20190114084804-v2.30~23-signalk.swu?dl=0).
 
+TODO: Add note on what to do on a Venus GX of serial number xyz or earlier, because partition are is too small. Answer is here: https://github.com/SignalK/signalk-server-node/issues/517
+
 ##### 4.2 Installing on a RaspberryPi
 
 To install Venus OS + Signalk on an sdcard for a rasperrypi; follow [these instructions](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image); but then using below file instead of the one mentioned in the instructions:
@@ -79,4 +81,12 @@ Note that, to keep that operational, that port must be configured as a 250kbit V
 ##### 6.4 Installing more Signalk Plugins or Webapps
 
 TODO: explain & warn about data partition size & space (since thats where plugins are installed by signalk on Venus OS). FIlling up the datapartition can corrupt Venus OS. More information about data partition on Venus OS here: https://github.com/victronenergy/venus/wiki/data-partition
+
+#### 7. FAQ
+
+##### 7.1 How to best handle & install a GPS
+
+You want the data available in SignalK and in Venus OS, so that it gets to VRM. And preferably a quality GPS. 
+
+Answer ... tbd.
 
