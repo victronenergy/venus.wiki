@@ -98,7 +98,24 @@ TODO: explain & warn about data partition size & space (since thats where plugin
 
 ##### 7.1 How to best handle & install a GPS
 
-You want the data available in SignalK and in Venus OS, so that it gets to VRM. And preferably a quality GPS. 
+You want the data available in SignalK and in Venus OS, so that it gets to VRM. And preferably a quality GPS.
 
-Answer ... tbd.
+__USB GPS Dongle__
+
+Plugging it into the GX Device will make it be recognised automatically; within Venus OS itself as well as in SignalK, using the victron venus plugin. No need to configure anything.
+
+__NMEA2000 GPS Data__
+
+Connect it to the GX Device on the canbus port. Consider using our VE.Can to NMEA2000 cable to go from Micro-C to RJ-45.
+
+Venus OS itself is unfortunately not yet able to pickup GPS data from the canbus.
+
+But SignalK will pick it up.
+
+There is no way (yet) to share it from within SignalK to Venus OS; and therefor it also will not be available to use on the VRM Portal.
+
+__Part of a NMEA0183 network__
+
+
+Tbd.
 
