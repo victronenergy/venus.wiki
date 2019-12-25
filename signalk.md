@@ -2,9 +2,18 @@
 
 ### 1. Introduction
 
-#### 1.1 What is Signalk?
+#### 1.1 What is Signal K ?
 
-TODO: add Signalk Introduction and link to further info here. Use the word Marine; to distinguish from many other Victron areas of use.
+Signal K is a modern and open data format for marine use. Its goal is to
+
+- create a shared data model for marine related data
+- make marine related data easy to access, handle and build applications on
+
+The shared data model allows you to handle the data in a uniform way independent of how the data is produced. In practice this means that you can refer to your battery voltage with `electrical/batteries/1/voltage` and not care where data came from: Victron BMV, NMEA 2000 bus or some other voltage sensor.
+
+Easy access means that you can use modern standards like HTTP, WebSockets and JSON that are in widespread. There is a wealth of knowledge and skilled people are easy to find, with no special marine related knowledge needed to get started.
+
+In Venus OS it brings all the data available in the GX system, including NMEA 2000 data, to a single data model and programming interface.
 
 #### 1.2 Considerations on type of SignalK install
 
