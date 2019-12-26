@@ -2,7 +2,11 @@
 
 ### 1. Introduction
 
-#### 1.1 What is Signal K ?
+#### 1.1 Why would you want to have Signal K on your GX Device?
+
+By adding Signal K, the GX device becomes a data hub for all marine electronics on your yacht. For example audio, boat speed and wind data, and more. Tbcontinued.
+
+#### 1.2 What is Signal K ?
 
 Signal K is a modern and open data format for marine use. Its goal is to
 
@@ -15,7 +19,7 @@ Easy access means that you can use modern standards like HTTP, WebSockets and JS
 
 In Venus OS it brings all the data available in the GX system, including NMEA 2000 data, to a single data model and programming interface.
 
-#### 1.2 Considerations on type of SignalK install
+#### 1.3 Considerations on type of SignalK install
 
 The type of install described in this document, running Venus OS including SignalK, has these advantages: TODO elaborate. Doing this was born out of a wish to make SignalK more mainstream, less of a rapsberrypi / hobbieists/tinkerers product.
 
