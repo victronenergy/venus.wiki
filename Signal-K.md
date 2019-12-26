@@ -8,10 +8,17 @@ By adding Signal K, the GX device becomes a data hub for all marine electronics 
 
 Popular navigational tools compatible with Signal K:
 
-  * [WilhelmSK](https://www.wilhelmsk.com/): WilhelmSK is a highly customizable boat instrument display available for  iPhone, iPad, Apple Watch and AppleTV.
-  * ...
+* [WilhelmSK](https://www.wilhelmsk.com/): WilhelmSK is a highly customizable boat instrument display available for  iPhone, iPad, Apple Watch and AppleTV.
+* ...
 
-#### 1.2 What is Signal K ?
+#### 1.2 Instruments compatible with Signal K
+
+* All Victron products that can be connected to a GX device
+* NMEA0183 and NMEA2000 GPS data, AIS data, Wind Temperature and other environmental data, tbd
+* Engine data available on NMEA2000 and SAE 1939
+
+
+#### 1.3 What is Signal K ?
 
 Signal K is a modern and open data format for marine use. Its goal is to
 
