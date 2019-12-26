@@ -16,6 +16,7 @@ Popular navigational tools compatible with Signal K:
 * All Victron products that can be connected to a GX device
 * NMEA0183 and NMEA2000 GPS data, AIS data, Wind Temperature and other environmental data, tbd
 * Engine data available on NMEA2000 and SAE 1939
+* Fusion Stereo
 
 
 #### 1.3 What is Signal K ?
