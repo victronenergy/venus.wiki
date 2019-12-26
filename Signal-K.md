@@ -4,9 +4,9 @@
 
 #### 1.1 Why have Signal K on your GX Device?
 
-By adding Signal K, the GX device becomes a data hub for all marine electronics on your yacht. For example audio, boat speed and wind data, and more. Signal K is the, after configuration invisible-, converter. That unlocks data from NMEA0183, NMEA2000 and more protocols towards mobile Apps on phones tablets and the alikes.
+By adding Signal K, the GX device becomes a data hub for all marine electronics on your yacht. For example audio, boat speed and wind data, and more. The Signal K is the interface between all those devices and mobile Apps on phones, tablets and the alikes.  
 
-Popular navigational tools compatible with Signal K:
+Popular Apps compatible with Signal K:
 
 * [WilhelmSK](https://www.wilhelmsk.com/): WilhelmSK is a highly customizable boat instrument display available for  iPhone, iPad, Apple Watch and AppleTV.
 * ...
