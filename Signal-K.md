@@ -8,7 +8,7 @@ By adding Signal K, the GX device becomes a data hub for all marine electronics 
 
 Popular navigational tools using Signal K are:
 
-  * WilhelmSK: an iOS App running on iPhone, iPad and iWatch; highly configurable and includes maps and navigation.
+  * [WilhelmSK](https://www.wilhelmsk.com/): WilhelmSK is a highly customizable boat instrument display available for  iPhone, iPad, Apple Watch and AppleTV.
   * ...
 
 #### 1.2 What is Signal K ?
