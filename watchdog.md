@@ -4,8 +4,7 @@ Be aware that are multiple things that can all be referred to as a 'watchdog':
 2. the watchdog-driver, loaded in the kernel
 3. the watchdog kernel module
 4. the watchdog-process in userland.
-
-And on the boards hosting a nanopi som, and the Cerbo GX which has the Eistein som, there is also an external watchdog. That was added because a bad power supply can wedge the entire SoC including the watchdog.
+5. watchdog IC in hardware: the boards hosting a nanopi som, and the Cerbo GX which has the Eistein som, have an external watchdog. That was added because a bad power supply can wedge the entire SoC including the in there embedded watchdog.
 
 ### Configuration
 
