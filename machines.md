@@ -110,3 +110,16 @@ v2.20~70
 Victron Energy
 20180928125901
 ```
+
+Cerbo GX:
+```
+root@einstein:~# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/root              1261981    210779    991994  18% /
+devtmpfs                465556         4    465552   0% /dev
+tmpfs                   515220       256    514964   0% /run
+tmpfs                   515220       276    514944   0% /var/volatile
+/dev/mmcblk1p5          499656      4132    458828   1% /data
+/dev/mmcblk1p6          682080       712    631696   0% /scratch
+root@einstein:~# 
+```
