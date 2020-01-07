@@ -3,6 +3,7 @@
 
 - CCGX: 28M orso
 - Venus GX 1st version: 100MB
+- Cerbo GX: 512MB
 
 ### Usage
 
