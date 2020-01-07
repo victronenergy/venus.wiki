@@ -11,6 +11,7 @@
 - Firmware & settings file cache (mqtt-rpc)
 - Settings
 - Factory installed files (negligible from a size point of view)
+- VRM Logger backlog
 
 ## 2. Factory installed files on the data partition
 ```
