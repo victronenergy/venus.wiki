@@ -18,6 +18,8 @@ Popular Apps compatible with Signal K:
 * Engine data available on NMEA2000 and SAE 1939
 * Fusion Stereo
 
+And many more.
+
 
 #### 1.3 What is Signal K ?
 
