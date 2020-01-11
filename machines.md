@@ -38,7 +38,7 @@ Victron Energy
 ```
 
 Venus GX - new style partitioning
-(larger rootfs & data, and smaller scratch; introduced per installer version v2.17)
+(larger rootfs & data, and smaller scratch; introduced per installer version v2.17. Which went into production per ECN181008FHE03, that replaced v2.11 installer files with v2.18, serial number HQ1842xxxxx. Currently shipping Venus GXes are newer; so have the larger partitioning.)
 
 ```
 root@beaglebone:~# df
