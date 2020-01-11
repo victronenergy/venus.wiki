@@ -60,7 +60,7 @@ A Venus GX, or one of the support RaspberryPi models. SignalK is not available f
 
 Currently used Signalk-node version is 1.18.0. Installed plugins are:
 
-- Node-red plugin, v2.8.0, contains Node-red version ???
+- Node-red plugin, v2.8.0, contains Node-red version ???. Note that we’ll remove the node-res plugin from the list of pre-installed ones soon. It can always be installed again manually. Looking for venus with just node-red? Ie no Signalk, then see [here](https://github.com/victronenergy/venus/issues/378).
 - Victron Venus Plugin, v1.10.0
 
 ### 4. First install
