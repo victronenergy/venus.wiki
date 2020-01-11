@@ -21,9 +21,9 @@ See also the public [GX Product overview page](https://www.victronenergy.com/liv
 - the CCGX has compressed ubifs.
 - the filesystem size not always uses the full partion. See /opt/victronenergy/swupdate/resize2fs.sh, and the [relating commit](https://github.com/victronenergy/meta-victronenergy/commit/e23104476881b999808c0312a0180422527968d6) for details.
 
-Venus GX
+Venus GX - first partition layout (small rootfs-es, small data and a scratch)
 ```
-root@beaglebone:~# df - Venus GX old style (with Scratch)
+root@beaglebone:~# df - Venus GX
 Filesystem           1K-blocks      Used Available Use% Mounted on
 /dev/root               275519    207484     49290  81% /
 devtmpfs                247184         4    247180   0% /dev
@@ -31,17 +31,15 @@ tmpfs                   255888       256    255632   0% /run
 tmpfs                   255888       240    255648   0% /var/volatile
 /dev/mmcblk1p5          122835      5152    108509   5% /data
 /dev/mmcblk1p6         2906768      4440   2734956   0% /scratch
+
 root@beaglebone:~# cat /data/venus/installer-version 
 v2.11
 Victron Energy
+```
 
-root@beaglebone:~# /opt/victronenergy/swupdate-scripts/resize2fs.sh 
-resizing /dev/mmcblk1p2
-resize2fs 1.43.5 (04-Aug-2017)
-Filesystem at /dev/mmcblk1p2 is mounted on /; on-line resizing required
-old_desc_blocks = 2, new_desc_blocks = 5
-The filesystem on /dev/mmcblk1p2 is now 1310720 (1k) blocks long.
+Venus GX - new style partitioning (larger rootfs & data, and smaller scratch)
 
+```
 root@beaglebone:~# df
 Filesystem           1K-blocks      Used Available Use% Mounted on
 /dev/root              1261181    316027    883950  26% /
@@ -50,6 +48,7 @@ tmpfs                   255888       212    255676   0% /run
 tmpfs                   255888       452    255436   0% /var/volatile
 /dev/mmcblk1p5          499656     76652    386308  17% /data
 /dev/mmcblk1p6         4374280      8824   4123536   0% /scratch
+
 root@beaglebone:~# cat /data/venus/installer-version 
 v2.21~2
 Victron Energy
