@@ -11,12 +11,13 @@ for all machines within 30 minutes or so.
 
 ```
 # the mirror functionality between github.com/victronenergy/venus and
-# git.victronenergy.com/mirrors/venus sucks, push directly to the mirror
-# instead ;)
+# git.victronenergy.com/mirrors/venus sucks, therefore the script will
+# push directly to the mirror server instead. To make that work, add it
+# as a remote:
 
 git remote add builder git@git.victronenergy.com:mirrors/venus.git
 
-# checkout the CONFIG you want to adjust. Switch branches etc. Example:
+# Then, checkout the CONFIG you want to adjust. Switch branches etc. Example:
 
 $ ./repos branch
 ----------------- git branch -----------------------
