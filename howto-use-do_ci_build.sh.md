@@ -45,23 +45,26 @@ sources/openembedded-core:
 # Thereafter:
 ./do-ci-build.sh mva/WIP_bbb
 
-# It will change all CONFIGs to use your WIP branches, so it gets checked
-# for all configs and MACHINES. Then it force pushes to the remote named
-# 'builder'.
+# Note that that command will change all CONFIGs to use your WIP branches,
+# so it gets checked for all configs and MACHINES. Then it force pushes to
+# the remote named # 'builder'.
 #
 # NOTE: the script is wip, might do completely other things than advertised!
 ```
 
-After a successful build, all artifacts are available at:
+Once pushed, the CI will automatically start a build job; which you can track
+here: https://git.victronenergy.com/mirrors/venus/pipelines.
 
-https://build-feeds.victronenergy.com/venus/mva/WIP_bbb
+And when the build is completed, its results are available here:
+https://build-feeds.victronenergy.com/venus/.
 
-See for example this one:
+And, after a complete build also the automatic test jobs start automatically,
+of which you can track progress and result in the [venus-tests pipelines](https://git.victronenergy.com/venus-ci/venus-tests/pipelines).
 
-https://git.victronenergy.com/mirrors/venus/pipelines/805
-
-
-To have a reproducible build, don't use the standard branches but make sure to have a specific branch for all the repo's: 
+To have a reproducible build, normally not required for test work, then don't
+use the standard branches, since ofcourse new commits are added to, for example
+the varius rocko_venus and master branches as Venus OS progresses. Instead, use
+a specific branch for all the repo's:
 
 ```
 matthijs@matthijs-virt-i686:/media/venusbuilds/venus-bbb$ ./repos checkout -b matthijs/bol5
