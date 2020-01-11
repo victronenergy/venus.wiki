@@ -37,7 +37,8 @@ v2.11
 Victron Energy
 ```
 
-Venus GX - new style partitioning (larger rootfs & data, and smaller scratch)
+Venus GX - new style partitioning
+(larger rootfs & data, and smaller scratch; introduced per installer version v2.17)
 
 ```
 root@beaglebone:~# df
