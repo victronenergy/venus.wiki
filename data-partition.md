@@ -139,6 +139,8 @@ Didn't fsync the rename, but used to look at the tmp file as well. For consisten
 * keys/ssh_host_dsa_key.pub
 * keys/ssh_host_ecdsa_key
 
+Fine, files will be regenerated when invalid.
+
 ### boot
 * venus/unique-id
 * etc/timestamp
