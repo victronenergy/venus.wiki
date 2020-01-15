@@ -76,3 +76,62 @@ The [test-data-partition.sh](https://github.com/victronenergy/meta-victronenergy
 To analyse status in the field; there is a [Grafana dashboard](https://grafana.victronenergy.com/d/pyBDBKfmz/venus-data-partition?orgId=1).
 
 Note: there is no authoritative status of which Venus/GX Devices are broken. As it stands, the curl script reports 'broken' events but no recovery, and vrmlogger doesn't report 'failed' and 'failed-to-mount'. So, it's half here, half there. Changes in VRM logger are underway to be able to handle `/data` getting read-only, after which we no longer need the curl reporting.
+
+## vrmlogger
+* db/vrmlogger-backlog.sqlite3
+
+## vebus
+* var/lib/mk2-dbus/mkxport.settings
+
+## serial starter
+* var/lib/serial-starter/ttyUSB0
+* var/lib/serial-starter/ttyUSB1
+* var/lib/serial-starter/ttyUSB2
+* var/lib/serial-starter/ttyUSB3
+* var/lib/serial-starter/ttyUSB4
+* var/lib/serial-starter/ttyO0
+* var/lib/serial-starter/ttyO1
+* var/lib/serial-starter/ttyO2
+
+## Connman / glib
+* var/lib/connman/settings
+* var/lib/connman/ethernet_7c38665aa305_cable/data
+* var/lib/connman/ethernet_7c38665aa305_cable/settings
+
+## Qt4, not important file
+* home/root/Settings/Trolltech.conf
+
+## VNC
+* conf/vncpassword.txt
+* conf/vrm_auth_token.txt
+* home/vnctunnel/.ssh/id_rsa
+* home/vnctunnel/.ssh/authorized_keys
+* home/vnctunnel/.ssh/id_rsa.pub
+
+## localsettings
+* conf/settings.xml
+
+## MQTT
+* conf/mqtt_password.txt
+* conf/mosquitto.d/vrm_bridge.conf
+* keys/mosquitto.crt
+* keys/mosquitto.key
+
+## opensshd
+* keys/ssh_host_dsa_key
+* keys/ssh_host_rsa_key.pub
+* keys/ssh_host_ecdsa_key.pub
+* keys/ssh_host_rsa_key
+* keys/ssh_host_dsa_key.pub
+* keys/ssh_host_ecdsa_key
+
+## boot
+* venus/unique-id
+* etc/timestamp
+* var/lib/random-seed
+
+## production
+* venus/part-number
+* venus/installer-version
+* venus/serial-number
+
