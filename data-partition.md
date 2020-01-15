@@ -81,6 +81,7 @@ Note: there is no authoritative status of which Venus/GX Devices are broken. As 
 
 ### vrmlogger
 * db/vrmlogger-backlog.sqlite3
+
 [sqlite3](https://sqlite.org/src/artifact/ad7640c04eed9460) does make sure the data is on the disk in unixSync. Both the data and meta-data.
 
 ### vebus
