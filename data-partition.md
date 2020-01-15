@@ -132,6 +132,8 @@ Dir sync is missing. Not sure if it cannot end up with an empty file...
 
 * conf/mosquitto.d/vrm_bridge.conf
 
+Not goog, writes directly to the config file. Can't recover.
+
 * keys/mosquitto.crt
 * keys/mosquitto.key
 
