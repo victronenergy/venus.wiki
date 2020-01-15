@@ -57,7 +57,7 @@ So do check the return codes and treat that as failure up to and including the r
   * Sync on file / dir bases
     * fsync() the file(s)
     * fsync() the containing directory
-  * sync globally
+  * or sync globally
 
 Note: upstream might be hesitant to include such patches, since they might have to care about systems with much pending io / spinning disks. Venus doesn't though and almost all cases is our own code.
 
