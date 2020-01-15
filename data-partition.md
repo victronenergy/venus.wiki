@@ -35,7 +35,7 @@ In the same folder there is also one other file, which is auto generated:
 985dxxxxx3a1
 ```
 ## 3. Writing files to data
-Filesystem in Linux are typically asynchronous; the data is reported as written when it is in the page cache, but not yet on the storage itself. For user settings / keys which are generated once and distribute etc it is important that the data and meta-info is on the disk before using the data. See [Ensuring data reaches disk](https://lwn.net/Articles/457667/)
+Filesystem in Linux are typically asynchronous; the data is reported as written when it is in the page cache, but not yet on the storage itself. For user settings / keys which are generated once and distribute etc it is important that the data and meta-info is on the disk before using the data, since an embedded device can be turned off / power cycled at any time. See [Ensuring data reaches disk](https://lwn.net/Articles/457667/)
 
 1. create a new temp file (on the same file system!)
 2. write data to the temp file
