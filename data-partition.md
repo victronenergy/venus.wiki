@@ -87,7 +87,7 @@ Note: there is no authoritative status of which Venus/GX Devices are broken. As 
 ### vebus
 * var/lib/mk2-dbus/mkxport.settings
 
-fsync on data and sync after rename.
+fine, fsync on data and sync after rename.
 
 ### serial starter
 * var/lib/serial-starter/ttyUSB0
