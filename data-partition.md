@@ -118,11 +118,12 @@ fine, not important file
 
 Not good, dir sync is missing.
 
-### VNC
+### VRM logger
 * conf/vrm_auth_token.txt
 
 Not good, directly written to file and dir sync missing
 
+### VNC
 * home/vnctunnel/.ssh/id_rsa
 * home/vnctunnel/.ssh/authorized_keys
 * home/vnctunnel/.ssh/id_rsa.pub
