@@ -128,8 +128,10 @@ Didn't fsync the rename, but used to look at the tmp file as well. For consisten
 ### MQTT
 * conf/mqtt_password.txt
 * conf/mosquitto.d/vrm_bridge.conf
+
 * keys/mosquitto.crt
 * keys/mosquitto.key
+Fine will be recreated by start-mosquitto when corrupt.
 
 ### opensshd
 * keys/ssh_host_dsa_key
