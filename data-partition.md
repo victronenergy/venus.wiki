@@ -104,8 +104,12 @@ fsync on data and sync after rename.
 * var/lib/connman/ethernet_7c38665aa305_cable/data
 * var/lib/connman/ethernet_7c38665aa305_cable/settings
 
-### Qt4, not important file
+Connman uses the glib g_file_set_contents() which only fsyncs the data when a file gets replaced. This can lead to zero files when the file didn't exist yet. It doesn't do the directory / meta-data fsync after rename. Since they have [concerns](https://gitlab.gnome.org/GNOME/glib/issues/1302) about performance on spinning disc etc. The glib in Venus is patched to make sure the connman settings hit the disk directly.
+
+### Qt4
 * home/root/Settings/Trolltech.conf
+
+fine, not important file
 
 ### VNC
 * conf/vncpassword.txt
