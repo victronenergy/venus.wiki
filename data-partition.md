@@ -120,6 +120,9 @@ Not good, dir sync is missing.
 
 ### VNC
 * conf/vrm_auth_token.txt
+
+Not good, directly written to file and dir sync missing
+
 * home/vnctunnel/.ssh/id_rsa
 * home/vnctunnel/.ssh/authorized_keys
 * home/vnctunnel/.ssh/id_rsa.pub
