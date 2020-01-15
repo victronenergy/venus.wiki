@@ -150,6 +150,7 @@ Fine, recreated on boot.
 
 * etc/timestamp
 * var/lib/random-seed
+
 Fine, can cope with empty files. Recreated on reboot.
 
 ### production
