@@ -145,6 +145,9 @@ Fine, files will be regenerated when invalid.
 
 ### boot
 * venus/unique-id
+
+Fine, recreated on boot.
+
 * etc/timestamp
 * var/lib/random-seed
 
