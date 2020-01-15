@@ -43,7 +43,7 @@ Filesystem in Linux are typically asynchronous; the data is reported as written 
 4. rename the temp file to the appropriate name
 5. fsync() the containing directory
 
-If the fsync on the data is omitted, the file meta-data might point to an invalid area after a power cycle and become an zero length file on [ubifs](http://www.linux-mtd.infradead.org/doc/ubifs.html#L_sync_exceptions) or zero filled file on ext4. If the fsync on the directory is omitted, the file might still have the temp name after a power cycle. This might be omitted if the application looks for the temp file _and_ can verify it is written completely.
+If the fsync on the data is omitted, the file meta-data might point to an invalid area after a power cycle and become an zero length file on [ubifs](http://www.linux-mtd.infradead.org/doc/ubifs.html#L_sync_exceptions) or zero filled file on ext4. If the fsync on the directory is omitted, the file might still have the temp name after a power cycle. This might be omitted if the application looks for the temp file _and_ can reliably verify it is written completely. But for consistency please stick to above procedure. 
 
 Also keep this in mind:
 > When performing write I/O that is buffered by the library or the kernel, errors may not be reported at the time of the write() or the fflush() call, since the data may only be written to the page cache. Errors from writes are instead often reported during calls to fsync(), msync() or close(). Therefore, it is very important to check the return values of these calls.
