@@ -50,6 +50,17 @@ Also keep this in mind:
 
 So do check the return codes and treat that as failure up to and including the rename, but not after it. After the rename the page cache will have the valid files, but they are not yet on the disk. Since /data shouldn't be able to run out of disk space (and that is monitored) there is no known reason for it to fail. /data becoming readonly is also monitored and doesn't have to be dealt with.
 
+**or**
+* 1 seriously check the file(s) for integrity and use it when valid. Don't be surprised if any of them is invalid.
+* 2 write to the file(s) themselves
+* 3 sync
+  * Sync on file / dir bases
+    * fsync() the file(s)
+    * fsync() the containing directory
+  * sync globally
+
+Note: upstream might be hesitant to include such patches, since they might have to care about systems with much pending io / spinning disks. Venus doesn't though and almost all cases is our own code.
+
 ## 4. Handling failures related to the data partition
 
 In v2.30, various improvements have been added.
