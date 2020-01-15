@@ -34,8 +34,18 @@ In the same folder there is also one other file, which is auto generated:
 # cat /data/venus/unique-id  
 985dxxxxx3a1
 ```
+## 3. Writing files to data
+Filesystem in Linux are typically asynchronous; the data is reported as written when it is in the page cache, but not yet on the storage itself. For user settings / keys which are generated once and distribute etc it is important that the data and meta-info is on the disk before using the data. See [Ensuring data reaches disk](https://lwn.net/Articles/457667/)
 
-## 3. Handling failures related to the data partition
+1. create a new temp file (on the same file system!)
+2. write data to the temp file
+3. fsync() the temp file
+4. rename the temp file to the appropriate name
+5. fsync() the containing directory
+
+If the fsync on the data is omitted, the file meta-data might point to an invalid area after a power cycle and become an zero length file on [ubifs](http://www.linux-mtd.infradead.org/doc/ubifs.html#L_sync_exceptions) or zero filled file on ext4. If the fsync on the directory is omitted, the file might still have the temp name after a power cycle. This might be omitted if the application looks for the temp file _and_ can verify it is written completely.
+
+## 4. Handling failures related to the data partition
 
 In v2.30, various improvements have been added.
 
