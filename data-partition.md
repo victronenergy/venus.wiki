@@ -123,7 +123,7 @@ fine, not important file
 ### localsettings
 * conf/settings.xml
 
-Didn't fsync the rename, but used to look at the tmp file as well. For consistency change to flush the rename as well.  
+Didn't fsync the rename, but used to look at the tmp file as well. For consistency changed to flush the rename as well.
 
 ### MQTT
 * conf/mqtt_password.txt
