@@ -48,6 +48,8 @@ If the fsync on the data is omitted, the file meta-data might point to an invali
 Also keep this in mind:
 > When performing write I/O that is buffered by the library or the kernel, errors may not be reported at the time of the write() or the fflush() call, since the data may only be written to the page cache. Errors from writes are instead often reported during calls to fsync(), msync() or close(). Therefore, it is very important to check the return values of these calls.
 
+So do check the return codes and treat that as failure up to and including the rename, but not after it. After the rename the page cache will have the valid files, but they are not yet on the disk. Since /data shouldn't be able to run out of disk space (and that is monitored) there is no known reason for it to fail. /data becoming readonly is also monitored and doesn't have to be dealt with.
+
 ## 4. Handling failures related to the data partition
 
 In v2.30, various improvements have been added.
