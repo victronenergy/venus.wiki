@@ -51,9 +51,10 @@ Also keep this in mind:
 So do check the return codes and treat that as failure up to and including the rename, but not after it. After the rename the page cache will have the valid files, but they are not yet on the disk. Since /data shouldn't be able to run out of disk space (and that is monitored) there is no known reason for it to fail. /data becoming readonly is also monitored and doesn't have to be dealt with.
 
 **or**
-* 1 seriously check the file(s) for integrity and use it when valid. Don't be surprised if any of them is invalid, deal with it.
-* 2 write to the file(s) themselves
-* 3 sync the source files, not the derived ones..
+
+* seriously check the file(s) for integrity and use it when valid. Don't be surprised if any of them is invalid, deal with it.
+* write to the file(s) themselves
+* sync the source files, not the derived ones..
   * Sync on file / dir bases
     * fsync() the file(s)
     * fsync() the containing directory
