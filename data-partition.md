@@ -172,3 +172,5 @@ Fine, can cope with empty files. Recreated on reboot.
 * venus/part-number
 * venus/installer-version
 * venus/serial-number
+
+Fine, the tester executes sync
