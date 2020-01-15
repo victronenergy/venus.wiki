@@ -99,6 +99,8 @@ fsync on data and sync after rename.
 * var/lib/serial-starter/ttyO1
 * var/lib/serial-starter/ttyO2
 
+Not important to be on disk. Files will be recreated when missing.
+
 ### Connman / glib
 * var/lib/connman/settings
 * var/lib/connman/ethernet_7c38665aa305_cable/data
