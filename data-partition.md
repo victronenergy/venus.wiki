@@ -116,7 +116,7 @@ fine, not important file
 ### GUI
 * conf/vncpassword.txt
 
-Not good, dir sync is missing.
+Not good, dir sync is missing. Fixed, on the todo..
 
 ### VRM logger
 * conf/vrm_auth_token.txt
