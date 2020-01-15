@@ -113,8 +113,12 @@ Connman uses the glib g_file_set_contents() which only fsyncs the data when a fi
 
 fine, not important file
 
-### VNC
+### GUI
 * conf/vncpassword.txt
+
+Not good, dir sync is missing.
+
+### VNC
 * conf/vrm_auth_token.txt
 * home/vnctunnel/.ssh/id_rsa
 * home/vnctunnel/.ssh/authorized_keys
