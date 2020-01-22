@@ -137,14 +137,11 @@ Not good, dir sync is missing. Fixed, on the todo..
 
 ### VRM logger
 * conf/vrm_auth_token.txt
-
-Not good, directly written to file and dir sync missing. Added in WIP_data_file.
-
 * home/vnctunnel/.ssh/id_rsa
 * home/vnctunnel/.ssh/authorized_keys
 * home/vnctunnel/.ssh/id_rsa.pub
 
-Not good, does sync, but writes directly to these files and cannot cope with them being partially missing or zero'd in all cases. Added in WIP_data_file.
+Fine, the id_ras.pub and authorized_keys are regenerated when corrupt or missing. id_rsa is sanity checked and vrm_auth_token is written by using a temp file.
 
 ### localsettings
 * conf/settings.xml
