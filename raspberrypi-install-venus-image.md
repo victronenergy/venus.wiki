@@ -24,6 +24,7 @@ More background about the project [here](https://www.victronenergy.com/blog/2017
 7. Power it on.
 8. Find the ip address. On a windows pc, go to Network. That will list the Raspberry Pi in the Other devices section. Right click to find the ip address.
 9. Open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
+10. The VRM Portal id is the eth mac address, stripped from its colons and in lower case. When in doubt, login to Remote Console, then Settings -> VRM Portal. The ID is shown in that menu.
 
 ### Root console
 
