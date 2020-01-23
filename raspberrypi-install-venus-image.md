@@ -42,7 +42,7 @@ DO NOT USE THE 5V SUPPLY!
 
 ### Possible annoyances 
 
- * On the Pi-3 Bluetooth is disabled.
+ * On the Pi-3 Bluetooth is disabled. However, it should be fairly straight forward to make it work. At Victron we are waiting for someone from “the community” to make and test the required changes. The purpose would be to configure the device from within VictronConnect. It supports configuring GX devices since late 2019.
 
 ### Generic:
 * The software provided by this image is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
