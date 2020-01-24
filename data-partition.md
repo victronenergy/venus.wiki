@@ -47,7 +47,7 @@ And do check the return codes up to step 4, also of fsync. Ignore if 5 fails, si
 
 **or**
 
-make sure you can deal with corrupted files.
+make sure you can deal with corrupted files which can be (re)generated.
 
 ## 4. Handling failures related to the data partition
 
