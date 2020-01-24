@@ -150,12 +150,9 @@ Didn't fsync the rename, but used to look at the tmp file as well. For consisten
 
 ### MQTT
 * conf/mqtt_password.txt
-
-Dir sync is missing. Not sure if it cannot end up with an empty file...
-
 * conf/mosquitto.d/vrm_bridge.conf
 
-Not good, writes directly to the config file. Can't recover.
+Fine renamed + sync
 
 * keys/mosquitto.crt
 * keys/mosquitto.key
