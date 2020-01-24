@@ -43,24 +43,11 @@ Filesystem in Linux are typically asynchronous; the data is reported as written 
 4. rename the temp file to the appropriate name
 5. fsync() the containing directory
 
-If the fsync on the data is omitted, the file meta-data might point to an invalid area after a power cycle and become an zero length file on [ubifs](http://www.linux-mtd.infradead.org/doc/ubifs.html#L_sync_exceptions) or zero filled file on ext4. If the fsync on the directory is omitted, the file might still have the temp name after a power cycle. This might be omitted if the application looks for the temp file _and_ can reliably verify it is written completely. But for consistency please stick to above procedure. 
-
-Also keep this in mind:
-> When performing write I/O that is buffered by the library or the kernel, errors may not be reported at the time of the write() or the fflush() call, since the data may only be written to the page cache. Errors from writes are instead often reported during calls to fsync(), msync() or close(). Therefore, it is very important to check the return values of these calls.
-
-So do check the return codes and treat that as failure up to and including the rename, but not after it. After the rename the page cache will have the valid files, but they are not yet on the disk. Since /data shouldn't be able to run out of disk space (and that is monitored) there is no known reason for it to fail. /data becoming readonly is also monitored and doesn't have to be dealt with.
+And do check the return codes up to step 4, also of fsync. Ignore if 5 fails, since by that time the file is already updated in memory and there is no way to recover.
 
 **or**
 
-* seriously check the file(s) for integrity and use it when valid. Don't be surprised if any of them is invalid, deal with it.
-* write to the file(s) themselves
-* sync the source files, not the derived ones..
-  * Sync on file / dir bases
-    * fsync() the file(s)
-    * fsync() the containing directory
-  * or sync globally
-
-Note: upstream might be hesitant to include such patches, since they might have to care about systems with much pending io / spinning disks. Venus doesn't though and almost all cases is our own code.
+make sure you can deal with corrupted files.
 
 ## 4. Handling failures related to the data partition
 
