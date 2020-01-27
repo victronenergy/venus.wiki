@@ -77,3 +77,15 @@ Since there is no onboard MK3 on the Pi, nor is there an expansion board availab
 
 A number of CAN interface devices have been tested and are detailed here: [RPi CAN Interfaces](https://github.com/victronenergy/venus/wiki/RaspberryPi-CAN-Interfaces)
 
+### Adding/defining more relays
+
+By default, our raspberrypi image defines one GPIO pin as a relay. You can add more. In the rootfs you'll have to modify /etc/venus/gpio_list.
+
+To see what code handles that read here:
+https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-bsp/gpio-export/files/gpio_pins.sh
+
+That package populates, at each boot, the `/dev/gpio/relay_*` links. Which are in turn then consumed by systemcalc,
+[here](https://github.com/victronenergy/dbus-systemcalc-py/blob/master/delegates/relaystate.py#L37), which puts them on D-Bus.
+
+And that (D-Bus) is how the gui and the other processes in Venus OS interface to the relays.
+
