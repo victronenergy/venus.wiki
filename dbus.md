@@ -198,10 +198,14 @@ And besides below list of operational paths, see also the ESS related paths in t
 ```
 com.victronenergy.hub4
 
-/PvPowerLimiterActive      <- In the GUI this is visible as Fronius Zero-feed in active 
-/State                     <-
+/PvPowerLimiterActive        <- In the GUI this is visible as Fronius Zero-feed in active
+/MaxChargePower              <- Active maximum charge power limit 
+/MaxDischargePower           <- Active maximum discharge power limit
+/Overrides/ForceCharge       <- Used by scheduled charging to activate charging
+/Overrides/MaxDischargePower <- Used by scheduled charging to limit discharge if the target SOC is reached early
 
 Deprecated paths (use the same paths in .settings/Settings/CGWacs tree instead):
+/State
 /AcPowerSetpoint
 /MaxChargePercentage
 /MaxChargePower
