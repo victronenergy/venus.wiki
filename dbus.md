@@ -192,9 +192,9 @@ Other:
 ```
 
 ## ESS (formerly called Hub-4)
-When writing functions that manipulate ESS, make sure to study the ESS manual and also the Advanced ESS manual which documents about mode 2 & 3.
+When writing functions that manipulate ESS, make sure to study the ESS manual and the Advanced ESS manual which documents mode 2 & 3.
 
-And besides below list of operational paths, see also the ESS related paths in the [settings](#settings).
+In addition to these operational paths, also see the ESS related paths in [settings](#settings).
 ```
 com.victronenergy.hub4
 
