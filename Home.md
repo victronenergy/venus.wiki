@@ -68,6 +68,7 @@ See here: [[ repos and their branches ]]
 * [[ ccgx boot log ]]
 * [[ mounting an ubi image ]]
 * [Introduction to the CCGX Hardware](https://www.victronenergy.com/live/open_source:ccgx:start)
+* [[ ccgx customization ]]
 
 #### Venus GX (BeagleBone)
 * [[ project bbb ]] page <- includes project status
