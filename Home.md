@@ -9,13 +9,13 @@ Venus OS is also available as a (free) download and available to install on micr
 
 Besides there and on this wiki, there is more general Victron information for developers on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
-#### For who is this information?
+#### For whom is this information?
 
 The information here is intended for software developers. Normal Victron end-users,
 installers, dealers or distributors do not need this information. Its not part of the
 normal installation and user documentation.
 
-Some examples to explain for who this information is:
+Some examples to explain for whom this information is:
 
 0. End-users who want to run Venus OS on a [RaspberryPi](https://www.raspberrypi.org/), not covered by warranty or support.
 1. End-users with a software engineering or IT background that want to make their
