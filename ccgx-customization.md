@@ -1,0 +1,46 @@
+This page is mostly about customizing the GUI, at least until someone takes it further. 
+The following was written for CCGX Firmware version 2.42.
+
++ [Customize the logo on the Boat & Motorhome page](https://github.com/victronenergy/venus )
++ [Changing the splash screen](https://community.victronenergy.com/questions/2814/changing-the-splash-screen.html
++ GUI images are in /opt/victronenergy/themse/ccgx/images/, mostly. You can store your own images in the /data folder (which won't be touched by an update) and overwrite the stock images (after every update). This is also an alternate way to customize the Boat & Motorhome logo (which is named mobile-builder-logo.png).
+* Images in /opt/victronenergy/themes/ccgx/images/
+  + crosscenter.png
+  + mobile-builder-logo.png - displayed in top center of Boat & Motorhome overview page
+  + overview-inverter-short.png
+  + overview-sun.png
+  + meegotouch-slider-handle-label-arrow-down.png
+  + overview-inverter.png
+  + overview-pvinverter-fronius.png
+  + overview-shore-power.png
+  + overview-victron-logo-small.png 
+  + overview-ac-power.png
+  + meegotouch-slider-handle-value-background.png
+  + overview-generator-power.png
+  + overview-fronius-logo.png
+  + pageflow-background.png
+  + crossleftright.png
+  + overview-generator-fischerpanda.png
+  + crossupdown.png
+  + overview-generator.png
+  + overview-bluesolar-grid-inverter.png
+  + overview-grid-power.png
+  + overview-victron-logo.png - displayed in empty panes in the overview page; transparent background recommended
+  + overview-bluesolar-charger.png
+
+* Images in /opt/color-control/gui/
+  + splash.png - the second splash screen displayed at boot time
+
+* Images in /data/themes/overlay
+  + splash.png - if this file is present, it will be used in place of /opt/victronenergy/gui/splash.png
+
+* Images in /opt/victronenergy/gui
+  + splash.png - displays at boot time along with the message "Starting...". If this file is missing, you don't see the "Starting..." text, either.
+ * Images in /var/www/venus/app/images
+  + logo.png
+  + boat.png
+  + mqtt-settings.png
+  + icon.png
+  + icon.png
+
+* If you create a script named rcS.local and put it in /data, it will be executed on every boot. This is useful for restoring files which might have been overwritten by a firmware update.
