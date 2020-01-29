@@ -33,10 +33,8 @@ The following was written for CCGX Firmware version 2.42.
 * Images in /opt/color-control/gui/
   + splash.png - the second splash screen displayed at boot time
 
-* Images in /data/themes/overlay
-  + mobile-builder-logo.png - this may automagically be used in place of its namesake in /opt/victronenergy/themes/ccgx/images
-  + overview-victron-logo.png - this may automagically be used in place of its namesake in /opt/victronenergy/themes/ccgx/images
-  + splash.png - if this file is present, it will be used in place of /opt/victronenergy/gui/splash.png
+* Images in /data/themes/overlay - most images in this folder will get copied over to files with the same names in /opt/victronenergy/themes/ccgx/images. Exceptions noted below
+  + splash.png - if this file is present, it will be used in place of (copied over?) /opt/victronenergy/gui/splash.png
 
 * Images in /opt/victronenergy/gui
   + splash.png - displays at boot time along with the message "Starting...". If this file is missing, you don't see the "Starting..." text, either.
