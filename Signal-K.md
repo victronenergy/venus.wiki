@@ -4,7 +4,7 @@
 
 #### 1.1 Why have Signal K on your GX Device?
 
-By adding Signal K, the GX device becomes a data hub for all marine electronics on your yacht. For example audio, boat speed and wind data, and more. The Signal K is the interface between all those devices and mobile Apps on phones, tablets and the alikes.  
+By adding Signal K, the GX device becomes a data hub for all marine electronics on your yacht. For example audio, boat speed and wind data, and more. The Signal K is the interface between all those devices and protocols on one side, and mobile Apps on phones, tablets and the alikes on the other side.
 
 Popular Apps compatible with Signal K:
 
@@ -22,6 +22,16 @@ And many more.
 
 
 #### 1.3 What is Signal K ?
+
+Signalk-server is a software application that, in the context of this manual, runs on your GX Device and interface to all Victron protocols and more. It uses plugins, and there is a large community of enthusiasts around it, making it one of the most flexible and complete pieces of software that understands the plethora of protocols of all different manufacturers that make marine electronics.
+
+For more information on Signal K, [read the Signal K website](http://signalk.org/overview.html). And our blog post of a while ago.
+
+Note that Signal K is not a Victron project. At Victron, we a great fans of sailing, open source as well as community driven projects. And Signal K is a perfect example of such project. And when running on a GX Device its a perfect marriage.
+
+##### Signal K - the data format
+
+Actually, Signal K is not software but a data format, and Signalk-server is the implementation of that data format.
 
 Signal K is a modern and open data format for marine use. Its goal is to
 
@@ -48,15 +58,15 @@ For raspberrypi owners, note that its very easy to try both methods and change b
 
 TODO: word this in proper english.
 
-SignalK Slack, or https://community.victronenergy.com and then the Modifications space.
+You're best bet is the [SignalK Slack](http://slack-invite.signalk.org/), or https://community.victronenergy.com and then the Modifications space.
 
-whatever you do, don't contact normal victron support for any help on SignalK. Its based on community support, not official support.
+whatever you do, don't contact normal Victron support for any help on SignalK. Its based on community support, not official support.
 
 ### 3. Requirements & SignalK details
 
 #### 3.1 Hardware requirements
 
-A Venus GX, or one of the support RaspberryPi models. SignalK is not available for any other GX devices. It will be available for the soon coming new product, [Cerbo GX](https://www.victronenergy.com/panel-systems-remote-monitoring/cerbo-gx).
+A Venus GX, Cerbo GX, or one of the support RaspberryPi models. SignalK is not available for any other GX devices. It will be available for the soon coming new product, [Cerbo GX](https://www.victronenergy.com/panel-systems-remote-monitoring/cerbo-gx).
 
 #### 3.2 SignalK details
 
