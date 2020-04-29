@@ -1,4 +1,4 @@
-EDIT 2020-04-29: Already a long time ago this project was completed, and resulted in the [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx).
+**EDIT 2020-04-29: Already a long time ago this project was completed, and resulted in the [Venus GX](https://www.victronenergy.com/panel-systems-remote-monitoring/venus-gx).**
 
 ### Introduction to the Venus GX
 We wanted to have a lower cost [Color Control GX](http://www.victronenergy.com/panel-systems-remote-monitoring/color-control). And decided to do that using readily available hardware such as the raspberrypi2 or beaglebone. With the [Remote Console function](https://www.victronenergy.com/blog/2015/12/01/color-control-gx-v1-30-firmware-released/), available in Venus, which the OS running on the CCGX, since a while now, the onboard LCD and buttons are no longer necessary. Leaving them out seriously drops the cost as well. 
