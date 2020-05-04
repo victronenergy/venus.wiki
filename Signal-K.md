@@ -62,9 +62,9 @@ For raspberrypi owners, note that its very easy to try both methods and change b
 
 TODO: word this in proper english.
 
-You're best bet is the [SignalK Slack](http://slack-invite.signalk.org/), or https://community.victronenergy.com and then the Modifications space.
+You're best bet is the [SignalK Slack](http://slack-invite.signalk.org/), or the Modifications space on https://community.victronenergy.com.
 
-whatever you do, don't contact normal Victron support for any help on SignalK. Its based on community support, not official support.
+Whatever you do, don't contact normal Victron support for any help on SignalK. Its based on community support, not official support.
 
 ### 3. Requirements & SignalK details
 
