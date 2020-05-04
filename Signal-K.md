@@ -33,7 +33,9 @@ Note that Signal K is not a Victron project. At Victron, we a great fans of sail
 
 ##### Signal K - the data format
 
-Actually, Signal K is not software but a data format, and Signalk-server is the implementation of that data format.
+Strictly speaking, Signal K is not software but a data format. And Signalk-server is the name of the software.
+
+This section explains the rationale behind the data format.
 
 Signal K is a modern and open data format for marine use. Its goal is to
 
