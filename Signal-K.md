@@ -86,7 +86,7 @@ Currently used Signalk-node version is 1.18.0. Installed plugins are:
 - Step 1. Disable auto updates. See Settings -> Firmware -> Online updates in Remote Console. 
 - Step 2. Download below .swu file, see chapter 5, and install it using [the offline install method](https://www.victronenergy.com/live/ccgx:firmware_updating).
 
-TODO: Add note on what to do on a Venus GX of serial number xyz or earlier, because partition are is too small. Answer is here: https://github.com/SignalK/signalk-server-node/issues/517
+In case the installation fails, that will be because the Venus GX is of an early production date. The partitioning of the built-in storage is then too small. Which can be fixed, but requires quite technical computer knowledge. The instructions are in Chapter IV on this web page: https://github.com/SignalK/signalk-server-node/issues/517
 
 #### 4.2 Installing on a RaspberryPi
 
