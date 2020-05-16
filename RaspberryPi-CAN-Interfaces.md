@@ -16,9 +16,6 @@ To connect `can0` to the Venus system the following should be added:
 4. Copy the directory `/opt/victronenergy/mqtt-n2k/service` to `/service/mqtt-n2k.can0`
 5. In all three of those `/service/*.can0` directories change `DEV` to `can0` in the `run` and `log/run` files.
 
-Note by Matthijs: I’m not sure, but it might be possible to let Venus OS do most of above work.
-
-https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/recipes-bsp/machine-runtime-conf
 
 The following CAN interface devices have been tested on RPi Venus:
 
