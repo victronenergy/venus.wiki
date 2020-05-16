@@ -1,3 +1,7 @@
+This document is part of the instruction on running Venus OS on a RaspberryPi.
+
+Main document is [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image).
+
 The RPi Venus image comes with a number of drivers and utilities that enable several different types of CAN interface to be connected. The included package `can-utils` can be used to test any CAN device by running `candump can0`, which will display the raw frames read from an active CAN/NMEA2k bus.
 
 To connect `can0` to the Venus system the following should be added:
