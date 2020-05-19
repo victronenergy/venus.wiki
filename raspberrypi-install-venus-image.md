@@ -22,15 +22,18 @@ More background about the project [here](https://www.victronenergy.com/blog/2017
 5. Insert the sdcard in the raspberry pi.
 6. Connect to your local router, using an ethernet cable.
 7. Power it on.
-8. Find the ip address. On a windows pc, go to Network. That will list the Raspberry Pi in the Other devices section. Right click to find the ip address.
+8. In case you have a display connected to the HDMI output port, you'll see the Root console: a terminal prompt where you're logged in as root; see below in case you want to see the GUI on the hdmi output.
+9. Next, to get to the GUI, find the ip address. See our Venus GX manual for how to do that, but basically using our VictronConnect app is simplest, it scans your local network. Or incase you do have a display and see the terminal prompt, type ifconfig to see its ip configuratiobn.
 9. Open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
 10. The VRM Portal id is derived from the Ethernet LAN MAC address, stripped from its colons and in lower case. When in doubt, login to Remote Console, then Settings -> VRM Portal. The ID is shown in that menu.
 
-### Root console
+### Root console on HDMI
 
 For debugging purposes, a root console is available if you plug in a keyboard and a monitor. You can also obtain the ip address here, by typing:
 
     ip addr ls dev eth0
+
+To make the gui visible on the hdmi output port, remove the /etc/venus/headless file. Warning, you'll have to do that again after every firmware update - unless you make some script that does it for you. [See here](https://www.victronenergy.com/live/ccgx:root_access).
 
 ### Serial console
 
