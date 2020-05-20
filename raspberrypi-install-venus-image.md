@@ -76,6 +76,8 @@ Connecting products works similar as Venus devices, besides:
 
 Since there is no onboard MK3 on the Pi, nor is there an expansion board available, a MK3-USB needs to be used. Plugging in the MK3 should work out of the box, no additional configuration is required. The mk2-usb is not supported.
 
+Please note that the AC Input settings in Settings -> System Setup will not be available until an MK3-USB has been detected.
+
 #### Connect to a VE.Can product
 
 A number of CAN interface devices have been tested and are detailed here: [RPi CAN Interfaces](https://github.com/victronenergy/venus/wiki/RaspberryPi-CAN-Interfaces)
