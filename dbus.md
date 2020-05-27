@@ -29,6 +29,7 @@ Index:
 - [temperatures](#temperatures)
 - [tank levels](#tank-levels)
 - [(diesel) generator](#generator)
+- [generator start/stop](#generator-startstop)
 
 ## Generic paths
 ```
@@ -686,6 +687,7 @@ See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#ru
 ### Fischer Panda generator
 Below paths apply to Fischer Panda generators only.
 For more information see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda) for more information.
+The Fischer Panda generator can be used in combination with the [generator start/stop](#generator-startstop) mechanism.
 ```
 com.victronenergy.genset
 
@@ -712,4 +714,47 @@ com.victronenergy.genset
 /Engine/OperatingHours      <- in seconds
 /Engine/Speed               <- rpm
 /Engine/WindingTemperature  <- °C
+```
+
+### Generator start/stop
+The generator start/stop can be used in combination with:
+- Relay 1 on a GX device
+- A Fischer Panda generator, see [here](#fischer-Panda-generator)
+
+When using the relay, the following paths apply:
+```
+com.victronenergy.generator.startstop0
+
+Generator0/Alarms/NoGeneratorAtAcIn   <-
+Generator0/Error                      <-
+Generator0/ManualStart                <-
+Generator0/ManualStartTimer           <-
+Generator0/NextTestRun                <-
+Generator0/QuietHours                 <-
+Generator0/RunningByCondition         <- 
+Generator0/RunningByConditionCode     <- 
+Generator0/Runtime                    <- 
+Generator0/SkipTestRun                <- 
+Generator0/State                      <- 
+Generator0/TestRunIntervalRuntime     <- 
+Generator0/TodayRuntime               <- 
+```
+
+When using a Fischer Panda generator, the following paths apply:
+```
+com.victronenergy.generator.startstop0
+
+FischerPanda0/Alarms/NoGeneratorAtAcIn <-
+FischerPanda0/Error                    <-
+FischerPanda0/ManualStart              <-
+FischerPanda0/ManualStartTimer         <-
+FischerPanda0/NextTestRun              <-
+FischerPanda0/QuietHours               <-
+FischerPanda0/RunningByCondition       <- 
+FischerPanda0/RunningByConditionCode   <- 
+FischerPanda0/Runtime                  <- 
+FischerPanda0/SkipTestRun              <- 
+FischerPanda0/State                    <- 
+FischerPanda0/TestRunIntervalRuntime   <- 
+FischerPanda0/TodayRuntime             <- 
 ```
