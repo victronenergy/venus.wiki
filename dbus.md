@@ -725,19 +725,28 @@ When using the relay, the following paths apply:
 ```
 com.victronenergy.generator.startstop0
 
-Generator0/Alarms/NoGeneratorAtAcIn   <-
-Generator0/Error                      <-
-Generator0/ManualStart                <-
-Generator0/ManualStartTimer           <-
-Generator0/NextTestRun                <-
-Generator0/QuietHours                 <-
-Generator0/RunningByCondition         <- 
-Generator0/RunningByConditionCode     <- 
-Generator0/Runtime                    <- 
-Generator0/SkipTestRun                <- 
-Generator0/State                      <- 
-Generator0/TestRunIntervalRuntime     <- 
-Generator0/TodayRuntime               <- 
+Generator0/Alarms/NoGeneratorAtAcIn   <- If configured for it, the alarm will be triggered if the generator 
+                                         is not detected at the Multi/Quattro AC Input. 
+                                         0 = No alarm, 2 = Alarm
+Generator0/Error                      <- 0 = No error, 1 = Remote control disabled, 2 = Remote in fault condition
+Generator0/ManualStart                <- Generator manual start. 0 = Stop, 1 = Start
+Generator0/ManualStartTimer           <- Set it before a manual start to make the generator run for a fixed
+                                         amount of seconds. Once the generator is started it indicates the
+                                         seconds left until the generator is stopped.
+Generator0/NextTestRun                <- Seconds until the next periodic test run
+Generator0/QuietHours                 <- Indicates if in quiet hours period.
+                                         0 = Not in quiet hours, 1 = Quiet hours
+Generator0/RunningByCondition         <- Condition that started or is keeping the generator running.
+                                         Values = soc, acload, batterycurrent, batteryvoltage, inverterhightemp,
+                                         inverteroverload, testrun, lossofcomunication, manual
+Generator0/RunningByConditionCode     <- Same than `RunningByCondition` but in numeric codes. Stopped = 0,
+                                         Manual = 1, TestRun = 2, LossOfCommunication = 3, Soc = 4, Acload = 5,
+                                         BatteryCurrent = 6, BatteryVoltage = 7, InverterHighTemp = 8, InverterOverload = 9
+Generator0/Runtime                    <- Seconds that the generator is running since it started
+Generator0/SkipTestRun                <- Indicates if the next test run will be skipped because it is not necessary
+Generator0/State                      <- 1=Running, 2=Stopped, 10=Error
+Generator0/TestRunIntervalRuntime     <- Run time since last test run (seconds)
+Generator0/TodayRuntime               <- Today's run time (seconds)
 ```
 
 When using a Fischer Panda generator, the following paths apply:
