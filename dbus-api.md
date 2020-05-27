@@ -55,6 +55,7 @@ Below is a list of example possible and common service names.
  | com.victronenergy.vebus.socketcan_can0_di0                                                                         | VE.Bus system connected via canbus 0, and configured for device instance 0    | 
  | com.victronenergy.vebus.socketcan_can0_di1                                                                         | VE.Bus system connected via canbus 0, and configured for device instance 1    | 
  | com.victronenergy.charger.socketcan_can0_di0                                                                       | Skylla-i charger connected on canbus, device instance 0                       | 
+ | com.victronenergy.genset.socketcan_can0_vi0_uc88                                                                   | Fischer Panda generator connected on canbus, vrm instance 0                   | 
  | [com.victronenergy.pvinverter.qwacs_1](https://github.com/victronenergy/dbus-qwacs)                                | Quby AC sensors on input 1                                                    | 
  | [com.victronenergy.pvinverter.fronius_137_37823](https://github.com/victronenergy/dbus-fronius)                    | Fronius PV inverter with type ID 176 and serial 37823                         | 
  | [com.victronenergy.pvinverter.vebusacsensor_input1](https://github.com/victronenergy/dbus_vebus_to_pvinverter.git) | Victron AC Current Sensor on input 1                                          | 
