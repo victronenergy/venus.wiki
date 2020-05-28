@@ -296,10 +296,42 @@ To set the system to Optimized
 ## VE.Bus systems (Multis, Quattros, Inverters)
 ```
 com.victronenergy.vebus
+
+AC Input measurements:
+/Ac/ActiveIn/*                          <- The ActiveIn paths show the readings of the
+                                           current active input. Readings for the other,
+                                           AC input are, unfortunately, not available.
+                                           The hardware can only measure the data for the
+                                           active one (which can also be not connected - ie.
+                                           ac-ignored).
+/Ac/ActiveIn/L1/F                       <- Frequency
+/Ac/ActiveIn/L1/I                       <- Current
+/Ac/ActiveIn/L1/P                       <- Real power (or not, for very old devices, see
+                                           /Ac/PowerMeasurementType, it indicates the type.
+                                           4 = WATTS).
+/Ac/ActiveIn/L1/S                       <- Note that all */S paths only change their
+                                           value. No update of the change is transmitted
+                                           in order to reduce D-Bus load. (and we don't
+                                           need nor use the /S paths anywhere).
+/Ac/ActiveIn/L1/V
+/Ac/ActiveIn/Lx/*                       <- Same as L1
+
+/Ac/ActiveIn/P                          <- Total power.
+/Ac/ActiveIn/S                          <- Total apparent power (and see */S node above)
+
+AC Output measurements:
+/Ac/Out/L*/*                            <- Same as ActiveIn, and also same */S paths
+                                           restriction as explained above.
+                                           There is only a measurement for the total output
+                                           power; ie AC out1 & AC out 2 are not independently
+                                           measured.
+
+ActiveIn other paths:
 /Ac/ActiveIn/Connected                  <- 0 when inverting, 1 when connected to
                                            an AC in. Path is not available when
                                            VE.Bus is connected via VE.Can.
-                                           DEPRECATED in favor of /ActieInput
+                                           DEPRECATED in favor of /Ac/ActiveIn/ActiveInput
+
 /Ac/ActiveIn/ActiveInput                <- Active input: 0 = ACin-1, 1 = ACin-2,
                                            240 is none (inverting).
                                            Note open issue:
@@ -308,6 +340,12 @@ com.victronenergy.vebus
 /Ac/ActiveIn/CurrentLimitIsAdjustable   <- DEPRECATED in favor of /Ac/In/[1 and 2] paths
                                            0 when disabled in VEConfigure, or when
                                            there is a VE.Bus BMS or DMC, etc.
+
+/Ac/In/1/CurrentLimit                  
+/Ac/In/1/CurrentLimitIsAdjustable
+/Ac/In/2/CurrentLimit
+/Ac/In/2/CurrentLimitIsAdjustable
+
 
 For all alarms: 0=OK; 1=Warning; 2=Alarm
 Generic alarms:
