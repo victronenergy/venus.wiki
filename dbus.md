@@ -307,8 +307,7 @@ AC Input measurements:
 /Ac/ActiveIn/L1/F                       <- Frequency
 /Ac/ActiveIn/L1/I                       <- Current
 /Ac/ActiveIn/L1/P                       <- Real power (or not, for very old devices, see
-                                           /Ac/PowerMeasurementType, it indicates the type.
-                                           4 = WATTS).
+                                           /Ac/PowerMeasurementType, further below).
 /Ac/ActiveIn/L1/S                       <- Note that all */S paths only change their
                                            value. No update of the change is transmitted
                                            in order to reduce D-Bus load. (and we don't
@@ -341,11 +340,25 @@ ActiveIn other paths:
                                            0 when disabled in VEConfigure, or when
                                            there is a VE.Bus BMS or DMC, etc.
 
-/Ac/In/1/CurrentLimit                  
-/Ac/In/1/CurrentLimitIsAdjustable
+/Ac/In/1/CurrentLimit                   <- these are the new and current paths to control input
+/Ac/In/1/CurrentLimitIsAdjustable          current limits.
 /Ac/In/2/CurrentLimit
 /Ac/In/2/CurrentLimitIsAdjustable
 
+/Ac/PowerMeasurementType                <- Indicates the type of power measurement used by the system. The
+                                           best one, 4, is the method used for all recent hardware and software
+                                           since 2018 or even earlier.
+                                           0 = Apparent power only -> under the /P paths, apparent power
+                                               is published.
+                                           1 = Real power, but only measured by phase masters, and not
+                                               synced in time. (And multiplied by number of units in
+                                               parallel)
+                                           2 = Real power, from all devices, but at different points in time
+                                           3 = Real power, at the same time snapshotted, but only by the
+                                               phase masters and then multiplied by number of units in
+                                               parallel.
+                                           4 = Real power, from all devices and at snaphotted at the same
+                                               moment.
 
 For all alarms: 0=OK; 1=Warning; 2=Alarm
 Generic alarms:
