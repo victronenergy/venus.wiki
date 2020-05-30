@@ -41,7 +41,9 @@ A serial console with a root prompt is also provided on [GPIO pins 6, 8 and 10](
 
 You can use the [Victron VE-Direct USB cable](https://raw.githubusercontent.com/wiki/victronenergy/venus/images/rpi-vedirect-serial-console.jpg) for this. Note that the VEDirect USB cable is galvanically isolated and must be powered from both ends. A 3.3V supply is available on pin 1 of the Raspberry Pi.
 
-DO NOT USE THE 5V SUPPLY!
+DO NOT USE THE 5V SUPPLY TO POWER THE VE.DIRECT CABLE!
+
+Alternative to our VE.Direct cable are the adafruit and other common cables.
 
 ### Possible annoyances 
 
