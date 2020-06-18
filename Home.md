@@ -36,12 +36,6 @@ Some parts of Venus OS are open source, in that case available on our github acc
 
 Before starting to write code, we recommend to outline what you want to do and why on a post on community, see above link.
 
-#### Machines
-Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). More info in [[ machines ]].
-
-Besides building a full images for the machines above, we also build some Debian and Raspbian packages out of the recipes in Venus. See [[install-venus-packages-on-Debian]].
-
-
 #### Generic info
 * [commandline - operational](https://www.victronenergy.com/live/open_source:ccgx:commandline)
 * [commandline - for software development](https://github.com/victronenergy/venus/wiki/commandline-introduction)
@@ -57,6 +51,11 @@ Besides building a full images for the machines above, we also build some Debian
 #### D-Bus
 * [[ dbus-api]] - the interface specification
 * [[ dbus ]] - description of data available on the Venus OS D-Bus
+
+#### Machines
+Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). More info in [[ machines ]].
+
+Besides building a full images for the machines above, we also build some Debian and Raspbian packages out of the recipes in Venus. See [[install-venus-packages-on-Debian]].
 
 #### Open embedded version (Rocko), branches and repos
 
