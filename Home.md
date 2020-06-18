@@ -52,7 +52,7 @@ Besides building a full images for the machines above, we also build some Debian
 * [[ release cycle ]]
 * [[ watchdog ]]
 * [[ data partition ]]
-* [[ swupdate project ]]
+* [[ machines ]] - info on CPU modules in the various GX devices
 
 #### D-Bus
 * [[ dbus-api]] - the interface specification
