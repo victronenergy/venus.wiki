@@ -22,9 +22,11 @@ The gui is the application that looks at the setting, and enables and starts veg
 
 VE.Direct Port 1 is an isolated port. To make it work, the isolated side needs to be powered externally with anything between 3 to 5V. Normally, when used as a VE.Direct port, it is powered by the connected VE.Direct device.
 
+Therefore, a normal VE.Direct to USB interface cable won't work, since it doesn't supply power to that port. A small mod can be made to the interface cable - preferably by inserting an isolated DCDC converter in it. Careful around isolation though! You might fry your USB port in case you make a mistake here. And obviously all written here comes without any warranty - connecting to serial consoles and doing other modifications is outside normal Victron intended use.
+
 When powered with 3V3, the RX and TX pins are 3V3 too. When powered with 5V, the RX and TX pins are 5V.
 
-Baud rate is 115200
+Baud rate is 115200.
 
 ### Pin functions 
 
