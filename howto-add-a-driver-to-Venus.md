@@ -17,17 +17,16 @@ Note that this page refers to Venus devices in General, not only the CCGX or Ven
 ## 1. Whats involved
 To show the data on the gui, it first needs to be made available on the D-Bus. D-Bus is the internal databus within Venus. The drivers publish their information on it, and the gui, and also the ModbusTCP bridge for example, take the data from it. Or send messages back on it when you for example change a setting in the device. A schematic overview is given [here](https://www.victronenergy.com/live/open_source:ccgx:start), the specs of how we use D-Bus are [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus), and a list of parameters on D-Bus is here: [[dbus]].
 
-So, with that in mind, adding a new sensor (for example a tank sender) or reading a new device (for example a generator) involves the following steps:
+So, with that in mind, adding a new sensor (for example a tank sender) or reading a new device (for example a generator) involves the following two steps:
 
 1. Choose a protocol: uart (the VE.Direct ports), tcp/ip, canbus, bluetooth, rs485 (requires a usb-rs485 converter) or any other use of usb.
 2. Implement a process that interfaces between the comm port and publishes the data on the D-Bus: the driver
+
+Above is all that is needed for data that is "more of the same", ie. types of sensors and/or devices that are not new to Venus OS. For other data, there is more code in Venus OS that needs modifying:
+
 3. Modify the GUI, adding pages for the new data
-4. Modify vrmlogger & the vrmportal, to make the new data available on the [VRM Portal](https://vrm.victronenergy.com)
+4. Modify vrmlogger & the vrmportal, to make the new data available on the [VRM Portal](https://vrm.victronenergy.com) - this can only done by Victron.
 5. Modify dbus-modbustcp, to make the new data available on ModbusTCP. See github.com/victronenergy/dbus-modbustcp project, especially attributes.csv.
-
-If you use a protocol/message set that is already supported by one of the many existing drivers, then steps 2 and beyond won't be necessary.
-
-Similarly, if you do need to implement a driver, but its for data set that is already supported by the gui, then steps 3 and beyond won't be necessary. And example for this would be a tank sensor that sends its data via the VE.Direct ports (effectively they are galvanically isolated uarts): we already have tank sensor data within Venus. Its data coming from the built-in ports in the Venus GX, see dbus-adc process](https://github.com/victronenergy/dbus-adc) for sources. And also we have tank sensor data coming in via canbus, which is in NMEA2000 format. The sources for that driver are not publicly available.
 
 ## 2. Developing a driver
 
@@ -35,7 +34,7 @@ tbd  ..
 
 - different languages can be used (ie c, cpp, python), and we have D-Bus drivers for them available.
 - A trick to do this with a minimal software effort is to use the [dbus-dummy service Python script](https://github.com/victronenergy/velib_python/blob/master/dbusdummyservice.py): make a dbus-dummyservice containing the dbus service name as well as paths you need, make all paths writable from the outside. Then from your external device, which could be a PLC in this case, write to the Venus device with ModbusTCP. For existing data sets, no changes to the [modbus mapping list](https://github.com/victronenergy/dbus_modbustcp/blob/master/attributes.csv) in Venus would be necessary.
-- when your product supports ModbusRTU or ModbusTCP, take a look at our modbus client code in python, by installing the latest release candidate a. That code is currently not available on github; hence the need to install.
+- when your product supports ModbusRTU or ModbusTCP, take a look at our modbus client code in python, by installing the latest release candidate a. That code is currently not available on github; hence the need to install. Its in /opt/dbus-modbus-client/.
 - when developing in C, Cpp or other language that needs compiling & linking, see our [SDK documentation](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk) for gcc and more.
 - look at existing bridges. For existing data (ie tanks, solar chargers, generators, etc), make sure that the paths exported to D-Bus by your bridge exactly replicate the existing ones. To go back to the tank sensor example, see the [readme of dbus-adc](https://github.com/victronenergy/dbus-adc#dbus-paths) for how that should be.
 - for something new, stick to the [Venus D-Bus API definition](https://www.victronenergy.com/live/open_source:ccgx:d-bus), and also discuss the names of D-Bus paths etcetera with us.
@@ -123,6 +122,10 @@ For these situations, follow these steps:
 3. Optionally, add a `log/run` script that `daemon-tools` can use to turn on log management for your service.  See the daemon-tools FAQ or another Venus service for an example of how to do this.
 4. Symlink your service directory to `/service` so that it will be invoked automatically at startup.
 5. Optionally, add some shell script logic to `/data/rc.local` to re-symlink your service if the symlink goes missing.  `rc.local` is invoked at system startup and survives new Venus updates, whereas your symlink will not survive.  By adding a check in `rc.local` you can ensure your service will be scheduled to start again after upgrade.
+
+### How to make changes that don't get lost on a firmware update
+
+See [the root access document](https://www.victronenergy.com/live/ccgx:root_access).
  
 ## 4. Stability - exceptions handling
 
