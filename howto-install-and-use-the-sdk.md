@@ -17,25 +17,7 @@ To cross compile, you need to setup an SDK, which contains the gcc compiler, as 
 
 More info about what you are installing can be found [here](http://www.yoctoproject.org/bulk/devday-eu-2014/ypdd14-hudson-sdk.pdf).  
 
-
-### 2.1. Prerequisites 
-
-This example has been made on Ubuntu.
-
-First replace dash with bash:
-```
-sudo dpkg-reconfigure dash   (and choose NO)
-```
-Then install all the prerequisites.  
-For (X)Ubuntu do:
-
-```
-sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
-```
-
-For other distros, see the [Yocto documentation](https://www.yoctoproject.org/docs/current/yocto-project-qs/yocto-project-qs.html#yp-resources) for the requirements.
-
-### 2.2. Install the SDK
+### 2.1. Install the SDK
 
 The SDK includes the gcc compiler for the ARM processor, as well as all the needed libraries and header files.
 
@@ -65,7 +47,7 @@ Now to use this SDK, the following command is to be executed in the terminal whe
 . /opt/venus/current/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
 ```
 
-### 2.3. Hello world
+### 2.2. Hello world
 
 Create a file `helloworld.c` with the following content:
 ```    
@@ -96,7 +78,7 @@ This should report something like:
 
     helloworld: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.16, not stripped
 
-### 2.4. Cross compiling QT projects
+### 2.3. Cross compiling QT projects
 
 QT projects, which are projects using one or more QT libraries, rely on the qmake engine. Compiling such a project works like this:
 
@@ -114,7 +96,7 @@ cd <path to project file>
 make
 ```
 
-### 2.5. Cross compiling velib projects 
+### 2.4. Cross compiling velib projects 
 
 (and maybe linux and uboot since they also use CROSS_COMPILE).
 ```
