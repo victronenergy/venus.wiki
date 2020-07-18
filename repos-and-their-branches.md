@@ -11,7 +11,6 @@ In most of above repos the main branch is master. Anything you'll find in other 
 Cloned repos. Note that these repos should only contain commits coming from upstream. Only by exception there can be some commits from us because there is no way to put them somewhere in meta-victronenergy.
 * [openembedded-core](https://github.com/victronenergy/openembedded-core): clone from openembedded/openembedded-core.
 * [meta-openembedded](https://github.com/victronenergy/meta-openembedded): clone from openembedded/meta-openembedded. 
-* [meta-fsl-arm](https://github.com/victronenergy/meta-fsl-arm): clone from Freescale/meta-fsl-arm. 
 
 Only the cloned repos, like openembedded-core and meta-openembedded, have a branch per Yocto version. Currently only jethro_venus. Someday there will be a newer one, for example krogoth_venus. These are regularly rebased onto upstream jethro and then updated with push -f; keeping our own changes on top.
 
