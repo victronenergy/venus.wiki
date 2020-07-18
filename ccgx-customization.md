@@ -7,7 +7,7 @@ Images on a Venus device are delivered by a theme manager, which will look for s
   + /opt/victronenergy/theme/ccgx/images
   + /opt/victronenergy/theme/ccgx/icons
 
-The extension of the image is irrelevant, it can be either png or or svg (note those should have ccgx viewport, as in 480x272 and will be scaled according to the actual screen). The only exception is splash.png, since the theme manager is not yet available that early. The images in /data will still be present after a firmware update.
+The extension of the image is irrelevant, it can be either png or or svg (note those should have ccgx viewport, as in 480x272 and will be scaled according to the actual screen). The only exception is Images in /opt/victronenergy/gui/splash.png, since the theme manager is not yet available that early. The images in /data will still be present after a firmware update.
 
 + [Customizing the main page](https://community.victronenergy.com/questions/25030/customising-ccgx-main-page.html)
 * Images in /opt/victronenergy/themes/ccgx/images/
@@ -34,14 +34,6 @@ The extension of the image is irrelevant, it can be either png or or svg (note t
   + overview-victron-logo.png - displayed in empty panes in the overview page; transparent background recommended
   + overview-bluesolar-charger.png
 
-* Images in /opt/color-control/gui/
-  + splash.png - the second splash screen displayed at boot time
-
-* Images in /data/themes/overlay - most images in this folder will get copied over to files with the same names in /opt/victronenergy/themes/ccgx/images. Exceptions noted below
-  + splash.png - if this file is present, it will be used in place of (copied over?) /opt/victronenergy/gui/splash.png
-
-* Images in /opt/victronenergy/gui
-  + splash.png - displays at boot time along with the message "Starting...". If this file is missing, you don't see the "Starting..." text, either.
  * Images in /var/www/venus/app/images
   + logo.png
   + boat.png
