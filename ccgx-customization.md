@@ -1,6 +1,15 @@
 This page is mostly about customizing the GUI, at least until someone takes it further. 
 The following was written for CCGX Firmware version 2.42.
 
+### # Theme manager
+Images on a Venus device are delivered by a theme manager, which will look for svg / png in:
+  + /data/themes/overlay
+  + /opt/victronenergy/theme/ccgx/images
+  + /opt/victronenergy/theme/ccgx/icons
+
+The extension of the image is irrelevant, it can be either png or or svg (note those should have ccgx viewport, as in 480x272 and will be scaled according to the actual screen). The only exception is splash.png, since the theme manager is not yet available that early.
+
+
 + [Customize the logo on the Boat & Motorhome page](https://github.com/victronenergy/venus)
 + [Changing the splash screen](https://community.victronenergy.com/questions/2814/changing-the-splash-screen.html)
   + There is an mtd link defined as /dev/mtd/splash which links to /dev/mtd/mtd9. Don't know what that's for. Maybe set up by [this command in u-boot](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-bsp/recipes-bsp/u-boot/u-boot-ccgx/live.cmds): "setenv mtdparts 'mtdparts=omap2-nand.0:128k(spl1),128k(spl2),128k(spl3),128k(spl4),1m(u-boot),256k(env1),256k(env2),1m(u-boot2),256k(bootparms),768k(splash),6m(kernel1),6m(kernel2),-(ubisystem)'" 
