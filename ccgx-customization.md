@@ -9,7 +9,6 @@ Images on a Venus device are delivered by a theme manager, which will look for s
 
 The extension of the image is irrelevant, it can be either png or or svg (note those should have ccgx viewport, as in 480x272 and will be scaled according to the actual screen). The only exception is splash.png, since the theme manager is not yet available that early. The images in /data will still be present after a firmware update.
 
-+ GUI images are in /opt/victronenergy/themse/ccgx/images/, mostly. You can store your own images in the /data folder (which won't be touched by an update) and overwrite the stock images (after every update). This is also an alternate way to customize the Boat & Motorhome logo (which is named mobile-builder-logo.png).
 + [Customizing the main page](https://community.victronenergy.com/questions/25030/customising-ccgx-main-page.html)
 * Images in /opt/victronenergy/themes/ccgx/images/
   + crosscenter.png - image of the navigation buttons
