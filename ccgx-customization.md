@@ -4,7 +4,7 @@ Images on a Venus device are delivered by a theme manager, which will look for s
 * /opt/victronenergy/theme/ccgx/images
 * /opt/victronenergy/theme/ccgx/icons
 
-The extension of the image is irrelevant, it can be either png or or svg (note those should have ccgx viewport, as in 480x272 and will be scaled according to the actual screen). The only exception is Images in /opt/victronenergy/gui/splash.png, since the theme manager is not yet available that early. The images in /data will still be present after a firmware update.
+The extension of the image is irrelevant, it can be either png or or svg (note those should have a ccgx viewport, as in 480x272 and will be scaled according to the actual screen). The only exception is Images in /opt/victronenergy/gui/splash.png, since the theme manager is not yet available that early. The images in /data will still be present after a firmware update.
 
 ### Images used by the gui:
 * crosscenter - image of the navigation buttons
