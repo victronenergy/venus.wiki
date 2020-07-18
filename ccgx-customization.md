@@ -34,11 +34,3 @@ The extension of the image is irrelevant, it can be either png or or svg (note t
   + overview-victron-logo.png - displayed in empty panes in the overview page; transparent background recommended
   + overview-bluesolar-charger.png
 
- * Images in /var/www/venus/app/images
-  + logo.png
-  + boat.png
-  + mqtt-settings.png
-  + icon.png
-  + icon.png
-
-* If you create a script named rcS.local and put it in /data, it will be executed on every boot. This is useful for restoring files which might have been overwritten by a firmware update.
