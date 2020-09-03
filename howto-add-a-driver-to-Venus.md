@@ -100,16 +100,16 @@ Incomplete pointers explaining how to add your own driver:
 
 Prerequisites:
 
-1. install (or at least symlink in case you have your code on the data partition) your software in `/opt/victronenergy/` like all the drivers and also other executables are.
-2. make sure there is a service directory below that: `/opt/victronenergy/your-program/service`. Look at another driver, for example vedirect-interface/service. Note the TTY placeholder in the run file and /log/run file. Also check its start.sh.
+1. install (or at least symlink in case you have your code on the data partition) your software in `/opt/victronenergy/` like all the drivers and also other executables are. To make you code survive a firmware update install your file in a folder under `/data/` and set up a symlink e.g. `/data/etc/your-program` with a symlink like `ln -s /data/etc/your-program /opt/victronenergy/your-program`. Add/Create a file called `/data/rc.local` that restore this symlink if it does not exist (like after a firmware update). `/data/rc.local` is at boot by VenusOS.
+2. make sure there is a service directory below that: `/opt/victronenergy/your-program/service`. Look at another driver, for example vedirect-interface/service. Note the TTY placeholder in the run file and /log/run file. TTY and PRODUCT is replaced with values by serial-starter, so for example use TTY to pass the device port to your driver. Also check its start.sh.
 5. since USB devices trigger the serial-starter via udev, simply restarting the serial-starter is not enough. So, reboot the device, or replug your USB device to make the magic work.
-6. and check logs: `tail -F /log/serial-starter/current | tai64nlocal`
+6. and check logs: `tail -F /data/log/serial-starter/current | tai64nlocal` and `tail -F /data/log/your-program+port/current`
 
 Then: 
 
 1. determine the device Id of your serial cable: `udevadm info --query=property --name="/dev/ttyUSB0" | sed -n "s/^ID_MODEL=//p"`
 2. add/modify a line in `/etc/udev/rules.d/serial-starter.rules` that maps that ID_MODEL to a device class.
-3. add/modify a line in `/etc/venus/serial-starter.conf` that maps your device class to your driver (name of driver directory in `/service`).
+3. add/modify a line in `/etc/venus/serial-starter.conf` that maps your device class to your driver (name of driver directory in `/service`). You can also add this to the file `/data/conf/serial-starter.d` which will be included in serial-starter.conf and survive a firmware update.
 
 ###  Installing a driver that doesn't depend on a serial port
 
