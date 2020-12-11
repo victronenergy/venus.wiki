@@ -16,6 +16,7 @@ rm -rf tmp rootfs rootfs.user
 ./fix-swu.py venus-swu-einstein.swu
 ```
 
+fix-swu.py
 ```
 #!/usr/bin/python3
 
