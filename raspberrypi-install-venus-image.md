@@ -10,12 +10,12 @@ More background about the project [here](https://www.victronenergy.com/blog/2017
 * Raspberry Pi 1 A+: not supported
 * Raspberry Pi 1 B: not supported
 * Raspberry Pi 2: supported
-* Raspberry Pi 3 B: supported, including on-board WiFi, but without bluetooth (or so we've heard, please try)
+* Raspberry Pi 3 B: supported, including on-board WiFi, and Bluetooth on a test image
 * Raspberry Pi 3 B+: supported. Same notes as the Rpi3 B.
-* Raspberry Pi 4: not supported officially; but a (seemingly working-) image is available, see [here](https://community.victronenergy.com/questions/50055/help-wanted-testing-new-raspberrypi-23-and-also-4.html) on community.
+* Raspberry Pi 4: not supported officially; but a (seemingly working-) image is available, see [here](https://community.victronenergy.com/questions/50055/help-wanted-testing-new-raspberrypi-23-and-also-4.html) on community. And latest test image for rpi4 is on the bottom of this long issue: https://github.com/victronenergy/venus/issues/378
 
 ### Getting started:
-1. Download the latest image from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/)
+1. Download the latest image; normally from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/)
 2. Unzip it.
 3. Get an sdcard, put it in your computer.
 4. Burn the image file (.rpi-sdimg) on an sdcard. On windows, use win32diskimager or balenaEtcher.
@@ -34,6 +34,8 @@ For debugging purposes, a root console is available if you plug in a keyboard an
     ip addr ls dev eth0
 
 To make the gui visible on the hdmi output port, remove the /etc/venus/headless file. Warning, you'll have to do that again after every firmware update - unless you make some script that does it for you. [See here](https://www.victronenergy.com/live/ccgx:root_access).
+
+When keeping the hdmi in Console mode, you might want to get rid of the logo, how to do that is explained here: https://community.victronenergy.com/questions/67072/raspberry-pi-console-banner-how-to-remove.html
 
 ### Serial console
 
