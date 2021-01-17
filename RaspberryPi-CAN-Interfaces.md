@@ -96,7 +96,7 @@ The Peak driver is included in the RPi Venus image. To bring it up for testing p
 
     ip link set can0 up type can bitrate 250000
 
-### [WAVESHARE](https://www.waveshare.com/wiki/RS485_CAN_HAT)
+### [WAVESHARE](https://www.waveshare.com/rs485-can-hat.htm)
 
 This is a RPi HAT board that connects to the SPI bus via the GPIO header. The RPi Venus image includes kernel drivers for the MCP2515 chip used by the WaveShare, as well as a device tree overlay to configure it.
 
