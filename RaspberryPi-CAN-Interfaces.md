@@ -95,3 +95,22 @@ The startup scripts (/usr/local/bin/vscan_add.sh):
 The Peak driver is included in the RPi Venus image. To bring it up for testing prior to configuring the services, type the command:
 
     ip link set can0 up type can bitrate 250000
+
+### [WAVESHARE] (https://www.waveshare.com/wiki/RS485_CAN_HAT)
+
+This is a RPi HAT board that connects to the SPI bus via the GPIO header. The RPi Venus image includes kernel drivers for the MCP2515 chip used by the Canberry, as well as a device tree overlay to configure it.
+
+To activate this device, the file /u-boot/config.txt should have the following lines at the end:
+
+    [all]
+    dtparam=spi=on
+    dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
+
+	if the crystal on the board is 8MHz, the the dtoverlay should be:
+	
+	dtoverlay=mcp2515-can0,oscillator=8000000,interrupt=25,spimaxfrequency=1000000
+
+	
+To bring it up for testing prior to configuring the services, type the command:
+
+    ip link set can0 up type can bitrate 250000
