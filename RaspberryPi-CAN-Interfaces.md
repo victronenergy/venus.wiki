@@ -106,7 +106,7 @@ To activate this device, the file /u-boot/config.txt should have the following l
     dtparam=spi=on
     dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
 
-if the crystal on the board is 8MHz, the dtoverlay should be:
+if the crystal on the board is the old 8MHz and not the 12MHz, the dtoverlay should be:
 	
 	dtoverlay=mcp2515-can0,oscillator=8000000,interrupt=25,spimaxfrequency=1000000
 
