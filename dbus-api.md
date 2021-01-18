@@ -76,11 +76,25 @@ Below is a list of example possible and common service names.
  | [modbustcp](https://github.com/victronenergy/dbus_modbustcp)                    | Modbustcp gateway, allows access to all connected products                              | 
  | [com.victronenergy.fronius](https://github.com/victronenergy/dbus-fronius)      | Fronius device scan status                                                              | 
  | [com.victronenergy.hub4](https://github.com/victronenergy/dbus-cgwacs)          | Hub-4 advanced control                                                                  | 
-## Device instances
 
-The device instance (object path /DeviceInstance) makes a device unique. The device instance is based on the connection method. The used rules are:
 
-*  NMEA2K devices report the NMEA2K device instance (max. 255).
+## VRM Device instances
+
+The VRM device instance (object path /DeviceInstance) makes a device unique, within Venus OS used for certain selection settings (see below) and for the VRM Portal.
+
+The VRM device instance needs to be unique per device class, ie all com.victronenergy.batterys need to have their a unique device instance, as do all com.victronenergy.inverters, com.victronenergy.pvinverters, and so forth. LocalSetting has a feature (since mid 2020) to hand-out and store such unique device instance numbers.
+
+Above means, that there is overlap. Ie there can be a com.victronenergy.pvinverter with VRM Device Instance 0, as well as an com.victronenergy.grid.
+
+For some connections, the used VRM Device Instance is deterministic, as a preferred one is used which is derived from for example the used serial port or other paramter. See below.
+
+In more detail this is how it works: on startup, a service will first call `localsettings.AddSetting(path='/Settings/Devices/[my-device-serial-no-ABCDE2]/ClassAndVrmInstance', ('temperature', 12)`. In this example, its com.victronenergy.temperature, and apparently that service prefers to get Device Instance 12. This request will make localsettings create a new entry in the settings, but only if there was none already.
+
+After that it will call `localsettings.GetValue('/Settings/Devices/[my-device-serial-no-ABCDE2]/ClassAndVrmInstance')`. Which retrieves the assigned Device Instance.
+
+As said, certain services have logic around the default instance, making them (somewhat) deterministic:
+
+*  NMEA2K devices: the NMEA2K device instance (max. 255).
 *  Devices connected to a (virtual) serial-port report from 256 up.  Their instance is determined by the device name:
     * /dev/ttyOx: 256 + x
     * /dev/ttySx: 272 + x
