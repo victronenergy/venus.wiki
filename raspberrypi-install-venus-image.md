@@ -1,7 +1,9 @@
 ### Intro
+This page explains how to install the Victron Energy Venus OS onto a RaspberryPi.
+
 Note that the Raspberry Pi image is a community effort: do not contact our service department or sales managers with questions about it. For any questions or issues, contact us on the venus-dev mailing list.
 
-More background about the project [here](https://www.victronenergy.com/blog/2017/09/06/raspberry-pi-running-victrons-venus-firmware/).
+More background [here](https://www.victronenergy.com/blog/2017/09/06/raspberry-pi-running-victrons-venus-firmware/).
 
 ### Supported platforms
 
