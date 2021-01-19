@@ -17,6 +17,8 @@ To connect `can0` to the Venus system the following should be added:
 5. In all three of those `/service/*.can0` directories change `DEV` to `can0` in the `run` and `log/run` files.
 
 
+Note: The service templates includes "down" a file that prevents the service from starting. You may manually need to remove this file in order for the service to start up. I recommend you leave the down files in place unless you need the service.
+
 The following CAN interface devices have been tested on RPi Venus:
 
 ### [Canberry](https://www.industrialberry.com/canberrydual-v2-1/)
@@ -68,6 +70,11 @@ and in /usr/local/bin/slcan_remove.sh:
 These devices are very similar to SLCAN devices and use the above shell commands & files, but require the following udev rules:
 
     # CANtact/CANable USB module
+
+CANable has two different firmware: SLCAN and Candelight. Candelight has the advantage of supporting multiple CANbus links, say operating at different baud rates. I have a script that sets Venus up for both. The script does all that's discussed here and installs code in /data/rc.local so the changes are reapplied when software is updated
+
+https://github.com/kwindrem/Raspberry-PI-CANable-Venus-OS
+
     ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="ad50", ENV{ID_MODEL_ID}=="60c4", SYMLINK+="ttycan0", RUN+="/usr/bin/logger [udev] CANtact detected - running canusb_add.sh!", RUN+="/usr/local/bin/canusb_add.sh $kernel", ENV{VE_SERVICE}="ignore"
     ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="ad50", ENV{ID_MODEL_ID}=="60c4", RUN+="/usr/bin/logger [udev] CANtact removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
 
