@@ -16,6 +16,10 @@ To connect `can0` to the Venus system the following should be added:
 4. Copy the directory `/opt/victronenergy/mqtt-n2k/service` to `/service/mqtt-n2k.can0`
 5. In all three of those `/service/*.can0` directories change `DEV` to `can0` in the `run` and `log/run` files.
 
+Here's a script that automates the tasks described above. The script supports multiple CANbus interfaces if needed.
+(This work is also included in the CANable script below so you don't need to run both.)
+
+https://github.com/kwindrem/Raspberry-PI-CANable-Venus-OS/blob/main/rpiCANServicesSetup
 
 Note: The service templates includes "down" a file that prevents the service from starting. You may manually need to remove this file in order for the service to start up. I recommend you leave the down files in place unless you need the service.
 
