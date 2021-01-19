@@ -126,7 +126,7 @@ You can also use an HDMI touch screen. You'll probably need to add display param
 
 `# allow HDMI isplay to enter low powr mode`
 
-`#### doesn't appear to work so not enabled`
+`# doesn't appear to work so not enabled`
 
 `#hdmi_blanking 1`
 
@@ -135,3 +135,14 @@ You can also use an HDMI touch screen. You'll probably need to add display param
 `disable_overscan=1`
 
 Keep in mind that there is no mechanism within HDMI to support dimming or blanking (screen saver).
+
+### Digital inputs and relays
+
+The default programming for Raspberry PI GPIO pins is for the first 8 to have pull UPs and the remaining pins to have pull DOWNS. The Venus digital inputs are assigned to GPIOs 5, 6, 13, 19 and 26 so the first two appear high and the rest appear low with nothing attached. There is no way to change pull-up/down with the GPIO file system interface used in Venus.
+
+If you want to make all digital inputs work the same way, I have created an overlay to fix this:
+
+https://github.com/kwindrem/Venus-Gx-Rpi-Gpio-Input-Overlay
+
+This repo also contains definitions for additional relays, however only two relays actually work. Only the first can be controlled by Venus functionality. The second is controllable manually from the GUI. More than two relays causes systemcalc to crash. There is a fix for this but these would still be restricted to manual control and the GUI would need to be modified. So for now, only two relays are set up.
+
