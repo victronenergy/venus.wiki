@@ -104,3 +104,34 @@ That package populates, at each boot, the `/dev/gpio/relay_*` links. Which are i
 
 And that (D-Bus) is how the gui and the other processes in Venus OS interface to the relays.
 
+### Raspberry Pi Touchscreen display
+
+The "Official Raspberry Pi 7" Touchscreen" makes a good local display for Venus. It works more or less out of the box, but if you want the display to dim and blank from Venus, you need to install some things. I've written a script that does the work and even reapplies the changes after a Venus update:
+
+https://github.com/kwindrem/Raspberry-Pi-7-Touchscreen-for-VenusOS
+
+### HDMI Display
+
+You can also use an HDMI touch screen. You'll probably need to add display parameters to match your display. For example:
+
+`# custom setup for 1024x600 HDMI touchscreen`
+
+`hdmi_group=2`
+
+`hdmi_mode=87`
+
+`hdmi_cvt=1024 600 60 6 0 0 0`
+
+`hdmi_force_hotplug=1`
+
+`# allow HDMI isplay to enter low powr mode`
+
+`#### doesn't appear to work so not enabled`
+
+`#hdmi_blanking 1`
+
+`# no overscan`
+
+`disable_overscan=1`
+
+Keep in mind that there is no mechanism within HDMI to support dimming or blanking (screen saver).
