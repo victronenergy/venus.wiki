@@ -24,7 +24,7 @@ The SDK includes the gcc compiler for the ARM processor, as well as all the need
 First, download the latest sdk [here](https://updates.victronenergy.com/feeds/venus/release/sdk/).
 
   * Cortex A8 for the Venus GX and CCGX
-  * Cortex A7 for the Raspberrypi
+  * Cortex A7 for the Cerbo GX, Raspberrypi2 and Raspberrypi3
   * And on the [[machines]] page you can see which SDK for the other devices
 
 The file needed is the large one, ending with `.sh`.
