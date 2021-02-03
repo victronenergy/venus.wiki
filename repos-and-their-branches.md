@@ -16,7 +16,7 @@ Only the cloned repos, like openembedded-core and meta-openembedded, have a bran
 
 An up to date list of used repos and their branches is in [meta-venus/configs](https://github.com/victronenergy/venus/tree/master/configs).
 
-### Danny vs Jethro vs Rocko
+### Danny vs Jethro vs Rocko vs Zeus: the OE versions
 Danny, Jethro and Rocko are versions of the Yocto Project. See their [releases page](https://wiki.yoctoproject.org/wiki/Releases) for more info.
 
 - Danny was the Yocto version we used CCGX builds in the beginning.
