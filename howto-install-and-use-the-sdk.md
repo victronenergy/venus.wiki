@@ -25,8 +25,9 @@ First, download the latest sdk [here](https://updates.victronenergy.com/feeds/ve
 
   * Cortex A8 for the Venus GX and CCGX
   * Cortex A7 for the Raspberrypi
+  * And on the [[machines]] page you can see which SDK for the other devices
 
-The file needed is the one ending with `.sh`.
+The file needed is the large one, ending with `.sh`.
 
 There is no need to worry about it not being the same version as the latest available CCGX firmware version. Using the latest SDK available will be fine.
 
