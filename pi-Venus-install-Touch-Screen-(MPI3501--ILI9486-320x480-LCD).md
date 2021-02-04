@@ -9,7 +9,7 @@ cd LCD-show
 ```
 
 ### copy the overlay tft display driver to our u-boot overlay folder
-```cp tft35a-overlay.dtb /u-boot/overlay```
+```cp usr/tft35a-overlay.dtb /u-boot/overlay```
 
 ### add the right bits to our u-boot config
 ```
