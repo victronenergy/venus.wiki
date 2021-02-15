@@ -13,11 +13,11 @@ Notes:
 
 ## 2. Getting started 
 
-To cross compile, you need to setup an SDK, which contains the gcc compiler, as well as all header files and other setup of the CCGX.
+To cross compile, you need to setup an SDK, which contains the gcc compiler, as well as all header files and other setup of Venus OS.
 
-More info about what you are installing can be found [here](http://www.yoctoproject.org/bulk/devday-eu-2014/ypdd14-hudson-sdk.pdf).  
+More info about what you are installing can be found [here](http://www.yoctoproject.org/bulk/devday-eu-2014/ypdd14-hudson-sdk.pdf). Note that link will have aged, use Google to find more up to date information. 
 
-### 2.1. Install the SDK
+### 2.1. Download the SDK
 
 The SDK includes the gcc compiler for the ARM processor, as well as all the needed libraries and header files.
 
@@ -29,9 +29,17 @@ First, download the latest sdk [here](https://updates.victronenergy.com/feeds/ve
 
 The file needed is the large one, ending with `.sh`.
 
-There is no need to worry about it not being the same version as the latest available CCGX firmware version. Using the latest SDK available will be fine.
+**Note about SDK version vs Venus OS version**
 
-Only in case we are making a major change in Venus you do need to make sure to use proper sdk. In such case, when developing for a device running a candidate image, then also download the sdk from the candidate feed instead of the release feed linked above.
+Usually, there is no need to worry about them not being from the same version.
+
+Only in case we are making a major change in Venus OS. In such case, when developing for a device running a candidate image, then also download the sdk from the candidate feed instead of the release feed linked above.
+
+Currently, we're preparing Venus OS **v2.70**. Which is such major change compared to prior version. Therefore: for v2.6x and earlier, use above linked SDK.
+
+For v2.70 there is no publicly available SDK yet. It will be available once v2.70 is available, and then you'll find it in the release candidate link.
+
+### 2.2. Installation
 
 Then install it. It will ask where you want to have it installed, **make sure to install the ccgx sdk in its default location!** And, in these examples, make sure to replace v2.11 to the version you downloaded:
 ```    
@@ -48,7 +56,9 @@ Now to use this SDK, the following command is to be executed in the terminal whe
 . /opt/venus/current/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
 ```
 
-### 2.2. Hello world
+### 2.3. Hello world
+
+Note: yes, you might be thinking about skipping this step, but its real easy to make a mistake somewhere with all this, and you wouldn't be the first spending days to make building and running one of the C/Cpp/Qt/Velib related Venus OS projects. Therefor our advice is to do take this little effort, to make sure you have the right SDK, understand sourcing and so forth.
 
 Create a file `helloworld.c` with the following content:
 ```    
@@ -64,7 +74,7 @@ int main()
 The following is needed to compile above for a ccgx
 
 ```
-# first setup the environment:
+# first setup, aka source, the environment:
 . /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
 
 $CC helloworld.c -o helloworld
@@ -79,12 +89,14 @@ This should report something like:
 
     helloworld: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.16, not stripped
 
-### 2.3. Cross compiling QT projects
+Copy the file over to your GX device, and run it there.
 
-QT projects, which are projects using one or more QT libraries, rely on the qmake engine. Compiling such a project works like this:
+### 2.4. Cross compiling QT projects
+
+QT projects, which are projects using one or more QT libraries, rely on the qmake engine. Compiling such a project from the commandline works like this:
 
 ```
-# first setup the environment:
+# first source the environment:
 . /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
 
 # change directory to the location of the qmake file (.pro extension)
@@ -99,31 +111,38 @@ make
 
 ### 2.4. Cross compiling velib projects 
 
-(and maybe linux and uboot since they also use CROSS_COMPILE).
 ```
-# first setup the environment:
+# 1. first setup the environment:
 . /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
     
-# unset CROSS_COMPILE
-# Its related to http://git.yoctoproject.org/cgit.cgi/poky/commit/?id=678e8798ebe0f4fd1bd347db136f1499b8fe00c9
-# Reason: if CROSS_COMPILE exists, velib make rules will redefine CC. For more info
+# 2. (optional!) unset CROSS_COMPILE
+# Needing to do this is related to http://git.yoctoproject.org/cgit.cgi/poky/commit/?id=678e8798ebe0f4fd1bd347db136f1499b8fe00c9
+# Reason: if CROSS_COMPILE exists, older versions of velib make rules will redefine CC. For more info
 # on that, see README_make.txt in velib.
 # And, to help the search engines: if you don't do this, --sysroot won't be set,
 # which leads to a stdint.h missing error in the compiler.
-    
-# this is not necessary if used velib version includes this patch:
+#
+# All projects that have a recent velib version no longer need unsetting CROSS_COMPILE, since
+# there is a fix in velib since 2017:
 # https://github.com/victronenergy/velib/commit/21f0d3a1094874883fedfa91523ae077495ba07b
-    
+#
+# So, only on projects using an old velib, do:
 export CROSS_COMPILE=
-    
+
+# 3. Prepare the project.
+./configure
+
+# 4. Build the project.
 make
+
+# 5. Finished.
+
+If there was an error, then as a minimum first do the hello world example above.
 ```
 
-Note that, besides above instruction, you'll -as always with a project using the velib make machinery- also need to setup the build after checking a project out. Typically by running `./ext/velib/mk/init_build.sh`
+Note that some projects don't include a `./configure` script. In which case, if its a velib project, you'll probably need to run `./ext/velib/mk/init_build.sh`
 
 ## 3. LUXURY - now that you have done the basics, go for the IDE
-
-Now that you have successfully compiled a project from the command-line, time for the next step.
 
 ### 3.1. Install QT Creator 
 ```
