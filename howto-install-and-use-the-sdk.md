@@ -208,7 +208,7 @@ Add device, see screenshot.
 
 Select `Authentication type: Default` to use the root password you've configured in the previous step or to use the system default (ssh-agent).
 
-To prevent filling in the root password every time you start debugging, you can use the following steps:
+To prevent filling in the root password every time you start Qt Creator, you can use the following steps:
 1. Make sure the `Default` authentication type is selected
 2. Click `Create New...` to create a new SSH key. The default settings are ok, just click `Generate an Save Key Pair`\
 ![ssh-key](https://user-images.githubusercontent.com/6614648/107927407-44250400-6f77-11eb-9034-135e689b7223.png)
