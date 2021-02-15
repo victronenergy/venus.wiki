@@ -16,12 +16,9 @@ To connect `can0` to the Venus system the following should be added:
 4. Copy the directory `/opt/victronenergy/mqtt-n2k/service` to `/service/mqtt-n2k.can0`
 5. In all three of those `/service/*.can0` directories change `DEV` to `can0` in the `run` and `log/run` files.
 
-Here's a script that automates the tasks described above. The script supports multiple CANbus interfaces if needed.
-(This work is also included in the CANable script below so you don't need to run both.)
+Here's a script that automates the tasks described above as well as installing the shell scripts, udev rules and overlays for each interface. The script supports multiple VeCan (aka CANbus) interfaces if needed. Currently VenusOS supports at most 2 can interfaces (can0 and can1).
 
-https://github.com/kwindrem/Raspberry-PI-CANable-Venus-OS/blob/main/rpiCANServicesSetup
-
-Note: The service templates includes "down" a file that prevents the service from starting. You may manually need to remove this file in order for the service to start up. I recommend you leave the down files in place unless you need the service.
+https://github.com/kwindrem/Victron-VenusOs-VeCan-Port-Setup
 
 The following CAN interface devices have been tested on RPi Venus:
 
@@ -79,9 +76,7 @@ These devices are very similar to SLCAN devices and use the above shell commands
     ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="ad50", ENV{ID_MODEL_ID}=="60c4", RUN+="/usr/bin/logger [udev] CANtact removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
 
 
-CANable has two different firmware: SLCAN and Candelight. Candelight has the advantage of supporting multiple CANbus links, say operating at different baud rates. I have a script that sets Venus up for both. The script does all that's discussed here and installs code in /data/rc.local so the changes are reapplied when software is updated
-
-https://github.com/kwindrem/Raspberry-PI-CANable-Venus-OS
+CANable has two different firmware: SLCAN and Candelight. Candelight has the advantage of supporting multiple CANbus links, say operating at different baud rates.
 
 More about flashing firmware CANable here: https://www.canable.io/updater/
 
