@@ -223,7 +223,7 @@ Next add a new kit:
 * select a sysroot: `/opt/venus/current/sysroots/armv7a-vfp-neon-ve-linux-gnueabi`
 
 End result will look like this:
-![add kit](https://user-images.githubusercontent.com/3806963/35798637-b05aeba2-0a63-11e8-8b46-734aa3444c1f.png)
+![add kit](https://user-images.githubusercontent.com/6614648/107936328-cd8e0380-6f82-11eb-932b-56b3359d74c2.png)
 
 ## 4.7. Try it
 
