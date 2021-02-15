@@ -43,17 +43,17 @@ For v2.70 there is no publicly available SDK yet. It will be available once v2.7
 
 Then install it. It will ask where you want to have it installed, **make sure to install the ccgx sdk in its default location!** And, in these examples, make sure to replace v2.11 to the version you downloaded:
 ```    
-chmod u+x ./venus-jethro-x86_64-arm-cortexa8hf-neon-toolchain-qte-v2.11.sh
-sudo ./venus-jethro-x86_64-arm-cortexa8hf-neon-toolchain-qte-v2.11.sh
+chmod u+x ./venus-rocko-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.62.sh
+sudo ./venus-rocko-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.62.sh
 ```
 Make a symlink `/opt/venus/current`
 ```  
-sudo ln -s /opt/venus/jethro-v2.11-arm-cortexa8hf-neon /opt/venus/current
+sudo ln -s /opt/venus/rocko-arm-cortexa7hf-neon-vfpv4en /opt/venus/current
 ```
 Now to use this SDK, the following command is to be executed in the terminal where you also call make or start qtcreator. This has to be done every time, but you are free to automate it of course:
 
 ```
-. /opt/venus/current/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
+. /opt/venus/current/environment-setup-cortexa7hf-neon-vfpv4-ve-linux-gnueabi
 ```
 
 ### 2.3. Hello world
@@ -75,7 +75,7 @@ The following is needed to compile above for a ccgx
 
 ```
 # first setup, aka source, the environment:
-. /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
+. /opt/venus/current/environment-setup-cortexa7hf-neon-vfpv4-ve-linux-gnueabi
 
 $CC helloworld.c -o helloworld
 ```
@@ -97,13 +97,13 @@ QT projects, which are projects using one or more QT libraries, rely on the qmak
 
 ```
 # first source the environment:
-. /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
+. /opt/venus/current/environment-setup-cortexa7hf-neon-vfpv4-ve-linux-gnueabi
 
 # change directory to the location of the qmake file (.pro extension)
 cd <path to project file>
 
 # Run qmake to create a makefile. Use the qmake supplied with the SDK!
-/opt/venus/jethro-v2.11-arm-cortexa8hf-neon/sysroots/x86_64-ve-linux/usr/bin/qmake <project file>.pro
+/opt/venus/current/sysroots/x86_64-ve-linux/usr/bin/qmake <project file>.pro
 
 # Build the project
 make
@@ -116,7 +116,7 @@ Such as for example [dbus-gps](https://github.com/victronenergy/dbus_gps), which
 Step by step procedure:
 ```
 # 1. first source the environment:
-. /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
+. /opt/venus/current/environment-setup-cortexa7hf-neon-vfpv4-ve-linux-gnueabi
     
 # 2. unset CROSS_COMPILE
 # Needing to do this is related to http://git.yoctoproject.org/cgit.cgi/poky/commit/?id=678e8798ebe0f4fd1bd347db136f1499b8fe00c9
@@ -152,9 +152,9 @@ Note that some projects don't include a `./configure` script. In which case, if 
 sudo apt-get install qtcreator (or take latest from qt website)
 ```
 
-To start QTCreator, start a new terminal, and execute the command
+To start QTCreator, start a new terminal, and source the environment
 ```    
-. /opt/venus/current/environment-setup-armv7a-vfp-neon-ve-linux-gnueabi
+. /opt/venus/current/environment-setup-cortexa7hf-neon-vfpv4-ve-linux-gnueabi
 ```
 
 And then start qtcreator:
