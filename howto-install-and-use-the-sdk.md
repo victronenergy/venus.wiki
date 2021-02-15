@@ -173,7 +173,7 @@ qtcreator
     `/opt/venus/current/sysroots/x86_64-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gcc`
 
 Result will look like this:
-![add cross-compiler](https://user-images.githubusercontent.com/3806963/35797721-dbb4e134-0a60-11e8-9093-887f292b5222.png)
+![add cross-compiler](https://user-images.githubusercontent.com/6614648/107923078-45533280-6f71-11eb-8504-bad2e7f5ed25.png)
 
 
 Then do the same for the C++ compiler:  
@@ -185,14 +185,14 @@ Select *GCC->C++* as the type. And point it to `.../arm-ve-linux-gnueabi-g++`
 Same screen, but one tab to the right: *Debuggers*.  
 Click add and point it to:
 ```
-/opt/venus/current/sysroots/i686-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gdb
+/opt/venus/current/sysroots/x86_64-ve-linux/usr/bin/arm-ve-linux-gnueabi/arm-ve-linux-gnueabi-gdb
 ```
 ### 4.3. Add the Qt version
 
 Same screen, but then one tab to the left, *Qt Versions*.  
 Point it to
 ```    
-/opt/venus/current/sysroots/i686-ve-linux/usr/bin/qmake
+/opt/venus/current/sysroots/x86_64-ve-linux/usr/bin/qmake
 ```
 
 ### 4.4. Prepare your CCGX
@@ -204,8 +204,16 @@ It's no longer necessary to install gdbserver on the CCGX. It is already install
 ### 4.5. Add the device to qtcreator
 
 Add device, see screenshot. 
-![add device](https://user-images.githubusercontent.com/3806963/35797836-473532ce-0a61-11e8-891b-9222a9a7b873.png)
+![add device](https://user-images.githubusercontent.com/6614648/107926497-168b8b00-6f76-11eb-8d3f-1d424c1cdffc.png)
 
+Select `Authentication type: Default` to use the root password you've configured in the previous step or to use the system default (ssh-agent).
+
+To prevent filling in the root password every time you start debugging, you can use the following steps:
+1. Make sure the `Default` authentication type is selected
+2. Click `Create New...` to create a new SSH key. The default settings are ok, just click `Generate an Save Key Pair`\
+![ssh-key](https://user-images.githubusercontent.com/6614648/107927407-44250400-6f77-11eb-9034-135e689b7223.png)
+3. Click `Deploy Public Key...` to selected and copy the generated public (`.pub`) key to the device. Use the root password when prompted for a password.
+4. Now select `Specific key` as authentication method
 
 ### 4.6. Add a Kit
 
