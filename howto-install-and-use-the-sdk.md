@@ -111,13 +111,14 @@ make
 
 ### 2.5. Cross compiling velib projects 
 
-Such as for example [dbus-gps](https://github.com/victronenergy/dbus_gps), which as some examples in the readme.
+Such as for example [dbus-gps](https://github.com/victronenergy/dbus_gps), which as some examples in its readme.
 
+Step by step procedure:
 ```
-# 1. first setup the environment:
+# 1. first source the environment:
 . /opt/venus/jethro-v2.11-arm-cortexa8hf-neon/environment-setup-cortexa8hf-vfp-neon-ve-linux-gnueabi
     
-# 2. (optional!) unset CROSS_COMPILE
+# 2. unset CROSS_COMPILE
 # Needing to do this is related to http://git.yoctoproject.org/cgit.cgi/poky/commit/?id=678e8798ebe0f4fd1bd347db136f1499b8fe00c9
 # Reason: if CROSS_COMPILE exists, older versions of velib make rules will redefine CC. For more info
 # on that, see README_make.txt in velib.
