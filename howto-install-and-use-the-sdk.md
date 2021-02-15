@@ -220,7 +220,7 @@ To prevent filling in the root password every time you start Qt Creator, you can
 Next add a new kit:
 
 * select the *Compiler*, *Debugger* and *Qt Version* which you have created in the previous steps.
-* select a sysroot: `/opt/venus/current/sysroots/armv7a-vfp-neon-ve-linux-gnueabi`
+* select a sysroot: `/opt/venus/current/sysroots/cortexa8hf-neon-ve-linux-gnueabi`
 
 End result will look like this:
 ![add kit](https://user-images.githubusercontent.com/6614648/107936328-cd8e0380-6f82-11eb-932b-56b3359d74c2.png)
