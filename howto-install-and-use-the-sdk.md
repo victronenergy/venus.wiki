@@ -29,7 +29,7 @@ First, download the latest sdk [here](https://updates.victronenergy.com/feeds/ve
 
 The file needed is the large one, ending with `.sh`.
 
-**Note about SDK version vs Venus OS version - (relevant for v2.70!)**
+**Note about SDK version vs Venus OS version - (relevant for Venus OS v2.70!)**
 
 Usually, there is no need to worry about them not being from the same version.
 
