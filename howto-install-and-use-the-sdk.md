@@ -236,7 +236,7 @@ svc -d /service/gui
 ```
 
 Cross-compile run:  
-Executable on device: `/opt/color-control/gui`
+Executable on device: `/opt/victronenergy/gui`
 
 ## 4.8. Notes about velib projects
 
