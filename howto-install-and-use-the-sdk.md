@@ -7,7 +7,7 @@ Notes:
   * rebuilding the whole rootfs and image from scratch is something entirely different, explained [here]( https://github.com/victronenergy/venus).
   * this page assumes your host pc/vm runs linux
   * it is often faster to do most development and debugging of software on your pc first. So no cross-compiling required at first. See below.
-  * when looking for ordinary packages, such as git, gdb, or something else, as opposed to your own development, make sure to have a look at all pre-compiled and available packages too. Login to the Venus device, then run /opt/victronenergy/swupdate/set-feed.sh and choose a feed that holds a similar style env as the one thats running on your device, then run `opkg update`, and then `opkg list`.
+  * when looking for ordinary packages, such as git, gdb, or something else, as opposed to your own development, make sure to have a look at all pre-compiled and available packages too. Login to the Venus device, then run `/opt/victronenergy/swupdate/set-feed.sh` and choose a feed that holds a similar style env as the one thats running on your device, then run `opkg update`, and then `opkg list`.
   * another alternative: compile on the target itself. Use opkg to install git, make and gcc, then checkout whatever source you want to compile. Easier than cross compiling, but can be a bit slower :)
   * know that on some devices (for now Venus GX, more future devices also) you can easily increase available diskspace on the rootfs. More info in [[machines]].
 
