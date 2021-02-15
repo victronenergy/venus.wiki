@@ -41,7 +41,7 @@ For v2.70 there is no publicly available SDK yet. It will be available once v2.7
 
 ### 2.2. Installation
 
-Then install it. It will ask where you want to have it installed, **make sure to install the ccgx sdk in its default location!** And, in these examples, make sure to replace v2.11 to the version you downloaded:
+Then install it. It will ask where you want to have it installed, **make sure to install the ccgx sdk in its default location!** And, in these examples, make sure to replace v2.62 to the version you downloaded:
 ```    
 chmod u+x ./venus-rocko-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.62.sh
 sudo ./venus-rocko-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.62.sh
