@@ -109,7 +109,9 @@ cd <path to project file>
 make
 ```
 
-### 2.4. Cross compiling velib projects 
+### 2.5. Cross compiling velib projects 
+
+Such as for example [dbus-gps](https://github.com/victronenergy/dbus_gps), which as some examples in the readme.
 
 ```
 # 1. first setup the environment:
