@@ -108,7 +108,7 @@ And that (D-Bus) is how the gui and the other processes in Venus OS interface to
 
 The "Official Raspberry Pi 7" Touchscreen" makes a good local display for Venus. It works more or less out of the box, but if you want the display to dim and blank from Venus, you need to install some things. I've written a script that does the work and even reapplies the changes after a Venus update:
 
-https://github.com/kwindrem/Raspberry-Pi-7-Touchscreen-for-VenusOS
+https://github.com/kwindrem/RpiDisplaySetup-for-VenusOs
 
 ### HDMI Display
 
