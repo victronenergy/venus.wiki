@@ -18,7 +18,7 @@ To connect `can0` to the Venus system the following should be added:
 
 Here's a script that automates the tasks described above as well as installing the shell scripts, udev rules and overlays for each interface. The script supports multiple VeCan (aka CANbus) interfaces if needed. Currently VenusOS supports at most 2 can interfaces (can0 and can1).
 
-https://github.com/kwindrem/Victron-VenusOs-VeCan-Port-Setup
+https://github.com/kwindrem/VeCanSetup
 
 The following CAN interface devices have been tested on RPi Venus:
 
