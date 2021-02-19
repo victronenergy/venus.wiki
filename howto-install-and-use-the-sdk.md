@@ -79,7 +79,7 @@ The following is needed to compile above for a ccgx
 
 $CC helloworld.c -o helloworld
 ```
-Make sure you are using `bash` or `dash` as shell, as there are known issues when using `zsh`.
+Make sure you are using `bash` or `dash` as shell, as there are known issues when using `zsh`.   
 The resulting binary is now called `helloworld`.  
 This is an ARM executable, this can be checked with
 ```
