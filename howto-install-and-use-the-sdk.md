@@ -225,6 +225,8 @@ Next add a new kit:
 End result will look like this:
 ![add kit](https://user-images.githubusercontent.com/6614648/107936328-cd8e0380-6f82-11eb-932b-56b3359d74c2.png)
 
+Note that you might have a different CMake location, which is fine. CMake is not used anyway.
+
 ## 4.7. Try it
 
 Now you are ready to start compiling. Open a QT project file (.pro extension) and chose the *CCGX kit*, and chose *Build->Build Project*. If you get an error message `c: Command not found`, you probably forgot to run the environment script before starting QT Creator. 
