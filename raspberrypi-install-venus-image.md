@@ -14,7 +14,7 @@ More background [here](https://www.victronenergy.com/blog/2017/09/06/raspberry-p
 * Raspberry Pi 2: supported
 * Raspberry Pi 3 B: supported, including on-board WiFi, and Bluetooth on a test image
 * Raspberry Pi 3 B+: supported. Same notes as the Rpi3 B.
-* Raspberry Pi 4: not supported officially; but a (seemingly working-) image is available, see [here](https://community.victronenergy.com/questions/50055/help-wanted-testing-new-raspberrypi-23-and-also-4.html) on community. And latest test image for rpi4 is on the bottom of this long issue: https://github.com/victronenergy/venus/issues/378
+* Raspberry Pi 4: not supported by the now available normal images of Venus OS. But somewhat supported by the “large” flavour. Available for download [here](https://www.victronenergy.com/live/venus-os:large). Note that not all rpi4 boards work; more info about that on community mods section.
 
 ### Getting started:
 1. Download the latest image; normally from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/)
