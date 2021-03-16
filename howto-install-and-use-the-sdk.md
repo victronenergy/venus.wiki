@@ -170,7 +170,7 @@ qtcreator
   * Goto *Tools->Options->Kits->Compilers*
   * press *Add* Select *GCC->C* as the type
   * point it to:  
-    `/opt/venus/current/sysroots/x86_64-ve-linux/usr/bin/armv7a-vfp-neon-ve-linux-gnueabi/arm-ve-linux-gnueabi-gcc`
+    `/opt/venus/current/sysroots/x86_64-ve-linux/usr/bin/arm-ve-linux-gnueabi/arm-ve-linux-gnueabi-gcc`
 
 Result will look like this:
 ![add cross-compiler](https://user-images.githubusercontent.com/6614648/107923078-45533280-6f71-11eb-8504-bad2e7f5ed25.png)
@@ -225,7 +225,7 @@ Next add a new kit:
 End result will look like this:
 ![add kit](https://user-images.githubusercontent.com/6614648/107936328-cd8e0380-6f82-11eb-932b-56b3359d74c2.png)
 
-Note that you might have a different CMake location, which is fine. CMake is not used anyway.
+Note that you might have a different CMake location, which is fine. CMake is not used anyway, so you can also leave it empty, although this might show a warning (which you can ignore).
 
 ## 4.7. Try it
 
