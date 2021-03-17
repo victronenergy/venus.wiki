@@ -60,7 +60,7 @@ Alternative to our VE.Direct cable are the adafruit and other common cables.
 ### Generic:
 * The software provided by this image is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
 * [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
-* For any questions or issues, contact us on the [venus dev mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus). Note that the Raspberry Pi image is a test release, do not contact our service department or sales managers with question about it.
+* For any questions or issues, use the [Modifications section on Community](). Note that the Raspberry Pi image is not support like our commercial products, do not contact our service department or sales managers with question about it.
 
 ### Enabling ssh (developer feature)
 Follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
@@ -73,6 +73,13 @@ If you don't have a wired network connection available, you will not be able to 
 2. Now set the password using the `passwd` command:
 
     passwd
+
+### Connecting to ssh remotely
+
+There are many ways to do that, and one is written up here:
+
+https://community.victronenergy.com/questions/81273/remote-access-to-venusos-zerotier-one-installation.html
+
 
 ### Connect via WiFi
 See Settings -> Wifi. Note that not all wifi usb sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
