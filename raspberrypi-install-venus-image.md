@@ -1,9 +1,9 @@
 ### Intro
 This page explains how to install the Victron Energy Venus OS onto a RaspberryPi.
 
-Note that the Raspberry Pi image is a community effort: do not contact our service department or sales managers with questions about it. For any questions or issues, contact us on the venus-dev mailing list.
+Note that the Raspberry Pi image is a community effort: do not contact our service department or sales managers with questions about it. For any questions or issues, use the [Modifications section on Community](https://community.victronenergy.com/spaces/31/mods.html).
 
-More background [here](https://www.victronenergy.com/blog/2017/09/06/raspberry-pi-running-victrons-venus-firmware/).
+More background on how this initially started is [here](https://www.victronenergy.com/blog/2017/09/06/raspberry-pi-running-victrons-venus-firmware/).
 
 ### Supported platforms
 
@@ -55,12 +55,12 @@ Alternative to our VE.Direct cable are the adafruit and other common cables.
 
 ### Possible annoyances 
 
-  * The library of prebuilt optional to install packages is smaller than what Raspbian offers. To see the packages that are available, see the information about opkg in one of the two Venus OS Commandline manuals. Or simply google on opkg. And, opkg is the package manager. There is no apt-get.
+  * The library of prebuilt optional to install packages is smaller than what Raspbian offers. To see the packages that are available, see the information about opkg in one of the two Venus OS Commandline manuals. Or simply google on opkg. And, opkg is the package manager. There is no apt-get. More info [here](https://community.victronenergy.com/questions/80598/venusos-other-package-managers-other-than-opkg-pos.html).
 
 ### Generic:
 * The software provided by this image is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
 * [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
-* For any questions or issues, use the [Modifications section on Community](). Note that the Raspberry Pi image is not support like our commercial products, do not contact our service department or sales managers with question about it.
+* For any questions or issues, use the [Modifications section on Community](https://community.victronenergy.com/spaces/31/mods.html). Note that the Raspberry Pi image is not support like our commercial products, do not contact our service department or sales managers with question about it.
 
 ### Enabling ssh (developer feature)
 Follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
