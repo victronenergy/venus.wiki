@@ -55,7 +55,7 @@ Alternative to our VE.Direct cable are the adafruit and other common cables.
 
 ### Possible annoyances 
 
- * On the Pi-3 Bluetooth is disabled. However, it should be fairly straight forward to make it work. At Victron we are waiting for someone from “the community” to make and test the required changes. The purpose would be to configure the device from within VictronConnect. It supports configuring GX devices since late 2019.
+  * The library of prebuilt optional to install packages is smaller than what Raspbian offers. To see the packages that are available, see the information about opkg in one of the two Venus OS Commandline manuals. Or simply google on opkg. And, opkg is the package manager. There is no apt-get.
 
 ### Generic:
 * The software provided by this image is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
