@@ -120,6 +120,28 @@ grep -h -i "ERROR" /log/*/current | tai64nlocal
 for file in `ls /log/*/current`; do echo "cleared log at `date`" > $file; done
 ```
 
+### Analyzing logfiles quickly
+```
+Configure the ipaddress:
+  export CURRENTIP=192.168.4.108
+  
+First arrange auto-login by using ssh-copy-id to all ipnumbers you want to look at.
+  ssh-copy-id root@$CURRENTIP  
+  
+Check that you have the right one
+  ssh root@$CURRENTIP "ifconfig"
+  
+Then copy past below lines.
+  ssh root@$CURRENTIP "cat /log/vrmlogger/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/vrmpubnub/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/mk2/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/dbus-pvinverter-vebus/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/dbus-systemcalc-py/* | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/vecan/* | tai64nlocal"    (note, starting message is not in the logs)
+  ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal"
+  ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal | grep Aligment"
+```
+
 ### Opkg
 
 opkg is the package manager we use in Venus OS, and consists of two parts: the opkg tools in Venus OS itself, and the available precompiled package repository online. Its similar to apt-get.
@@ -166,27 +188,6 @@ wpa-supplicant-passphrase - 2.2-r1
 zip - 3.0-r1
 ```
 
-### Analyzing logfiles quickly
-```
-Configure the ipaddress:
-  export CURRENTIP=192.168.4.108
-  
-First arrange auto-login by using ssh-copy-id to all ipnumbers you want to look at.
-  ssh-copy-id root@$CURRENTIP  
-  
-Check that you have the right one
-  ssh root@$CURRENTIP "ifconfig"
-  
-Then copy past below lines.
-  ssh root@$CURRENTIP "cat /log/vrmlogger/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/vrmpubnub/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/mk2/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/dbus-pvinverter-vebus/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/dbus-systemcalc-py/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/vecan/* | tai64nlocal"    (note, starting message is not in the logs)
-  ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal | grep Aligment"
-```
 
 ### CPU speed
 <code>
