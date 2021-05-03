@@ -128,8 +128,30 @@ Use the package manager to install optional extra features.
 
 Note that Venus updates are image based. See [the swupdate issue](https://github.com/victronenergy/venus/issues/27).
 
-### See versions of all installed packages
+To use it, first set the right feed. It must match the location from which you installed the
+image. Typically thats `release` for official releases. And `candidate` for beta versions:
 
+<code>
+/opt/colorcontrol/opkg-scripts/set-feed
+</code>
+
+Then update the package list, this command fetches the list of available packages
+from the online repository: it requires an internet connection.
+<code>
+opkg update
+</code>
+
+Now, you can list and grep available packages, for example like such:
+<code>
+opkg list | grep gdb
+</code>
+
+Then install a package
+<code>
+opkg install [name of package here]
+</code>
+
+Or, see versions of all installed packages:
 ```
 root@ccgx:~# opkg list-installed
 base-files - 3.0.14-r76
@@ -143,28 +165,6 @@ wpa-supplicant-cli - 2.2-r1
 wpa-supplicant-passphrase - 2.2-r1
 zip - 3.0-r1
 ```
-
-<code>
-/opt/colorcontrol/opkg-scripts/set-feed
-</code>
-
-Then update the package list
-
-<code>
-opkg update
-</code>
-
-Then install a package
-
-<code>
-opkg install [name of package here]
-</code>
-
-
-To find other packages, such as gdb, do:
-<code>
-opkg list | grep gdb
-</code>
 
 ### Analyzing logfiles quickly
 ```
