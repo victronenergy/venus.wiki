@@ -121,10 +121,14 @@ for file in `ls /log/*/current`; do echo "cleared log at `date`" > $file; done
 ```
 
 ### Opkg
-### See versions of all packages
+
+opkg is the package manager we use in Venus OS, and consists of two parts: the opkg tools in Venus OS itself, and the available precompiled package repository online. Its similar to apt-get.
+
+Use the package manager to install optional extra features.
+
 Note that Venus updates are image based. See [the swupdate issue](https://github.com/victronenergy/venus/issues/27).
 
-The package manager, opkg, is still available. And can be used to install optional installs.
+### See versions of all installed packages
 
 ```
 root@ccgx:~# opkg list-installed
