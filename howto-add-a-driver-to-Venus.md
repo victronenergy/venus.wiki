@@ -26,7 +26,7 @@ Above is all that is needed for data that is "more of the same", ie. types of se
 
 3. Modify the GUI, adding pages for the new data
 4. Modify vrmlogger & the vrmportal, to make the new data available on the [VRM Portal](https://vrm.victronenergy.com) - this can only done by Victron.
-5. Modify dbus-modbustcp, to make the new data available on ModbusTCP. See github.com/victronenergy/dbus-modbustcp project, especially attributes.csv.
+5. Modify dbus-modbustcp, to make the new data available on ModbusTCP. See github.com/victronenergy/dbus_modbustcp project, especially attributes.csv.
 
 ## 2. Developing a driver
 
