@@ -40,6 +40,8 @@ Victron Energy
 Venus GX - new style partitioning
 (larger rootfs & data, and smaller scratch; introduced per installer version v2.17. Which went into production per ECN181008FHE03, that replaced v2.11 installer files with v2.18, serial number HQ1842xxxxx. Currently shipping Venus GXes are newer; so have the larger partitioning.)
 
+Note that Venus OS v2.70 (released in june 2021) will (at boot) check the partition style, and if it sees the old partitioning, it will update it to the newer one. Without loosing any data, except for the /scratch partition: thats gone. More discussion about that here: https://community.victronenergy.com/questions/92793/venus-v271-on-older-venus-gx.html
+
 ```
 root@beaglebone:~# df
 Filesystem           1K-blocks      Used Available Use% Mounted on
