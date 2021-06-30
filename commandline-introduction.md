@@ -146,9 +146,9 @@ Then copy past below lines.
 
 opkg is the package manager we use in Venus OS, and consists of two parts: the opkg tools in Venus OS itself, and the available precompiled package repository online. Its similar to apt-get.
 
-Use the package manager to install optional extra features.
+Use the package manager to install optional extra features. Warning: unlike Rasbian or Ubuntu and so forth, we do notfeature an overcomplete repository of installable packages. Use the list command to see what is available.
 
-Note that Venus updates are image based. See [the swupdate issue](https://github.com/victronenergy/venus/issues/27).
+Note that Venus updates are image based, therefore (a) anything you install using opkg will be gone after a firmware update and (b) we do not used opkg to install updates. See [the swupdate issue](https://github.com/victronenergy/venus/issues/27) for the fw update process, and all info on our root access document.
 
 To use it, first set the right feed. It must match the location from which you installed the
 image. Typically thats `release` for official releases. And `candidate` for beta versions:
