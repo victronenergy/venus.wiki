@@ -69,7 +69,7 @@ While developing a driver, just tell serial-starter to skip that port:
 ``` 
 
 #### Howto make serial-starter ignore certain USB types
-Alternative to stopping it manually, add a line in `/etc/udev/rules/serial-starter.rules` to make serial-starter ignore the type every time its plugged in:
+Alternative to stopping it manually, add a line in `/etc/udev/rules.d/serial-starter.rules` to make serial-starter ignore the type every time its plugged in:
 
 Run this code to see the ID for your device:  
 `udevadm info --query=property --name=/dev/ttyUSB0 | sed -n s/^ID_MODEL=//p`
