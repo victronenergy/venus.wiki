@@ -9,6 +9,8 @@ To make the canbus work, there are two things to do:
 
 The RPi Venus image comes with a number of drivers and utilities that enable several different types of CAN interface to be connected. The included package `can-utils` can be used to test any CAN device by running `candump can0`, which will display the raw frames read from an active CAN/NMEA2k bus.
 
+UPDATE AUGUST 2021 INFO OUT OF DATE: Since v2.80 there is a readonly rootfs, because of which below is out of date. /service should no longer be used, there is another place; and there are more things out of date. Details in the v2.80 changelog. Anyone is welcome to update below and remove this warning.
+
 To connect `can0` to the Venus system the following should be added:
 1. Create a file `/etc/venus/canbus_ports` that contains the entry `can0`
 2. Copy the directory `/opt/victronenergy/can-bus-bms/service` to `/service/can-bus-bms.can0`
