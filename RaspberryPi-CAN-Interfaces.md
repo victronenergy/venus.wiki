@@ -9,14 +9,19 @@ To make the canbus work, there are two things to do:
 
 The RPi Venus image comes with a number of drivers and utilities that enable several different types of CAN interface to be connected. The included package `can-utils` can be used to test any CAN device by running `candump can0`, which will display the raw frames read from an active CAN/NMEA2k bus.
 
-UPDATE AUGUST 2021 INFO OUT OF DATE: Since v2.80 there is a readonly rootfs, because of which below is out of date. /service should no longer be used, there is another place; and there are more things out of date. Details in the v2.80 changelog. Anyone is welcome to update below and remove this warning.
+For Venus OS v2.80 and beyond, all CANbus services are already configured and in place in /opt/victronenergy/service which is then mounted as a file system overlay to /service.
 
-To connect `can0` to the Venus system the following should be added:
+For versions prior to v2.80, do the following to connect `can0` to the Venus system the following should be added:
 1. Create a file `/etc/venus/canbus_ports` that contains the entry `can0`
 2. Copy the directory `/opt/victronenergy/can-bus-bms/service` to `/service/can-bus-bms.can0`
 3. Copy the directory `/opt/victronenergy/vecan-dbus/service` to `/service/vecan-dbus.can0`
 4. Copy the directory `/opt/victronenergy/mqtt-n2k/service` to `/service/mqtt-n2k.can0`
 5. In all three of those `/service/*.can0` directories change `DEV` to `can0` in the `run` and `log/run` files.
+
+Repeat for can1 if appropriate.
+
+NOTE: some builds (platforms such as Raspberry PI) of v2.80~14 (may be other betas also) that are missing vecan-dbus and mqtt-n2k CANbus services. These need to be created by hand since there are no templates as described below.
+
 
 Here's a script that automates the tasks described above as well as installing the shell scripts, udev rules and overlays for each interface. The script supports multiple VeCan (aka CANbus) interfaces if needed. Currently VenusOS supports at most 2 can interfaces (can0 and can1).
 
