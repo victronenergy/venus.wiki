@@ -485,6 +485,8 @@ DVCC & BOL related paths. These are published by batteries.
                                (BYD, Lynx BMS and FreedomWon)
 /Info/BatteryLowVoltage     <- Note that Low Voltage is ignored by the system
                                (BYD, Lynx BMS and FreedomWon)
+/Info/ChargeRequest         <- Battery is extremely low and needs to be charged
+                               (BYD, Pylontech and BlueNova)
 
 For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/Alarm              <- Generic alarm condition (deprecated; ignored by GUI & VRM)
