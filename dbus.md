@@ -360,6 +360,14 @@ ActiveIn other paths:
                                            4 = Real power, from all devices and at snaphotted at the same
                                                moment.
 
+Ac state information:
+/Ac/State/HighDcCurrent                    0 = OK; 1 = High DC current condition in one or more Multis/Quattros
+/Ac/State/HighDcVoltage                    0 = OK; 1 = High DC voltage
+/Ac/State/IgnoreAcIn1                      0 = AcIn1 is not ignored; 1 = AcIn1 is being ignored (by assistant configuration).
+/Ac/State/PowerPackPreOverload             0 = OK; 1 = High power condition in one or more Multi/Quattro's Powerpack.
+/Ac/State/SplitPhaseL2Passthru             0 = L1+L2 shorted together; 1 = L2 connected to external L2; Invalid = unused in this configuration
+                                           NOTE: Split Phase Passthru is available only in the 120V versions for the North American markets.
+
 For all alarms: 0=OK; 1=Warning; 2=Alarm
 Generic alarms:
 /Alarms/LowBattery                       
