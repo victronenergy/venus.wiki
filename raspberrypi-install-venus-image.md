@@ -5,6 +5,8 @@ Note that the Raspberry Pi image is a community effort: do not contact our servi
 
 More background on how this project initially started is [here](https://www.victronenergy.com/blog/2017/09/06/raspberry-pi-running-victrons-venus-firmware/).
 
+And for an easy read about all this, make sure to check the [Victron's Venus OS on a RaspberryPi post](https://panbo.com/victrons-venus-os-on-a-raspberry-pi-install-and-configuration/) on the Panbo, the marine electronics blog.
+
 ### Supported platforms
 
 * Raspberry Pi Zero: not supported
