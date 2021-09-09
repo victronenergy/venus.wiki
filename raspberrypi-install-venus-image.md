@@ -155,3 +155,10 @@ https://github.com/kwindrem/Venus-Gx-Rpi-Gpio-Input-Overlay
 
 This repo also contains definitions for additional relays, however only two relays actually work. Only the first can be controlled by Venus functionality. The second is controllable manually from the GUI. More than two relays causes systemcalc to crash. There is a fix for this but these would still be restricted to manual control and the GUI would need to be modified. So for now, only two relays are set up.
 
+### How to update
+
+Just like normal commercial GX devices, a RaspberryPi running Venus OS can be updated using an online download; either initiated manually as well as automatically.
+
+And it can be updated by providing an update file (.swu) on a USB stick.
+
+User settings (aka the data partition) is retained during an update with a .swu file.
