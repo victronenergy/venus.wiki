@@ -161,4 +161,10 @@ Just like normal commercial GX devices, a RaspberryPi running Venus OS can be up
 
 And it can be updated by providing an update file (.swu) on a USB stick.
 
-User settings (aka the data partition) is retained during an update with a .swu file.
+User settings (aka the data partition) are retained during an update with a .swu file.
+
+*RaspberryPi3 updates from before to v2.70 to after v2.70*
+
+To do that, you need to reflash the sdcard, using a .wic.gz image. Note that (both ofcourse as well as unfortunately) all settings will be lost by doing that. There are ways to retain them, see Community Modifications section. Do know that it can be just as fast to just start fresh and reconfigure it afterwards.
+
+Trying to update from pre- v2.70 to a later file without first reflashing will result in a “No update found” message.
