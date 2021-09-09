@@ -22,7 +22,7 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 1. Download the latest image; normally from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/)
 2. Unzip it.
 3. Get an sdcard, put it in your computer.
-4. Burn the image file (.rpi-sdimg) on an sdcard. On windows, use win32diskimager or balenaEtcher.
+4. Burn the image file (.wic.gz) on an sdcard. On windows, use win32diskimager or balenaEtcher.
 5. Insert the sdcard in the raspberry pi.
 6. Connect to your local router, using an ethernet cable.
 7. Power it on.
