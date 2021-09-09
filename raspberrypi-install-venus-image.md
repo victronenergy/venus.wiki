@@ -35,6 +35,8 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 9. Open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
 10. The VRM Portal id is derived from the Ethernet LAN MAC address, stripped from its colons and in lower case. When in doubt, login to Remote Console, then Settings -> VRM Portal. The ID is shown in that menu.
 
+To later update the now installed Venus OS, see last chapter of this document.
+
 ### Root console on HDMI
 
 For debugging purposes, a root console is available if you plug in a keyboard and a monitor. You can also obtain the ip address here, by typing:
@@ -165,6 +167,6 @@ User settings (aka the data partition) are retained during an update with a .swu
 
 *RaspberryPi3 updates from before to v2.70 to after v2.70*
 
-To do that, you need to reflash the sdcard, using a .wic.gz image. Note that (both ofcourse as well as unfortunately) all settings will be lost by doing that. There are ways to retain them, see Community Modifications section. Do know that it can be just as fast to just start fresh and reconfigure it afterwards.
+To do that, you need to reflash the sdcard, using a .wic.gz image: which means starting from scratch. Download that file from the link provided above, in the installation chapter. Note that (both ofcourse as well as unfortunately) all settings will be lost by doing that. There are ways to retain them, see Community Modifications section. Do know that it can be just as fast to just start fresh and reconfigure it afterwards.
 
 Trying to update from pre- v2.70 to a later file without first reflashing will result in a “No update found” message.
