@@ -19,7 +19,7 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 * Raspberry Pi 4: older boards only, version 1.2 and 1.3. To run Venus OS on those, you need Venus OS version v2.70 or newer. The issue with newer rpi4 board versions (version 1.4) is that Venus OS doesn’t boot. More info about that on community mods section. It was discussed by Brian Brown answer Oct 13 2020 at 9:46 PM, [here](https://community.victronenergy.com/questions/61219/unofficial-venus-os-v260-for-a-raspberrypi-4.html) as well as in other places.
 
 ### Getting started:
-1. Download the latest image; normally from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/)
+1. Download the latest image, a .wic.gz file from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/), and for the raspberrypi4, go up one folder and select the raspberrypi4 subfolder.
 2. Unzip it.
 3. Get an sdcard, put it in your computer.
 4. Burn the image file (.wic.gz) on an sdcard. On windows, use win32diskimager or balenaEtcher.
@@ -29,7 +29,7 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 8. In case you have a display connected to the HDMI output port, you'll see the Root console: a terminal prompt where you're logged in as root; see below in case you want to see the GUI on the hdmi output.
 9. Next, to get to the GUI, you need to find the ip address, basically there are a few options:
   - Use VictronConnect; it will scan you network (in case its in the same lan/wifi network) and find your device.
-  - Use VictronConnect, and scan via Bluetooth. Requires a v2.70 image. Currently only available as test.
+  - Use VictronConnect, and scan via Bluetooth. Requires a v2.70 or later image.
   - Type http://venus.local/ in your browser.
   - In case you do have a display and see the terminal prompt, type ifconfig to see its ip configuration.
 9. Open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
