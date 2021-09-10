@@ -160,8 +160,16 @@ To use it, first set the right feed. It must match the location from which you i
 image. Typically thats `release` for official releases. And `candidate` for beta versions:
 
 <code>
+# when running a beta version:
 /opt/victronenergy/swupdate-scripts/set-feed.sh candidate
+
+# when running a release version:
+/opt/victronenergy/swupdate-scripts/set-feed.sh release
 </code>
+
+Above will also make sure the filesystems is expanded to be 100% of the partition size and will (re)mount the rootfs as read/write.
+
+More info on the script here: https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-support/swupdate-scripts/files/set-feed.sh
 
 Then update the package list, this command fetches the list of available packages
 from the online repository: it requires an internet connection.
