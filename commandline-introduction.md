@@ -159,13 +159,13 @@ Note that Venus updates are image based, therefore (a) anything you install usin
 To use it, first set the right feed. It must match the location from which you installed the
 image. Typically thats `release` for official releases. And `candidate` for beta versions:
 
-<code>
+```
 # when running a beta version:
 /opt/victronenergy/swupdate-scripts/set-feed.sh candidate
 
 # when running a release version:
 /opt/victronenergy/swupdate-scripts/set-feed.sh release
-</code>
+```
 
 Above will also make sure the filesystems is expanded to be 100% of the partition size and will (re)mount the rootfs as read/write.
 
