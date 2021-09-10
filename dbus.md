@@ -560,11 +560,32 @@ Lynx BMS & Lynx Ion Only:
 ```
 com.victronenergy.solarcharger
 
+PV Array voltages and currents:
+/Pv/V             <- PV array voltage, path exists only for single tracker product (all common MPPTs)
+/Pv/0/V           <- PV array voltage from 1st tracker
+/Pv/x/V           <- PV array voltage from tracker x+1; todays max number of trackers in a single Victron product is 4.
+/Pv/0/P           <- PV array power (Watts) from 1st tracker
+/Pv/x/P           <- PV array power from tracker no. x+1. 
+/Yield/Power      <- PV array power (Watts). For a MPPT with multiple trackers
+
+  the result of above for a single tracker MPPT is that it has two paths:
+  /Pv/V
+  /Yield/Power
+
+  the result of above for a two tracker MPPT is that it has 5 paths:
+  /Pv/0/V
+  /Pv/0/P
+  /Pv/1/V
+  /Pv/1/P
+  /Yield Power
+
+  deprecated per v2.80:
+  /Pv/I             <- PV current (= /Yield/Power divided by /Pv/V)
+  /Pv/x/I
+ 
+Rest of paths:
 /Dc/0/Voltage     <- Actual battery voltage
 /Dc/0/Current     <- Actual charging current
-/Pv/V             <- PV array voltage
-/Pv/I             <- PV current (= /Yield/Power divided by /Pv/V)
-/Yield/Power      <- Actual input power (Watts)
 /Yield/User       <- Total kWh produced (user resettable)
 /Yield/System     <- Total kWh produced (not resettable)
 /Load/State       <- Whether the load is on or off
@@ -605,6 +626,7 @@ com.victronenergy.solarcharger
 /MppOperationMode <- 0 = Off
                      1 = Voltage or Current limited
                      2 = MPPT Tracker active
+
 ```
 
 ## PV Inverters
