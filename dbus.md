@@ -566,13 +566,14 @@ PV Array voltages and currents:
 /Pv/x/V           <- PV array voltage from tracker x+1; todays max number of trackers in a single Victron product is 4.
 /Pv/0/P           <- PV array power (Watts) from 1st tracker
 /Pv/x/P           <- PV array power from tracker no. x+1. 
-/Yield/Power      <- PV array power (Watts). For a MPPT with multiple trackers
+/Yield/Power      <- PV array power (Watts).
 
-  the result of above for a single tracker MPPT is that it has two paths:
+  Two examples:
+  1) a solar charger with one tracker has 2 paths:
   /Pv/V
   /Yield/Power
 
-  the result of above for a two tracker MPPT is that it has 5 paths:
+  2) a solar charger with two trackers has 5 paths:
   /Pv/0/V
   /Pv/0/P
   /Pv/1/V
