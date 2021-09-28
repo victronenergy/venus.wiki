@@ -740,14 +740,31 @@ com.victronenergy.grid
 ```
 
 ## Temperatures
+
+These measurements originate from either the built-in wired temperature inputs on the GX device (Cerbo GX and Venus GX), or the wireless sensors made by Ruuvi.
 ```
 com.victronenergy.temperature
 
 /Temperature        degrees Celcius
+/TemperatureType    0=battery; 1=fridge; 2=generic
+/CustomName
+
+Wired inputs only:
 /Status             0=Ok; 1=Disconnected; 2=Short circuited; 3=Reverse polarity; 4=Unknown
 /Scale              <- normally not necessary! devices should be calibrated.
 /Offset             <- normally not necessary! devices should be calibrated.
-/TemperatureType    0=battery; 1=fridge; 2=generic
+
+Ruuvis only:
+/AccelX
+/AccelY
+/AccelZ
+/BatteryVoltage     <- Sensor battery voltage
+/Humidity           <- example: 62.9275016784668
+/Pressure           <- example: 102.10400390625
+/SeqNo              <- 17640
+/TxPower            <- example: 4.0
+
+Warning! We might still remove or dampen some of the above extra paths. While they are nice, for us they're only nice to have. And they create a load on the system since they update regularly, especially SeqNo and the Accelx,y,z. And then with for example 5 sensors its suddenly quite the extra load; reducing maximum number of installable solar chargers, for example.
 ```
 
 ## Tank levels
