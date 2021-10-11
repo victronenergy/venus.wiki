@@ -785,16 +785,12 @@ ALARMS
 Note that these are not supported on all tanks, for example for N2K-connected tanks it doesnt
 work, while for GX Tank, as well as built-in tank inputs in Cerbo GX & Venus GX it does.
 
-/Alarms/High/Active
-/Alarms/High/Delay
-/Alarms/High/Enable
-/Alarms/High/Restore
-/Alarms/High/State       Invalid when alarm is disabled; otherwise either 1 or 0.
-/Alarms/Low/Active
-/Alarms/Low/Delay
-/Alarms/Low/Enable
-/Alarms/Low/Restore
-/Alarms/Low/State        Invalid when alarm is disabled; otherwise either 1 or 0.
+/Alarms/High/Active       <-- configuration: the activate level. For example 10%
+/Alarms/High/Delay        <-- configuration: delay in seconds
+/Alarms/High/Enable       <-- configuration: enable/disable alarm switch
+/Alarms/High/Restore      <-- configuration: the restore level, ie the hysterises. For example 15%.
+/Alarms/High/State        <-- alarm state: DBUS-INVALID when the alarm is disabled; otherwise either 1 or 0.
+/Alarms/Low/*             <-- same as above
 
 OTHER
 Same note. Not available for N2K connected tanks.
