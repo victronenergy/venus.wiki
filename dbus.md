@@ -771,14 +771,39 @@ Warning! We might still remove or dampen some of the above extra paths. While th
 ```
 com.victronenergy.tank
 
+GENERIC
 /Level              0 to 100%
 /Remaining          m3
 /Status             0=Ok; 1=Disconnected; 2=Short circuited; 3=Unknown
 /Capacity           m3
 /FluidType          0=Fuel; 1=Fresh water; 2=Waste water; 3=Live well; 4=Oil; 5=Black water (sewage)
-/Standard           0=European; 1=USA
+                    This Fluidtype enumeration is kept in sync with NMEA2000 definitions.
+/Standard           0=European (resistive); 1=USA (resistive); 2=Not applicable (used for Voltage and Amp sensors)
 
-Note that the FluidType enumeration is kept in sync with NMEA2000 definitions.
+
+ALARMS
+Note that these are not supported on all tanks, for example for N2K-connected tanks it doesnt
+work, while for GX Tank, as well as built-in tank inputs in Cerbo GX & Venus GX it does.
+
+/Alarms/High/Active
+/Alarms/High/Delay
+/Alarms/High/Enable
+/Alarms/High/Restore
+/Alarms/High/State       Invalid when alarm is disabled; otherwise either 1 or 0.
+/Alarms/Low/Active
+/Alarms/Low/Delay
+/Alarms/Low/Enable
+/Alarms/Low/Restore
+/Alarms/Low/State        Invalid when alarm is disabled; otherwise either 1 or 0.
+
+OTHER
+Same note. Not available for N2K connected tanks.
+/FilterLength            <-- averaging filter, probably in seconds - to find out, compare with UI.
+/RawUnit                 <-- can be V, and probably also mA and R or O.
+/RawValue
+/RawValueEmpty
+/RawValueFull
+/Shape                   <-- shape configuration (?)
 ```
 
 ## Pulse meters and digital inputs
