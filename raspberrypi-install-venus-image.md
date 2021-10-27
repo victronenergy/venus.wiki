@@ -94,6 +94,14 @@ If you need to enable WiFi but you lack an ethernet connection and cannot access
 ### Connecting products
 Connecting products works similar as Venus devices, besides:
 
+#### Connection to a VE.Direct product
+
+Use our VE.Direct to USB cable for that. We strongly recommend to not make cables yourself. The low cost USB-Serial devices out there in the market prove to cause all sorts of issues; and also the original ones have isolation: really necessary.
+
+There are plenty examples of people for whom their self made non-isolated cable worked, and then some day it didn't anymore, and then went into a long time consuming search. And not only their time, but time from others, including Victron employees as well since the use Community. Frustrating! 
+
+More here: https://community.victronenergy.com/questions/48562/vedirect-diy-cable.html
+
 #### Connecting to a VE.Bus product (Multi, Quattro, etc)
 
 Since there is no onboard MK3 on the Pi, nor is there an expansion board available, a MK3-USB needs to be used. Plugging in the MK3 should work out of the box, no additional configuration is required. The mk2-usb is not supported.
