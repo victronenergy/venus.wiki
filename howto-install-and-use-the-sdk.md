@@ -29,15 +29,17 @@ First, download the latest sdk [here](https://updates.victronenergy.com/feeds/ve
 
 The file needed is the large one, ending with `.sh`.
 
-**Note about SDK version vs Venus OS version - (relevant for Venus OS v2.70!)**
+**Note about SDK version vs Venus OS version - (relevant for Venus OS v2.80)**
 
 Usually, there is no need to worry about them not being from the same version.
 
 Only in case we are making a major change in Venus OS. In such case, when developing for a device running a candidate image, then also download the sdk from the candidate feed instead of the release feed linked above.
 
-Currently, we're preparing Venus OS **v2.70**. Which is such major change compared to prior version. Therefore: for v2.6x and earlier, use above linked SDK.
+Currently, we're preparing Venus OS **v2.80**. Which is such major change compared to prior version. 
 
-For v2.70 there is no publicly available SDK yet. It will be available once v2.70 is available, and then you'll find it in the release candidate link.
+Therefore: for v2.7x and earlier, use above linked SDK.
+
+For v2.80, as long as its not officially released, download it from the candidate feed (go to above link, up a few dirs, select candidate, and back down a few dirs).
 
 ### 2.2. Installation
 
