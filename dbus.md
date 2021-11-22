@@ -345,6 +345,9 @@ ActiveIn other paths:
 /Ac/In/2/CurrentLimit
 /Ac/In/2/CurrentLimitIsAdjustable
 
+/Settings/SystemSetup/AcInput1          <- since approx v2.70 or v2.80, these paths exist and indicate the
+/Settings/SystemSetup/AcInput2             type of that input: 0 (Not used), 1 (Grid), 2(Generator), 3(Shore).
+
 /Ac/PowerMeasurementType                <- Indicates the type of power measurement used by the system. The
                                            best one, 4, is the method used for all recent hardware and software
                                            since 2018 or even earlier.
