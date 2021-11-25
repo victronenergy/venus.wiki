@@ -50,7 +50,7 @@ Read more in the [dbus-mqtt/README.md](https://github.com/victronenergy/dbus-mqt
 ### More features
 - Remote Console: users love it. And speeds up adding feature too: add a feature to the gui, and it is immediately available remotely as well. No need to also add it into some website for example.
 - [Generator start/stop](https://github.com/victronenergy/dbus_generator)
-- Remote Support
+- Remote Support (reverse ssh tunnel via pivot server)
 
 ### Companies that adopted Venus
 - Smartflower
