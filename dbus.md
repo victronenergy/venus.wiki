@@ -438,6 +438,10 @@ More VE.Bus D-Bus documentation about ESS control and various
 other more complex features is on the Victron internal wiki,
 ccgx/specs/mk2-dbus.
 ```
+## Multi RS systems
+```
+com.victronenergy.multi
+```
 ## Inverter (vedirect inverters)
 ```
 com.victronenergy.inverter
