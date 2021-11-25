@@ -442,6 +442,80 @@ ccgx/specs/mk2-dbus.
 ## Multi RS systems
 ```
 com.victronenergy.multi
+
+AC Input measurements:
+/Ac/In/1/L1/V                           <- Voltage of AC IN1 on L1
+/Ac/In/1/L1/F                           <- Frequency of AC IN1 on L1
+/Ac/In/1/L1/I                           <- Current of AC IN1 on L1
+/Ac/In/1/L1/P                           <- Real power of AC IN1 on L1
+/Ac/In/n/Lx/*                           <- Same for every input and every phase
+
+AC Input settings:
+/Ac/In/n/CurrentLimit                   <- The input current limit of AC INn; n=1 => AC IN1
+/Ac/In/n/CurrentLimit GetMin            <- Minimum allowed current limit
+/Ac/In/n/CurrentLimit GetMax            <- Maximum allowed current limit
+/Ac/In/n/CurrentLimitIsAdjustable       <- Reflects whether the current limit is adjustable or not
+                                           0 when disabled in VictronConnect
+/Settings/Ac/In/1/Profile               <- AC IN1 profile: 0 (Not used), 1 (Grid), 2(Generator), 3(Shore)
+/Settings/Ac/In/n/Profile               <- Same for every input
+
+AC Output measurements:
+/Ac/Out/Lx/*                            <- Same as Ac/In
+
+ActiveIn paths:
+/Ac/ActiveIn/ActiveInput                <- Active input: 0 = ACin-1, 1 = ACin-2,
+
+Other AC paths:
+Ac/NumberOfPhases
+Ac/NumberOfAcInputs
+
+For all alarms: 0=OK; 1=Warning; 2=Alarm
+Generic alarms:
+/Alarms/LowVoltage                      <- Low battery voltage
+/Alarms/HighVoltage                     <- High battery voltage
+/Alarms/LowVoltageAcOut                 <- Low AC Out voltage
+/Alarms/HighVoltageAcOut                <- High AC Out voltage
+/Alarms/LowTemperature                  <- Low device temperature
+/Alarms/HighTemperature                 <- High device temperature
+/Alarms/Overload
+/Alarms/Ripple
+ 
+/Dc/0/Voltage                           <- Battery Voltage
+/Dc/0/Current                           <- Battery current in Ampere, positive when charging
+/Dc/0/Temperature                       <- Battery temperature in degrees Celsius
+
+/Mode                                   <- Position of the switch.
+                                           1=Charger Only;2=Inverter Only;3=On;4=Off
+/State                                  <- Charger state
+                                           0=Off
+                                           2=Fault
+                                           3=Bulk
+                                           4=Absorption
+                                           5=Float
+                                           6=Storage
+                                           7=Equalize
+                                           8=Passthrough
+                                           9=Inverting
+                                           245=Wake-up
+                                           25-=Blocked
+                                           252=External control
+/Soc                                    <- State of charge of internal battery monitor
+/ErrorCode
+/DeviceOffReason
+/Relay/0/State
+
+PV tracker information:
+/NrOfTrackers
+/Pv/0/V                                 <- PV array voltage from 1st tracker
+/Pv/x/V                                 <- PV array voltage from tracker x+1; todays max number of trackers in a single Victron product is 4
+/Pv/0/P                                 <- PV array power (Watts) from 1st tracker
+/Pv/x/P                                 <- PV array power from tracker no. x+1
+/Yield/Power                            <- PV array power (Watts)
+/Yield/User                             <- Total kWh produced (user resettable)
+/Yield/System                           <- Total kWh produced (not resettable)
+/MppOperationMode                       <- 0 = Off
+                                           1 = Voltage or Current limited
+                                           2 = MPPT Tracker active
 ```
 ## Inverter (vedirect inverters)
 ```
