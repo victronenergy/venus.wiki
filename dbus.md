@@ -456,8 +456,8 @@ AC Input settings:
 /Ac/In/n/CurrentLimit GetMax            <- Maximum allowed current limit
 /Ac/In/n/CurrentLimitIsAdjustable       <- Reflects whether the current limit is adjustable or not
                                            0 when disabled in VictronConnect
-/Settings/Ac/In/1/Profile               <- AC IN1 profile: 0 (Not used), 1 (Grid), 2(Generator), 3(Shore)
-/Settings/Ac/In/n/Profile               <- Same for every input
+/Ac/In/1/Type                           <- AC IN1 type: 0 (Not used), 1 (Grid), 2(Generator), 3(Shore)
+/Ac/In/n/Type                           <- Same for every input
 
 AC Output measurements:
 /Ac/Out/Lx/*                            <- Same as Ac/In
