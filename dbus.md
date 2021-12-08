@@ -31,6 +31,7 @@ Index:
 - [tank levels](#tank-levels)
 - [(diesel) generator](#generator)
 - [generator start/stop](#generator-startstop)
+- [can-xxx](#can-xxx)
 
 ## Generic paths
 ```
@@ -971,3 +972,24 @@ FischerPanda0/State                    <-
 FischerPanda0/TestRunIntervalRuntime   <- 
 FischerPanda0/TodayRuntime             <- 
 ```
+
+### can-xxx
+
+Vecan-dbus makes a com.victronenergy.can service. It can be used to (a) see the list of devices found on the canbus (NMT) and update for example their instances. Also (b) the service provides paths that can be used to broadcast data onto the canbus:
+
+Broadcast paths:
+```
+Single shot (per v2.80~32 or later):
+/Link/Soc
+/Link/TemperatureSense
+/Link/VoltageSense
+/Link/BatteryCurrent
+/Link/ExtraBatteryCurrent
+
+Repeated on interval with time-out:
+/Link/ChargeVoltage
+/Link/NetworkMode
+
+Note for all above, the device instance as configured for the gx device is used. And that instance is used by the solar chargers and other devices on the bus to either ignore or use such broadcasted data.
+```
+
