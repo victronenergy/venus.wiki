@@ -987,10 +987,12 @@ Single shot (per v2.80~32 or later):
 /Link/ExtraBatteryCurrent
 
 Repeated on interval with time-out:
-/Link/ChargeVoltage
+/Link/ChargeVoltage     <—- part of ESS
 /Link/NetworkMode
 ```
 
-Note for all above, the device instance as configured for the gx device is used. And that instance is used by the solar chargers and other devices on the bus to either ignore or use such broadcasted data.
+Above paths are being written to by Systemcalc. They’re part of ESS and DVCC.
+
+Note for the above broadcast-paths: the device instance as configured for the gx device is used. And that instance is used by the solar chargers and other devices on the bus to either ignore or use such broadcasted data.
 ```
 
