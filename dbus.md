@@ -989,6 +989,7 @@ Single shot (per v2.80~32 or later):
 Repeated on interval with time-out:
 /Link/ChargeVoltage
 /Link/NetworkMode
+```
 
 Note for all above, the device instance as configured for the gx device is used. And that instance is used by the solar chargers and other devices on the bus to either ignore or use such broadcasted data.
 ```
