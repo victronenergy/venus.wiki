@@ -15,7 +15,8 @@ Notes:
 
 To cross compile, you need to setup an SDK, which contains the gcc compiler, as well as all header files and other setup of Venus OS.
 
-More info about what you are installing can be found [here](http://www.yoctoproject.org/bulk/devday-eu-2014/ypdd14-hudson-sdk.pdf). Note that link will have aged, use Google to find more up to date information. 
+The SDK you'll be installing is built with Open Embedded. Their generic manual for it is here: https://www.yoctoproject.org/docs/3.1/sdk-manual/sdk-manual.html#sdk-installing-the-sdk. Note that that link points to the 3.1 version of that manual, which is the Dunfell release - the one we're using while writing this. More information about Open Embedded versions aka releases here: https://wiki.yoctoproject.org/wiki/Releases.
+
 
 ### 2.1. Download the SDK
 
