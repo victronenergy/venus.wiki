@@ -639,7 +639,8 @@ Lynx Smart BMS & Lynx Ion Only:
 
 Lynx Smart BMS:
 /NrOfDistributors                    <= Number of connected distributors (up to 8)
-                                        Note that this does not reflect which distributors are connected
+                                        Note that this does not reflect which distributors are connected, 
+                                        i.e. B & D can be present whithout A & B being present
 /Distributor/A/Status                <= 0=Not available, 1=Connected, 2=No bus power, 3=Communications Lost
 /Distributor/A/Alarms/ConnectionLost <= 0=Ok, 2=Alarm
 /Distributor/A/Fuse/0/Name           <= UTF-8 string, limited to 16 bytes in firmware
