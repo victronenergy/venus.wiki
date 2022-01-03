@@ -643,7 +643,7 @@ Lynx Smart BMS:
 /Distributor/A/Status                <= 0=Not available, 1=Connected, 2=No bus power, 3=Communications Lost
 /Distributor/A/Alarms/ConnectionLost <= 0=Ok, 2=Alarm
 /Distributor/A/Fuse/0/Name           <= UTF-8 string, limited to 16 bytes in firmware
-/Distributor/A/Fuse/0/Status         <= 0=Not used, 1=Ok, 2=Blown
+/Distributor/A/Fuse/0/Status         <= 0=Not available, 1=Not used, 2=Ok, 3=Blown
 /Distributor/A/Fuse/0/Alarms/Blown   <= 0=Ok, 2=Alarm
 /Distributor/A/Fuse/n/*              <= Repeat for every fuse in the distributor
 /Distributor/B/...                   <= Repeat for every distributor (A-E)
