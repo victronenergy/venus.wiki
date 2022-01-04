@@ -20,7 +20,7 @@ Index:
 - [ess](#ess-formerly-called-hub-4)
 - [settings](#settings)
 - [vebus](#vebus-systems-multis-quattros-inverters)  (inverter/charger)
-- [multi-rs](#multi-rs-systems) (inverter/charger, including external transfer switch)
+- [multi (Multi RS and other future inverter/chargers](#multi-rs-and-other-future-new-inverterchargers) (including external transfer switch)
 - [inverter](#inverter-vedirect-inverters) (VE.Direct inverters)
 - [battery](#battery)
 - [solar chargers](#solar-chargers)
