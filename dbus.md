@@ -519,7 +519,8 @@ PV tracker information:
                                            1 = Voltage or Current limited
                                            2 = MPPT Tracker active
 ```
-## Inverter (vedirect inverters)
+## Inverter
+(vedirect inverters & Inverter RS)
 ```
 com.victronenergy.inverter
 /Alarms/LowVoltage          <- 0=No Alarm; 1=Warning; 2=Alarm
