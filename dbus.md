@@ -582,6 +582,7 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/LowSoc             <- BMV, Lynx BMS
 /Alarms/HighChargeCurrent  <- BYD
 /Alarms/HighDischargeCurrent <- BYD
+/Alarms/HighCurrent        <= Lynx Smart BMS
 /Alarms/CellImbalance      <- BYD
 /Alarms/InternalFailure    <- BYD
 /Alarms/HighChargeTemperature <- BYD
@@ -591,6 +592,9 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/HighTemperature    <- BMV, Lynx BMS, BYD
 /Alarms/MidVoltage         <- Midpoint deviation, BMV only when configured to monitor
                               the midpoint.
+/Alarms/Contactor          <- Lynx Smart BMS
+/Alarms/BmsCable           <- Lynx Smart BMS
+/Alarms/HighInternalTemperature <- Lynx Smart BMS
 
 /Settings/HasTemperature
 /Settings/HasStarterVoltage
