@@ -595,6 +595,7 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/Contactor          <- Lynx Smart BMS
 /Alarms/BmsCable           <- Lynx Smart BMS
 /Alarms/HighInternalTemperature <- Lynx Smart BMS
+/Alarms/FuseBlown          <- Lynx Shunt VE.Can
 
 /Settings/HasTemperature
 /Settings/HasStarterVoltage
