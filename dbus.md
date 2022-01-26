@@ -433,6 +433,12 @@ LEDs: 0 = Off, 1 = On, 2 = Blinking, 3 = Blinking inverted
 /Leds/LowBattery
 /Leds/Temperature
 
+BMS: only contains valid data if a VE.Bus BMS is present
+/Bms/AllowToCharge     <- 0=No, 1=Yes
+/Bms/AllowToDischarge  <- 0=No, 1=Yes
+/Bms/BmsExpected       <- 0=No, 1=Yes
+/Bms/Error             <- 0=No, 1=Yes
+
 A full list of commonly used operational paths is available as
 the modbusexcelsheet. See whitepaper section on our website.
 
