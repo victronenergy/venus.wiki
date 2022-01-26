@@ -117,6 +117,10 @@ As said, certain services have logic around the default instance, making them (s
 *  com.victronenergy.system (aka systemcalc): 0
 *  com.victronenergy.generator.startstop0: 0
 
+Some more notes;
+
+* For vedirect products, the instance is reserved by serial number of the vedirect product (ie the bmv or solar charger). Except when the device doesn’t send its serial number, like for the BMV, then the usbtty or number is used.
+
 #### Use of the DeviceInstance in CCGX configuration & settings
 
 The device instance is used for several configuration items: 
