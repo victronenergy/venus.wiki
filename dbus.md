@@ -1035,7 +1035,7 @@ IZAK PATHS
 
 https://github.com/victronenergy/venus/issues/816
 
-### fuel cell
+### fuelcell
 
 See VRM logger or something
 
