@@ -26,7 +26,7 @@ Index:
 - [solar chargers](#solar-chargers)
 - [pvinverters](#pv-inverters)
 - [ac chargers](#ac-chargers)
-- [grid meter](#grid-meter)
+- [grid (and genset) meter](#grid-meter)
 - [temperatures](#temperatures)
 - [tank levels](#tank-levels)
 - [(diesel) generator](#generator)
@@ -831,9 +831,10 @@ com.victronenergy.charger
 /Alarms/HighVoltage    <- 0=Inactive; 1=Active
 ```
 
-## Grid meter
+## Grid (and genset) meter
 ```
 com.victronenergy.grid
+com.victronenergy.genset (when used to measure a genset)
 
 /Ac/Energy/Forward     <- kWh  - bought energy (total of all phases)
 /Ac/Energy/Reverse     <- kWh  - sold energy (total of all phases)
