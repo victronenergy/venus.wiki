@@ -32,6 +32,12 @@ Index:
 - [(diesel) generator](#generator)
 - [generator start/stop](#generator-startstop)
 - [can-xxx](#can-xxx)
+- [alternator, dcsource](#alternator-and-dcsource)
+- [fuelcell](#fuelcell)
+- [dcsource](#dcsource)
+- motordrive - com.victronenergy.motordrive (though not very common, this is an existing profile, see vrmlogger datalist.py for example)
+- [dcsystem](#dcsystem)
+- [dcload](#dcload)
 
 ## Generic paths
 ```
@@ -1021,3 +1027,22 @@ Above paths are being written to by Systemcalc. They’re part of ESS and DVCC.
 Note for the above broadcast-paths: the device instance as configured for the gx device is used. And that instance is used by the solar chargers and other devices on the bus to either ignore or use such broadcasted data.
 ```
 
+### alternator-and-dcsource
+
+Alternators can be a digital interface to an alternator controller; such as the Wakespeed WS500 for which integration is coming. And otherwise a Victron SmartShunt configured to be an energy meter rather than a battery monitor.
+
+IZAK PATHS
+
+https://github.com/victronenergy/venus/issues/816
+
+### dcsystem
+
+IZAK
+
+https://github.com/victronenergy/venus/issues/816
+
+### dcload
+
+IZAK
+
+https://github.com/victronenergy/venus/issues/816
