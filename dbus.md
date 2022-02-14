@@ -26,7 +26,7 @@ Index:
 - [solar chargers](#solar-chargers)
 - [pvinverters](#pv-inverters)
 - [ac chargers](#ac-chargers)
-- [grid (and genset) meter](#grid-meter)
+- [grid (and genset) meter](#grid-and-genset-meter)
 - [temperatures](#temperatures)
 - [tank levels](#tank-levels)
 - [(diesel) generator](#generator)
