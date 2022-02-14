@@ -191,6 +191,21 @@ Timers:
 /Timers/TimeOff         -> Time that the inverter was off since last reboot (in seconds)
 ```
 
+AC-input information (for use by user interfaces)
+
+```
+Ac/In/0/Connected      -> Whether the first AC input is connected (0=disconnected, 1=connected)
+Ac/In/0/DeviceInstance -> DeviceInstance of the service performing the measurements for this input
+Ac/In/0/ServiceName    -> Name of service performing the measurements for this input
+Ac/In/0/ServiceType    -> Type of service (vebus,grid,genset,multi)
+Ac/In/0/Source         -> The source connected to the first input, 0=not used, 1=Grid, 2=Generator, 3=Shore
+Ac/In/1/Connected      -> Whether the second AC input is connected (invalid if no second input supported)
+Ac/In/1/DeviceInstance -> DeviceInstance of the service performing the measurements for this input
+Ac/In/1/ServiceName    -> Name of service performing the measurements for this input
+Ac/In/1/ServiceType    -> Type of service (vebus,grid,genset,multi)
+Ac/In/1/Source         -> The source connected to the second input, 0=not used, 1=Grid, 2=Generator, 3=Shore
+```
+
 Other:
 ```
 /SystemType                       -> Text string indicating hub-type corresponding with /Hub
