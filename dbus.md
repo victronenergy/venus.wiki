@@ -1025,7 +1025,6 @@ Repeated on interval with time-out:
 Above paths are being written to by Systemcalc. They’re part of ESS and DVCC.
 
 Note for the above broadcast-paths: the device instance as configured for the gx device is used. And that instance is used by the solar chargers and other devices on the bus to either ignore or use such broadcasted data.
-```
 
 ### alternator-and-dcsource
 
