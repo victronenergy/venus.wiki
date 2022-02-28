@@ -975,7 +975,7 @@ The generator start/stop can be used in combination with:
 
 When using the relay, the following paths apply:
 ```
-com.victronenergy.generator.startstop0
+com.victronenergy.generator
 
 Generator0/Alarms/NoGeneratorAtAcIn   <- If configured for it, the alarm will be triggered if the generator 
                                          is not detected at the Multi/Quattro AC Input. 
@@ -1003,7 +1003,7 @@ Generator0/TodayRuntime               <- Today's run time (seconds)
 
 When using a Fischer Panda generator, the following paths apply:
 ```
-com.victronenergy.generator.startstop0
+com.victronenergy.generator
 
 FischerPanda0/Alarms/NoGeneratorAtAcIn <-
 FischerPanda0/Error                    <-
