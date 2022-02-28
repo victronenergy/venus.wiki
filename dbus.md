@@ -940,7 +940,7 @@ See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#ru
 ### Generator data
 Below paths only apply to Fischer Panda generators for now. Once we implement support for some other generator (-module) using for example canbus we'll have other brands as well.
 
-For more information about the Fischer Panda integration, see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda) for more information.
+For more information about the Fischer Panda integration, see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda).
 
 Note that the data from the generator, and the more generic start/stop module are two different things and also have two different D-Bus paths:
 
@@ -981,7 +981,7 @@ The generator start/stop can be used in combination with:
 - Relay 1 on a GX device
 - A Fischer Panda generator, see above.
 
-There is only ever one start/stop service active; and always has the service `com.victronenergy.generator`. Note that it does not have a fourth segment in its name.
+There is only ever one start/stop service active; and it always has the name `com.victronenergy.generator`. Note that it does not have a fourth segment in its name.
 
 Also there is another catch, ie difference to other services on D-Bus/MQTT: the paths below it will be different depending on what it controls. ITs `/Generator0/*` when the output is a relay. And its `/FischerPanda0/*` when controlling a Fischer Panda generator. And perhaps someday we allow using the second relay, in which case it will be path structure `/Generator1/*`
 
