@@ -935,9 +935,7 @@ Same note. Not available for N2K connected tanks.
 ## Pulse meters and digital inputs
 See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#running
 
-## Generator 
-
-### Generator data
+## Generator data
 Below paths only apply to Fischer Panda generators for now. Once we implement support for some other generator (-module) using for example canbus we'll have other brands as well.
 
 For more information about the Fischer Panda integration, see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda).
@@ -975,7 +973,7 @@ com.victronenergy.genset
 /Engine/WindingTemperature  <- °C
 ```
 
-### Generator start/stop
+## Generator start/stop
 
 The generator start/stop can be used in combination with:
 - Relay 1 on a GX device
@@ -1028,7 +1026,7 @@ FischerPanda0/TestRunIntervalRuntime   <-
 FischerPanda0/TodayRuntime             <- 
 ```
 
-### can-xxx
+## can-xxx
 
 Vecan-dbus makes a com.victronenergy.can service. It can be used to (a) see the list of devices found on the canbus (NMT) and update for example their instances. Also (b) the service provides paths that can be used to broadcast data onto the canbus:
 
@@ -1050,7 +1048,7 @@ Above paths are being written to by Systemcalc. They’re part of ESS and DVCC.
 
 Note for the above broadcast-paths: the device instance as configured for the gx device is used. And that instance is used by the solar chargers and other devices on the bus to either ignore or use such broadcasted data.
 
-### alternator-and-dcsource
+## alternator-and-dcsource
 
 Alternators can be a digital interface to an alternator controller; such as the Wakespeed WS500 for which integration is coming. And otherwise a Victron SmartShunt configured to be an energy meter rather than a battery monitor.
 
@@ -1069,8 +1067,7 @@ Alternators can be a digital interface to an alternator controller; such as the 
 ```
 
 
-### fuelcell
-
+## fuelcell
 
 ```
 /Dc/0/Voltage              <-- V DC
@@ -1086,7 +1083,7 @@ Alternators can be a digital interface to an alternator controller; such as the 
 /Alarms/HighTemperature    <-- High temperature alarm
 ```
 
-### dcsystem
+## dcsystem
 
 ```
 /Dc/0/Voltage              <-- V DC
@@ -1103,7 +1100,7 @@ Alternators can be a digital interface to an alternator controller; such as the 
 /Alarms/HighTemperature    <-- High temperature alarm
 ```
 
-### dcload
+## dcload
 
 ```
 /Dc/0/Voltage              <-- V DC
