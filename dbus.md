@@ -936,10 +936,17 @@ Same note. Not available for N2K connected tanks.
 See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#running
 
 ## Generator 
-### Fischer Panda generator
-Below paths apply to Fischer Panda generators only.
-For more information see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda) for more information.
-The Fischer Panda generator can be used in combination with the [generator start/stop](#generator-startstop) mechanism.
+
+### Generator data
+Below paths only apply to Fischer Panda generators for now. Once we implement support for some other generator (-module) using for example canbus we'll have other brands as well.
+
+For more information about the Fischer Panda integration, see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda) for more information.
+
+Note that the data from the generator, and the more generic start/stop module are two different things and also have two different D-Bus paths:
+
+1. com.victronenergy.genset   -> used for generator data, like voltages, RPM, oil pressure etcetera.
+2. com.victronenergy.generator   -> start/stop code in Venus OS. Can activate a relay, but also, in case of Fischer panda, a generator directly via D-Bus.
+
 ```
 com.victronenergy.genset
 
@@ -969,14 +976,17 @@ com.victronenergy.genset
 ```
 
 ### Generator start/stop
+
 The generator start/stop can be used in combination with:
 - Relay 1 on a GX device
-- A Fischer Panda generator, see [here](#fischer-Panda-generator)
+- A Fischer Panda generator, see above.
+
+There is only ever one start/stop service active; and always has the service `com.victronenergy.generator`. Note that it does not have a fourth segment in its name.
+
+Also there is another catch, ie difference to other services on D-Bus/MQTT: the paths below it will be different depending on what it controls. ITs `/Generator0/*` when the output is a relay. And its `/FischerPanda0/*` when controlling a Fischer Panda generator. And perhaps someday we allow using the second relay, in which case it will be path structure `/Generator1/*`
 
 When using the relay, the following paths apply:
 ```
-com.victronenergy.generator
-
 Generator0/Alarms/NoGeneratorAtAcIn   <- If configured for it, the alarm will be triggered if the generator 
                                          is not detected at the Multi/Quattro AC Input. 
                                          0 = No alarm, 2 = Alarm
@@ -1003,8 +1013,6 @@ Generator0/TodayRuntime               <- Today's run time (seconds)
 
 When using a Fischer Panda generator, the following paths apply:
 ```
-com.victronenergy.generator
-
 FischerPanda0/Alarms/NoGeneratorAtAcIn <-
 FischerPanda0/Error                    <-
 FischerPanda0/ManualStart              <-
