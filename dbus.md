@@ -417,7 +417,8 @@ Phase specific alarms:
                                            1=Charger Only;2=Inverter Only;3=On;4=Off
                                            Make sure to read CCGX manual, and limitations
                                            of this switch, for example when using a VE.Bus BMS.
-/ModeIsAdjustable
+/ModeIsAdjustable                       <- 0. Switch position cannot be controlled remotely (typically because a VE.Bus BMS is present).
+                                           1. Switch position can be controlled remotely
 /VebusChargeState                       <- 1. Bulk
                                            2. Absorption
                                            3. Float
