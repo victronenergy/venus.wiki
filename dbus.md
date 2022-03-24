@@ -976,57 +976,37 @@ com.victronenergy.genset
 
 ## Generator start/stop
 
-The generator start/stop can be used in combination with:
+Presently two types of generator start/stop services are supported.
 - Relay 1 on a GX device
 - A Fischer Panda generator, see above.
 
-There is only ever one start/stop service active; and it always has the name `com.victronenergy.generator`. Note that it does not have a fourth segment in its name.
+There can be multiple start/stop services. The service name starts with `com.victronenergy.generator`, and the fourth component will be `startstop0, startstop1` and so forth. Do not rely on the fourth component of the dbus name to identify the service. Most systems will only have one start/stop service, depending on whether the relay of the GX-device is used, or a FischerPanda generator is available on the CAN-bus.
 
-Also there is another catch, ie difference to other services on D-Bus/MQTT: the paths below it will be different depending on what it controls. ITs `/Generator0/*` when the output is a relay. And its `/FischerPanda0/*` when controlling a Fischer Panda generator. And perhaps someday we allow using the second relay, in which case it will be path structure `/Generator1/*`
-
-When using the relay, the following paths apply:
+The following paths apply to generator start/stop services:
 ```
-Generator0/Alarms/NoGeneratorAtAcIn   <- If configured for it, the alarm will be triggered if the generator 
+/Alarms/NoGeneratorAtAcIn   <- If configured for it, the alarm will be triggered if the generator 
                                          is not detected at the Multi/Quattro AC Input. 
                                          0 = No alarm, 2 = Alarm
-Generator0/Error                      <- 0 = No error, 1 = Remote control disabled, 2 = Remote in fault condition
-Generator0/ManualStart                <- Generator manual start. 0 = Stop, 1 = Start
-Generator0/ManualStartTimer           <- Set it before a manual start to make the generator run for a fixed
+/Error                      <- 0 = No error, 1 = Remote control disabled, 2 = Remote in fault condition
+/ManualStart                <- Generator manual start. 0 = Stop, 1 = Start
+/ManualStartTimer           <- Set it before a manual start to make the generator run for a fixed
                                          amount of seconds. Once the generator is started it indicates the
                                          seconds left until the generator is stopped.
-Generator0/NextTestRun                <- Seconds until the next periodic test run
-Generator0/QuietHours                 <- Indicates if in quiet hours period.
+/NextTestRun                <- Seconds until the next periodic test run
+/QuietHours                 <- Indicates if in quiet hours period.
                                          0 = Not in quiet hours, 1 = Quiet hours
-Generator0/RunningByCondition         <- Condition that started or is keeping the generator running.
+/RunningByCondition         <- Condition that started or is keeping the generator running.
                                          Values = soc, acload, batterycurrent, batteryvoltage, inverterhightemp,
                                          inverteroverload, testrun, lossofcomunication, manual
-Generator0/RunningByConditionCode     <- Same than `RunningByCondition` but in numeric codes. Stopped = 0,
+/RunningByConditionCode     <- Same as `RunningByCondition` but in numeric codes. Stopped = 0,
                                          Manual = 1, TestRun = 2, LossOfCommunication = 3, Soc = 4, Acload = 5,
                                          BatteryCurrent = 6, BatteryVoltage = 7, InverterHighTemp = 8, InverterOverload = 9
-Generator0/Runtime                    <- Seconds that the generator is running since it started
-Generator0/SkipTestRun                <- Indicates if the next test run will be skipped because it is not necessary
-Generator0/State                      <- 1=Running, 2=Stopped, 10=Error
-Generator0/TestRunIntervalRuntime     <- Run time since last test run (seconds)
-Generator0/TodayRuntime               <- Today's run time (seconds)
+/Runtime                    <- Seconds that the generator is running since it started
+/SkipTestRun                <- Indicates if the next test run will be skipped because it is not necessary
+/State                      <- 1=Running, 2=Stopped, 10=Error
+/TestRunIntervalRuntime     <- Run time since last test run (seconds)
+/TodayRuntime               <- Today's run time (seconds)
 ```
-
-When using a Fischer Panda generator, the following paths apply:
-```
-FischerPanda0/Alarms/NoGeneratorAtAcIn <-
-FischerPanda0/Error                    <-
-FischerPanda0/ManualStart              <-
-FischerPanda0/ManualStartTimer         <-
-FischerPanda0/NextTestRun              <-
-FischerPanda0/QuietHours               <-
-FischerPanda0/RunningByCondition       <- 
-FischerPanda0/RunningByConditionCode   <- 
-FischerPanda0/Runtime                  <- 
-FischerPanda0/SkipTestRun              <- 
-FischerPanda0/State                    <- 
-FischerPanda0/TestRunIntervalRuntime   <- 
-FischerPanda0/TodayRuntime             <- 
-```
-
 ## can-xxx
 
 Vecan-dbus makes a com.victronenergy.can service. It can be used to (a) see the list of devices found on the canbus (NMT) and update for example their instances. Also (b) the service provides paths that can be used to broadcast data onto the canbus:
