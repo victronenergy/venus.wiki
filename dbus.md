@@ -716,6 +716,27 @@ PV Array voltages and currents:
   deprecated per v2.80:
   /Pv/I             <- PV current (= /Yield/Power divided by /Pv/V)
   /Pv/x/I
+
+External control:
+/Link/NetworkMode     <- Bitmask
+                      0x1 = External control
+                      0x4 = External voltage/current control
+                      0x8 = Controled by BMS (causes Error #67, BMS lost, if external control is interrupted).
+/Link/BatteryCurrent <- When SCS is enabled on the GX device, the battery current is written here to improve tail-current detection.
+/Link/ChargeCurrent  <- Maximum charge current. Must be written every 60 seconds. Used by GX device if there is a BMS or user limit.
+/Link/ChargeVoltage  <- Charge voltage. Must be written every 60 seconds. Used by GX device to communicate BMS charge voltages.
+/Link/NetworkStatus  <- Bitmask
+                     0x01 = Slave
+                     0x02 = Master
+                     0x04 = Standalone
+                     0x20 = Using I-sense (/Link/BatteryCurrent)
+                     0x40 = Using T-sense (/Link/TemperatureSense)
+                     0x80 = Using V-sense (/Link/VoltageSense)
+/Link/TemperatureSense       <- When STS is enabled, the GX device will write the battery temperature here
+/Link/TemperatureSenseActive <- Indicate when temperature sense is in use
+/Link/VoltageSense           <- When SVS is active, the GX device will write the battery voltage here
+/Link/VoltageSenseActive     <- INdicate when voltage sense is in use
+
  
 Other paths:
 /Dc/0/Voltage     <- Actual battery voltage
