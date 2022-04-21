@@ -717,7 +717,7 @@ PV Array voltages and currents:
   /Pv/I             <- PV current (= /Yield/Power divided by /Pv/V)
   /Pv/x/I
  
-Rest of paths:
+Other paths:
 /Dc/0/Voltage     <- Actual battery voltage
 /Dc/0/Current     <- Actual charging current
 /Yield/User       <- Total kWh produced (user resettable)
@@ -761,6 +761,20 @@ Rest of paths:
                      1 = Voltage or Current limited
                      2 = MPPT Tracker active
 
+/DeviceOffReason <- Bitmask indicating the reason(s) that the MPPT is in Off State
+                    0x01 = No/Low input power
+                    0x02 = Disabled by physical switch
+                    0x04 = Remote via Device-mode or push-button
+                    0x08 = Remote input connector
+                    0x10 = Internal condition preventing startup
+                    0x20 = Need token for operation
+                    0x40 = Signal from BMS
+                    0x80 = Engine shutdown on low input voltage
+                    0x100 = Converter is off to read input voltage accurately
+                    0x200 = Low temperature
+                    0x400 = no/low panel power
+                    0x800 = no/low battery power
+                    0x8000 = Active alarm
 ```
 
 ## PV Inverters
