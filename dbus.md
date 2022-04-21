@@ -690,13 +690,16 @@ Lynx Smart BMS:
 ```
 com.victronenergy.solarcharger
 
+Number of trackers:
+/NrOfTrackers: Number of trackers, usually 1 for all common MPPTs, and 2 or 4 for MPPT RS.
+
 PV Array voltages and currents:
 /Pv/V             <- PV array voltage, path exists only for single tracker product (all common MPPTs)
 /Pv/0/V           <- PV array voltage from 1st tracker
-/Pv/x/V           <- PV array voltage from tracker x+1; todays max number of trackers in a single Victron product is 4.
+/Pv/x/V           <- PV array voltage from tracker x+1; today's max number of trackers in a single Victron product is 4.
 /Pv/0/P           <- PV array power (Watts) from 1st tracker
 /Pv/x/P           <- PV array power from tracker no. x+1. 
-/Yield/Power      <- PV array power (Watts).
+/Yield/Power      <- Total PV power (Watts).
 
   Two examples:
   1) a solar charger with one tracker has 2 paths:
