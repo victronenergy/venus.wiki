@@ -737,6 +737,11 @@ External control:
 /Link/VoltageSense           <- When SVS is active, the GX device will write the battery voltage here
 /Link/VoltageSenseActive     <- INdicate when voltage sense is in use
 
+Settings:
+/Settings/BmsPresent         <- BMS in the system. External control is expected.
+                                This happens automatically if NetworkMode is set to expect a BMS.
+/Settings/ChargeCurrentLimit <- The maximum configured (non-volatile) charge current. This is the same as set by VictronConnect.
+
  
 Other paths:
 /Dc/0/Voltage     <- Actual battery voltage
