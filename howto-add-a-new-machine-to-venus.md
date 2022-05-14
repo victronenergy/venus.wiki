@@ -12,7 +12,6 @@ In general you'll see in OE that machine specific versions of scripts are in sub
 files
   -> beaglebone    <- in there you'll find the beaglebone specific files.
   -> ccgx          <- in there you'll find the ccgx specific files.
-  -> ccgxhf        <- in there you'll find the ccgx specific files. Note that ccgxhf can also a be a symlink to ccgx.
   -> raspberrypi2  <- in there you'll find files specific to the raspberry pi 2/3.
   .                <- and there you'll find the generic scripts.
 ```
