@@ -24,9 +24,7 @@ Victron installation do something extra or special.
 controller for which we not already have a communication driver.
 * Companies making hardware, using Victron equipment in their product.
 
-#### Mailing list and Community
-
-The [victron-dev-venus mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus) is intended for developers that are working on Venus OS itself. To discuss patches and changes, for example relating to supporting Raspberrypi hardware.
+#### Community
 
 For support, ie how to install on a rpi, or how to use a GPS or this or that other thing, please use [the Modifications section on Victron Community](https://community.victronenergy.com/spaces/31/index.html).
 
