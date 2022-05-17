@@ -1049,6 +1049,7 @@ The following paths apply to generator start/stop services:
 /State                      <- 1=Running, 2=Stopped, 10=Error
 /TestRunIntervalRuntime     <- Run time since last test run (seconds)
 /TodayRuntime               <- Today's run time (seconds)
+/Type                       <- 0=Generic relay switched, 1=Fischer Panda (more may follow in future).
 ```
 ## can-xxx
 
