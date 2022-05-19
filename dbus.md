@@ -505,7 +505,6 @@ Generic alarms:
 /Alarms/HighVoltage                     <- High battery voltage
 /Alarms/LowVoltageAcOut                 <- Low AC Out voltage
 /Alarms/HighVoltageAcOut                <- High AC Out voltage
-/Alarms/LowTemperature                  <- Low device temperature
 /Alarms/HighTemperature                 <- High device temperature
 /Alarms/Overload                        <- Inverter overload
 /Alarms/Ripple                          <- High DC ripple
