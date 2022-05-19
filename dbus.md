@@ -500,14 +500,15 @@ Ac/NumberOfAcInputs
 
 For all alarms: 0=OK; 1=Warning; 2=Alarm
 Generic alarms:
+/Alarms/LowSoc                          <- Low state of charge
 /Alarms/LowVoltage                      <- Low battery voltage
 /Alarms/HighVoltage                     <- High battery voltage
 /Alarms/LowVoltageAcOut                 <- Low AC Out voltage
 /Alarms/HighVoltageAcOut                <- High AC Out voltage
 /Alarms/LowTemperature                  <- Low device temperature
 /Alarms/HighTemperature                 <- High device temperature
-/Alarms/Overload
-/Alarms/Ripple
+/Alarms/Overload                        <- Inverter overload
+/Alarms/Ripple                          <- High DC ripple
  
 /Dc/0/Voltage                           <- Battery Voltage
 /Dc/0/Current                           <- Battery current in Ampere, positive when charging
