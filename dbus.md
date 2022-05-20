@@ -1030,6 +1030,7 @@ The following paths apply to generator start/stop services:
 /Alarms/NoGeneratorAtAcIn   <- If configured for it, the alarm will be triggered if the generator 
                                          is not detected at the Multi/Quattro AC Input. 
                                          0 = No alarm, 2 = Alarm
+/AutoStartEnabled           <- 0 = Auto stop/start disabled; 1 = Auto stop-start enabled
 /Error                      <- 0 = No error, 1 = Remote control disabled, 2 = Remote in fault condition
 /ManualStart                <- Generator manual start. 0 = Stop, 1 = Start
 /ManualStartTimer           <- Set it before a manual start to make the generator run for a fixed
