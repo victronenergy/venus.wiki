@@ -1079,6 +1079,9 @@ Note for the above broadcast-paths: the device instance as configured for the gx
 Alternators can be a digital interface to an alternator controller; such as the Wakespeed WS500 for which integration is coming. And otherwise a Victron SmartShunt configured to be an energy meter rather than a battery monitor.
 
 ```
+alternator is com.victronenergy.alternator
+dcsource is com.victronenergy.dcsource
+
 /Dc/0/Voltage              <-- V DC
 /Dc/0/Current              <-- A, positive when alternator is charging
 /Dc/0/Temperature          <-- Degrees centigrade, alternator temperature reading, or temperature sensor on SmarShunt/BMV
@@ -1115,6 +1118,8 @@ Wakespeed WS500:
 ## fuelcell
 
 ```
+fuelcell is com.victronenergy.fuelcell
+
 /Dc/0/Voltage              <-- V DC
 /Dc/0/Current              <-- A, positive when fuel cell is generating power
 /Dc/0/Temperature          <-- Degrees centigrade, temperature sensor on SmarShunt/BMV
@@ -1131,6 +1136,8 @@ Wakespeed WS500:
 ## dcsystem
 
 ```
+dcsystem is com.victronenergy.dcsystem
+
 /Dc/0/Voltage              <-- V DC
 /Dc/0/Current              <-- A, positive when power is consumed by DC loads, if there are chargers in your dcsystem
 /Dc/0/Temperature          <-- Degrees centigrade, temperature sensor on SmarShunt/BMV
@@ -1148,6 +1155,9 @@ Wakespeed WS500:
 ## dcload
 
 ```
+com.victronenmergy.dcload
+
+
 /Dc/0/Voltage              <-- V DC
 /Dc/0/Current              <-- A, positive when power is consumed by DC loads
 /Dc/0/Temperature          <-- Degrees centigrade, temperature sensor on SmarShunt/BMV
