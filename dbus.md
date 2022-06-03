@@ -29,7 +29,7 @@ Index:
 - [grid (and genset) meter](#grid-and-genset-meter)
 - [temperatures](#temperatures)
 - [tank levels](#tank-levels)
-- [(diesel) generator](#generator)
+- [(diesel) generator](#generator-data)
 - [generator start/stop](#generator-startstop)
 - [can-xxx](#can-xxx)
 - [alternator, dcsource](#alternator-and-dcsource)
