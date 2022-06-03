@@ -992,6 +992,9 @@ Note that the data from the generator, and the more generic start/stop module ar
 ```
 com.victronenergy.genset
 
+/IsDcGenset                 <- 1=DC generator, 0=AC generator
+
+Populated for AC generators:
 /Ac/L1/Current              <- A AC
 /Ac/L1/Frequency            <- Hz
 /Ac/L1/Power                <- W
@@ -999,6 +1002,12 @@ com.victronenergy.genset
 /Ac/L2/*                    <- Same as /Ac/L1/*
 /Ac/L3/*                    <- Same as /Ac/L1/*
 /NrOfPhases                 <- 1, 2 or 3
+
+Populated for DC generators, i.e. Fischer Panda AGT:
+/Dc/0/Voltage               <- DC output voltage
+/Dc/0/current               <- DC output current
+/Dc/0/Power                 <- DC output power
+/HeatsinkTemperature        <- Temperature of the heatsink
 
 /AutoStart                  <- 0=Disabled; 1=Enabled (read-only)
                                Needs to be 1 in order to start generator using the /Start path.
