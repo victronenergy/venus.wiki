@@ -1004,10 +1004,10 @@ Populated for AC generators:
 /NrOfPhases                 <- 1, 2 or 3
 
 Populated for DC generators, i.e. Fischer Panda AGT:
-/Dc/0/Voltage               <- DC output voltage
-/Dc/0/current               <- DC output current
-/Dc/0/Power                 <- DC output power
-/HeatsinkTemperature        <- Temperature of the heatsink
+/Dc/0/Voltage               <- DC output voltage, V
+/Dc/0/current               <- DC output current, A
+/Dc/0/Power                 <- DC output power, W
+/HeatsinkTemperature        <- °C
 
 /AutoStart                  <- 0=Disabled; 1=Enabled (read-only)
                                Needs to be 1 in order to start generator using the /Start path.
