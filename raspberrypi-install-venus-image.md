@@ -16,7 +16,8 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 * Raspberry Pi 2: supported
 * Raspberry Pi 3 B: supported, including on-board WiFi, and Bluetooth (use v2.70 or newer for bluetooth)
 * Raspberry Pi 3 B+: supported. Same notes as the Rpi3 B.
-* Raspberry Pi 4: older boards only, version 1.2 and 1.3. To run Venus OS on an rpi4, you need Venus OS version v2.70 or newer. For more info about this limitation, see Victron Community, mods section: It was discussed by Brian Brown answer Oct 13 2020 at 9:46 PM, [here](https://community.victronenergy.com/questions/61219/unofficial-venus-os-v260-for-a-raspberrypi-4.html) as well as in other places.
+* Raspberry Pi 4 - board rev 1.2 and 1.3: Venus OS version v2.70 or newer.
+* Raspberry Pi 4 - board rev 1.4 and 1.5: Venus OS v2.90~12 or later. Currently (2022-06-13) only available in beta.
 
 ### Getting started:
 1. Download the latest image, a .wic.gz file from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/), and for the raspberrypi4, go up one folder and select the raspberrypi4 subfolder.
