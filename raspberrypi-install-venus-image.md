@@ -11,13 +11,26 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 
 * Raspberry Pi Zero: not supported
 * Raspberry Pi Zero W & WH: not supported
+* Raspberry Pi Zero 2W: Venus OS v2.90~12 or later. Currently (2022-06-13) only available in beta; which means you should use a different download location than linked below! See Venus OS beta test page (Google) for pointers.
 * Raspberry Pi 1 A+: not supported
 * Raspberry Pi 1 B: not supported
 * Raspberry Pi 2: supported
 * Raspberry Pi 3 B: supported, including on-board WiFi, and Bluetooth (use v2.70 or newer for bluetooth)
 * Raspberry Pi 3 B+: supported. Same notes as the Rpi3 B.
 * Raspberry Pi 4 - board rev 1.2 and 1.3: Venus OS version v2.70 or newer.
-* Raspberry Pi Zero 2W as well as the Pi 4 - board rev 1.4 and 1.5: Venus OS v2.90~12 or later. Currently (2022-06-13) only available in beta; which means you should use a different download location than linked below! See Venus OS beta test page (Google) for pointers.
+* Raspberry Pi 4 - board rev 1.4 and 1.5: Venus OS v2.90~12 or later. Currently (2022-06-13) only available in beta; which means you should use a different download location than linked below! See Venus OS beta test page (Google) for pointers.
+
+### Images
+
+* raspberrypi2 image supports
+> Raspberry Pi 2
+> Raspberry Pi 3 B
+> Raspberry Pi 3 B+
+> Raspberry Pi Zero 2W
+
+* raspberrypi4 image supports
+> Raspberry Pi 4
+
 
 ### Getting started:
 1. Download the latest image, a .wic.gz file from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/), and for the raspberrypi4, go up one folder and select the raspberrypi4 subfolder.
