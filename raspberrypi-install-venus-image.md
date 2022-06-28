@@ -20,13 +20,19 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 * Raspberry Pi 4 - board rev 1.2 and 1.3: Venus OS version v2.70 or newer.
 * Raspberry Pi 4 - board rev 1.4 and 1.5: Venus OS v2.90~12 or later. Currently (2022-06-13) only available in beta; which means you should use a different download location than linked below! See Venus OS beta test page (Google) for pointers.
 
-### Images:
+### Images
 * raspberrypi2 image supports:
+
    Raspberry Pi 2.
+
    Raspberry Pi 3 B.
+
    Raspberry Pi 3 B+.
+
    Raspberry Pi Zero 2W.
+
 * raspberrypi4 image supports:
+
    Raspberry Pi 4.
 
 ### Getting started:
