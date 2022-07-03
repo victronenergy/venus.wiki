@@ -186,8 +186,14 @@ And it can be updated by providing an update file (.swu) on a USB stick.
 
 User settings (aka the data partition) are retained during an update with a .swu file.
 
-*RaspberryPi3 updates from before to v2.70 to after v2.70*
+*Re-imaging required now and then*
 
-To do that, you need to reflash the sdcard, using a .wic.gz image: which means starting from scratch. Download that file from the link provided above, in the installation chapter. Note that (both ofcourse as well as unfortunately) all settings will be lost by doing that. There are ways to retain them, see Community Modifications section. Do know that it can be just as fast to just start fresh and reconfigure it afterwards.
+Now and then, installing a new image is required. There is a technical reason behind that, due to the way a raspberrypi boots. Basically: when we want to add new raspberrypi models to the list of supported models, update linux kernel significantly, or make some other fundamental improvements, then re-imaging is required.
 
-Trying to update from pre- v2.70 to a later file without first reflashing will result in a “No update found” message.
+And pi's running a prior installation will then not updated, and show "No update found" instead.
+
+To do re-image, you need to reflash the sdcard, using a .wic.gz image: which means starting from scratch. Download that file from the link provided above, in the installation chapter. Note that (both ofcourse as well as unfortunately) all settings will be lost by doing that. There are ways to retain them, see Community Modifications section. Do know that it can be just as fast to just start fresh and reconfigure it afterwards.
+
+An (inclusive) list of versions where re-imaging was required:
+- RaspberryPi3 updates from before to v2.70 to after v2.70 (due to fixes in wifi and bluetooth and more)
+- All pi models, running v2.86 or up to v2.90~10 to later: also requires reimaging, as noted in v2.90 (beta) release notes. Currently on in beta.
