@@ -1007,7 +1007,7 @@ Populated for AC generators:
 
 Populated for DC generators, i.e. Fischer Panda AGT:
 /Dc/0/Voltage               <- DC output voltage, V
-/Dc/0/current               <- DC output current, A
+/Dc/0/Current               <- DC output current, A
 /Dc/0/Power                 <- DC output power, W
 /HeatsinkTemperature        <- °C
 
