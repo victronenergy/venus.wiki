@@ -531,7 +531,7 @@ Generic alarms:
 /Soc                                    <- State of charge of internal battery monitor
 /ErrorCode
 /DeviceOffReason
-/Relay/0/State
+/Relay/0/State                          
 
 PV tracker information:
 /NrOfTrackers
@@ -628,7 +628,10 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Settings/HasStarterVoltage
 /Settings/HasMidVoltage
 
-/Relay/0/State
+/Relay/0/State             <- Read to see the state of the relay in the Battery Monitor. In case configured
+                              to the "Remote" mode, using the VictronConnect App, the relay can be controlled
+                              by writing to this path.
+                              More information also here: https://www.victronenergy.com/live/venus-os:large#controlling_relays
 
 /History/DeepestDischarge
 /History/LastDischarge
@@ -787,20 +790,29 @@ Other paths:
                      1 = Voltage or Current limited
                      2 = MPPT Tracker active
 
-/DeviceOffReason <- Bitmask indicating the reason(s) that the MPPT is in Off State
-                    0x01 = No/Low input power
-                    0x02 = Disabled by physical switch
-                    0x04 = Remote via Device-mode or push-button
-                    0x08 = Remote input connector
-                    0x10 = Internal condition preventing startup
-                    0x20 = Need token for operation
-                    0x40 = Signal from BMS
-                    0x80 = Engine shutdown on low input voltage
-                    0x100 = Converter is off to read input voltage accurately
-                    0x200 = Low temperature
-                    0x400 = no/low panel power
-                    0x800 = no/low battery power
-                    0x8000 = Active alarm
+/DeviceOffReason  <- Bitmask indicating the reason(s) that the MPPT is in Off State
+                     0x01 = No/Low input power
+                     0x02 = Disabled by physical switch
+                     0x04 = Remote via Device-mode or push-button
+                     0x08 = Remote input connector
+                     0x10 = Internal condition preventing startup
+                     0x20 = Need token for operation
+                     0x40 = Signal from BMS
+                     0x80 = Engine shutdown on low input voltage
+                     0x100 = Converter is off to read input voltage accurately
+                     0x200 = Low temperature
+                     0x400 = no/low panel power
+                     0x800 = no/low battery power
+                     0x8000 = Active alarm
+
+/Relay/0/State    <- Read to see the state of the relay in the Battery Monitor. In case configured
+                     to the "Remote" mode, using the VictronConnect App [SEE NOTE], the relay can be controlled
+                     by writing to this path.
+                     More information also here: https://www.victronenergy.com/live/venus-os:large#controlling_relays
+
+                     NOTE: currently, 2022-08-17, VictronConnect does not yet offer that settings. It is
+                     planned for later in 2022. Until then, the relay control in the MPPT cannot be set to this mode by
+                     any available ready to use Victron software.
 ```
 
 ## PV Inverters
@@ -891,6 +903,7 @@ com.victronenergy.charger
                           Note that its use is limited: the relay is only powered (and thus
                           only controllable) when the charger is switched on. It doesn't work when it's
                           turned off with AC connected.
+                          More information also here: https://www.victronenergy.com/live/venus-os:large#controlling_relays
 /Alarms/LowVoltage     <- 0=Inactive; 1=Active
 /Alarms/HighVoltage    <- 0=Inactive; 1=Active
 ```
