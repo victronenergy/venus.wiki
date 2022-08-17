@@ -32,21 +32,20 @@ raspberrypi4 image supports:
 
 ### Getting started:
 1. Download the latest image, a .wic.gz file from [here](https://updates.victronenergy.com/feeds/venus/release/images/raspberrypi2/), and for the raspberrypi4, go up one folder and select the raspberrypi4 subfolder.
-2. Unzip it.
-3. Get an sdcard, put it in your computer.
-4. Burn the image file (.wic.gz) on an sdcard. On windows, use win32diskimager or balenaEtcher.
-5. Insert the sdcard in the raspberry pi.
-6. Connect to your local router, using an ethernet cable.
-7. Power it on.
-8. In case you have a display connected to the HDMI output port, you'll see the Root console: a terminal prompt where you're logged in as root; see below in case you want to see the GUI on the hdmi output.
-9. (optional) setup Wifi: using the VictronConnect App, you're able to join the rpi into a WiFi network
-10. Access the UI, aka Remote Console, which requires first to find the IP address.
+2. Get an sdcard, put it in your computer.
+3. Burn the image file (.wic.gz) on an sdcard. On windows, use win32diskimager or balenaEtcher.
+4. Insert the sdcard in the raspberry pi.
+5. Connect to your local router, using an ethernet cable.
+6. Power it on.
+7. In case you have a display connected to the HDMI output port, you'll see the Root console: a terminal prompt where you're logged in as root; see below in case you want to see the GUI on the hdmi output.
+8. (optional) setup Wifi: using the VictronConnect App, you're able to join the rpi into a WiFi network
+9. Access the UI, aka Remote Console, which requires first to find the IP address.
   - Use VictronConnect App; it will scan you network, and, assuming your phone is in the same lan/wifi network as the Pi, it will find your device.
   - Use VictronConnect App; scan via Bluetooth; to see IP settings for both LAN and WiFi.
   - Type http://venus.local/ in your browser.
   - In case you do have a display and see the terminal prompt, type ifconfig to see its ip configuration.
-11. Open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
-12. The VRM Portal id is derived from the Ethernet LAN MAC address, stripped from its colons and in lower case. When in doubt, login to Remote Console, then Settings -> VRM Portal. The ID is shown in that menu.
+10. Open a browser, and navigate to the ip address, for example http://192.168.52.3. If all went well, you will see the Remote Console page loading, and will be able to browse the menus.
+11. The VRM Portal id is derived from the Ethernet LAN MAC address, stripped from its colons and in lower case. When in doubt, login to Remote Console, then Settings -> VRM Portal. The ID is shown in that menu.
 
 To later update the now installed Venus OS, see last chapter of this document.
 
