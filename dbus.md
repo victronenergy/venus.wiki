@@ -885,9 +885,10 @@ com.victronenergy.charger
                           118=Internal error
                           119=Settings invalid/corrupted
                           120=Internal reference voltage failure
-/Relay/0/State         <- 0=Disengaged; 1=Engaged. Only for Phoenix Smart Chargers, this relay is remote
-                          controllable. To be able to do that, use VictronConnect to set the Relay Mode to
-                          remote control. Note that its use is limited: the relay is only powered (and thus
+/Relay/0/State         <- 0=Disengaged; 1=Engaged. For most chargers this path is either not available, or
+                          read only. Only the relay in Phoenix Smart Chargers is remote controllable. To be
+                          able to do that, use VictronConnect to set the Relay Mode to remote control.
+                          Note that its use is limited: the relay is only powered (and thus
                           only controllable) when the charger is switched on. It doesn't work when it's
                           turned off with AC connected.
 /Alarms/LowVoltage     <- 0=Inactive; 1=Active
