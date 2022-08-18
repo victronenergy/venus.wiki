@@ -988,13 +988,15 @@ work, while for GX Tank, as well as built-in tank inputs in Cerbo GX & Venus GX 
 /Alarms/Low/*             <-- same as above
 
 OTHER
-Same note. Not available for N2K connected tanks.
+Same note. Not available for N2K connected tanks. Battery voltage and temperature are only available for Mopeka sensors
+/BatteryVoltage
 /FilterLength            <-- averaging filter, probably in seconds - to find out, compare with UI.
 /RawUnit                 <-- can be V, and probably also mA and R or O.
 /RawValue
 /RawValueEmpty
 /RawValueFull
 /Shape                   <-- shape configuration (?)
+/Temperature
 ```
 
 ## Pulse meters and digital inputs
