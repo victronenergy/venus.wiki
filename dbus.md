@@ -105,6 +105,7 @@ DC & battery related paths:
 /Dc/Battery/Power
 /Dc/Battery/Soc
 /Dc/Battery/State
+/Dc/Battery/Temperature
 /Dc/Battery/TimeToGo           <- in seconds, until battery SOC reaches "SOC relay/discharge floor" value.  Capped at 864000 (10 days) when battery is not discharging
 /Dc/Battery/Voltage
 /Dc/Charger/Power
