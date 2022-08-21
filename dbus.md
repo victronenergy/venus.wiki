@@ -784,8 +784,6 @@ Other paths:
                      (Only for VE.Direct solarchargers)
 /Mode             <- 1=On; 4=Off
                      Writeable for both VE.Direct & VE.Can solar chargers
-                     BUT: for VE.Can solar chargers it doesn't seem to work
-                     (mva 2018-02-24)
 
 /MppOperationMode <- 0 = Off
                      1 = Voltage or Current limited
