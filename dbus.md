@@ -1075,7 +1075,8 @@ The following paths apply to generator start/stop services:
 /RunningByConditionCode     <- Same as `RunningByCondition` but in numeric codes. Stopped = 0,
                                          Manual = 1, TestRun = 2, LossOfCommunication = 3, Soc = 4, Acload = 5,
                                          BatteryCurrent = 6, BatteryVoltage = 7, InverterHighTemp = 8, InverterOverload = 9
-/Runtime                    <- Seconds that the generator is running since it started
+/Runtime                    <- Seconds that the generator is running since it started. After one minute of runtime it updates
+                               once per minute.
 /SkipTestRun                <- Indicates if the next test run will be skipped because it is not necessary
 /State                      <- 1=Running, 2=Stopped, 10=Error
 /TestRunIntervalRuntime     <- Run time since last test run (seconds)
