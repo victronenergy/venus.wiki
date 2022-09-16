@@ -1223,7 +1223,7 @@ com.victronenergy.evcharger
 /MaxCurrent                <-- Max current (A)
 /Mode                      <-- 0=Manual
                                1=Auto
-/Model                     <-- 
+/Model                     <-- Model, e.g. AC22E or AC22NS (for No Screen)
 /Position                  <-- 
 /Role                      <-- 
 /SetCurrent                <-- Charging current (A)
