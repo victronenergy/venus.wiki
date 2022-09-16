@@ -1218,7 +1218,8 @@ com.victronenergy.evcharger
 /ChargingTime              <-- Total charging time (seconds)
 /Connected                 <-- 
 /Current                   <-- Charging current actual (A)
-/EnableDisplay             <-- 
+/EnableDisplay             <-- Control via display
+                               0=control disabled, 1=control enabled
 /MaxCurrent                <-- Max current (A)
 /Mode                      <-- 0=Manual
                                1=Auto
