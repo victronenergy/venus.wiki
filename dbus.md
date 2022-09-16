@@ -38,6 +38,7 @@ Index:
 - motordrive - com.victronenergy.motordrive (though not very common, this is an existing profile, see vrmlogger datalist.py for example)
 - [dcsystem](#dcsystem)
 - [dcload](#dcload)
+- [evcharger](#evcharger)
 
 ## Generic paths
 ```
@@ -1200,4 +1201,37 @@ com.victronenmergy.dcload
 /Alarms/HighStarterVoltage <-- High voltage secondary battery (if configured)
 /Alarms/LowTemperature     <-- Low temperature alarm
 /Alarms/HighTemperature    <-- High temperature alarm
+```
+
+## evcharger
+
+```
+com.victronenergy.evcharger
+
+/Ac/Energy/Forward         <-- 
+/Ac/L1/Power               <-- L1 Power used (W)
+/Ac/L2/Power               <-- L2 Power used (W) 
+/Ac/L3/Power               <-- L3 Power used (W)
+/Ac/Power                  <-- AC Power (W)
+/AutoStart                 <-- 0=Charger autostart disabled
+                               1=Charger autostart enabled
+/ChargingTime              <-- Total charging time (seconds)
+/Connected                 <-- 
+/Current                   <-- Charging current actual (A)
+/EnableDisplay             <-- 
+/MaxCurrent                <-- Max current (A)
+/Mode                      <-- 0=Manual
+                               1=Auto
+/Model                     <-- 
+/Position                  <-- 
+/Role                      <-- 
+/SetCurrent                <-- Charging current (A)
+/StartStop                 <-- 
+/Status                    <-- 0=disconnected, 1=connected, 2=charging, 3=charged,
+                               4=waiting for sun, 5=waiting for RFID, 6=waiting for start,
+                               7=low SOC, 8=ground test error, 9=welded contacts error,
+                               10=CP input test error (shorted), 11=residual current detected,
+                               12=undervoltage detected, 13=overvoltage detected,
+                               14=overheating detected, 15-19=reserved,
+                               20=charging limit
 ```
