@@ -2,32 +2,6 @@ This document is part of the instruction on running Venus OS on a RaspberryPi.
 
 Main document is [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image).
 
-To make the canbus work, there are two things to do:
-
-1. First, get the linux driver up & running.
-2. Configure Venus OS such that it knows there is a canbus available.
-
-The RPi Venus image comes with a number of drivers and utilities that enable several different types of CAN interface to be connected. The included package `can-utils` can be used to test any CAN device by running `candump can0`, which will display the raw frames read from an active CAN/NMEA2k bus.
-
-For Venus OS v2.80 and beyond, all CANbus services are already configured and in place in /opt/victronenergy/service which is then mounted as a file system overlay to /service.
-
-For Venus OS versions prior to v2.80, the templates are located in the processes directory, e.g., /opt/victronenergy/can-bus-bms/service.
-For Venus OS v2.80 and beyond, all (most) CANbus services are already configured and in place in /opt/victronenergy/service which is then mounted as a file system overlay to /service. As of v2.80~14, some services are missing, but templates are located in /opt/victronenergy/service-templates/
-
-do the following to connect `can0` to the Venus system the following should be added:
-1. Create a file `/etc/venus/canbus_ports` that contains the entry `can0`
-2. Copy the template (location above) to `/service/can-bus-bms.can0`
-Repeat 2 for vecan-dbus.can0, and mqtt-n2k.can0
-3. In all three of those `/service/*.can0` directories change `DEV` to`can0` in the `run` and `log/run` files.
-
-Repeat for can1 if appropriate.
-
-Here's a script that automates the tasks described above as well as installing the shell scripts, udev rules and overlays for each interface. The script supports multiple VeCan (aka CANbus) interfaces if needed. Currently VenusOS supports at most 2 can interfaces (can0 and can1).
-
-https://github.com/kwindrem/VeCanSetup
-
-The following CAN interface devices have been tested on RPi Venus:
-
 ### [Canberry](https://www.industrialberry.com/canberrydual-v2-1/)
 
 This is a RPi HAT board that connects to the SPI bus via the GPIO header. The RPi Venus image includes kernel drivers for the MCP2515 chip used by the Canberry, as well as a device tree overlay to configure it.
