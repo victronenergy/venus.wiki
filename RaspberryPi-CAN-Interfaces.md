@@ -79,7 +79,7 @@ To automatically bring up the subsystems at boot time, the following may be adde
        down /sbin/ifconfig can1 down
 
 ### Multiple CAN interfaces
-   Linux will simply number the interfaces in the order it found them, don't be surprised if they change after a reboot. A udev rule is needed to assign the a fixed name. And Venus OS only does that for onboard CAN-devices, but there isn't one on a Raspberry PI. 
+   Linux will simply number the interfaces in the order it found them, don't be surprised if they change after a reboot. An udev rule is needed to assign a fixed name. And Venus OS only does that for onboard CAN-devices, but there isn't one on a Raspberry PI. 
 
-### [SLCAN]
+### SLCAN
    Reprogram them to use gsusb or don't use them
