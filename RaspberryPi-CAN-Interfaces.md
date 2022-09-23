@@ -52,32 +52,6 @@ To activate edit the file /u-boot/config.txt and add the following lines at the 
 
 (Omit "...can1..."  line if single port HAT is begin used)
 
-To bring it up for testing prior to configuring the services, type the command:
-
-    ip link set can0 up type can bitrate 250000`
-
-Likewise can1 may also be brought up with:
-
-    ip link set can1 up type can bitrate 250000`
-
-
-To automatically bring up the subsystems at boot time, the following may be added to /etc/network/interfaces ,   but note that might be overwritten with a firmware refresh.
-
-
-    #CAN 0
-    auto can0
-    iface can0 inet manual
-       pre-up /sbin/ip link set can0 type can bitrate 250000 triple-sampling on restart-ms 100
-       up /sbin/ifconfig can0 up
-       down /sbin/ifconfig can0 down
-
-    #CAN 1
-    auto can1
-    iface can1 inet manual
-       pre-up /sbin/ip link set can0 type can bitrate 250000 triple-sampling on restart-ms 100
-       up /sbin/ifconfig can1 up
-       down /sbin/ifconfig can1 down
-
 ### Multiple CAN interfaces
    Linux will simply number the interfaces in the order it found them, don't be surprised if they change after a reboot. An udev rule is needed to assign a fixed name. And Venus OS only does that for onboard CAN-devices, but there isn't one on a Raspberry PI. 
 
