@@ -1,6 +1,4 @@
-This document is part of the instruction on running Venus OS on a RaspberryPi.
-
-Main document is [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image).
+Main document for running  Venus OS on a RaspberryPi is [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image).
 
 Since Venus v2.90 CAN-bus interfaces will be automatically recognized and services are created for them. There is no longer a need to set them up manually.
 
