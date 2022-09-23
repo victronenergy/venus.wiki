@@ -14,71 +14,6 @@ To activate this device, the file /u-boot/config.txt should have the following l
     dtparam=spi=on
     dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=22
 
-### [SLCAN](https://www.can232.com/?page_id=16)
-
-There are a number of SLCAN devices on the market, most of which are clones of the Lawicel CANUSB. This device requires the utility `slcand` which is part of the can-utils package included in the RPi Venus image. The device presents a normal USB serial interface and will appear as /dev/ttyUSBx. To activate, `slcand` is run with the following arguments (NB: These examples assume 250kb/s CAN bus. Change the -s value for other speeds):
-
-    slcand -o -c -f -s5 /dev/ttyUSBx can0
-
-The can0 interface is then brought up with:
-
-    ip link set can0 up
-
-This process can be automated using udev. Create a file /etc/udev/rules.d/slcan.rules:
-
-    # Lawicel CANUSB module
-    ACTION=="add", ENV{ID_MODEL}=="CANUSB", ENV{ID_BUS}=="usb", SYMLINK+="ttycan0", RUN+="/usr/bin/logger [udev] Lawicel CANUSB detected - running canusb_add.sh!", RUN+="/usr/local/bin/canusb_add.sh $kernel", ENV{VE_SERVICE}="ignore"
-    ACTION=="remove", ENV{ID_MODEL}=="CANUSB", ENV{ID_BUS}=="usb", RUN+="/usr/bin/logger [udev] Lawicel CANUSB removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
-
-and the two shell files:
-
-In /usr/local/bin/canusb_add.sh:
-
-    #!/bin/sh
-    # Bind the USBCAN device
-    slcand -o -c -f -s5 /dev/$1 can0
-
-and in /usr/local/bin/slcan_remove.sh:
-
-    #!/bin/sh
-    # Remove the USBCAN device
-    killall slcand
-
-### [CANable](https://www.canable.io) and [CANtact](https://linklayer.github.io/cantact/)
-
-These devices are very similar to SLCAN devices and use the above shell commands & files, but require the following udev rules:
-
-    # CANtact/CANable USB module
-
-    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="ad50", ENV{ID_MODEL_ID}=="60c4", SYMLINK+="ttycan0", RUN+="/usr/bin/logger [udev] CANtact detected - running canusb_add.sh!", RUN+="/usr/local/bin/canusb_add.sh $kernel", ENV{VE_SERVICE}="ignore"
-    ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="ad50", ENV{ID_MODEL_ID}=="60c4", RUN+="/usr/bin/logger [udev] CANtact removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
-
-
-CANable has two different firmware: SLCAN and Candelight. Candelight has the advantage of supporting multiple CANbus links, say operating at different baud rates.
-
-More about flashing firmware CANable here: https://www.canable.io/updater/
-
-Avoid powered USB hubs with CANable! Raspberry Pi powers down the USB ports at boot. CANable resets when plugged into a Pi port or a passive hub. But a powered hub doesn't seem to pass this power down to CANable and CANable hangs. 
-
-### [VScom USB-CAN+](https://www.vscom.de/usb-can-plus.html)
-
-This device runs with `slcand`, but requires different arguments:
-
-    slcand -o -s5 -t hw -S 3000000 /dev/ttyUSBx can0
-
-VScom udev rules:
-
-    # VScom USB-CAN+ module
-    ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", SYMLINK+="ttycan0", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus detected - running vscan_add.sh!", RUN+="/usr/local/bin/vscan_add.sh $kernel", ENV{VE_SERVICE}="ignore"
-    ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_MODEL}=="VScom_USB-CAN_Plus", RUN+="/usr/bin/logger [udev] VScom USB-CAN Plus removed - running slcan_remove.sh!", RUN+="/usr/local/bin/slcan_remove.sh"
-
-The startup scripts (/usr/local/bin/vscan_add.sh):
-
-    #!/bin/sh
-    # Bind the VScom CAN device
-    slcand -o -s5 -t hw -S 3000000 /dev/$1 can0
-
-
 ### [Peak PCAN-USB](https://www.peak-system.com/PCAN-USB.199.0.html?&L=1) (Also [Victron CANUSB Interface](https://www.victronenergy.com/accessories/canusb-interface))
 
 The Peak driver is included in the RPi Venus image. To bring it up for testing prior to configuring the services, type the command:
@@ -146,3 +81,6 @@ To automatically bring up the subsystems at boot time, the following may be adde
        pre-up /sbin/ip link set can0 type can bitrate 250000 triple-sampling on restart-ms 100
        up /sbin/ifconfig can1 up
        down /sbin/ifconfig can1 down
+
+### [SLCAN]
+   Reprogram them to use gsusb or don't use them
