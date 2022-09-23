@@ -2,6 +2,8 @@ This document is part of the instruction on running Venus OS on a RaspberryPi.
 
 Main document is [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image).
 
+Since Venus v2.90 CAN-bus interfaces will be automatically be recognized and services are created for them. There is no longer a need to up them manually.
+
 ### [Canberry](https://www.industrialberry.com/canberrydual-v2-1/)
 
 This is a RPi HAT board that connects to the SPI bus via the GPIO header. The RPi Venus image includes kernel drivers for the MCP2515 chip used by the Canberry, as well as a device tree overlay to configure it.
@@ -11,10 +13,6 @@ To activate this device, the file /u-boot/config.txt should have the following l
     [all]
     dtparam=spi=on
     dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=22
-
-To bring it up for testing prior to configuring the services, type the command:
-
-    ip link set can0 up type can bitrate 250000
 
 ### [SLCAN](https://www.can232.com/?page_id=16)
 
@@ -102,10 +100,6 @@ if the crystal on the board is the old 8MHz and not the 12MHz, the dtoverlay sho
 	dtoverlay=mcp2515-can0,oscillator=8000000,interrupt=25,spimaxfrequency=1000000
 
 	
-To bring it up for testing prior to configuring the services, type the command:
-
-    ip link set can0 up type can bitrate 250000
-
 
 ### [PiCAN HATs](https://skpang.co.uk/catalog/raspberry-pi-model-2-b-pi3-c-240_262.html)
 
@@ -152,9 +146,3 @@ To automatically bring up the subsystems at boot time, the following may be adde
        pre-up /sbin/ip link set can0 type can bitrate 250000 triple-sampling on restart-ms 100
        up /sbin/ifconfig can1 up
        down /sbin/ifconfig can1 down
-
-
-
-
-
-
