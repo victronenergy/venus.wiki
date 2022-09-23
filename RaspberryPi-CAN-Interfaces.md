@@ -34,7 +34,7 @@ if the crystal on the board is the old 8MHz and not the 12MHz, the dtoverlay sho
 
 	
 
-### [PiCAN HATs](https://skpang.co.uk/catalog/raspberry-pi-model-2-b-pi3-c-240_262.html)
+### PiCAN HATs
 
 The PiCANs are a series of RPi HATs available in single and dual port versions, some with isolation that connects to the SPI bus via the GPIO header.  It is available from a number of resellers.  Reference this dual port example:  http://skpang.co.uk/catalog/pican2-duo-canbus-board-for-raspberry-pi-23-p-1480.html or https://copperhilltech.com/raspberry-pi/
 
