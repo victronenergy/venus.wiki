@@ -16,9 +16,7 @@ To activate this device, the file /u-boot/config.txt should have the following l
 
 ### [Peak PCAN-USB](https://www.peak-system.com/PCAN-USB.199.0.html?&L=1) (Also [Victron CANUSB Interface](https://www.victronenergy.com/accessories/canusb-interface))
 
-The Peak driver is included in the RPi Venus image. To bring it up for testing prior to configuring the services, type the command:
-
-    ip link set can0 up type can bitrate 250000
+The Peak driver is included in the RPi Venus image, it is recognized automatically.
 
 ### [WAVESHARE](https://www.waveshare.com/rs485-can-hat.htm)
 
