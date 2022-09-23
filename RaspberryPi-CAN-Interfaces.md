@@ -61,8 +61,6 @@ Likewise can1 may also be brought up with:
     ip link set can1 up type can bitrate 250000`
 
 
-Note that, oddly, CAN Port 'B' will be configured as can0, while 'A' will become can1
-
 To automatically bring up the subsystems at boot time, the following may be added to /etc/network/interfaces ,   but note that might be overwritten with a firmware refresh.
 
 
@@ -79,6 +77,9 @@ To automatically bring up the subsystems at boot time, the following may be adde
        pre-up /sbin/ip link set can0 type can bitrate 250000 triple-sampling on restart-ms 100
        up /sbin/ifconfig can1 up
        down /sbin/ifconfig can1 down
+
+### Multiple CAN interfaces
+   Linux will simply number the interfaces in the order it found them, don't be surprised if they change after a reboot. A udev rule is needed to assign the a fixed name. And Venus OS only does that for onboard CAN-devices, but there isn't one on a Raspberry PI. 
 
 ### [SLCAN]
    Reprogram them to use gsusb or don't use them
