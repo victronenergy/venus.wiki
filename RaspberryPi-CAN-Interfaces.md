@@ -49,4 +49,4 @@ To activate edit the file /u-boot/config.txt and add the following lines at the 
    Linux will simply number the interfaces in the order it found them, don't be surprised if they change after a reboot. An udev rule is needed to assign a fixed name. And Venus OS only does that for onboard CAN-devices, but there isn't one on a Raspberry PI. 
 
 ### SLCAN
-   Reprogram them to use gsusb or don't use them
+   Reprogram them to use gsusb or don't use them.
