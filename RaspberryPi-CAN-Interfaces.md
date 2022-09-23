@@ -4,6 +4,9 @@ Main document is [here](https://github.com/victronenergy/venus/wiki/raspberrypi-
 
 Since Venus v2.90 CAN-bus interfaces will be automatically be recognized and services are created for them. There is no longer a need to up them manually.
 
+### [CANable](https://www.canable.io) and [CANtact](https://linklayer.github.io/cantact/)
+  make sure to use the Candelight software, see https://github.com/candle-usb/candleLight_fw
+
 ### [Canberry](https://www.industrialberry.com/canberrydual-v2-1/)
 
 This is a RPi HAT board that connects to the SPI bus via the GPIO header. The RPi Venus image includes kernel drivers for the MCP2515 chip used by the Canberry, as well as a device tree overlay to configure it.
