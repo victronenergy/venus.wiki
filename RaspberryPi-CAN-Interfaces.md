@@ -4,7 +4,7 @@ Main document is [here](https://github.com/victronenergy/venus/wiki/raspberrypi-
 
 Since Venus v2.90 CAN-bus interfaces will be automatically be recognized and services are created for them. There is no longer a need to up them manually.
 
-### [CANable](https://www.canable.io) and [CANtact](https://linklayer.github.io/cantact/)
+### [CANable](https://www.canable.io)
   make sure to use the Candelight software, see https://github.com/candle-usb/candleLight_fw
 
 ### [Canberry](https://www.industrialberry.com/canberrydual-v2-1/)
