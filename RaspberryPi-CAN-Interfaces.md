@@ -5,7 +5,7 @@ Main document is [here](https://github.com/victronenergy/venus/wiki/raspberrypi-
 Since Venus v2.90 CAN-bus interfaces will be automatically be recognized and services are created for them. There is no longer a need to up them manually.
 
 ### [CANable](https://www.canable.io)
-  make sure to use the Candelight software, see https://github.com/candle-usb/candleLight_fw
+  make sure to use the Candelight software, see https://github.com/candle-usb/candleLight_fw or visit https://canable.io/updater/
 
 ### [Peak PCAN-USB](https://www.peak-system.com/PCAN-USB.199.0.html?&L=1) (Also [Victron CANUSB Interface](https://www.victronenergy.com/accessories/canusb-interface))
 
