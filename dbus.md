@@ -165,6 +165,8 @@ Aggregated System State, used to display and record a more comprehensive view of
                                    ->  10: Assisting
                                    -> 256: Discharging
                                    -> 257: Sustain
+                                   -> 258: Recharge
+                                   -> 259: Scheduled recharge
 ```
 
 System State flags:
