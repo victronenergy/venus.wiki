@@ -43,6 +43,8 @@ tbd  ..
 
 ## 3. Installing a driver
 
+WARNING 2022-12-15: the directory structures explain below are out of date. Check other pre-existing drivers on the GX device to see how its to be done in recent Venus OS versions. https://github.com/victronenergy/venus/issues/995
+
 There are two related ways to "install" a driver.  Most drivers are tied to a serial port and thus can be set up to be invoked by `serial-starter`.  For other drivers, see the second technique below.
 
 ###  serial-starter: installing a plug-and-play driver that is tied to a serial port
