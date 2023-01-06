@@ -49,11 +49,11 @@ Then configure apt by adding a stub in sources.list.d.
 
 Debian:
 
-    echo "deb https://updates.victronenergy.com/feeds/venus/release/packages/debian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
+    echo "deb [trusted=yes] https://updates.victronenergy.com/feeds/venus/release/packages/debian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
 
 Raspbian:
 
-    echo "deb https://updates.victronenergy.com/feeds/venus/release/packages/raspbian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
+    echo "deb [trusted=yes] https://updates.victronenergy.com/feeds/venus/release/packages/raspbian-jessie jessie main" > /etc/apt/sources.list.d/victronenergy.list
 
 Thereafter:
 
