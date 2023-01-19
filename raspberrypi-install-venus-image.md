@@ -11,7 +11,7 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 
 * Raspberry Pi Zero: not supported
 * Raspberry Pi Zero W & WH: not supported
-* Raspberry Pi Zero 2W: Venus OS v2.90~12 or later. Currently (2022-06-13) only available in beta; which means you should use a different download location than linked below! See Venus OS beta test page (Google) for pointers.
+* Raspberry Pi Zero 2W: Venus OS v2.90~12 or later.
 * Raspberry Pi 1 A+: not supported
 * Raspberry Pi 1 B: not supported
 * Raspberry Pi 2: supported
