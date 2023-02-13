@@ -33,7 +33,9 @@ The file needed is the large one, ending with `.sh`.
 
 Usually, there is no need to worry about them not being from the same version.
 
-Only in case we are making a major change in Venus OS. In such case, when developing for a device running a candidate image, then also download the sdk from the candidate feed instead of the release feed linked above.
+That matters only in case we are making a major change in Venus OS, mostly when updating to a newer release of Open Embedded. 
+
+In such case, when developing for a device running a candidate image, then download and use the sdk from the candidate feed instead of the release feed linked above.
 
 ### 2.2. Installation
 
