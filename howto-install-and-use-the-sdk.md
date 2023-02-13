@@ -35,12 +35,6 @@ Usually, there is no need to worry about them not being from the same version.
 
 Only in case we are making a major change in Venus OS. In such case, when developing for a device running a candidate image, then also download the sdk from the candidate feed instead of the release feed linked above.
 
-Currently, we're preparing Venus OS **v2.80**. Which is such major change compared to prior version. 
-
-Therefore: for v2.7x and earlier, use above linked SDK.
-
-For v2.80, as long as its not officially released, download it from the candidate feed (go to above link, up a few dirs, select candidate, and back down a few dirs).
-
 ### 2.2. Installation
 
 Then install it. It will ask where you want to have it installed, **make sure to install the ccgx sdk in its default location!** And, in these examples, make sure to replace v2.62 to the version you downloaded:
