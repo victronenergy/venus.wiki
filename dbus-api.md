@@ -324,18 +324,18 @@ Returns the value of specified interface and property. For example the interface
 
 The purpose of this D-Bus Interface  is to make settings on devices (BMVs, Solar Chargers, and-so-forth) available via Venus; in a transparent way: get and set VREGs.
 
-It will be used by VictronConnect to allow remotely changing settings.
+It is used by VictronConnect to allow remotely changing settings.
 
 For a definition of the VREGs available per device, see whitepapers on our website.
 
 Implementation in progress:
 - [x] add it to the vedirect-interface driver (done in Venus OS v2.31 or before already)
-- [ ] add it do the dbus-vecan driver.
+- [x] add it do the dbus-vecan driver (done in Venus OS v2.90).
 - [ ] add it to the vebus interface driver (mk2-dbus)
 
 Also it’s implemented in [mqtt-rpc](https://github.com/victronenergy/mqtt-rpc/blob/master/README.md#vreg-device-list) (private repo), which exposes the VregLink interface on MQTT.
 
-At the same time, VictronConnect is being modified to use these features, for remotely changing settings. See [this VictronConnect issue](https://github.com/victronenergy/victronconnect/issues/3), and the [mqtt-rpc-client-qt repo](https://github.com/victronenergy/mqtt-rpc-client-qt).
+VictronConnect supports this feature since [v5.20](https://www.victronenergy.com/live/victronconnect:beta#v520_released_officially) for VE.Direct devices and since [v5.70](https://www.victronenergy.com/live/victronconnect:beta#v570_released_officially) also for most of the VE.Can connected products.
 
 Some notes:
 * Will mqtt-rpc actively keep informing whoever is on the other side (VictronConnect) that a device as found or a device is gone?
