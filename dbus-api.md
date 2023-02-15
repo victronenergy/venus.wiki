@@ -324,7 +324,7 @@ Returns the value of specified interface and property. For example the interface
 
 The purpose of this D-Bus Interface  is to make settings on devices (BMVs, Solar Chargers, and-so-forth) available via Venus; in a transparent way: get and set VREGs.
 
-It is used by VictronConnect to allow remotely changing settings.
+It is used by VictronConnect to allow remotely changing settings. It also provides the possibility to perform firmware updates remotely.
 
 For a definition of the VREGs available per device, see whitepapers on our website.
 
@@ -370,20 +370,27 @@ For both SetVreg and GetVreg calls a 16-bit error value and a byte array with th
 
 ##### Error codes
 
-If there is a problem fetching the Vreg the error value will be non-zero. The error numbers follow the same rules as for VE.Can, where the upper byte indicates the error, while the lower byte can contain more information about the error. A list of errors (upper byte only) are:
+If there is a problem fetching the Vreg the error value will be non-zero. The error numbers follow the same rules as for VE.Can, where the upper byte indicates the error, while the lower byte can contain more information about the error.
 
+However, when implementing the VregLink for VE.Can, it turned out that the error codes used for the VregLink for VE.Direct were not following the scheme as the VE.Can devices. There is also a diffent behavior for old and new VE.Can devices, which is related to the communication stack that is used in the product. 
+
+A list of errors (upper byte only) are:
 ```
-0    = OK
-0x81 = VREG is not supported
-0x83 = Data written with SetVreg is invalid or out of range.
+0x0000 = OK
+0x80xx = GetVreg, register not supported (VE.Can)
+0x81xx = SetVreg, register not supported (VE.Can)
+0x81xx = GetVreg & SetVreg, register not supported (VE.Direct)
+0x83xx = SetVreg, data written is invalid or out of range (VE.Direct/VE.Can)
 ```
 
 For VE.Direct, the lower byte may contain:
-
 ```
 0x01 = VREG does not exist
 0x02 = Attempt to write a read-only value
 0x04 = Value out of range or inconsistent
 ```
+In practice this means that you will receive one of `0x0000` (no error), `0x8101`, `0x8302` or `0x8304` from a VE.Direct device.<br>
+An older VE.Can device will respond with `0x0000` (no error), `0x8000`, `0x8100` or `0x8300`.<br>
+A new VE.Can device responds with `0x0000` (no error), `0x8001`, `0x8101`, `0x8102`. 
 
-In practice this means that you will receive one of `0x00` (no error), `0x8101`, `0x8302` or `0x8304` from a VE.Direct device.
+Do note that VE.Direct also sends the VREG data in the same mesage in case of an error. For VE.Can the error message does not contain any other payload than the error code, simply because the device does not send the data in the same VREG message if it even sends the data (that depends on the device implementation).
