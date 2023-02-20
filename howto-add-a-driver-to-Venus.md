@@ -71,9 +71,14 @@ While developing a driver, just tell serial-starter to skip that port:
 ``` 
 
 #### Howto make serial-starter ignore certain USB types
-Alternative to stopping it manually, add a line in `/etc/udev/rules.d/serial-starter.rules` to make serial-starter ignore the type every time its plugged in:
+Alternative to stopping it manually, add a line in `/etc/udev/rules.d/serial-starter.rules` to make serial-starter ignore the type every time its plugged in. Since the root filesystem is mounted read-only,
+you will need to remount it to read-write before you can edit the file. There are three ways to change that:  
+* _temporally_: issue the command `mount -o remount,rw /` (which holds until the next reboot or issueing `mount -o remount,ro /`)
+* _semi-permanent_: issue the command `/opt/victronenergy/swupdate-scripts/remount-rw.sh` (which holds until the next firmware update)
+* _permanent_: adding one of the above commands to `/data/rc.local` (which holds permanently)
 
-Run this code to see the ID for your device:  
+
+Then run this code to see the ID for your device:  
 `udevadm info --query=property --name=/dev/ttyUSB0 | sed -n s/^ID_MODEL=//p`
 
 Ftdi serial converters, and other brands as well I suppose, can be programmed with a unique ID_MODEL. See ft_prog for ftdi.
