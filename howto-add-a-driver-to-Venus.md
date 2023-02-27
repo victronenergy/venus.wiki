@@ -123,8 +123,8 @@ You may wish to add a driver that doesn't connect to a serial port and, thus, is
 For these situations, follow these steps:
 
 1. Set up your new driver under the `/data` disk so that it will survive software updates.
-2. Add a `run` script in your service's directory that `daemon-tools` can use to invoke your service.
-3. Optionally, add a `log/run` script that `daemon-tools` can use to turn on log management for your service.  See the daemon-tools FAQ or another Venus service for an example of how to do this.
+2. Add a `run` script in your service's directory that [daemontools](https://cr.yp.to/daemontools.html) can use to invoke your service.
+3. Optionally, add a `log/run` script that [daemontools](https://cr.yp.to/daemontools.html) can use to turn on log management for your service.  See the [daemontools FAQ](https://cr.yp.to/daemontools/faq.html) or another Venus service for an example of how to do this.
 4. Symlink your service directory to `/service` so that it will be invoked automatically at startup.
 5. Optionally, add some shell script logic to `/data/rc.local` to re-symlink your service if the symlink goes missing.  `rc.local` is invoked at system startup and survives new Venus updates, whereas your symlink will not survive.  By adding a check in `rc.local` you can ensure your service will be scheduled to start again after upgrade.
 
@@ -142,7 +142,7 @@ Do make sure the code does not hang in a weird state.
 
 In more detail:
 - when the tty disappears: just exit. serial-starter will restart the driver in case the tty comes back.
-- when whatever strange thing happens: just exit. daemontools will fix that, and provide for a clean start.
+- when whatever strange thing happens: just exit. [daemontools](https://cr.yp.to/daemontools.html) will fix that, and provide for a clean start.
 - when the dbus disappears: doesn't matter what will happen: Venus will reboot anyway in such case. No need to add code to properly exit in such case; and most probably your code will crash anyway. Disappearing dbus-es is not an use case.
 
 #### Notes for Python
