@@ -24,13 +24,12 @@ The steps:
 
 2. u-boot: each machine has its own u-boot, see [here](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/recipes-bsp/u-boot)
 
-3. kernel: each machine has its own kernel, see [here](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/recipes-kernel/linux)
+3. kernel: see linux-venus [here](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/recipes-kernel/linux)
 
     Typically the kernel and u-boot are standard versions, but with a few hardware specific patches that we keep in github to make clear what was modified. See for example the u-boot for the Beaglebone. Currently they are a total of 9 patches on top of generic u-boot v2015.7:
 https://github.com/victronenergy/u-boot/commits/beaglebone
 
-    For Linux there is a similiar list. A mix of some backported fixes as well as modifications to the defconfig & dts files:
-https://github.com/victronenergy/linux/commits/bbb-4.1.36
+    For Linux; there is linux-venus and only for raspberrypis there isa different kernel tree.
 
     For some boards, a tree with included patches might be available in another repository and can be used unchanged. For example, a kernel tree for the raspberry pi boards, with a number of patches and an ongoing effort to get those accepted into the main line, can be found at:
 https://github.com/raspberrypi/linux
