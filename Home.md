@@ -4,8 +4,8 @@ Venus OS is the software on our [GX Product family](https://www.victronenergy.co
 From a more technical perspective, Venus OS is the Victron Energy Unix open source software distribution with a linux kernel. Read the [[ sales pitch ]] for its features. Go to the [main readme](https://github.com/victronenergy/venus/blob/master/README.md) for building.
 
 Venus OS is also available as a (free) download and available to install on micro PCs such as:
-* [RaspberryPi](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image)
-* [Beaglebone Black](https://github.com/victronenergy/venus/wiki/bbb-user-instructions) / Enhanced
+* RaspberryPis ([how to install](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image))
+* Beaglebone Black and Beaglebone Enhanced ([howto install - unmaintained!](https://github.com/victronenergy/venus/wiki/bbb-user-instructions))
 
 Besides there and on this wiki, there is more general Victron information for developers on the [Open source page on Victron Live](http://www.victronenergy.com/live/open_source:start).
 
