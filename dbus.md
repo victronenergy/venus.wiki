@@ -423,6 +423,9 @@ Phase specific alarms:
                                            of this switch, for example when using a VE.Bus BMS.
 /ModeIsAdjustable                       <- 0. Switch position cannot be controlled remotely (typically because a VE.Bus BMS is present).
                                            1. Switch position can be controlled remotely
+/State                                  <- 0=Off;1=Low Power Mode;2=Fault;3=Bulk;4=Absorption;5=Float;
+                                           6=Storage;7=Equalize;8=Passthru;9=Inverting;10=Power assist;
+                                           11=Power supply mode;252=External control
 /VebusChargeState                       <- 1. Bulk
                                            2. Absorption
                                            3. Float
