@@ -31,7 +31,7 @@ Index:
 - [tank levels](#tank-levels)
 - [(diesel) generator](#generator-data)
 - [generator start/stop](#generator-startstop)
-- [can-xxx](#can-xxx)
+- [vecan-xxx](#vecan-xxx)
 - [alternator, dcsource](#alternator-and-dcsource)
 - [fuelcell](#fuelcell)
 - [dcsource](#dcsource)
@@ -39,6 +39,7 @@ Index:
 - [dcsystem](#dcsystem)
 - [dcload](#dcload)
 - [evcharger](#evcharger)
+- [rvc](#rvc-xxx)
 
 ## Generic paths
 ```
@@ -1089,9 +1090,9 @@ The following paths apply to generator start/stop services:
 /TodayRuntime               <- Today's run time (seconds)
 /Type                       <- 0=Generic relay switched, 1=Fischer Panda (more may follow in future).
 ```
-## can-xxx
+## vecan-xxx
 
-Vecan-dbus makes a com.victronenergy.can service. It can be used to (a) see the list of devices found on the canbus (NMT) and update for example their instances. Also (b) the service provides paths that can be used to broadcast data onto the canbus:
+Vecan-dbus makes a com.victronenergy.vecan service. It can be used to (a) see the list of devices found on the canbus (NMT) and update for example their instances. Also (b) the service provides paths that can be used to broadcast data onto the canbus:
 
 Broadcast paths:
 ```
@@ -1240,4 +1241,23 @@ com.victronenergy.evcharger
                                12=undervoltage detected, 13=overvoltage detected,
                                14=overheating detected, 15-19=reserved,
                                20=charging limit
+```
+
+## rvc-xxx
+
+dbus-rv-c makes a com.victronenergy.rvc service. It can be used to see the list of devices found on the canbus (NMT) and update for example their instances.
+
+```
+com.victronenergy.rvc
+/Alarms/SameUniqueNameUsed       <-- Indicates if the unique identifier from the GX is used by another device on the RV-C network. 
+
+/Devices/#/ChargerInstance       <-- Charger instance used in CHARGER_* DGNs.
+/Devices/#/InverterInstance      <-- Inverter instance used in INVERTER_* DGNs.
+/Devices/#/Line/0/Instance       <-- Line #1 instance used in INVERTER_AC_STATUS_* and CHARGER_AC_STATUS_* DGNs.
+                                     0=L1, 1=L2
+/Devices/#/Line/1/Instance       <-- Line #2 instance used in INVERTER_AC_STATUS_* and CHARGER_AC_STATUS_* DGNs.
+                                     0=L1, 1=L2
+/Devices/#/DcSource/n/Instance   <-- DC source n instance used in DC_SOURCE_STATUS_* DGNs.
+/Devices/#/DcSource/n/Priority   <-- DC source n priority used in DC_SOURCE_STATUS_* DGNs.
+/Devices/#/TankInstance          <-- Tank instance used in TANK_STATUS DGN.
 ```
