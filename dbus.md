@@ -164,6 +164,7 @@ Aggregated System State, used to display and record a more comprehensive view of
                                    ->   8: Passthru
                                    ->   9: Inverting
                                    ->  10: Assisting
+                                   -> 252: External control
                                    -> 256: Discharging
                                    -> 257: Sustain
                                    -> 258: Recharge
