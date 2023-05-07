@@ -164,7 +164,7 @@ Then transfer the new file back onto the [GX device](/venus-os/start).
 
 To write the settings use:
 
-    /opt/color-control/mk2vsc -w  -s dbus://com.victronenergy.vebus.ttyO1/Interfaces/Mk2/Tunnel
+    /opt/victronenergy/mk2vsc -w  -s dbus://com.victronenergy.vebus.ttyO1/Interfaces/Mk2/Tunnel
 
 ### 3.2 Updating VE.Bus firmware
 
@@ -453,7 +453,7 @@ the internet.
 ## 6. Screenshot
 
 To make a screenshot press and hold the upbutton, and then press the
-down button. You'll then find /opt/color-control/gui/snapshot.png
+down button. You'll then find /opt/victronenergy/gui/snapshot.png
 
 ## 7. Enabling Remote Console
 
