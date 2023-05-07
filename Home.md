@@ -35,8 +35,8 @@ Some parts of Venus OS are open source, in that case available on our github acc
 Before starting to write code, we recommend to outline what you want to do and why on a post on community, see above link.
 
 #### Generic info
-* [commandline - operational](https://www.victronenergy.com/live/open_source:ccgx:commandline)
-* [commandline - for software development](https://github.com/victronenergy/venus/wiki/commandline-introduction)
+* [[commandline - operational]]
+* [[commandline - development]]
 * [root access](https://www.victronenergy.com/live/ccgx:root_access)
 * [[ howto add a driver to Venus ]]
 * [[ howto add a new machine to venus ]]
