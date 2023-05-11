@@ -392,10 +392,24 @@ ActiveIn other paths:
                                            4 = Real power, from all devices and at snaphotted at the same
                                                moment.
 
+Ac ignore AC in control:
+/Ac/Control/IgnoreAcIn1           <- 0=do not ignore, 1=ignore AcIn1, invalid=Not supported by Multifirmware
+/Ac/Control/IgnoreAcIn2           <- 0=do not ignore, 1=ignore AcIn2, invalid=Not supported by Multifirmware
+                                     NOTE: The /Ac/Control/IgnoreAcIn# dbus item is only available with Multi firmware version 502 and up.
+                                           The actual ignore status is available on Ac/State/IgnoreAcIn# 
+
 Ac state information:
-/Ac/State/IgnoreAcIn1           0 = AcIn1 is not ignored; 1 = AcIn1 is being ignored (by assistant configuration).
-/Ac/State/SplitPhaseL2Passthru  0 = L1+L2 shorted together; 1 = L2 connected to external L2; Invalid = unused in this configuration
-                                NOTE: Split Phase Passthru is available only in the 120V versions for the North American markets.
+/Ac/State/IgnoreAcIn1             <- 0 = AcIn1 is not ignored; 1 = AcIn1 is being ignored.
+/Ac/State/IgnoreAcIn2             <- 0 = AcIn2 is not ignored; 1 = AcIn2 is being ignored.
+                                     NOTE: AcIn can be ignored by "/Ac/Control/IgnoreAcIn#, Grid code, BMS control, Assistants and Virtual Switch 
+
+Ac/State/SplitPhaseL2L1OutSummed  <- 0 = L1 and L2 output power values seperately available; 1 = L1+L2 power values summed together.
+                                     NOTE: is available only in the 120V versions for the North American markets.
+                                           On some models L2 output power can not be reported separately when not in Passthru
+/Ac/State/SplitPhaseL2Passthru    <- 0 = L1+L2 shorted together; 1 = L2 connected to external L2; Invalid = unused in this configuration
+                                     NOTE: Split Phase Passthru is available only in the 120V versions for the North American markets.
+
+
 
 For all alarms: 0=OK; 1=Warning; 2=Alarm
 Generic alarms:
