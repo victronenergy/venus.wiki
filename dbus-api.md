@@ -386,7 +386,7 @@ A list of errors (upper byte only) are:
 For VE.Direct, the lower byte may contain:
 ```
 0x01 = VREG does not exist
-0x02 = Attempt to write a read-only value
+0x02 = Not allowed, e.g. attempt to write a read-only value
 0x04 = Value out of range or inconsistent
 ```
 In practice this means that you will receive one of `0x0000` (no error), `0x8101`, `0x8302` or `0x8304` from a VE.Direct device.<br>
