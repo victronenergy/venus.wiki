@@ -383,7 +383,7 @@ A list of errors (upper byte only) are:
 0x83xx = SetVreg, data written is invalid or out of range (VE.Direct/VE.Can)
 ```
 
-For VE.Direct, the lower byte may contain:
+For VE.Direct and newer VE.Can devices, the lower byte may contain:
 ```
 0x01 = VREG does not exist
 0x02 = Not allowed, e.g. attempt to write a read-only value
