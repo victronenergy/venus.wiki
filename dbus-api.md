@@ -120,6 +120,7 @@ As said, certain services have logic around the default instance, making them (s
 Some more notes;
 
 * For vedirect products, the instance is reserved by serial number of the vedirect product (ie the bmv or solar charger). Except when the device doesn’t send its serial number, like for the BMV, then the usbtty or number is used.
+* Max value of /DeviceInstance is 32767. This is because its defined like that un the VRM db.
 
 #### Use of the DeviceInstance in CCGX configuration & settings
 
