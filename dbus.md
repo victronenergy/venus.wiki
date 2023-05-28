@@ -559,9 +559,9 @@ Generic alarms:
 PV tracker information:
 /NrOfTrackers
 /Pv/0/V                                 <- PV array voltage from 1st tracker
-/Pv/x/V                                 <- PV array voltage from tracker x+1; todays max number of trackers in a single Victron product is 4
+/Pv/x/V                                 <- PV array voltage from tracker x-1; todays max number of trackers in a single Victron product is 4
 /Pv/0/P                                 <- PV array power (Watts) from 1st tracker
-/Pv/x/P                                 <- PV array power from tracker no. x+1
+/Pv/x/P                                 <- PV array power from tracker no. x-1
 /Yield/Power                            <- PV array power (Watts)
 /Yield/User                             <- Total kWh produced (user resettable)
 /Yield/System                           <- Total kWh produced (not resettable)
