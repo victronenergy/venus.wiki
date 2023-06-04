@@ -150,7 +150,7 @@ opkg is the package manager we use in Venus OS, and consists of two parts: the o
 
 Use the package manager to install optional extra features.
 
-Warning: for something to be opkg-installable, it needs to be pre-built by us and available in the online repository. And unlike Rasbian or Ubuntu and so forth, we do not feature an overcomplete repository of installable packages. Use the opkg list command to see what is available.
+Warning: for something to be opkg-installable, it needs to be pre-built by us and available in the online repository. And unlike Rasbian or Ubuntu and so forth, we do not feature an overcomplete repository of installable packages. Use the opkg list command to see what is available. The list of packages that we defined to be available for opkg install is [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-packagegroups/packagegroup-venus-optional-packages.bb).
 
 Note that Venus updates are image based, therefore (a) anything you install using opkg will be gone after a firmware update and (b) we do not used opkg to install updates. See the root access instruction for more information.
 
