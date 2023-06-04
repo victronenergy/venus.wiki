@@ -167,11 +167,9 @@ image. Typically thats `release` for official releases. And `candidate` for beta
 /opt/victronenergy/swupdate-scripts/set-feed.sh release
 ```
 
-Above will also make sure the filesystems is expanded to be 100% of the partition size and will (re)mount the rootfs as read/write.
+Above will also make sure the filesystems is expanded to be 100% of the partition size and will (re)mount the rootfs as read/write. Source code for the set-feed script is here: https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-support/swupdate-scripts/files/set-feed.sh
 
-More info on the script here: https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-support/swupdate-scripts/files/set-feed.sh
-
-Then update the package list, this command fetches the list of available packages
+Next, update the package list, this command fetches the list of available packages
 from the online repository: it requires an internet connection.
 <code>
 opkg update
