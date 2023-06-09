@@ -28,7 +28,7 @@ Below diagram gives a good overview on the CCGX:
 *  Never change your the service name once on the D-Bus. Instead remove the service and register a new one.
 *  When a dbus service cannot communicate anymore with its direct counterpart, the process will disconnect from the D-Bus. And, if it has nothing else to do, will exit. An example is a BMV connected through VE.Direct stops communicating, perhaps because it is unplugged.
 *  Each object on the D-Bus represents one value. In VE.Bus for example, /Dc/0/Voltage is the voltage, /Dc/0/Current the current.
-*  An invalid value is represented by an empty array of integers. In Python this is ''dbus.Array([], signature=dbus.Signature('i'), variant_level=1)''. On MQTT, an invalid value is represented by `null`. Translating empty array of integers is taken care of by dbus-mqtt, and soon dbus-flashmq.
+*  An invalid value is represented by an empty array of integers. In Python this is ''dbus.Array([], signature=dbus.Signature('i'), variant_level=1)''. On MQTT, an invalid value is represented by `null`. Translating empty array of integers is taken care of by dbus-mqtt, and soon dbus-flashmq. See also [issue 936](https://github.com/victronenergy/venus/issues/936).
 
 #### Implementation notes
 
