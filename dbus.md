@@ -562,6 +562,8 @@ PV tracker information:
 /Pv/x/V                                 <- PV array voltage from tracker x+1; todays max number of trackers in a single Victron product is 4
 /Pv/0/P                                 <- PV array power (Watts) from 1st tracker
 /Pv/x/P                                 <- PV array power from tracker no. x+1
+/Pv/0/MppOperationMode                  <- Operating mode of the 1st tracker (See /MppOperationMode below)
+/Pv/x/MppOperationMode                  <- Operating mode of tracker no. x+1  (See /MppOperationMode below)
 /Yield/Power                            <- PV array power (Watts)
 /Yield/User                             <- Total kWh produced (user resettable)
 /Yield/System                           <- Total kWh produced (not resettable)
@@ -719,45 +721,55 @@ com.victronenergy.solarcharger
 Number of trackers:
 /NrOfTrackers: Number of trackers, usually 1 for all common MPPTs, and 2 or 4 for MPPT RS.
 
-PV Array voltages and currents:
-/Pv/V             <- PV array voltage, path exists only for single tracker product (all common MPPTs)
-/Pv/0/V           <- PV array voltage from 1st tracker
-/Pv/x/V           <- PV array voltage from tracker x+1; today's max number of trackers in a single Victron product is 4.
-/Pv/0/P           <- PV array power (Watts) from 1st tracker
-/Pv/x/P           <- PV array power from tracker no. x+1. 
-/Yield/Power      <- Total PV power (Watts).
+PV Array voltages, currents and state:
+/Pv/V                  <- PV array voltage, path exists only for single tracker product (all common MPPTs)
+/Pv/0/V                <- PV array voltage from 1st tracker
+/Pv/x/V                <- PV array voltage from tracker x+1; today's max number of trackers in a single Victron product is 4.
+/Pv/0/P                <- PV array power (Watts) from 1st tracker
+/Pv/x/P                <- PV array power from tracker no. x+1. 
+/Pv/0/MppOperationMode <- Operating mode of the 1st tracker (See /MppOperationMode below)
+/Pv/x/MppOperationMode <- Operating mode of tracker no. x+1  (See /MppOperationMode below)
+
+/Yield/Power           <- Total PV power (Watts).
+/MppOperationMode      <- 0 = Off
+                          1 = Voltage or Current limited
+                          2 = MPPT Tracker active (The maximum available power is taken from PV array)
 
   Two examples:
-  1) a solar charger with one tracker has 2 paths:
+  1) a solar charger with one tracker has 3 paths:
   /Pv/V
   /Yield/Power
+  /MppOperationMode
 
-  2) a solar charger with two trackers has 5 paths:
+  2) a solar charger with two trackers has 8 paths:
   /Pv/0/V
   /Pv/0/P
+  /Pv/0/MppOperationMode
   /Pv/1/V
   /Pv/1/P
+  /Pv/1/MppOperationMode
   /Yield Power
+  /MppOperationMode
 
   deprecated per v2.80:
-  /Pv/I             <- PV current (= /Yield/Power divided by /Pv/V)
+  /Pv/I                <- PV current (= /Yield/Power divided by /Pv/V)
   /Pv/x/I
 
 External control:
-/Link/NetworkMode     <- Bitmask
-                      0x1 = External control
-                      0x4 = External voltage/current control
-                      0x8 = Controled by BMS (causes Error #67, BMS lost, if external control is interrupted).
+/Link/NetworkMode    <- Bitmask
+                        0x1 = External control
+                        0x4 = External voltage/current control
+                        0x8 = Controled by BMS (causes Error #67, BMS lost, if external control is interrupted).
 /Link/BatteryCurrent <- When SCS is enabled on the GX device, the battery current is written here to improve tail-current detection.
 /Link/ChargeCurrent  <- Maximum charge current. Must be written every 60 seconds. Used by GX device if there is a BMS or user limit.
 /Link/ChargeVoltage  <- Charge voltage. Must be written every 60 seconds. Used by GX device to communicate BMS charge voltages.
 /Link/NetworkStatus  <- Bitmask
-                     0x01 = Slave
-                     0x02 = Master
-                     0x04 = Standalone
-                     0x20 = Using I-sense (/Link/BatteryCurrent)
-                     0x40 = Using T-sense (/Link/TemperatureSense)
-                     0x80 = Using V-sense (/Link/VoltageSense)
+                        0x01 = Slave
+                        0x02 = Master
+                        0x04 = Standalone
+                        0x20 = Using I-sense (/Link/BatteryCurrent)
+                        0x40 = Using T-sense (/Link/TemperatureSense)
+                        0x80 = Using V-sense (/Link/VoltageSense)
 /Link/TemperatureSense       <- When STS is enabled, the GX device will write the battery temperature here
 /Link/TemperatureSenseActive <- Indicate when temperature sense is in use
 /Link/VoltageSense           <- When SVS is active, the GX device will write the battery voltage here
@@ -806,10 +818,6 @@ Other paths:
                      (Only for VE.Direct solarchargers)
 /Mode             <- 1=On; 4=Off
                      Writeable for both VE.Direct & VE.Can solar chargers
-
-/MppOperationMode <- 0 = Off
-                     1 = Voltage or Current limited
-                     2 = MPPT Tracker active
 
 /DeviceOffReason  <- Bitmask indicating the reason(s) that the MPPT is in Off State
                      0x01 = No/Low input power
