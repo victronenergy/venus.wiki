@@ -570,6 +570,10 @@ PV tracker information:
 /MppOperationMode                       <- 0 = Off
                                            1 = Voltage or Current limited
                                            2 = MPPT Tracker active
+                                           For products with multiple trackers, this is an aggregate of the separate tracker states. When one or more
+                                           trackers are voltage/current limited, this value also shows voltage/current limited. If there is no tracker
+                                           that is voltage/current limited, but one or more trackers are on (so mpp tracking), then the overall state
+                                           is MPP tracking.
 ```
 ## Inverter
 (vedirect inverters & Inverter RS)
@@ -734,6 +738,10 @@ PV Array voltages, currents and state:
 /MppOperationMode      <- 0 = Off
                           1 = Voltage or Current limited
                           2 = MPPT Tracker active (The maximum available power is taken from PV array)
+                          For products with multiple trackers, this is an aggregate of the separate tracker states. When one or more
+                          trackers are voltage/current limited, this value also shows voltage/current limited. If there is no tracker
+                          that is voltage/current limited, but one or more trackers are on (so mpp tracking), then the overall state
+                          is MPP tracking.
 
   Two examples:
   1) a solar charger with one tracker has 3 paths:
