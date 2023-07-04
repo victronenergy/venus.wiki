@@ -562,8 +562,8 @@ PV tracker information:
 /Pv/x/V                                 <- PV array voltage from tracker x+1; todays max number of trackers in a single Victron product is 4
 /Pv/0/P                                 <- PV array power (Watts) from 1st tracker
 /Pv/x/P                                 <- PV array power from tracker no. x+1
-/Pv/0/MppOperationMode                  <- Operating mode of the 1st tracker (See /MppOperationMode below)
-/Pv/x/MppOperationMode                  <- Operating mode of tracker no. x+1  (See /MppOperationMode below)
+/Pv/0/MppOperationMode                  <- Operating mode of the 1st tracker (See /MppOperationMode below, To be added)
+/Pv/x/MppOperationMode                  <- Operating mode of tracker no. x+1  (See /MppOperationMode below, To be added)
 /Yield/Power                            <- PV array power (Watts)
 /Yield/User                             <- Total kWh produced (user resettable)
 /Yield/System                           <- Total kWh produced (not resettable)
@@ -727,8 +727,8 @@ PV Array voltages, currents and state:
 /Pv/x/V                <- PV array voltage from tracker x+1; today's max number of trackers in a single Victron product is 4.
 /Pv/0/P                <- PV array power (Watts) from 1st tracker
 /Pv/x/P                <- PV array power from tracker no. x+1. 
-/Pv/0/MppOperationMode <- Operating mode of the 1st tracker (See /MppOperationMode below)
-/Pv/x/MppOperationMode <- Operating mode of tracker no. x+1  (See /MppOperationMode below)
+/Pv/0/MppOperationMode <- Operating mode of the 1st tracker (See /MppOperationMode below, since v3.00)
+/Pv/x/MppOperationMode <- Operating mode of tracker no. x+1  (See /MppOperationMode below, since v3.00)
 
 /Yield/Power           <- Total PV power (Watts).
 /MppOperationMode      <- 0 = Off
