@@ -1224,7 +1224,7 @@ dcsystem is com.victronenergy.dcsystem
 ## dcload
 
 ```
-com.victronenmergy.dcload
+com.victronenergy.dcload
 
 
 /Dc/0/Voltage              <-- V DC
