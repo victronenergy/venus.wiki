@@ -1058,6 +1058,7 @@ Populated for AC generators:
 /Ac/L1/Frequency            <- Hz
 /Ac/L1/Power                <- W
 /Ac/L1/Voltage              <- V AC
+/Ac/L1/Energy/Forward       <- Total energy produced by genset
 /Ac/L2/*                    <- Same as /Ac/L1/*
 /Ac/L3/*                    <- Same as /Ac/L1/*
 /NrOfPhases                 <- 1, 2 or 3
@@ -1080,6 +1081,7 @@ Populated for DC generators, i.e. Fischer Panda AGT:
 /Engine/CoolantTemperature  <- °C
 /Engine/ExaustTemperature   <- °C
 /Engine/Load                <- 0 to 100%
+/Engine/OilPressure         <- kPa
 /Engine/OperatingHours      <- in seconds
 /Engine/Speed               <- rpm
 /Engine/WindingTemperature  <- °C
