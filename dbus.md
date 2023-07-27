@@ -1039,9 +1039,11 @@ Same note. Not available for N2K connected tanks. Battery voltage and temperatur
 See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#running
 
 ## Generator data
-Below paths only apply to Fischer Panda generators for now. Once we implement support for some other generator (-module) using for example canbus we'll have other brands as well.
+The below paths apply to Fischer Panda and ComAp generators. Other generators should have similar data, but may not have all the same values. As support for more generators is implemented, this will be extended.
 
 For more information about the Fischer Panda integration, see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda).
+
+For more information about ComAp integration, see the comap module in [dbus-modbus-client](https://github.com/victronenergy/dbus-modbus-client/).
 
 Note that the data from the generator, and the more generic start/stop module are two different things and also have two different D-Bus paths:
 
