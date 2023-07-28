@@ -1099,6 +1099,8 @@ There can be multiple start/stop services. The service name starts with `com.vic
 
 The following paths apply to generator start/stop services:
 ```
+com.victronenergy.generator
+
 /Alarms/NoGeneratorAtAcIn   <- If configured for it, the alarm will be triggered if the generator 
                                          is not detected at the Multi/Quattro AC Input. 
                                          0 = No alarm, 2 = Alarm
