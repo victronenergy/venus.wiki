@@ -10,7 +10,7 @@ Make sure you the version of the OS that you are installing these packages on, m
 
 **Installing on a different release then the one they were built for (like installing on Jessie while we built for Buster will likely cause problems!**
 
-Lastly, note that the alternative, installing/running Venus OS completely on a raspberrypi, is often easier. More people do that, and its also better supported. Documentation about that is here: [[raspberrypi install Venus image]].
+Lastly, note that the alternative, installing/running Venus OS completely on a RaspberryPi, is often easier. More people do that, and its also better supported. Documentation about that is here: [[raspberrypi install Venus image]].
 
 # Support
 
