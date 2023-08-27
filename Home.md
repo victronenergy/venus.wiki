@@ -26,11 +26,11 @@ controller for which we not already have a communication driver.
 
 #### Community
 
-For support, ie how to install on a rpi, or how to use a GPS or this or that other thing, please use [the Modifications section on Victron Community](https://community.victronenergy.com/spaces/31/index.html).
+For support, e.g., how to install on a RaspberryPi, or how to use a GPS or this or that other thing, please use [the Modifications section on Victron Community](https://community.victronenergy.com/spaces/31/index.html).
 
 #### Open source / want to contribute?
 
-Some parts of Venus OS are open source, in that case available on our github account. Some parts are not.
+Some parts of Venus OS are open source, in that case available on our GitHub account. Some parts are not.
 
 Before starting to write code, we recommend to outline what you want to do and why on a post on community, see above link.
 
@@ -55,7 +55,7 @@ Venus can be built for multiple different hardware. The different machines conf 
 
 Besides building a full images for the machines above, we also build some Debian and Raspbian packages out of the recipes in Venus. See [[install-venus-packages-on-Debian]].
 
-#### Open embedded version (Rocko), branches and repos
+#### Open Embedded version (Rocko), branches and repos
 
 See here: [[ repos and their branches ]]
 
