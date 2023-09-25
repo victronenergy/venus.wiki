@@ -164,9 +164,10 @@ Aggregated System State, used to display and record a more comprehensive view of
                                    ->   8: Passthru
                                    ->   9: Inverting
                                    ->  10: Assisting
+                                   -> 244: Battery Sustain (because Prefer Renewable Energy is enabled)
                                    -> 252: External control
                                    -> 256: Discharging
-                                   -> 257: Sustain
+                                   -> 257: Sustain (because battery voltage dropped below ESS dynamic cut-off curve)
                                    -> 258: Recharge
                                    -> 259: Scheduled recharge
 ```
