@@ -167,7 +167,7 @@ Aggregated System State, used to display and record a more comprehensive view of
                                    -> 244: Battery Sustain (because Prefer Renewable Energy is enabled)
                                    -> 252: External control
                                    -> 256: Discharging
-                                   -> 257: Sustain (because battery voltage dropped below ESS dynamic cut-off curve)
+                                   -> 257: Sustain (battery voltage dropped below ESS dynamic cut-off)
                                    -> 258: Recharge
                                    -> 259: Scheduled recharge
 ```
@@ -442,7 +442,7 @@ Phase specific alarms:
                                            1. Switch position can be controlled remotely
 /State                                  <- 0=Off;1=Low Power Mode;2=Fault;3=Bulk;4=Absorption;5=Float;
                                            6=Storage;7=Equalize;8=Passthru;9=Inverting;10=Power assist;
-                                           11=Power supply mode;252=External control
+                                           11=Power supply mode;244=Sustain(Prefer Renewable Energy);252=External control
 /VebusChargeState                       <- 1. Bulk
                                            2. Absorption
                                            3. Float
