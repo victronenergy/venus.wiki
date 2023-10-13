@@ -26,6 +26,7 @@ if the crystal on the board is the old 8MHz and not the 12MHz, the dtoverlay sho
 	dtoverlay=mcp2515-can0,oscillator=8000000,interrupt=25,spimaxfrequency=1000000
 
 The Waveshare isolated 2-CH CAN HAT (https://www.waveshare.com/wiki/2-CH_CAN_HAT), uses a 16MHz crystal with interrupts 23 & 25.  Add the following two dtoverlay lines to support both channels on this board:
+
 	dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=23,spimaxfrequency=2000000
 	dtoverlay=mcp2515-can1,oscillator=16000000,interrupt=25,spimaxfrequency=2000000
 
