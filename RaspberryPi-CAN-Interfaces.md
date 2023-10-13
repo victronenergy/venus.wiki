@@ -11,7 +11,7 @@ The Peak driver is included in the RPi Venus image, it is recognized automatical
 
 ### [WAVESHARE](https://www.waveshare.com/rs485-can-hat.htm)
 
-**WARNING**: This board uses MCP2515, which only has 2 RX buffers which is not enough to guarantee a loss-free CAN connection. Boards using MCP2518 are better.
+**WARNING**: These boards use the MCP2515, which only has 2 RX buffers which is not enough to guarantee a loss-free CAN connection. Boards using MCP2518 are better.
 
 This is a RPi HAT board that connects to the SPI bus via the GPIO header. The RPi Venus image includes kernel drivers for the MCP2515 chip used by the WaveShare, as well as a device tree overlay to configure it.
 
@@ -25,7 +25,10 @@ if the crystal on the board is the old 8MHz and not the 12MHz, the dtoverlay sho
 	
 	dtoverlay=mcp2515-can0,oscillator=8000000,interrupt=25,spimaxfrequency=1000000
 
-	
+The Waveshare isolated 2-CH CAN HAT (https://www.waveshare.com/wiki/2-CH_CAN_HAT), uses a 16MHz crystal with interrupts 23 & 25.  Add the following two dtoverlay lines to support both channels on this board:
+	dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=23,spimaxfrequency=2000000
+	dtoverlay=mcp2515-can1,oscillator=16000000,interrupt=25,spimaxfrequency=2000000
+
 
 ### PiCAN HATs
 
