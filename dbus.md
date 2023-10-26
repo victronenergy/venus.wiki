@@ -1048,13 +1048,12 @@ For more information about ComAp integration, see the comap module in [dbus-modb
 
 Note that the data from the generator, and the more generic start/stop module are two different things and also have two different D-Bus paths:
 
-1. com.victronenergy.genset   -> used for generator data, like voltages, RPM, oil pressure etcetera.
+1. com.victronenergy.(dc)genset   -> used for generator data, like voltages, RPM, oil pressure etcetera.
 2. com.victronenergy.generator   -> start/stop code in Venus OS. Can activate a relay, but also, in case of Fischer panda, a generator directly via D-Bus.
 
 ```
 com.victronenergy.genset
-
-/IsDcGenset                 <- 1=DC generator, 0=AC generator
+com.victronenergy.dcgenset
 
 Populated for AC generators:
 /Ac/L1/Current              <- A AC
@@ -1066,16 +1065,18 @@ Populated for AC generators:
 /Ac/L3/*                    <- Same as /Ac/L1/*
 /NrOfPhases                 <- 1, 2 or 3
 
-Populated for DC generators, i.e. Fischer Panda AGT:
+Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 /Dc/0/Voltage               <- DC output voltage, V
 /Dc/0/Current               <- DC output current, A
-/Dc/0/Power                 <- DC output power, W
 /HeatsinkTemperature        <- °C
 
 /AutoStart                  <- 0=Disabled; 1=Enabled (read-only)
                                Needs to be 1 in order to start generator using the /Start path.
-                               The autostart feature can only be enabled from the Fischer Panda contol panel.
-/ErrorCode                  <- 166 error codes, originally defined by Fischer Panda
+                               For Fischer Panda the autostart feature can only be enabled from fpContol panel.
+/ErrorCode                  <- 0=No error
+                               1..166: Fischer Panda error codes
+                               0x1000...0x2000: DSE error codes
+                               >=0x1000000: Hatz error codes
 /ModuleId                   <- Internal Fischer Panda module Id
 /Start                      <- Start genset; 0=Stop; 1=Start; /AutoStart must be 1
 /StarterVoltage             <- Starter battery voltage
@@ -1085,6 +1086,7 @@ Populated for DC generators, i.e. Fischer Panda AGT:
 /Engine/ExaustTemperature   <- °C
 /Engine/Load                <- 0 to 100%
 /Engine/OilPressure         <- kPa
+/Engine/OilTemperature      <- °C
 /Engine/OperatingHours      <- in seconds
 /Engine/Speed               <- rpm
 /Engine/WindingTemperature  <- °C
