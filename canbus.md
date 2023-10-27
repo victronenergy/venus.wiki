@@ -1,6 +1,5 @@
-## Index
+## Contents
 
-Index:
 - [Introduction](#introduction)
 - [Requirements and testing](#testing)
 - [Debugging](#debugging)
