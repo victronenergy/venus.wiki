@@ -42,7 +42,7 @@ Jeroen has written a tests script that covers all situations:
 
 https://github.com/victronenergy/venus-socketcan-test
 
-Rest of chapter below cover the same but then when testing manually.
+Rest of chapters below cover the same but then when testing manually.
 
 ### 1. Going to, and auto-recovery from- error passive
 
@@ -185,6 +185,22 @@ Socketcan will also drop messages: it does so in case the userland application i
 #### Using cansequence
 
 For testing, we use cansequence, see [pengutronix/can-utils](https://git.pengutronix.de/cgit/tools/canutils/tree/).
+
+An example:
+
+You can use cansequence to generate or receive frames via the CAN interfaces
+
+sender (100k frames with ID:4):
+
+`./cansequence --loop=100000 -p -i4 can1`
+
+receiver (receive, look for ID:4 and be very verbose: this will generate dump each frame to stdout and that to a file in /tmp/):
+
+`./cansequence -r -i4 can0 -vv > /tmp/rx_dump_can0`
+
+after the test is done, we stop the cansequence program on each receiving device an calculate the number of received frames with:
+
+`grep "received frame." /tmp/rx_dump_can0 |wc -l`
 
 #### To poll or not to poll
 
