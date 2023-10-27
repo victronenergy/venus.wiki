@@ -1,14 +1,17 @@
 ## Contents
 
 - [Introduction](#introduction)
-- [Requirements and testing](#testing)
+- [Requirements](#requirements)
+- [Testing](#testing)
 - [Debugging](#debugging)
 
 ## Introduction
 
-The main canbus driver in the Linux world is Socketcan. Which is the one we use in Venus. Userland applications such as our VE.Can driver (`vecan-dbus`) as well as firmware update commandline executables (`vup`) all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
+The main canbus driver in the Linux world is Socketcan. That is also what is used in Venus OS. Userland applications such as our VE.Can driver (`vecan-dbus`) as well as firmware update commandline executables (`vup`) all connect to the socketcan driver. For details on socketcan, read [here](https://www.kernel.org/doc/Documentation/networking/can.txt).
 
-For our GX devices, we use two types of canbus hardware: controllers native in the System on Chip (SoC), and external can controllers, connected to the SoC over serial port, on a real uart or over USB; and then we use [the slcan driver](https://github.com/torvalds/linux/commits/master/drivers/net/can/slcan.c).
+For our GX devices, we use different types of canbus hardware:
+- controllers native in the System on Chip (SoC)
+- external can controllers, connected to the SoC over serial port, on a real uart or over USB.
 
 On the userland side, these are the main services & commandline executables used:
 
@@ -22,16 +25,24 @@ Setting the bitrate is done by calling the [can-set-rate script](https://github.
 
 For slcan, there is some further magic in udev. And then there are the /etc/venus/canbus_ports* configuration files.
 
-## Testing
+## Requirements
 
-### 0. Summary of the requirements
-
-1) a real loopback function
-2) auto recovery from bus-off (usually done by Linux; driver needs to support it)
+1) A real loopback function
+2) Auto recovery from bus-off (normally done by Linux; by the `restart-ms 100` parameter in [can-set-rate](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-connectivity/can-utils/files/can-set-rate), but for that the driver needs to support it)
 3) TX: no frames dropping ever
 4) RX: no frames dropping at 250kBits, dlc=8, preferably 500kbps as well to make sure.
 5) RX: no frames reordering under same conditions as (4).
-6) Preferably proper error reporting, like bus-off events etc.
+6) Proper error reporting, like bus-off events, as well as traffic counting
+
+## Testing
+
+### 0. The venus-socketcan-test script
+
+Jeroen has written a tests script that covers all situations:
+
+https://github.com/victronenergy/venus-socketcan-test
+
+Rest of chapter below cover the same but then when testing manually.
 
 ### 1. Going to, and auto-recovery from- error passive
 
