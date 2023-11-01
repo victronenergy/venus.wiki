@@ -1040,7 +1040,7 @@ Same note. Not available for N2K connected tanks. Battery voltage and temperatur
 See https://github.com/victronenergy/dbus-digitalinputs/blob/master/README.md#running
 
 ## Generator data
-The below paths apply to Fischer Panda and ComAp generators. Other generators should have similar data, but may not have all the same values. As support for more generators is implemented, this will be extended.
+The below paths apply to Fischer Panda, ComAp and Hatz generators. Other generators should have similar data, but may not have all the same values. As support for more generators is implemented, this will be extended.
 
 For more information about the Fischer Panda integration, see the [Venus & Fischer Panda manual](https://www.victronenergy.com/live/ccgx:fischer_panda).
 
@@ -1079,6 +1079,9 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
                                >=0x1000000: Hatz error codes
 /ModuleId                   <- Internal Fischer Panda module Id
 /Start                      <- Start genset; 0=Stop; 1=Start; /AutoStart must be 1
+                               Note that the /Start item is controlled by the generator start/stop service as
+                               long as /Autostart is set to 1. Manually starting/stopping the generator needs 
+                               to be done by writing to com.victronenergy.generator.startstop1/ManualStart.
 /StarterVoltage             <- Starter battery voltage
 /StatusCode                 <- 0=Standby; 1..7=Startup; 8=Running; 9=Stopping; 10=Error
 
