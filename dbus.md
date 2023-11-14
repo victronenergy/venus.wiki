@@ -1107,31 +1107,36 @@ The following paths apply to generator start/stop services:
 ```
 com.victronenergy.generator
 
-/Alarms/NoGeneratorAtAcIn   <- If configured for it, the alarm will be triggered if the generator 
+/Alarms/NoGeneratorAtAcIn       <- If configured for it, the alarm will be triggered if the generator 
                                          is not detected at the Multi/Quattro AC Input. 
                                          0 = No alarm, 2 = Alarm
-/AutoStartEnabled           <- 0 = Auto stop/start disabled; 1 = Auto stop-start enabled
-/Error                      <- 0 = No error, 1 = Remote control disabled, 2 = Remote in fault condition
-/ManualStart                <- Generator manual start. 0 = Stop, 1 = Start
-/ManualStartTimer           <- Set it before a manual start to make the generator run for a fixed
+/Alarms/AutoStartDisabled       <- Autostart alarm is armed, but autostart is disabled: 0 = OK; 2 = Alarm
+                                   (this could happen if after service autostart is not re-enabled)
+/Alarms/ServiceIntervalExceeded <- The generator is in need of a service: 0 = OK; 1 = Service required.
+/AutoStartEnabled               <- 0 = Auto stop/start disabled; 1 = Auto stop-start enabled
+/Error                          <- 0 = No error, 1 = Remote control disabled, 2 = Remote in fault condition
+/ManualStart                    <- Generator manual start. 0 = Stop, 1 = Start
+/ManualStartTimer               <- Set it before a manual start to make the generator run for a fixed
                                          amount of seconds. Once the generator is started it indicates the
                                          seconds left until the generator is stopped.
-/NextTestRun                <- Seconds until the next periodic test run
-/QuietHours                 <- Indicates if in quiet hours period.
+/NextTestRun                    <- Seconds until the next periodic test run
+/QuietHours                     <- Indicates if in quiet hours period.
                                          0 = Not in quiet hours, 1 = Quiet hours
-/RunningByCondition         <- Condition that started or is keeping the generator running.
+/RunningByCondition             <- Condition that started or is keeping the generator running.
                                          Values = soc, acload, batterycurrent, batteryvoltage, inverterhightemp,
                                          inverteroverload, testrun, lossofcomunication, manual
-/RunningByConditionCode     <- Same as `RunningByCondition` but in numeric codes. Stopped = 0,
+/RunningByConditionCode         <- Same as `RunningByCondition` but in numeric codes. Stopped = 0,
                                          Manual = 1, TestRun = 2, LossOfCommunication = 3, Soc = 4, Acload = 5,
                                          BatteryCurrent = 6, BatteryVoltage = 7, InverterHighTemp = 8, InverterOverload = 9
-/Runtime                    <- Seconds that the generator is running since it started. After one minute of runtime it updates
+/Runtime                        <- Seconds that the generator is running since it started. After one minute of runtime it updates
                                once per minute.
-/SkipTestRun                <- Indicates if the next test run will be skipped because it is not necessary
-/State                      <- 1=Running, 2=Stopped, 10=Error
-/TestRunIntervalRuntime     <- Run time since last test run (seconds)
-/TodayRuntime               <- Today's run time (seconds)
-/Type                       <- 0=Generic relay switched, 1=Fischer Panda (more may follow in future).
+/SkipTestRun                    <- Indicates if the next test run will be skipped because it is not necessary
+/State                          <- 0=Stopped; 1=Running; 2=Warm-up; 3=Cool-down;4=Stopping; 10=Error
+/ServiceCounter                 <- Time left in hours, until service is required; Negative if service is overdue.
+/ServiceCounterReset            <- Write 1 to reset the service counter.
+/TestRunIntervalRuntime         <- Run time since last test run (seconds)
+/TodayRuntime                   <- Today's run time (seconds)
+/Type                           <- 0=Generic relay switched, 1=Fischer Panda (more may follow in future).
 ```
 ## vecan-xxx
 
