@@ -428,7 +428,16 @@ Phase specific alarms:
 /Alarms/L1/Ripple
 /Alarms/L2/*                            <- same
 /Alarms/L3/*                            <- same
-      
+
+Paths related to BMSes that connect to the Multi or VE.Bus system. Can-bus connected BMSes are not reflected here.
+/Bms/AllowToCharge                      <- BMS allows the battery to be charged
+/Bms/AllowToDischarge                   <- BMS allows the battery to be discharged
+/Bms/BmsExpected                        <- Set if the Multi/Quattro is configured with a VE.Bus BMS.
+/Bms/BmsType                            <- 1 = Two signal BMS; 2 = VE.Bus BMS
+/Bms/Error                              <- BMS error code
+/Bms/PreAlarm                           <- Raised a few seconds before the BMS disconnects on low battery
+
+DC/Battery related information:
 /Dc/0/Voltage                           <- Battery Voltage
 /Dc/0/Current                           <- Battery current in Ampere, positive when charging
 /Dc/0/Power                             <- Battery power in Watts, positive when charging
