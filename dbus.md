@@ -429,7 +429,7 @@ Phase specific alarms:
 /Alarms/L2/*                            <- same
 /Alarms/L3/*                            <- same
 
-Paths related to BMSes that connect to the Multi or VE.Bus system. Can-bus connected BMSes are not reflected here.
+Paths related to BMSes connected to the Multi or VE.Bus system (excluding Can-bus BMSes).
 /Bms/AllowToCharge                      <- BMS allows the battery to be charged
 /Bms/AllowToDischarge                   <- BMS allows the battery to be discharged
 /Bms/BmsExpected                        <- Set if the Multi/Quattro is configured with a VE.Bus BMS.
