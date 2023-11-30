@@ -1,8 +1,7 @@
 ## Summary
 
-South Africa is experiencing nearly permanent scheduled rolling blackouts as a result of a shortage of generation capacity relative to demand.
-
-Since 2008, the country has been experiencing increase levels of load shedding, peaking in 2023 at over 322 days of load shedding in the 11 months to date.
+South Africa is experiencing nearly permanent scheduled rolling blackouts as a result of a shortage of generation capacity relative to demand. 
+ Since 2008, the country has been experiencing increase levels of load shedding, peaking in 2023 at over 322 days of load shedding in the 11 months to date.
 
 <img width="707" alt="image" src="https://github.com/victronenergy/venus/assets/6004561/4b0aaf0b-9323-4d25-9b98-de16a7026c92">
 
