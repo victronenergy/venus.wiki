@@ -22,6 +22,7 @@ The predictable nature of the load shedding means that Victron can take some act
     * The user can optionally enable a reconnect delay using one of two options: (1) Reconnect `n` minutes after the published end time of the event; or (2) watch the AC input for the grid and reconnect after `n` minutes of stable AC input. (Note 3)
 1. The introduction of this functionality will make other features possible which will increase the attractiveness of the Victron offering:
     * Feed-In Priority:  Optimise for feed in when the grid is present and let the battery charge during load shedding.  This feature could be taken to its natural conclusion by integrating it with the load and production forecasts to calibrate available battery capacity prior to load shedding events.
+    * Net Consumer: Use VRM Grid Input vs Feed In data to calibrate feed in to ensure that a site is always a net consumer of grid power between defined dates of their billing or meter reading cycle.  Eg. 17th of each month.
 
 ## Notes
 1. To optimise the API calls, a combination of the Eskom and ESP API can be called.  The Eskom API (documented [here](https://github.com/Cale-Torino/Load_shedding_api)) can be called to obtain the current level of load shedding and the ESP API can be called to refresh the schedules for all active `area-id`s only when the stage changes.  The current stage of Load Shedding in available at https://loadshedding.eskom.co.za/LoadShedding/GetStatus (1 = No Load shedding, 2 = Stage 1, etc).
