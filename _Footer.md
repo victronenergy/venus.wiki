@@ -1,3 +1,1 @@
-1. To optimise the API calls, a combination of the Eskom and ESP API can be called.  The Eskom API (documented [here](https://github.com/Cale-Torino/Load_shedding_api)) can be called to obtain the current level of load shedding and the ESP API can be called to refresh the schedules for all active `area-id`s only when the stage changes.  The current stage of Load Shedding in available at https://loadshedding.eskom.co.za/LoadShedding/GetStatus (1 = No Load shedding, 2 = Stage 1, etc).
-2. Suggested minimum of 5 minutes will provide for the scenario where load shedding starts slightly earlier than scheduled.
-3. Delayed reconnect is a feature that is requested by many users and, in some cases, required by grid operators.  The implementation proposed above will give users and installers the ability to enable the feature without Victron having to alter the South Africa grid code implementation in the firmware.
+Notes:
