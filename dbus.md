@@ -24,6 +24,7 @@ Index:
 - [inverter](#inverter) (VE.Direct inverters & Inverter RS)
 - [battery](#battery)
 - [solar chargers](#solar-chargers)
+- [DCDC converters](#dcdc-converters)
 - [pvinverters](#pv-inverters)
 - [ac chargers](#ac-chargers)
 - [grid (and genset) meter](#grid-and-genset-meter)
@@ -860,6 +861,52 @@ Other paths:
                      NOTE: currently, 2022-08-17, VictronConnect does not yet offer that settings. It is
                      planned for later in 2022. Until then, the relay control in the MPPT cannot be set to this mode by
                      any available ready to use Victron software.
+```
+
+## DCDC converters
+This includes the Orion XS non-isolated DC/DC charger.
+
+```
+com.victronenergy.dcdc
+
+/Dc/0/Current                <- Actual battery charging current
+/Dc/0/Temperature            <- Battery temperature measurement (if available)
+/Dc/0/Voltage                <- Battery voltage
+/Dc/In/I                     <- Input current
+/Dc/In/P                     <- Input power
+/Dc/In/V                     <- Input voltage
+/DeviceOffReason             <- Reason why device is off; See solar charger section
+/ErrorCode                   <- Error code; See solar charger section
+/Link/BatteryCurrent         <- When SCS is enabled on the GX device, the battery current is written here to improve tail-current detection
+/Link/ChargeCurrent          <- Charge current limit. Must be written every 60 seconds. Used if a managed battery or user defines a current limit.
+/Link/ChargeVoltage          <- Charge voltage sent by a managed battery is written here
+/Link/CurrentSenseActive     <- Indicates whether current sense is active
+/Link/NetworkMode            <- Bitmask
+                                0x1 = External control
+                                0x4 = External voltage/current control
+                                0x8 = Controled by BMS (causes Error #67, BMS lost, if external control is interrupted).
+/Link/NetworkStatus          <- Bitmask
+                                0x01 = Slave
+                                0x02 = Master
+                                0x04 = Standalone
+                                0x20 = Using I-sense (/Link/BatteryCurrent)
+                                0x40 = Using T-sense (/Link/TemperatureSense)
+                                0x80 = Using V-sense (/Link/VoltageSense)
+/Link/TemperatureSense       <- When STS is enabled, the battery temperature is written here
+/Link/TemperatureSenseActive <- indicates when STS is in use
+/Link/VoltageSense           <- When SVS is used, or when ESS is used, voltage sensed by the battery/multi is written here.
+/Link/VoltageSenseActive     <- SVS is in use
+/Mode                        <- 1=On; 4=Off
+/Settings/BmsPresent         <- A bms is controlling the DCDC charger; This enables automatically if NetworkMode indicates BMS is present.
+/Settings/ChargeCurrentLimit <- Maximum configured charge current of controller.
+/State                       <- 0=Off
+                                2=Fault
+                                3=Bulk
+                                4=Absorption
+                                5=Float
+                                6=Storage
+                                7=Equalize
+                              252=External control
 ```
 
 ## PV Inverters
