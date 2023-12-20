@@ -21,11 +21,14 @@ Commits exist to add the following recipes to the build
 * influxdb, used multiple source to create the recipes.
 * grafana, used multiple source to create the recipes.
 * venus-influx-loader, created a new recipe.
-* venus-platform, extended the existing receipts to pull in an updated version.
+* venus-platform, modified the existing receipts to pull in the below branch.
 
 ### [meta-victronenergy-private](https://github.com/victronenergy/meta-victronenergy-private/tree/mbath/grafana-v3.20-8-R1)
 Commits exist to add the following recipes to the build
 * gui, modified the existing recipes to pull in the below branch, to add the Grafana stack to the large menu.
 
 ### [gui](https://github.com/victronenergy/gui/tree/mbath/grafana-R1)
-Commit to extend the large menu to allow for starting nd stopping the Grafana stack.
+Commit to extend the large menu to allow for starting and stopping the Grafana stack.
+
+### [venus-platform](https://github.com/victronenergy/venus-platform/tree/mbath/grafana)
+Commit to add support for the grafana and associated services starting and stopping.
