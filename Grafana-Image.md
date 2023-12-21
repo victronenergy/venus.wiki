@@ -43,13 +43,16 @@ The administration GUI is currently not built and deployed. There are issues wit
 
 If no Venus database exists, it will create one and set the retention period to 30 days. There is no configuration capability to change this, at this stage.
 
-the service is started through `/service/venus-influx-loader`, which calls a startup [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-ve-software/recipes-ve/venus-influx-loader/prepare-venus-influx-loader.sh). This makes sure that a default `config.json` file exists in `/data/conf/venus-influx-loader/`, and if not copies one into that directory/
+the service is started through `/service/venus-influx-loader`, which calls a startup [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-ve-software/recipes-ve/venus-influx-loader/prepare-venus-influx-loader.sh). This makes sure that a default `config.json` file exists in `/data/conf/venus-influx-loader/`, and if not copies one into that directory.
 
 ## influxdb  
-The main configuration file is stored in `/etc/influxdb`. This is on the readonly environment, which is not an issue as there is generally no need to modify the configuration.
+The main configuration file is stored in `/etc/influxdb`. This is on the readonly environment, which is not an issue as there is generally no need to modify the configuration. The default configuration is populated by the build system and the file is available [here](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/influxdb/influxdb/influxdb.conf).
 
 Influxdb is started on port 8086; the RPC service has been moved from 8088 to 8087, due to some other service already using 8088 (INSERT WHICH)
 
 Influxdb is configured to store data in `/data/home/influxdb/storage/`, this should be a symbolic link to some USB storage. The user will need to set this link up, _some future iteration of the system should manage the external storage and define what is used for influxdb and create the symbolic link_.
 
-Influx is started through a `/service/` file and svc. The run script 
+Influx is started through a `/service/` file and svc. The run script calls a prepare [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/influxdb/influxdb/prepare-influxdb.sh) which checks that the influxdb home directory exists.
+
+## Grafana
+The main configuration area for grafana is `/data/conf/grafana`. This is populated at initial start by the [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/grafana/grafana/prepare-grafana.sh) called by the svc run script.
