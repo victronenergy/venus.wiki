@@ -12,7 +12,7 @@ The image consisted of the following components
 
 ## Build
 
-The following branches are used to build a large image.
+The following branches are used to build the image.
 
 ### [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/tree/mbath/grafana-v3.20-12-R1)
 Commits exist to add the following recipes to the build
@@ -37,7 +37,7 @@ Commit to add support for the grafana and associated services starting and stopp
 Each of the three key services, venus-influxdb-loader, influxdb and graffana can be started through the GUI. This causes /service/venus-influx-loader; /service/influxdb; and /service/grafana to be started and stopped. These can manually be started and stopped by using the svc command.
 
 ## Venus-influx-loader
-The configuration file for this is stored in `/data/conf/venus-influx-loader`. The default configuration is pulled in from the receipt and is available [here](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-ve-software/recipes-ve/venus-influx-loader/config.json). This will connect to the local MQTT server, and therefore this must be started. At this time when grafana is started from the GUI, the system does not checked if it is running. A future change could be that on grafana startup, if MQTT is not running then an error should be displayed, or even MQTT started. It is configured to write to influxdb on localhost and port 8086.
+The configuration file for this is stored in `/data/conf/venus-influx-loader`. The default configuration is pulled in from the recipe and is available [here](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-ve-software/recipes-ve/venus-influx-loader/config.json). This will connect to the local MQTT server, and therefore this must be started. At this time when grafana is started from the GUI, the system does not check if it is running. A future change could be that on grafana startup, if MQTT is not running then an error should be displayed, or even MQTT started. It is configured to write to influxdb on localhost and port 8086.
 
 The administration GUI is currently not built and deployed. There are issues with the build of this component within the openembedded build environment, so these need to be resolved. They relate to the build of the GUI element and needing to pre-build components. **_ADD DETAILS_**
 
@@ -50,7 +50,7 @@ The main configuration file is stored in `/etc/influxdb`. This is on the readonl
 
 Influxdb is started on port 8086; the RPC service has been moved from 8088 to 8087, due to some other service already using 8088 (INSERT WHICH)
 
-Influxdb is configured to store data in `/data/home/influxdb/storage/`, this should be a symbolic link to some USB storage. The user will need to set this link up, _some future iteration of the system should manage the external storage and define what is used for influxdb and create the symbolic link_.
+Influxdb is configured to store data in `/data/home/influxdb/storage/`, this should be a symbolic link to some USB storage. The user will need to set this link up, _some future iteration of the system should manage the external storage and define what is used for influxdb and create the symbolic link_. The file system needs to be ext4, as FAT does not allow for setting file permissions, which influxdb needs to do.
 
 Influx is started through a `/service/` file and svc. The run script calls a prepare [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/influxdb/influxdb/prepare-influxdb.sh) which checks that the influxdb home directory exists.
 
