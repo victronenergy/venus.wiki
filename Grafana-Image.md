@@ -58,3 +58,6 @@ Influx is started through a `/service/` file and svc. The run script calls a pre
 The main configuration area for grafana is `/data/conf/grafana`. The svc run script triggers two events.
 * Creates the home directory if it does not already exist via the [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/grafana/grafana/prepare-grafana.sh)
 * Populates the standard configuration, if it does nota already exist through the [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/grafana/grafana/start-grafana.sh)
+
+# Issues
+At present the CerboGX and Ekrano images will not fit on the internal flash, this means that it is only available to run on the RPI images. The reason for this is that at present VenusOS 3.x is shipping with both QT4 and QT6 while the new interface is being built. It might be possible once QT4 is removed that there will be enough flash to handle this large image. 
