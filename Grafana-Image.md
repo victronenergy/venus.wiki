@@ -55,4 +55,6 @@ Influxdb is configured to store data in `/data/home/influxdb/storage/`, this sho
 Influx is started through a `/service/` file and svc. The run script calls a prepare [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/influxdb/influxdb/prepare-influxdb.sh) which checks that the influxdb home directory exists.
 
 ## Grafana
-The main configuration area for grafana is `/data/conf/grafana`. This is populated at initial start by the [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/grafana/grafana/prepare-grafana.sh) called by the svc run script.
+The main configuration area for grafana is `/data/conf/grafana`. The svc run script triggers two events.
+* Creates the home directory if it does not already exist via the [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/grafana/grafana/prepare-grafana.sh)
+* Populates the standard configuration, if it does nota already exist through the [script](https://github.com/victronenergy/meta-victronenergy/blob/mbath/grafana-v3.20-12-R1/meta-third-party/recipes-extended/grafana/grafana/start-grafana.sh)
