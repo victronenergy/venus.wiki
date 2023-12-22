@@ -14,7 +14,7 @@ The image consisted of the following components
 
 The following branches are used to build the image.
 
-### [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy/tree/mbath/grafana-v3.20-12-R1)
+### [meta-victronenergy (mbath/grafana-v3.20-12-R1)](https://github.com/victronenergy/meta-victronenergy/tree/mbath/grafana-v3.20-12-R1)
 Commits exist to add the following recipes to the build
 * go, added recipes from from openembedded-core so as too have the latest available.
 * rust/cargo, added recipes from openembedded-core so as too have the latest available.
@@ -23,14 +23,14 @@ Commits exist to add the following recipes to the build
 * venus-influx-loader, created a new recipe.
 * venus-platform, modified the existing receipts to pull in the below branch.
 
-### [meta-victronenergy-private](https://github.com/victronenergy/meta-victronenergy-private/tree/mbath/grafana-v3.20-8-R1)
+### [meta-victronenergy-private (mbath/grafana-v3.20-8-R1)](https://github.com/victronenergy/meta-victronenergy-private/tree/mbath/grafana-v3.20-8-R1)
 Commits exist to add the following recipes to the build
 * gui, modified the existing recipes to pull in the below branch, to add the Grafana stack to the large menu.
 
-### [gui](https://github.com/victronenergy/gui/tree/mbath/grafana-R1)
+### [gui (mbath/grafana-R1)](https://github.com/victronenergy/gui/tree/mbath/grafana-R1)
 Commit to extend the large menu to allow for starting and stopping the Grafana stack.
 
-### [venus-platform](https://github.com/victronenergy/venus-platform/tree/mbath/grafana)
+### [venus-platform (mbath/grafana)](https://github.com/victronenergy/venus-platform/tree/mbath/grafana)
 Commit to add support for the grafana and associated services starting and stopping.
 
 # Configuration and operation
