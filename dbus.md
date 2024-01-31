@@ -72,7 +72,7 @@ Where `man` is the manufacturer, `[ewi]` can be used to indicate the level of th
 Examples:
 ```
 wakespeed:e-14    => Wakespeed WS500 error code 14, low battery.
-fischerpanda:e-65 => Fischer Panda genset error code, [AC voltage L1 high](https://knowledgebase.fischerpanda.de/?p=259).
+fischerpanda:e-65 => Fischer Panda genset error code, AC voltage L1 high.
 ```
 
 ## System
