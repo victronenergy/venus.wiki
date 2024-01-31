@@ -16,6 +16,7 @@ Disclaimer on the stability of path naming & structure: we give no warranty abou
 
 Index:
 - [generic](#generic-paths)
+- [error codes](#error-codes)
 - [system](#system)
 - [ess](#ess-formerly-called-hub-4)
 - [settings](#settings)
@@ -58,6 +59,21 @@ Index:
 ```
 
 See [[dbus-api]] for more details.
+
+## Error codes
+For Victron devices/services the `ErrorCode` path should be used.
+
+For thirdparty devices the `/Error/n/Id` path should be used.\
+If a device supports only one error code, simply use `/Error/0/Id`.\
+If a device supports multiple error codes, then repeat the path n times, where n should preferably not be higher than 7.\
+The format of the `/Error/n/Id` payload is as follows: `man:[ewi]-code`.\
+Where `man` is the manufacturer, `[ewi]` can be used to indicate the level of the alarm (`e`=error, `w`=warning, `i`=informational), and `code` is the device specific error code/id as found in the manual or on a display of the third party device.
+
+Examples:
+```
+wakespeed:e-14    => Wakespeed WS500 error code 14, low battery.
+fischerpanda:e-65 => Fischer Panda genset error code, [AC voltage L1 high](https://knowledgebase.fischerpanda.de/?p=259).
+```
 
 ## System
 The system service is published by the [dbus-systemcalc-py](https://github.com/victronenergy/dbus-systemcalc-py) process. It takes the various readings like SOC, Battery voltages and other things from other processes, and then republishes these readings on the D-Bus. The System service is also where the System Overview pages in the GUI, and the VRM Dashboard get their data.
