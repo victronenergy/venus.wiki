@@ -68,7 +68,7 @@ If a device supports only one error code, simply use `/Error/0/Id`.\
 If a device supports multiple error codes, then repeat the path n times, where n should preferably not be higher than 7.\
 The format of the `/Error/n/Id` payload is as follows: `man:[ewi]-code`.\
 Where `man` is the manufacturer, `[ewi]` can be used to indicate the level of the alarm (`e`=error, `w`=warning, `i`=informational), and `code` is the device specific error code/id as found in the manual or on a display of the third party device.\
-If there is not error, the `code` should be 0, e.g. `man:e-0`.
+If there is no error, the `code` should be 0, e.g. `man:e-0`.
 
 Examples:
 ```
