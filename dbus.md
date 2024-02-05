@@ -42,6 +42,7 @@ Index:
 - [dcload](#dcload)
 - [evcharger](#evcharger)
 - [rvc](#rvc-xxx)
+- [platform](#platform)
 
 ## Generic paths
 ```
@@ -1386,4 +1387,24 @@ com.victronenergy.rvc
 /Devices/#/DcSource/n/Instance   <-- DC source n instance used in DC_SOURCE_STATUS_* DGNs.
 /Devices/#/DcSource/n/Priority   <-- DC source n priority used in DC_SOURCE_STATUS_* DGNs.
 /Devices/#/TankInstance          <-- Tank instance used in TANK_STATUS DGN.
+```
+
+## platform
+```
+com.victronenergy.platform
+
+Notifications/AcknowledgeAll			<- Send 1 to acknowledge all the alarms
+Notifications/Alarm				<- One of more of the notifications is an alarm that is active and not acknowledged. Tje buzzer/relay is activated (if enabled) and the GUI will automatically switch the notifications page.
+Notifications/Alert				<- There are active notifications but alarms are acknowledged or there are only warnings. 
+Notifications/NumberOfActiveNotifications	<- Number of active notifications
+Notifications/NumberOfNotifications 		<- Number of total notifications
+Notifications/[0-19]/Acknowledged		<- Acknowledged status
+Notifications/[0-19]/Active			<- Condition that triggered the alarm remains active [1] or not [0] 
+Notifications/[0-19]/AlarmValue			<- Value of the alarm item/trigger
+Notifications/[0-19]/DateTime			<- Notification creation date and time
+Notifications/[0-19]/Description		<- Description of the alarm/notification, translated to the language selected in the GUI
+Notifications/[0-19]/Service			<- Service name of the product/service that triggered the notification
+Notifications/[0-19]/Trigger			<- Item of the service that contains the alarm status
+Notifications/[0-19]/Type			<- Type of notification 0: Warning, 1: Alarm, 2: Notification
+Notifications/[0-19]/Value			<- Value that caused the alarm at the moment the it was triggered, for example, the temperature on a high temperature alarm
 ```
