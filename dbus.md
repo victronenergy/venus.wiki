@@ -892,9 +892,9 @@ This includes the Orion XS non-isolated DC/DC charger.
 ```
 com.victronenergy.dcdc
 /Capabilities/Capabilities1
-/Dc/0/Current                <- Actual battery charging current
-/Dc/0/Power                  <- Battery power
-/Dc/0/Voltage                <- Battery voltage
+/Dc/0/Current                <- Output current
+/Dc/0/Power                  <- Output power
+/Dc/0/Voltage                <- Output voltage
 /Dc/In/I                     <- Input current
 /Dc/In/P                     <- Input power
 /Dc/In/V                     <- Input voltage
@@ -904,12 +904,7 @@ com.victronenergy.dcdc
 /Settings/DeviceFunction     <- 0=Charger(=Alternator), 1=PSU(=dcdc)
 /State                       <- 0=Off
                                 2=Fault
-                                3=Bulk
-                                4=Absorption
-                                5=Float
-                                6=Storage
-                                7=Equalize
-                              252=External control
+                               11=Psu
 ```
 
 ## PV Inverters
