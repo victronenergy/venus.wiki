@@ -1406,8 +1406,8 @@ com.victronenergy.rvc
 com.victronenergy.platform
 
 Notifications/AcknowledgeAll			<- Send 1 to acknowledge all the alarms
-Notifications/Alarm				<- One of more of the notifications is an alarm that is active and not acknowledged. Tje buzzer/relay is activated (if enabled) and the GUI will automatically switch the notifications page.
-Notifications/Alert				<- There are active notifications but alarms are acknowledged or there are only warnings. 
+Notifications/Alarm				<- One of more of the notifications is an alarm that is active and not acknowledged. The buzzer/relay is activated (if enabled) and the GUI will automatically switch the notifications page.
+Notifications/Alert				<- There are active notifications, not acknowledged warnings. The buzzer/relay is NOT activated and the GUI will not open the notifications page.
 Notifications/NumberOfActiveNotifications	<- Number of active notifications
 Notifications/NumberOfNotifications 		<- Number of total notifications
 Notifications/[0-19]/Acknowledged		<- Acknowledged status
