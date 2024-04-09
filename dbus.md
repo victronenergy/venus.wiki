@@ -138,6 +138,10 @@ DC & battery related paths:
 /Dc/Vebus/Current              <- charge/discharge current from
                                   the VE.Bus system
 /Dc/Vebus/Power                <- same, but then the power
+
+/Dc/InverterCharger/Power      <- The overall power used by inverter/chargers, including Multi, Multi RS, Inverter RS and other inverters
+                                  Use this instead of the Vebus power, or Service, when showing a system overview.
+/Dc/InverterCharger/Current    <- The current value for the above power 
 ```
 
 IO / hardware abstraction:
