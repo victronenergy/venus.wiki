@@ -237,6 +237,7 @@ Other:
 ```
 /SystemType                       -> Text string indicating hub-type corresponding with /Hub
 /Hub                              -> 1: Hub-1, 2: Hub-2, 3: Hub-3, 4: ESS
+/VebusInstance                    -> The VRM DeviceInstance of the VE.Bus service; for use over mqtt.
 /VebusService                     -> Returns the service name of the vebus service
 /PvInvertersProductIds            -> Returns a list of product ids for connected PV-inverters
 /AutoSelectedBatteryMeasurement   -> The service used for battery voltage measurements and V-sense synchronisation.
