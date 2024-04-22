@@ -1152,6 +1152,7 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 /Engine/OperatingHours      <- in seconds
 /Engine/Speed               <- rpm
 /Engine/WindingTemperature  <- °C
+/Engine/Starts              <- absolute count  
 ```
 
 ## Generator start/stop
