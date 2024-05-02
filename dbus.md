@@ -1242,7 +1242,7 @@ DC meter:
 /Alarms/LowTemperature       <- Low temperature alarm
 /Alarms/HighTemperature      <- High temperature alarm
 
-Wakespeed WS500:
+Wakespeed WS500/Arco Zeus:
 /Engine/Speed                <- Engine RPN
 /FieldDrive                  <- Current limit in %
 /Speed                       <- Alternator RPM
