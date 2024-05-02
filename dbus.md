@@ -1222,7 +1222,7 @@ Note for the above broadcast-paths: the device instance as configured for the gx
 
 ## alternator-and-dcsource
 
-Alternators can be a digital interface to an alternator controller; such as the Wakespeed WS500 for which integration is coming. They can also be an OrionXS DC/DC charger. And otherwise a Victron SmartShunt configured to be an energy meter rather than a battery monitor.
+Alternators can be a digital interface to an alternator controller; such as the Wakespeed WS500 and Arco Zeus controllers. They can also be an OrionXS DC/DC charger. And otherwise a Victron SmartShunt configured to be an energy meter rather than a battery monitor.
 
 ```
 alternator is com.victronenergy.alternator
