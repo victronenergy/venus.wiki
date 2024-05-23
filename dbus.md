@@ -41,6 +41,7 @@ Index:
 - [dcsystem](#dcsystem)
 - [dcload](#dcload)
 - [evcharger](#evcharger)
+- [switch](#switch)
 - [rvc](#rvc-xxx)
 - [platform](#platform)
 
@@ -1387,6 +1388,37 @@ com.victronenergy.evcharger
                                14=overheating detected, 15-19=reserved,
                                20=charging limit
 ```
+
+## switch
+```
+com.victronenergy.switch
+
+Generic:
+
+/ShowCurrent    <-- ??
+/ShowVoltage    <-- ?? 
+/NrOfChannels   <-- the number of channels
+/MinFuse        <-- ??
+/MaxFuse        <-- ??
+/State          <--
+
+Per channel:
+
+/Channel/x/CustomName     <-- the label
+/Channel/x/Dimming        <-- 0 to 100%, read/write. Optional: only on d-bus for dimmable outputs.
+/Channel/x/Function       <-- 0 = momentary, 1 = latching, 2 = dimmable
+/Channel/x/State          <-- ??
+/Channel/x/Status         <-- ??
+
+Optional channels:
+When the switch doesn't have these features, the path doesn't exist.
+
+/Channel/x/Fuse           <-- ?? indicates if fuse is tripped or not?
+/Channel/x/Temperature    <-- temperature of the switch,
+/Channel/x/Voltage        <-- voltage of its output
+/Channel/x/Current        <-- the current in amps. optional
+```
+
 
 ## rvc-xxx
 
