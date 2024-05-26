@@ -9,10 +9,13 @@ For questions, use the [mailing list](https://groups.google.com/forum/#!forum/vi
 
 Note that this page refers to Venus devices in General, not only the CCGX or Venus GX.
 
+## Contents
+
 - [1. What's involved](#1-whats-involved)
 - [2. Developing a driver](#2-developing-a-driver)
 - [3. Installing a driver](#3-installing-a-driver)
 - [4. Stability - exceptions handling](#4-stability---exceptions-handling)
+- [5. Logging]
 
 ## 1. What's involved
 To show the data on the GUI, it first needs to be made available on the D-Bus. D-Bus is the internal databus within Venus. The drivers publish their information on it, and the GUI, and also the ModbusTCP bridge for example, take the data from it. Messages can be sent back on it when the user changes a setting in the device. A schematic overview is given [here](https://www.victronenergy.com/live/open_source:ccgx:start), the specs of how we use D-Bus are [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus), and a list of parameters on D-Bus is here: [[dbus]].
@@ -149,3 +152,9 @@ In more detail:
 
 - without proper precautions, a thread can crash without taking down the full process with it: not good, a complete crash is better. See `daemon=True`, for Python.
 - when you use `gobject.timeout_add`, then the callback you specify must return `True` if it wants to be rescheduled. But if there is an exception in that callback that is not handled, the callback is not rescheduled. The main thread continues running though; leaving the program hanging. We have [exit_on_error()](https://github.com/victronenergy/velib_python/blob/master/ve_utils.py) for that.
+
+## 5. Logging
+
+Its about logging, but also about how important it is and how to make sure that any code added never fills up the data partition.
+
+This chapter needs to be written in more detail, but here is its contents: https://github.com/henne49/dbus-opendtu/issues/173
