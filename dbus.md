@@ -1130,7 +1130,7 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 /Dc/0/Current               <- DC output current, A
 /HeatsinkTemperature        <- °C
 
-/AutoStart                  <- 0=Disabled; 1=Enabled (read-only)
+/RemoteStartModeEnabled     <- 0=Disabled; 1=Enabled (read-only)
                                Needs to be 1 in order to start generator using the /Start path.
                                For Fischer Panda the autostart feature can only be enabled from fpContol panel.
 /ErrorCode                  <- 0=No error
