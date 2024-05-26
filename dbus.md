@@ -1132,15 +1132,18 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 
 /RemoteStartModeEnabled     <- 0=Disabled; 1=Enabled (read-only)
                                Needs to be 1 in order to start generator using the /Start path.
-                               For Fischer Panda the autostart feature can only be enabled from fpContol panel.
+                               For Fischer Panda the remote start mode feature can only be enabled from fpContol panel.
+/SetRemoteStartMode         <- (Optional) Engage genset controller mode, which enables remote start/stop; Write 1 to enable
+                               The path is only available for genset controllers, that support that functionality.
+
 /ErrorCode                  <- 0=No error
                                1..166: Fischer Panda error codes
                                0x1000...0x2000: DSE error codes
                                >=0x1000000: Hatz error codes
 /ModuleId                   <- Internal Fischer Panda module Id
-/Start                      <- Start genset; 0=Stop; 1=Start; /AutoStart must be 1
+/Start                      <- Start genset; 0=Stop; 1=Start; /RemoteStartModeEnabled must be 1
                                Note that the /Start item is controlled by the generator start/stop service as
-                               long as /Autostart is set to 1. Manually starting/stopping the generator needs 
+                               long as /RemoteStartModeEnabled is set to 1. Manually starting/stopping the generator needs 
                                to be done by writing to com.victronenergy.generator.startstop1/ManualStart.
 /StarterVoltage             <- Starter battery voltage
 /StatusCode                 <- 0=Standby; 1..7=Startup; 8=Running; 9=Stopping; 10=Error
