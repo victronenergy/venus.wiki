@@ -1,13 +1,12 @@
 ## Intro
-Every once and a while I get a question similar to 'Hi, I have the idea to read data from sensors such and such (for example tank senders) and I want to show that information on a CCGX, how can I do that?', or 'Hi, how can I make the CCGX read data from my ModbusTCP enabled generator?'.
+Every once and a while we get a question similar to 'Hi, I have the idea to read data from sensors such and such (for example tank senders) and I want to show that information on a CCGX, how can I do that?', or 'Hi, how can I make the CCGX read data from my ModbusTCP enabled generator?'.
 
-On this page I'll give points on where to start with that.
+This document has various pointers on how to do that.
 
 Please feel free to improve this text to make it easier to understand for a newcomer! Writing these types of explanations while head deep inside is not so easy.
 
-For questions, use the [mailing list](https://groups.google.com/forum/#!forum/victron-dev-venus).
+For questions, use the [the modifications section on Victron Community](https://community.victronenergy.com/spaces/31/mods.html).
 
-Note that this page refers to Venus devices in General, not only the CCGX or Venus GX.
 
 ## Contents
 
