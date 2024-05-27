@@ -1136,10 +1136,10 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 /SetRemoteStartMode         <- (Optional) Engage genset controller mode, which enables remote start/stop; Write 1 to enable
                                The path is only available for genset controllers, that support that functionality.
 
-/ErrorCode                  <- 0=No error
-                               1..166: Fischer Panda error codes
-                               0x1000...0x2000: DSE error codes
-                               >=0x1000000: Hatz error codes
+/Error/0/Id                 <- ""=No error (see error codes section on the top of this page for more details)
+                               "fischerpanda:e-": Fischer Panda error codes
+                               "dse:e-": DSE error codes
+                               "hatz:[we]-": Hatz warning/error codes
 /ModuleId                   <- Internal Fischer Panda module Id
 /Start                      <- Start genset; 0=Stop; 1=Start; /RemoteStartModeEnabled must be 1
                                Note that the /Start item is controlled by the generator start/stop service as
