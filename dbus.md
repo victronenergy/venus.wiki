@@ -1133,7 +1133,7 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 /RemoteStartModeEnabled     <- 0=Disabled; 1=Enabled (read-only)
                                Needs to be 1 in order to start generator using the /Start path.
                                For Fischer Panda the remote start mode feature can only be enabled from fpContol panel.
-/SetRemoteStartMode         <- (Optional) Engage genset controller mode, which enables remote start/stop; Write 1 to enable
+/EnableRemoteStartMode      <- (Optional) Engage genset controller mode, which enables remote start/stop; Write 1 to enable
                                The path is only available for genset controllers, that support that functionality.
 
 /Error/0/Id                 <- ""=No error (see error codes section on the top of this page for more details)
