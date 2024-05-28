@@ -79,6 +79,8 @@ Examples:
 "fischerpanda:e-65" => Fischer Panda genset error code, AC voltage L1 high.
 ```
 
+Translating the code into a human readable string is done by venus-platform; and it uses the library in veutil for that. See for example this file: https://github.com/victronenergy/veutil/blob/c6d074ea9bef414e42da81c13e390c559a11204c/src/qt/genset_error.cpp, currently not yet in master.
+
 ## System
 The system service is published by the [dbus-systemcalc-py](https://github.com/victronenergy/dbus-systemcalc-py) process. It takes the various readings like SOC, Battery voltages and other things from other processes, and then republishes these readings on the D-Bus. The System service is also where the System Overview pages in the GUI, and the VRM Dashboard get their data.
 
