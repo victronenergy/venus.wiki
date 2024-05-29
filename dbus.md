@@ -1325,7 +1325,7 @@ fuelcell is com.victronenergy.fuelcell
 ## motordrive
 
 ```
-This section defines the new B2K based motor drive paths, however com.victronenergy.motordrive has existed for a while although not very common, there is an existing profile, see vrmlogger datalist.py for example.
+This section defines the new N2K based motor drive paths, however com.victronenergy.motordrive has existed for a while although not very common, there is an existing profile, see vrmlogger datalist.py for example.
 
 /Dc/0/Voltage              <-- V DC
 /Dc/0/Current              <-- A, can be negative and positive depending on if regeneration works.
