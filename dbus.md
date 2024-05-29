@@ -37,7 +37,7 @@ Index:
 - [alternator, dcsource](#alternator-and-dcsource)
 - [fuelcell](#fuelcell)
 - [dcsource](#dcsource)
-- motordrive - com.victronenergy.motordrive (though not very common, this is an existing profile, see vrmlogger datalist.py for example)
+- [motordrive](#motordrive)
 - [dcsystem](#dcsystem)
 - [dcload](#dcload)
 - [evcharger](#evcharger)
@@ -1321,6 +1321,22 @@ fuelcell is com.victronenergy.fuelcell
 /Alarms/LowTemperature     <-- Low temperature alarm
 /Alarms/HighTemperature    <-- High temperature alarm
 ```
+
+## motordrive
+
+```
+This section defines the new B2K based motor drive paths, however com.victronenergy.motordrive has existed for a while although not very common, there is an existing profile, see vrmlogger datalist.py for example.
+
+/Dc/0/Voltage              <-- V DC
+/Dc/0/Current              <-- A, can be negative and positive depending on if regeneration works.
+/Dc/0/Temperature          <-- Degrees centigrade, temperature of the motor
+/Controller/Temperature    <-- Temperature as reported by the controller
+/Coolant/Temperature       <-- Temperature of the coolant
+/Motor/Temperature         <-- Temperature as reported bu the motor 
+/Motor/RPM                 <-- Motor speed
+/Motor/Direction           <-- Direction the motor is spinning, forward or revrse
+```
+
 
 ## dcsystem
 
