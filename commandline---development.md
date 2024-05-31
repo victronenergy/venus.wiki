@@ -7,101 +7,113 @@ Note that below examples use [DbusCli](http://code.google.com/p/dbus-tools/wiki/
 
 Get a list of all dbus services
 
-<code>
+```bash
 dbus -y
-</code>
+```
 
-Get all paths of the com.victronenergy.settings service
+Get all paths of the `com.victronenergy.settings` service
 
-<code>
+```bash
 dbus -y com.victronenergy.settings
-</code>
+```
 
 Read a value
 
-<code>
+```bash
 dbus -y com.victronenergy.settings /Settings/Logscript/Enabled GetValue
-</code>
+```
 
 Read all values (works with most services, except some of the Python services including localsettings).
 
-  dbus -y com.victronenergy.solarcharger.ttyO2 / GetValue
+```bash
+dbus -y com.victronenergy.solarcharger.ttyO2 / GetValue
+```
   
 Write a value
 
-<code>
+```bash
 dbus -y com.victronenergy.settings /Settings/Logscript/Enabled SetValue %1
-</code>
+```
 
 See the dbus interface
 
-<code>
+```bash
 dbus -y com.victronenergy.settings /Settings/Logscript/Enabled
-</code>
+```
 
 ### dbus-spy
-dbus-spy is an ncurses tool, which shows a list of all com.victronenergy.* services on the D-Bus, and all paths and values within each service. The values are updated in real-time and can be changed. 
+`dbus-spy` is an ncurses tool, which shows a list of all `com.victronenergy.*` services on the D-Bus, and all paths and values within each service. The values are updated in real-time and can be changed. 
 
 The interface works somewhat like the CCGX gui:
 * up/down keys: move up and down in the menus
 * right/left: move in and out submenus
 * enter: enter a submenu or change a value.
-* 't': switch between values and texts.
-* ctrl-c or 'q': close the application
+* `t`: switch between values and texts.
+* `ctrl` + `c` or `q`: close the application
 
 Besides above there is also the very cool Favorites
 function. See `f` and `F` in the [Readme](https://github.com/victronenergy/dbus-spy/blob/master/README.md) for details.
 
-Caveat: by default dbus-spy will only show the values of D-Bus services which support a GetValue on '/', because finding all paths without this feature will take a long time, and a lot of D-Bus communication. If you want the content of the other services as well, start dbus-spy with the -i option and be patient.
+Caveat: by default `dbus-spy` will only show the values of D-Bus services which support a `GetValue` on `/`, because finding all paths without this feature will take a long time, and a lot of D-Bus communication. If you want the content of the other services as well, start `dbus-spy` with the `-i` option and be patient.
 
 ### dbus-send examples
-dbus-send is a faster, but somewhat more complicated to use, alternative for dbus-cli as used in previous paragraph.
+`dbus-send` is a faster, but somewhat more complicated to use, alternative for `dbus-cli` as used in previous paragraph.
 
+```bash
+dbus-send --system --dest=com.victronenergy.settings /Settings/System/RemoteSupportPort com.victronenergy.BusItem.SetValue variant:int32:67
+
+dbus-send --system --dest=com.victronenergy.settings /Settings/System/RemoteSupportPort com.victronenergy.BusItem.GetValue
+
+dbus-send --system --print-reply --dest=com.victronenergy.settings /Settings/System/LogLevel com.victronenergy.BusItem.SetValue variant:int32:0
+
+dbus-send --system --print-reply --dest=com.victronenergy.settings /Settings/System/LogLevel com.victronenergy.BusItem.SetValue variant:int32:0
+
+dbus-send --system --print-reply --dest=net.connman /net/connman/technology/wifi net.connman.Technology.SetProperty string:"Powered" variant:boolean:true
+
+dbus-send --system --print-reply --dest=net.connman /net/connman/ net.connman.Technology.SetProperty string:"Powered" variant:boolean:true
 ```
-  dbus-send --system --dest=com.victronenergy.settings /Settings/System/RemoteSupportPort com.victronenergy.BusItem.SetValue variant:int32:67
 
-  dbus-send --system --dest=com.victronenergy.settings /Settings/System/RemoteSupportPort com.victronenergy.BusItem.GetValue
+**Connmand Manager**
+```bash
+dbus-send --system --type=method_call --print-reply --dest=net.connman  net.connman.Manager.GetProperties
+dbus-send --system --type=method_call --print-reply --dest=net.connman net.connman.Manager.GetTechnologies
+dbus-send --system --type=method_call --print-reply --dest=net.connman net.connman.Manager.GetServices
 
-  dbus-send --system --print-reply --dest=com.victronenergy.settings /Settings/System/LogLevel com.victronenergy.BusItem.SetValue variant:int32:0
+dbus-send --system --type=method_call --print-reply --dest=net.connman  / net.connman.Technology.Scan
 
-  dbus-send --system --print-reply --dest=com.victronenergy.settings /Settings/System/LogLevel com.victronenergy.BusItem.SetValue variant:int32:0
-
-  dbus-send --system --print-reply --dest=net.connman /net/connman/technology/wifi net.connman.Technology.SetProperty string:"Powered" variant:boolean:true
-
-  dbus-send --system --print-reply --dest=net.connman /net/connman/ net.connman.Technology.SetProperty string:"Powered" variant:boolean:true
-
-Connmand Manager
-  dbus-send --system --type=method_call --print-reply --dest=net.connman  net.connman.Manager.GetProperties
-  dbus-send --system --type=method_call --print-reply --dest=net.connman net.connman.Manager.GetTechnologies
-  dbus-send --system --type=method_call --print-reply --dest=net.connman net.connman.Manager.GetServices
-
-  dbus-send --system --type=method_call --print-reply --dest=net.connman  / net.connman.Technology.Scan
-
-  dbus-send --system --type=method_call --print-reply --dest=com.victronenergy.qwacs /Manager com.victronenergy.manager.TestArray
-  dbus-send --system --type=method_call --print-reply --dest=com.victronenergy.qwacs /Gateway com.victronenergy.gateway.GetUplink
+dbus-send --system --type=method_call --print-reply --dest=com.victronenergy.qwacs /Manager com.victronenergy.manager.TestArray
+dbus-send --system --type=method_call --print-reply --dest=com.victronenergy.qwacs /Gateway com.victronenergy.gateway.GetUplink
+```
 
 **Connmand Service**
-  dbus-send --system --type=method_call --print-reply --dest=net.connman net.connman.Service.GetProperties
+```bash
+dbus-send --system --type=method_call --print-reply --dest=net.connman net.connman.Service.GetProperties
+```
 
 **Connman NTP**
-  dbus-send --system --type=method_call --print-reply --dest=net.connman  org.freedesktop.DBus.Introspectable.Introspect
+```bash
+dbus-send --system --type=method_call --print-reply --dest=net.connman  org.freedesktop.DBus.Introspectable.Introspect
 
-  dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Clock.GetProperties
+dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Clock.GetProperties
 
-  dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Clock.SetProperty string:"Timezone" variant:string:"Europe/Amsterdam"
+dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Clock.SetProperty string:"Timezone" variant:string:"Europe/Amsterdam"
 
-  dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Clock.SetProperty string:"Timerservers" array:string:"0.pool.ntp.org","1.pool.ntp.org"
+dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Clock.SetProperty string:"Timerservers" array:string:"0.pool.ntp.org","1.pool.ntp.org"
+```
 
 **udev mount**
-  dbus-send --system --type=signal / com.victronenergy.udev.mount string:$DEVNAME string:"/media/$name"
+```bash
+dbus-send --system --type=signal / com.victronenergy.udev.mount string:$DEVNAME string:"/media/$name"
+```
 
 **udev umount**
-  dbus-send --system --type=signal / com.victronenergy.udev.umount string:$DEVNAME string:"/media/$name"
+```bash
+dbus-send --system --type=signal / com.victronenergy.udev.umount string:$DEVNAME string:"/media/$name"
 ```
 
 ### Managing services
 
-```
+```bash
 svstat /service/logscript
 svstat /service/*
 svc -d /service/logscript
@@ -109,7 +121,7 @@ svc -u /service/logscript
 ```
 
 ### Reading log files
-```
+```bash
 tail -F /log/logscript/current | tai64nlocal
 more /log/mk2/current | tai64nlocal
 tail /log/*/current | tai64nlocal
@@ -121,45 +133,51 @@ for file in `ls /log/*/current`; do echo "cleared log at `date`" > $file; done
 ```
 
 ### Analyzing logfiles quickly
-```
 Configure the ipaddress:
-  export CURRENTIP=192.168.4.108
-  
-First arrange auto-login by using ssh-copy-id to all ipnumbers you want to look at.
-  ssh-copy-id root@$CURRENTIP  
-  
+```bash
+export CURRENTIP=192.168.4.108
+```
+
+First arrange auto-login by using `ssh-copy-id` to all ipnumbers you want to look at.
+```bash
+ssh-copy-id root@$CURRENTIP  
+```
+
 Check that you have the right one
-  ssh root@$CURRENTIP "ifconfig"
-  
+```bash
+ssh root@$CURRENTIP "ifconfig"
+```
+
 Then copy past below lines.
-  ssh root@$CURRENTIP "cat /log/vrmlogger/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/vrmpubnub/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/mk2/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/dbus-pvinverter-vebus/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/dbus-systemcalc-py/* | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/vecan/* | tai64nlocal"    (note, starting message is not in the logs)
-  ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal"
-  ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal | grep Aligment"
+```bash
+ssh root@$CURRENTIP "cat /log/vrmlogger/* | tai64nlocal"
+ssh root@$CURRENTIP "cat /log/vrmpubnub/* | tai64nlocal"
+ssh root@$CURRENTIP "cat /log/mk2/* | tai64nlocal"
+ssh root@$CURRENTIP "cat /log/dbus-pvinverter-vebus/* | tai64nlocal"
+ssh root@$CURRENTIP "cat /log/dbus-systemcalc-py/* | tai64nlocal"
+ssh root@$CURRENTIP "cat /log/vecan/* | tai64nlocal"    (note, starting message is not in the logs)
+ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal"
+ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal | grep Aligment"
 ```
 
 ### Opkg
 
 #### Introduction
 
-opkg is the package manager we use in Venus OS, and consists of two parts: the opkg tools in Venus OS itself, and the available precompiled package repository online. Its similar to apt-get.
+`opkg` is the package manager we use in Venus OS, and consists of two parts: the `opkg` tools in Venus OS itself, and the available precompiled package repository online. Its similar to `apt-get`.
 
 Use the package manager to install optional extra features.
 
-Warning: for something to be opkg-installable, it needs to be pre-built by us and available in the online repository. And unlike Rasbian or Ubuntu and so forth, we do not feature an overcomplete repository of installable packages. Use the opkg list command to see what is available. The list of packages that we defined to be available for opkg install is [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-packagegroups/packagegroup-venus-optional-packages.bb).
+Warning: for something to be opkg-installable, it needs to be pre-built by us and available in the online repository. And unlike Rasbian or Ubuntu and so forth, we do not feature an overcomplete repository of installable packages. Use the `opkg list` command to see what is available. The list of packages that we defined to be available for `opkg install` is [here](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-venus/recipes-packagegroups/packagegroup-venus-optional-packages.bb).
 
-Note that Venus updates are image based, therefore (a) anything you install using opkg will be gone after a firmware update and (b) we do not used opkg to install updates. See the root access instruction for more information.
+Note that Venus updates are image based, therefore (a) anything you install using `opkg` will be gone after a firmware update and (b) we do not used `opkg` to install updates. See the root access instruction for more information.
 
 #### Steps
 
 To use it, first set the right feed. It must match the location from which you installed the
 image. Typically thats `release` for official releases. And `candidate` for beta versions:
 
-```
+```bash
 # when running a beta version:
 /opt/victronenergy/swupdate-scripts/set-feed.sh candidate
 
@@ -171,21 +189,21 @@ Above will also make sure the filesystems is expanded to be 100% of the partitio
 
 Next, update the package list, this command fetches the list of available packages
 from the online repository: it requires an internet connection.
-<code>
+```bash
 opkg update
-</code>
+```
 
 Now, you can list and grep available packages, for example like such:
-<code>
+```bash
 opkg list | grep gdb
-</code>
+```
 
 Then install a package
-<code>
+```bash
 opkg install [name of package here]
-</code>
+```
 
-Or, see versions of all installed packages:
+or, see versions of all installed packages
 ```
 root@ccgx:~# opkg list-installed
 base-files - 3.0.14-r76
@@ -202,7 +220,7 @@ zip - 3.0-r1
 
 
 ### CPU speed
-<code>
+```bash
 root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./scaling_available_governors
 conservative userspace powersave ondemand performance
 root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# echo performance > ./scaling_governor
@@ -210,7 +228,7 @@ root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./scaling_governor
 performance
 root@CCGX:/sys/devices/system/cpu/cpu0/cpufreq# cat ./cpuinfo_cur_freq
 600000
-</code>
+```
 
 ### ttys, serial port & serial-starter
 
@@ -218,13 +236,13 @@ The serial starter takes care of starting the drivers for built-in ttys (VE.Dire
 
 To work on a port yourself, you need to tell serial-starter to leave a tty alone. These commands exist for that purpose:
 
-```
+```bash
 /opt/victronenergy/serial-starter/stop-tty.sh ttyUSB0
 /opt/victronenergy/serial-starter/start-tty.sh ttyUSB0
 ```
 
 Once serial-starter has backed off (tip: use ps to make sure), some example commands that can be used to see the output are these:
-```
+```bash
 root@raspberrypi2:~# stty -F /dev/ttyUSB0 115200
 root@raspberrypi2:~# cat /dev/ttyUSB0 
 /XMX5LGBBFG1009224834
@@ -243,7 +261,7 @@ Google socat and tee for more details; here a small reminder for myself:
 
 Create two interlinked virtual serial ports
 
-```
+```bash
 $ socat -d -d pty,raw,echo=0 pty,raw,echo=0
 2019/09/01 19:16:18 socat[20448] N PTY is /dev/pts/4
 2019/09/01 19:16:18 socat[20448] N PTY is /dev/pts/6
@@ -251,18 +269,18 @@ $ socat -d -d pty,raw,echo=0 pty,raw,echo=0
 ```
 
 In another terminal, link the outside port to one of them; and to a file.
-```
+```bash
 cat /dev/ttycan1 | tee /dev/pts/4 incoming.txt
 ```
 
 In yet another, the other way around:
-```
+```bash
 cat /dev/pts/4 | tee /dev/ttycan1 outgoing.txt
 ```
 
 Lastly, start the userland program on the other pty. In my case, I was
 testing the slcan driver:
-```
+```bash
 slcand -o -f -t hw -s 5 /dev/pts/6 can1
 ```
 
@@ -274,9 +292,9 @@ all the time.
 
 So instead, stop ppp, and use its interface:
 
-```
+```bash
 svc -d /service/ppp
 screen /dev/modem
 ```
 
-To get out of screen, use ctrl-a d to get back into the shell. And then don't forget to kill screen if you're done. Or kill it, with ctrl-a, ctrl \, y.
+To get out of `screen` and keep it running in the background use `ctrl` + `a` followed by `d` and you will to get back into the shell. Don't forget to kill `screen` if you're done. To do so run `screen -r` to reattach the `screen` session and use `ctrl` + `a`, `ctrl` + `y` or `ctrl` + `c` to kill it.
