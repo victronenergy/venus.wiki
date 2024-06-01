@@ -124,10 +124,10 @@ You may wish to add a driver that doesn't connect to a serial port and, thus, is
 
 For these situations, follow these steps:
 
-1. Set up your new driver under the `/data` disk so that it will survive software updates.
+1. Install you code on the `/data` disk so that it will survive software updates.
 2. Add a `run` script in your service's directory that [daemontools](https://cr.yp.to/daemontools.html) can use to invoke your service.
 3. Optionally, add a `log/run` script that [daemontools](https://cr.yp.to/daemontools.html) can use to turn on log management for your service.  See the [daemontools FAQ](https://cr.yp.to/daemontools/faq.html) or another Venus service for an example of how to do this.
-4. Symlink your service directory to `/service` so that it will be invoked automatically at startup.
+4. UPDATED 2024-06-01: Symlink your service directory to `/opt/victronenergy/service` so that it will be invoked automatically at startup. Note to not symlink to a folder in `/service`, since that is a tempfs overlay. Details [here](https://github.com/victronenergy/meta-victronenergy/commit/7c45ff619fc0121da4d071e8c1158a43d9014281).
 5. Optionally, add some shell script logic to `/data/rc.local` to re-symlink your service if the symlink goes missing.  `rc.local` is invoked at system startup and survives new Venus updates, whereas your symlink will not survive.  By adding a check in `rc.local` you can ensure your service will be scheduled to start again after upgrade.
 
 ### How to make changes that don't get lost on a firmware update
