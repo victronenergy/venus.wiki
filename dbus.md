@@ -115,8 +115,8 @@ AC related paths:
 /Ac/Genset/ProductId
 /Ac/Genset/DeviceType
 /Ac/Grid/*                      <- Same subpaths as /Ac/Consumption, and two more:
-/Ac/Grid/ProductId
-/Ac/Grid/DeviceType
+/Ac/Grid/ProductId              <- Meter product id
+/Ac/Grid/DeviceType             <- Meter device type. Invalid if Grid is not measured by an energy meter. 0 for generic grid meter.
 /Ac/PvOnGenset/*                <- Same subpaths as /Ac/Consumption
 /Ac/PvOnGrid/*                  <- Same subpaths as /Ac/Consumption
 /Ac/PvOnOutput/*                <- Same subpaths as /Ac/Consumption
