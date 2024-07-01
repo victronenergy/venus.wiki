@@ -1293,6 +1293,13 @@ OrionXS:
 /Settings/BmsPresent         <- A bms is controlling the DCDC charger; This enables automatically if NetworkMode indicates BMS is present.
 /Settings/DeviceFunction     <- 0=Charger(=Alternator), 1=PSU(=dcdc)
 /Settings/ChargeCurrentLimit <- Maximum configured charge current of controller.
+/Settings/MonitorMode        <- Specifies type of DC source
+                                -1=DC Generator
+                                -2=AC Charger
+                                -3=DC/DC Charger
+                                -4=Water Generator
+                                -7=Shaft Generator
+                                -8=Wind Charger
 /State                       <- 0=Off
                                 2=Fault
                                 3=Bulk
