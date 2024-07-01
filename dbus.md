@@ -36,7 +36,6 @@ Index:
 - [vecan-xxx](#vecan-xxx)
 - [alternator, dcsource](#alternator-and-dcsource)
 - [fuelcell](#fuelcell)
-- [dcsource](#dcsource)
 - [motordrive](#motordrive)
 - [dcsystem](#dcsystem)
 - [dcload](#dcload)
