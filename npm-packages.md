@@ -1,0 +1,33 @@
+This page contains various details on how to handle npm packages.
+
+### Log
+
+```
+git clone https://github.com/SignalK/signalk-server.git
+cd ./signalk-server
+wget https://raw.githubusercontent.com/victronenergy/meta-victronenergy/master/meta-third-party/recipes-extended/signalk-server/signalk-server/add-venus-os-preinstalled-plugins.patch
+git apply ./add-venus-os-preinstalled-plugins.patch
+npm install --production
+```
+### how does Venus OS build an npm package?
+
+The npm class in OE was so slow, that we made a new implementation, see here:
+https://github.com/victronenergy/meta-victronenergy/blob/master/meta-third-party/classes/npm-online-install.bbclass
+
+So, any recipe using that class, is built using the code in that file.
+
+Most important to know, is that this is how its installed:
+
+`npm install --arch=xxx --target_arg=xxx --production`
+
+That excludes any dev dependencies, and also excludes any optional dependencies.
+
+### npm-shrinkwrap.json
+
+Each recipe should contain an npm-shrinkwrap.json.
+
+The purpose of having that is having installable builds. Instead of whenever doing a Venus OS build, having the npm installed take the latest versions of any packages as defined in the package/package.json file.
+
+Some work was done to make that work right, see:
+- https://github.com/victronenergy/meta-victronenergy/commit/ae19f3d12abe9e330ac8feea3cd825c50b07699e
+- https://github.com/victronenergy/venus/issues/1129
