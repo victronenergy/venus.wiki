@@ -1,6 +1,6 @@
 This page contains various details on how to handle npm packages.
 
-### Log
+### Example log of making a new npm-shrinkwrap
 
 ```
 git clone https://github.com/SignalK/signalk-server.git
@@ -8,7 +8,16 @@ cd ./signalk-server
 wget https://raw.githubusercontent.com/victronenergy/meta-victronenergy/master/meta-third-party/recipes-extended/signalk-server/signalk-server/add-venus-os-preinstalled-plugins.patch
 git apply ./add-venus-os-preinstalled-plugins.patch
 npm install --production
+npm shrinkwrap
 ```
+Now there will be a npm-shrinkwrap.json file, that can be copied into the recipe.
+
+A nice tool to check it all is:
+
+```
+npm outdated
+```
+
 ### how does Venus OS build an npm package?
 
 The npm class in OE was so slow, that we made a new implementation, see here:
