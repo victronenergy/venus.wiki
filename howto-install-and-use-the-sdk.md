@@ -44,9 +44,9 @@ Then install it. It will ask where you want to have it installed, **make sure to
 chmod u+x ./venus-rocko-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.62.sh
 sudo ./venus-rocko-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.62.sh
 ```
-First create the following directory `/opt/venus/current`, and then make symlinks to the original files: 
+Make a symlink `/opt/venus/current`
 ```  
-sudo ln -s /opt/venus/rocko-arm-cortexa7hf-neon-vfpv4en/* /opt/venus/current/
+sudo ln -s /opt/venus/rocko-arm-cortexa7hf-neon-vfpv4en /opt/venus/current
 ```
 Now to use this SDK, the following command is to be executed in the terminal where you also call make or start qtcreator. This has to be done every time, but you are free to automate it of course:
 
