@@ -37,7 +37,7 @@ Each recipe should contain an npm-shrinkwrap.json.
 
 The purpose of having that is having installable builds. Instead of whenever doing a Venus OS build, having the npm installed take the latest versions of any packages as defined in the package/package.json file.
 
-If it doesn't have a npm-shrinkwrap.json file, the Venus OS build will fail.
+If it doesn't have a npm-shrinkwrap.json file, the Venus OS build will fail with a warning about it being missing.
 
 Some work was done to make that work right, see:
 - https://github.com/victronenergy/meta-victronenergy/commit/ae19f3d12abe9e330ac8feea3cd825c50b07699e
