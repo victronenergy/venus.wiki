@@ -1,22 +1,25 @@
-This page contains various details on how to handle npm and nodejs recipes.
+This page contains various details on how to handle npm and nodejs recipes, and especially the shrinkwrap file.
+
+It applies to any recipe using the [npm-online-install](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-third-party/classes/npm-online-install.bbclass).
 
 ### Example log of making a new npm-shrinkwrap
 
 ```
-git clone https://github.com/SignalK/signalk-server.git
-cd ./signalk-server
-wget https://raw.githubusercontent.com/victronenergy/meta-victronenergy/master/meta-third-party/recipes-extended/signalk-server/signalk-server/add-venus-os-preinstalled-plugins.patch
-git apply ./add-venus-os-preinstalled-plugins.patch
+cd ./build/tmp-glibc/work/ekrano-ve-linux-gnueabi/signalk-server/2.8.3-r0/npm
+rm ./npm-shrinkwrap.json
 npm install --production
 npm shrinkwrap
 ```
-Now there will be a npm-shrinkwrap.json file, that can be copied into the recipe.
 
 A nice tool to check the up to dateness of all is:
 
 ```
 npm outdated
 ```
+
+For further info, see also this issue: https://github.com/victronenergy/venus/issues/1298.
+
+And beware that cloning the signalk repo from github and then installing and making the npm-shrinkwrap doesn't work and results in issues when building Venus in OE and or only thereafter: signalk-server doesn't run, complaining of missing `server-api` package and more.
 
 ### how does Venus OS build an npm package?
 
