@@ -1,4 +1,4 @@
-This page contains various details on how to handle npm packages.
+This page contains various details on how to handle npm and nodejs recipes.
 
 ### Example log of making a new npm-shrinkwrap
 
@@ -12,7 +12,7 @@ npm shrinkwrap
 ```
 Now there will be a npm-shrinkwrap.json file, that can be copied into the recipe.
 
-A nice tool to check it all is:
+A nice tool to check the up to dateness of all is:
 
 ```
 npm outdated
@@ -36,6 +36,8 @@ That excludes any dev dependencies, and also excludes any optional dependencies.
 Each recipe should contain an npm-shrinkwrap.json.
 
 The purpose of having that is having installable builds. Instead of whenever doing a Venus OS build, having the npm installed take the latest versions of any packages as defined in the package/package.json file.
+
+If it doesn't have a npm-shrinkwrap.json file, the Venus OS build will fail.
 
 Some work was done to make that work right, see:
 - https://github.com/victronenergy/meta-victronenergy/commit/ae19f3d12abe9e330ac8feea3cd825c50b07699e
