@@ -25,9 +25,14 @@ A nice tool to check the up to dateness of all is:
 npm outdated
 ```
 
+### Don't clone from github and go from there!
+
+Beware that cloning the signalk repo from github and then installing and making the npm-shrinkwrap doesn't work and results in issues when building Venus in OE and or only thereafter: signalk-server doesn't run, complaining of missing `server-api` package and more.
+
+Cloning from github and npm installing results in symlinking to the modules under packages because it uses npm workspaces - mechanism for monorepo = multiple different modules that are interconnected to facilitate developing features that span the sk server proper and the modules it uses
+
 For further info, see also this issue: https://github.com/victronenergy/venus/issues/1298.
 
-And beware that cloning the signalk repo from github and then installing and making the npm-shrinkwrap doesn't work and results in issues when building Venus in OE and or only thereafter: signalk-server doesn't run, complaining of missing `server-api` package and more.
 
 ### how does Venus OS build an npm package?
 
