@@ -2,13 +2,17 @@ This page contains various details on how to handle npm and nodejs recipes, and 
 
 It applies to any recipe using the [npm-online-install](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-third-party/classes/npm-online-install.bbclass).
 
-### Example log of making a new npm-shrinkwrap
+### How to update npm-shrinkwrap
 
+Here is a copy & paste recipe. Do make sure that patches are applied, in case of signal-server,
+that is best done by opening packages.json and checking that the venus and ais package are there
+as mandatory packages.
 ```
 cd ./build/tmp-glibc/work/ekrano-ve-linux-gnueabi/signalk-server/2.8.3-r0/npm
 rm ./npm-shrinkwrap.json
 npm install --production
 npm shrinkwrap
+cp ./npm-shrinkwrap.json /media/venusbuilds/venus-dunfell/sources/meta-victronenergy/meta-third-party/recipes-extended/signalk-server/signalk-server/
 ```
 
 A nice tool to check the up to dateness of all is:
