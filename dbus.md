@@ -121,7 +121,21 @@ AC related paths:
 /Ac/PvOnOutput/*                <- Same subpaths as /Ac/Consumption
 ```
 
-DC & battery related paths:
+AC-input information (for use by user interfaces)
+```
+Ac/In/0/Connected      -> Whether the first AC input is connected (0=disconnected, 1=connected)
+Ac/In/0/DeviceInstance -> DeviceInstance of the service performing the measurements for this input
+Ac/In/0/ServiceName    -> Name of service performing the measurements for this input
+Ac/In/0/ServiceType    -> Type of service (vebus,grid,genset,multi)
+Ac/In/0/Source         -> The source connected to the first input, 0=not used, 1=Grid, 2=Generator, 3=Shore
+Ac/In/1/Connected      -> Whether the second AC input is connected (invalid if no second input supported)
+Ac/In/1/DeviceInstance -> DeviceInstance of the service performing the measurements for this input
+Ac/In/1/ServiceName    -> Name of service performing the measurements for this input
+Ac/In/1/ServiceType    -> Type of service (vebus,grid,genset,multi)
+Ac/In/1/Source         -> The source connected to the second input, 0=not used, 1=Grid, 2=Generator, 3=Shore
+```
+
+DC & main battery related paths:
 ```
 /Dc/Battery/Alarms/CircuitBreakerTripped   <- Something special
 /Dc/Battery/ConsumedAmphours
@@ -146,12 +160,19 @@ DC & battery related paths:
 /Dc/InverterCharger/Current    <- The current value for the above power 
 ```
 
-IO / hardware abstraction:
+Above paths all relate to the main aka central battery in a system. It is
+possible to have more than one battery. Normally not in an ESS system, but other
+applications, especially boats, have more. For example two starter batteries + a 
+main service battery. For that there is the Settings -> System setup -> Battery measurements menu.
+
+Related path:
 ```
-/Buzzer/State
-/Relay/0/State
-/Relay/1/State
+/Batteries                        -> All batteries in the system (used in gui-v2 and html5-app and VRM)
+                                     Use /Batteries in places where you want to show all batteries.
+
+/AvailableBatteries               -> List of all battery measurements, used in Settings -> System setup -> Battery measurements.
 ```
+
 
 Paths related to the Settings -> System setup -> Battery selection menu:
 ```
@@ -210,12 +231,6 @@ System State flags:
 
 ```
 
-MFD related paths:
-```
-/AvailableBatteries               -> JSON-encoded information about available battery measurements
-/Batteries                        -> Battery Measurements for integration with MFDs
-```
-
 Timers:
 ```
 /Timers/TimeOnGrid      -> Time spent connect to the grid since last reboot (in seconds)
@@ -224,19 +239,11 @@ Timers:
 /Timers/TimeOff         -> Time that the inverter was off since last reboot (in seconds)
 ```
 
-AC-input information (for use by user interfaces)
-
+IO / hardware abstraction:
 ```
-Ac/In/0/Connected      -> Whether the first AC input is connected (0=disconnected, 1=connected)
-Ac/In/0/DeviceInstance -> DeviceInstance of the service performing the measurements for this input
-Ac/In/0/ServiceName    -> Name of service performing the measurements for this input
-Ac/In/0/ServiceType    -> Type of service (vebus,grid,genset,multi)
-Ac/In/0/Source         -> The source connected to the first input, 0=not used, 1=Grid, 2=Generator, 3=Shore
-Ac/In/1/Connected      -> Whether the second AC input is connected (invalid if no second input supported)
-Ac/In/1/DeviceInstance -> DeviceInstance of the service performing the measurements for this input
-Ac/In/1/ServiceName    -> Name of service performing the measurements for this input
-Ac/In/1/ServiceType    -> Type of service (vebus,grid,genset,multi)
-Ac/In/1/Source         -> The source connected to the second input, 0=not used, 1=Grid, 2=Generator, 3=Shore
+/Buzzer/State
+/Relay/0/State
+/Relay/1/State
 ```
 
 Other:
