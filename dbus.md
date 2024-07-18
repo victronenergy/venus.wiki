@@ -62,14 +62,28 @@ Index:
 See [[dbus-api]] for more details.
 
 ## Error codes
-For Victron devices/services the `ErrorCode` path should be used.
+For Victron devices/services the `/ErrorCode` path should be used. Thirdparty devices should use the path `/Error/n/Id`. 
 
-For thirdparty devices the `/Error/n/Id` path should be used.\
-If a device supports only one error code, simply use `/Error/0/Id`.\
-If a device supports multiple error codes, then repeat the path n times, where n should preferably not be higher than 7.\
-The format of the `/Error/n/Id` payload is as follows: `man:[ewi]-code`.\
-Where `man` is the manufacturer, `[ewi]` can be used to indicate the level of the alarm (`e`=error, `w`=warning, `i`=informational), and `code` is the device specific error code/id as found in the manual or on a display of the third party device.\
-If there is no error, the `code` should be an empty string without manufacturer prefix, i.e. `""`.
+The format of the `/Error/n/Id` payload is as follows: "man:[ewi]-code".
+Where man is the manufacturer, [ewi] is used to indicate the level of the alarm (e=error, w=warning, i=informational), and code is the device specific error code/id as found in the manual or on a display of the third party device.
+If there is no error, the code should be an empty string without manufacturer prefix, i.e. "".
+
+Translating the code into a human readable string is done by venus-platform and possibly by the gui; and it uses the library in veutil for that. See for example this file: https://github.com/victronenergy/veutil/blob/master/src/qt/genset_error.cpp.
+
+- venus-platform parses the errorcode to populate the notifications, used to trigger alarms on the GX.
+- Gui can parse the errorcode to show it in a field in the device-page.
+
+Rules:
+
+- A service may publish up to 8 (n=7) error paths. The amount of paths published should be fixed. So if a device supports 8 or more different errors/warnings/infos, claim all 8. If only m (=<8) errors are supported simultaneously, claim m paths.
+- Always fill all parts of the payload: man, [ewi], and code.
+- If all slots contain an active error, it is up to the service to determine priority when another error occurs.
+- when the error condition is resolved, clear the contents of the slot. Set it to an empty string.
+- Slots may not be rearranged. E.g., if slots 0 to 4 are filled, and the error condition represented by slot 1 is resolved, clear the error in slot 1 and don't reorder anything.
+  - __If the GX reboot or the service restarts, errors may be repopulated in a different order. GX/VRM should be able to handle this, so we might as well drop this rule.__
+
+- Any free slot may be picked when an error occurs. It is not necessary to maintain order. So a device with limited errors can assign each error type to a fixed slot if desired. 
+  - __Venus-platform/gui must check for active errors in all paths. for example, [this](https://github.com/victronenergy/gui/blob/master/qml/PageGensetModel.qml#L101-L106) only works if the service always populates `/Error/0/Id`, and this doesn't show multiple errors__
 
 Examples:
 ```
@@ -77,8 +91,6 @@ Examples:
 "wakespeed:e-14"    => Wakespeed WS500 error code 14, low battery.
 "fischerpanda:e-65" => Fischer Panda genset error code, AC voltage L1 high.
 ```
-
-Translating the code into a human readable string is done by venus-platform; and it uses the library in veutil for that. See for example this file: https://github.com/victronenergy/veutil/blob/c6d074ea9bef414e42da81c13e390c559a11204c/src/qt/genset_error.cpp, currently not yet in master.
 
 ## System
 The system service is published by the [dbus-systemcalc-py](https://github.com/victronenergy/dbus-systemcalc-py) process. It takes the various readings like SOC, Battery voltages and other things from other processes, and then republishes these readings on the D-Bus. The System service is also where the System Overview pages in the GUI, and the VRM Dashboard get their data.
