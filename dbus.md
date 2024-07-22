@@ -1150,9 +1150,9 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 /Dc/0/Current               <- DC output current, A
 /HeatsinkTemperature        <- °C
 
-/RemoteStartModeEnabled     <- 0=Disabled; 1=Enabled (read-only)
+/RemoteStartModeEnabled     <- 0=Disabled; 1=Enabled (read-only) (Was `AutoStart` in Venus 3.40 and earlier)
                                Needs to be 1 in order to start generator using the /Start path.
-                               For Fischer Panda the remote start mode feature can only be enabled from fpContol panel.
+                               For Fischer Panda the remote start mode feature can only be enabled from fpControl panel.
 /EnableRemoteStartMode      <- (Optional) Engage genset controller mode, which enables remote start/stop; Write 1 to enable
                                The path is only available for genset controllers, that support that functionality.
 
