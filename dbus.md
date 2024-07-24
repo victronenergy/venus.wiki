@@ -1486,21 +1486,63 @@ com.victronenergy.rvc
 ```
 
 ## platform
+
+A notification can be active or not active (so for example the voltage is still too high or already recovered), as well as acknowledged or not acknowledged. Together this is a matrix and in total there are four possible combinations.
+
+Different types of notifications:
+```
+1) Warning       -> example: battery voltage has dropped below a warning level
+2) Alarm         -> example: battery voltage has dropped further, below the inverter
+                    shutdown level. Inverter has shut down. When there is an alarm, the
+                    device has always shut down.
+3) Error         -> example: calibration lost; or settings lost. When there is an error, Device has always shut down.
+4) Information   -> example: Information 66 - Incompatible device, from the mppt solar chargers.
+5) Notification  -> example: firmware update available, on a GX.
+                    note that this term is especially confusing since now we have a notification
+                    center and a notification type.
+```
+
+For attention drawing we have defined two levels:
+1. High: UI switches automatically to the notification center + (when enabled) relay, or buzzer or both are engaged.
+2. Low: an icon shows indicates to user that there are notifications.
+
+dbus paths
 ```
 com.victronenergy.platform
 
-Notifications/AcknowledgeAll			<- Send 1 to acknowledge all the alarms
-Notifications/Alarm				<- One of more of the notifications is an alarm that is active and not acknowledged. The buzzer/relay is activated (if enabled) and the GUI will automatically switch the notifications page.
-Notifications/Alert				<- There are active notifications, not acknowledged warnings. The buzzer/relay is NOT activated and the GUI will not open the notifications page.
+Notifications/AcknowledgeAll			<- Send a 1 in here to acknowledge all the not yet acknowledged alarms
+Notifications/Alarm				<- 0: Visual and audible attention drawing is not needed. All entries
+                                                      are either acknowledged or not of the type that requires audible
+                                                      attention. (OR IS THIS ALSO VISUAL ATTENTION?)
+                                                   1: Visual and audible attention drawing needed:
+                                                      One of more of the notifications is an alarm that is active and not
+                                                      yet acknowledged. As long as this is the case, the buzzer/relay is
+                                                      activated (if enabled) and the GUI will automatically switch to the
+                                                      notifications page.
+                                                      - gui-v2 uses this to know if it should show a certain icon to the user.
+                                                      - systemcalc or venus-platform uses this to know if it should keep buzzer
+                                                        and/or relay engaged.
+Notifications/Alert				<- 0: ??? 
+                                                   1: ???
+                                                   OLD TEXT: There are active notifications, not acknowledged warnings. The buzzer/relay
+                                                   is NOT activated and the GUI will not open the notifications page.
+                                                   TODO: Rein/Philipp to clear this up
+
 Notifications/NumberOfActiveNotifications	<- Number of active notifications
 Notifications/NumberOfNotifications 		<- Number of total notifications
 Notifications/[0-19]/Acknowledged		<- Acknowledged status
-Notifications/[0-19]/Active			<- Condition that triggered the alarm remains active [1] or not [0] 
+                                                   0: not yet acknowledged
+                                                   1: acknowledged
+Notifications/[0-19]/Active			<- Condition that triggered the notification is still active [1] or not [0] 
 Notifications/[0-19]/AlarmValue			<- Value of the alarm item/trigger
+Notifications/[0-19]/Value			<- Value that caused the alarm at the moment the it was triggered, for example,
+                                                   the temperature on a high temperature alarm
 Notifications/[0-19]/DateTime			<- Notification creation date and time
 Notifications/[0-19]/Description		<- Description of the alarm/notification, translated to the language selected in the GUI
-Notifications/[0-19]/Service			<- Service name of the product/service that triggered the notification
-Notifications/[0-19]/Trigger			<- Item of the service that contains the alarm status
-Notifications/[0-19]/Type			<- Type of notification 0: Warning, 1: Alarm, 2: Notification
-Notifications/[0-19]/Value			<- Value that caused the alarm at the moment the it was triggered, for example, the temperature on a high temperature alarm
+Notifications/[0-19]/Service			<- D-Bus Service name of the product/service that triggered the notification
+Notifications/[0-19]/Trigger			<- D-Bus Path that triggered the notification
+Notifications/[0-19]/Type			<- Type of notification
+                                                   0: Warning
+                                                   1: Alarm
+                                                   2: Notification  <- THIS ONE NEEDS RENAMING AND WHAT ABOUT ERRORS?
 ```
