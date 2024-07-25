@@ -75,7 +75,7 @@ Translating the code into a human readable string is done by venus-platform and 
 
 Rules:
 
-- A service may publish up to 8 (n=7) error paths. The amount of paths published should be fixed. So if a device supports 8 or more different errors/warnings/infos, claim all 8. If only m (=<8) errors are supported simultaneously, claim m paths.
+- A service may publish up to 8 (n=7) error paths. The amount of paths published should be fixed. So if a device supports 8 or more different errors/warnings/infos, claim all 8. If only m (=<8) errors are supported simultaneously, claim m paths. A service may also claim 0 error paths when error reporting is not supported on the third party device. This should be considered as no active errors.
 - Always fill all parts of the payload: man, [ewi], and code.
 - If all slots contain an active error, it is up to the service to determine priority when another error occurs.
 - when the error condition is resolved, clear the contents of the slot. Set it to an empty string.
