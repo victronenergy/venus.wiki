@@ -1487,7 +1487,13 @@ com.victronenergy.rvc
 
 ## platform
 
-A notification can be active or not active (so for example the voltage is still too high or already recovered), as well as acknowledged or not acknowledged. Together this is a matrix and in total there are four possible combinations.
+The `com.victronenergy.platform` dbus service is provided by [venus-platform](https://github.com/victronenergy/venus-platform).
+
+One of the things it does is monitor all devices and other services for alarms, warnings, errors and other things that need to be notified to the user.
+
+Its output is a structure on D-Bus of notifications.
+
+A notification can be active or no longer active (so for example the voltage is still too high or already recovered), as well as acknowledged or not acknowledged. Together this is a matrix and in total there are four possible combinations.
 
 Different types of notifications:
 ```
