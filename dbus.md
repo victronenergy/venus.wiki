@@ -1493,6 +1493,12 @@ One of the things it does is monitor all devices and other services for alarms, 
 
 Its output is a structure on D-Bus of notifications.
 
+This structure is picked from either D-Bus or MQTT by the different UIs.
+
+At this moment, the VRM portal and its alarms/notifications service does not yet use this; but changing that over to this is under exploration.
+
+Detailed documentation:
+
 A notification can be active or no longer active (so for example the voltage is still too high or already recovered), as well as acknowledged or not acknowledged. Together this is a matrix and in total there are four possible combinations.
 
 Different types of notifications:
