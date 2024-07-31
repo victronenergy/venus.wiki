@@ -1512,6 +1512,10 @@ Different types of notifications:
 5) Notification  -> example: firmware update available, on a GX.
                     note that this term is especially confusing since now we have a notification
                     center and a notification type.
+
+It is difficult to differentiate between errors and alarms. Alarms are critical situations arising during operation of which the system may be able to recover with or without user intervention. Any parameter which is outside safe operational limits should cause an alarm, like high voltage, high temperature, etc.
+
+When something is broken or wrongly configured which prevents the system from operating, it should be classified as an error. This usually requires a technician or service engineer to be resolved. Examples are broken or disconnected hardware or cables, missing settings, missing calibrations, etc.
 ```
 
 For attention drawing we have defined two levels:
@@ -1525,7 +1529,7 @@ com.victronenergy.platform
 Notifications/AcknowledgeAll			<- Send a 1 in here to acknowledge all the not yet acknowledged alarms
 Notifications/Alarm				<- 0: Visual and audible attention drawing is not needed. All entries
                                                       are either acknowledged or not of the type that requires audible
-                                                      attention. (OR IS THIS ALSO VISUAL ATTENTION?)
+                                                      attention.
                                                    1: Visual and audible attention drawing needed:
                                                       One of more of the notifications is an alarm that is active and not
                                                       yet acknowledged. As long as this is the case, the buzzer/relay is
@@ -1534,11 +1538,13 @@ Notifications/Alarm				<- 0: Visual and audible attention drawing is not needed.
                                                       - gui-v2 uses this to know if it should show a certain icon to the user.
                                                       - systemcalc or venus-platform uses this to know if it should keep buzzer
                                                         and/or relay engaged.
-Notifications/Alert				<- 0: ??? 
-                                                   1: ???
-                                                   OLD TEXT: There are active notifications, not acknowledged warnings. The buzzer/relay
-                                                   is NOT activated and the GUI will not open the notifications page.
-                                                   TODO: Rein/Philipp to clear this up
+Notifications/Alert				<- 0: Visual attention drawing not needed.
+                                                   1: Visual attention drawing needed: 
+                                                      One or more of the notifications is not acknowledged. Remains active until all
+                                                      notifications are acknowledged, even if the alarm/warning condition is not active                                                                                                                                                                   
+                                                      anymore.
+                                                   If 1, the GUI shows the flashing notification triangle. The buzzer/relay will not be 
+                                                   engaged and the GUI does not switch to the notification page based on this path.
 
 Notifications/NumberOfActiveNotifications	<- Number of active notifications
 Notifications/NumberOfNotifications 		<- Number of total notifications
@@ -1548,7 +1554,7 @@ Notifications/[0-19]/Acknowledged		<- Acknowledged status
 Notifications/[0-19]/Active			<- Condition that triggered the notification is still active [1] or not [0] 
 Notifications/[0-19]/AlarmValue			<- Value of the alarm item/trigger
 Notifications/[0-19]/Value			<- Value that caused the alarm at the moment the it was triggered, for example,
-                                                   the temperature on a high temperature alarm
+                                                   the temperature on a high temperature alarm or the SOC on a low SOC alarm.
 Notifications/[0-19]/DateTime			<- Notification creation date and time
 Notifications/[0-19]/Description		<- Description of the alarm/notification, translated to the language selected in the GUI
 Notifications/[0-19]/Service			<- D-Bus Service name of the product/service that triggered the notification
