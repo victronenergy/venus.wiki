@@ -1512,11 +1512,11 @@ Different types of notifications:
 5) Notification  -> example: firmware update available, on a GX.
                     note that this term is especially confusing since now we have a notification
                     center and a notification type.
-
+```
+Errors vs Alarms:
 It is difficult to differentiate between errors and alarms. Alarms are critical situations arising during operation of which the system may be able to recover with or without user intervention. Any parameter which is outside safe operational limits should cause an alarm, like high voltage, high temperature, etc.
 
 When something is broken or wrongly configured which prevents the system from operating, it should be classified as an error. This usually requires a technician or service engineer to be resolved. Examples are broken or disconnected hardware or cables, missing settings, missing calibrations, etc.
-```
 
 For attention drawing we have defined two levels:
 1. High: UI switches automatically to the notification center + (when enabled) relay, or buzzer or both are engaged.
