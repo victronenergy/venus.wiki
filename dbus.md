@@ -1528,21 +1528,23 @@ dbus paths
 com.victronenergy.platform/Notifications/
 
 AcknowledgeAll			<- Send a 1 in here to acknowledge all the not yet acknowledged alarms
-Alarm				<- 0: Visual and audible attention drawing is not needed. All entries are either acknowledged 
-                                      or not of the type that requires audible attention.
+Alarm				<- 0: Visual and audible attention drawing is not needed. All entries are 
+                                      either acknowledged or not of the type that requires audible attention.
                                    1: Visual and audible attention drawing needed:
-                                      One of more of the notifications is an alarm that is active and not yet acknowledged. 
-                                      As long as this is the case, the buzzer/relay is activated (if enabled) and the GUI will 
-                                      automatically switch to the notifications page.
+                                      One of more of the notifications is an alarm that is active and not 
+                                      yet acknowledged. As long as this is the case, the buzzer/relay is 
+                                      activated (if enabled) and the GUI will automatically switch to 
+                                      the notifications page.
                                       - gui-v2 uses this to know if it should show a certain icon to the user.
                                       - venus-platform egages buzzer and/or relay if this path is active.
 Alert				<- 0: Visual attention drawing not needed.
                                    1: Visual attention drawing needed: 
-                                      One or more of the notifications is not acknowledged. Remains active until all notifications are 
-                                      acknowledged, even if the alarm/warning condition is not active anymore.
-                                      If 1, the GUI shows the flashing notification triangle. The buzzer/relay will not be 
-                                      engaged and the GUI does not switch to the notification page based on this path.
-
+                                      One or more of the notifications is not acknowledged. Remains active 
+                                      until all notifications are acknowledged, even if the alarm/warning 
+                                      condition is not active anymore.
+                                      If 1, the GUI shows the flashing notification triangle. The 
+                                      buzzer/relay will not be engaged and the GUI does not switch
+                                      to the notification page based on this path.
 NumberOfActiveNotifications	<- Number of active notifications
 NumberOfNotifications 		<- Number of total notifications
 [0-19]/Acknowledged		<- Acknowledged status
@@ -1553,7 +1555,8 @@ NumberOfNotifications 		<- Number of total notifications
 [0-19]/Value			<- Value that caused the alarm at the moment the it was triggered, for example,
                                    the temperature on a high temperature alarm or the SOC on a low SOC alarm.
 [0-19]/DateTime			<- Notification creation date and time
-[0-19]/Description		<- Description of the alarm/notification, translated to the language selected in the GUI
+[0-19]/Description		<- Description of the alarm/notification, translated to the language selected 
+                                   in the GUI.
 [0-19]/Service			<- D-Bus Service name of the product/service that triggered the notification
 [0-19]/Trigger			<- D-Bus Path that triggered the notification
 [0-19]/Type			<- Type of notification
