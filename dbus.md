@@ -79,7 +79,7 @@ Rules:
 4. An error slot must be set to an empty string if it does not hold an active notification.
 5. Always fill the slots in order of severity: First all `e`'s, followed by all `w`'s and then all `i`'s. 
 6. When the error condition is resolved, rearrange all slots to satisfy requirement 4 and 5. 
-
+7. An error is considered to be the same error if it was continuously present at any slot, even if the slot has been invalid in-between. For example, if a service was restarted.
 
 Examples:
 ```
