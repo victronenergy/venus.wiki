@@ -65,25 +65,21 @@ See [[dbus-api]] for more details.
 For Victron devices/services the `/ErrorCode` path should be used. Thirdparty devices should use the path `/Error/n/Id`. 
 
 The format of the `/Error/n/Id` payload is as follows: "man:[ewi]-code".
-Where man is the manufacturer, [ewi] is used to indicate the level of the alarm (e=error, w=warning, i=informational), and code is the device specific error code/id as found in the manual or on a display of the third party device.
-If there is no error, the code should be an empty string without manufacturer prefix, i.e. "".
+Where man is the manufacturer, [ewi] is used to indicate the level of the alarm (e=error, w=warning, i=informational), and code is the device specific error code/id as found in the manual or on a display of the third party device. If the manufacturer does not provide an error code, define a unique number per error.
 
-Translating the code into a human readable string is done by venus-platform and possibly by the gui; and it uses the library in veutil for that. See for example this file: https://github.com/victronenergy/veutil/blob/master/src/qt/genset_error.cpp.
+Translating the code into a human readable string is done by venus-platform. It uses the library in veutil for that. See for example this file: https://github.com/victronenergy/veutil/blob/master/src/qt/genset_error.cpp.
 
 - venus-platform parses the errorcode to populate the notifications, used to trigger alarms on the GX.
-- Gui can parse the errorcode to show it in a field in the device-page.
 
 Rules:
 
-- A service may publish up to 8 (n=7) error paths. The amount of paths published should be fixed. So if a device supports 8 or more different errors/warnings/infos, claim all 8. If only m (=<8) errors are supported simultaneously, claim m paths. A service may also claim 0 error paths when error reporting is not supported on the third party device. This should be considered as no active errors.
-- Always fill all parts of the payload: man, [ewi], and code.
-- If all slots contain an active error, it is up to the service to determine priority when another error occurs.
-- when the error condition is resolved, clear the contents of the slot. Set it to an empty string.
-- Slots may not be rearranged. E.g., if slots 0 to 4 are filled, and the error condition represented by slot 1 is resolved, clear the error in slot 1 and don't reorder anything.
-  - __If the GX reboot or the service restarts, errors may be repopulated in a different order. GX/VRM should be able to handle this, so we might as well drop this rule.__
+1. There will only be one consumer: `venus-platform`. All other services should use the notification paths of [`venus-platform`](#platform) and not access the error path of the dbus services directly.
+2. Always fill all parts of the payload: man, [ewi], and code.
+3. A service may publish up to 8 (n=7) error paths. The amount of paths published should be fixed. So if a device supports 8 or more different errors/warnings/infos, claim all 8. If only m (=<8) errors are supported simultaneously, claim m paths. A service may also claim 0 error paths when error reporting is not supported on the third party device. This should be considered as no active errors.
+4. An error slot must be set to an empty string if it does not hold an active notification.
+5. Always fill the slots in order of severity: First all `e`'s, followed by all `w`'s and then all `i`'s. 
+6. When the error condition is resolved, rearrange all slots to satisfy requirement 4 and 5. 
 
-- Any free slot may be picked when an error occurs. It is not necessary to maintain order. So a device with limited errors can assign each error type to a fixed slot if desired. 
-  - __Venus-platform/gui must check for active errors in all paths. for example, [this](https://github.com/victronenergy/gui/blob/master/qml/PageGensetModel.qml#L101-L106) only works if the service always populates `/Error/0/Id`, and this doesn't show multiple errors__
 
 Examples:
 ```
