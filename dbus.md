@@ -80,7 +80,7 @@ Rules:
 5. Always fill the slots in order of severity: First all `e`'s, followed by all `w`'s and then all `i`'s. 
 6. When the error condition is resolved, rearrange all slots to satisfy requirement 4 and 5. 
 7. An error is considered to be the same error until it is not present at any slot anymore.
-8. Invalidating slots does not clear errors. So if a service is restarted, errors are not cleared until the slot paths are up again and contain an empty string.
+8. Invalidating slots does not clear errors. So if a service is restarted, an error is not cleared until the slot paths are up again and the error is no longer present at any of the slots provided by the service.
 
 Examples:
 ```
