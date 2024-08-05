@@ -75,11 +75,12 @@ Rules:
 
 1. There will only be one consumer: `venus-platform`. All other services should use the notification paths of [`venus-platform`](#platform) and not access the error path of the dbus services directly.
 2. Always fill all parts of the payload: man, [ewi], and code.
-3. A service may publish up to 8 (n=7) error paths. The amount of paths published should be fixed. So if a device supports 8 or more different errors/warnings/infos, claim all 8. If only m (=<8) errors are supported simultaneously, claim m paths. A service may also claim 0 error paths when error reporting is not supported on the third party device. This should be considered as no active errors.
+3. A service may publish up to 8 (n=7) error paths. The amount of paths published should be fixed. So if a device supports 8 or more different errors/warnings/infos, claim all 8. If only `m` (=<8) errors are supported simultaneously, claim `m` paths. A service may also claim 0 error paths when error reporting is not supported on the third party device. This should be considered as no active errors.
 4. An error slot must be set to an empty string if it does not hold an active notification.
 5. Always fill the slots in order of severity: First all `e`'s, followed by all `w`'s and then all `i`'s. 
 6. When the error condition is resolved, rearrange all slots to satisfy requirement 4 and 5. 
-7. An error is considered to be the same error if it was continuously present at any slot, even if the slot has been invalid in-between. For example, if a service was restarted.
+7. An error is considered to be the same error until it is not present at any slot anymore.
+8. Invalidating slots does not clear errors. So if a service is restarted, errors are not cleared until the slot paths are up again and contain an empty string.
 
 Examples:
 ```
