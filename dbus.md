@@ -112,6 +112,10 @@ AC related paths:
                                    2) 240: inverting/island mode will be added
                                       in version v2.12~26.
                                       https://github.com/victronenergy/venus-private/issues/21
+/Ac/ActiveIn/FeedbackEnabled    <- 0: Excess PV will not be fed into the grid
+                                   1: Excess PV (either AC- or DC-coupled) will be fed into the grid
+                                   Note: This is a summary of the ESS settings for VE.Bus systems, or the config of a Multi-RS, so that
+                                   there is a single place where this information can always be found.
 /Ac/Consumption/L1/Power        <- DEPRECATED. Total of /ConsumptionOnInput & 
                                    /ConsumptionOnOutput
 /Ac/Consumption/L2/Power
