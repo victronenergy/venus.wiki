@@ -76,14 +76,18 @@ Translating the code into a human readable string is done by venus-platform. It 
 Rules:
 
 1. There will only be one consumer: `venus-platform`. All other services should use the `/Notification/n` paths of [`venus-platform`](#platform) and not access the error path of the dbus services directly. Venus-platform starts parsing at slot 0 and continues until it finds the first empty slot.
-2. Venus-platform only parses the error slots of services which have a valid `/Connected` path equal to 1. This is used to make sure that the service can claim and initially populate all error paths before they will be parsed.
+2. The service must claim and initially populate all error paths before setting `/Connected` to 1.
 3. Always fill all parts of the payload: man, [ewi], and code.
 4. A service may publish up to 8 (n=7) error paths. The amount of paths published should be fixed. So if a device supports 8 or more different errors/warnings/infos, claim all 8. If only `m` (<=8) errors are supported simultaneously, claim `m` paths. A service may also claim 0 error paths when error reporting is not supported on the third party device. This will be considered as no active errors.
 5. An error slot must be set to an empty string if it does not hold an active notification.
 6. Always fill the slots in order of severity: First all `e`'s, followed by all `w`'s and then all `i`'s. 
 7. When the error condition is resolved, rearrange all slots to satisfy requirements 5 and 6. Make sure not to clear an error slot in-between to prevent parsing errors, see rule 1.
-8. An error is considered to be the same error until it is not present at any slot anymore.
-9. Invalidating slots does not clear errors. So if a service goes down and the paths become invalid, a particular error is not cleared until the slot paths are up again and the error is no longer present at any of the slots provided by the service.
+
+
+**Venus-platform implementation proposal**
+1. An error is active as long as the `/Connected` path of the related service is equal to 1.
+2. To prevent the same error from reappearing and cluttering the history, a new state is introduced: "Unknown". An active notification will transition to this state when it was active when the triggering service is not available anymore. If the service comes up again, venus-platform attempts to match active error codes (see rules 2 and 8) with notifications in the "Unknown" state and the notification will transition either to "Active" or "Not active".
+3. While a service is unavailable, venus-platform should raise a "disconnected device" error. This error also explains to the user why the other notifications of the service are "Unknown".
 
 Examples:
 ```
