@@ -62,6 +62,8 @@ Index:
 See [[dbus-api]] for more details.
 
 ## Error codes
+__Note: This has not been implemented yet!__
+
 For Victron devices/services the `/ErrorCode` path should be used. Thirdparty devices should use the path `/Error/n/Id`. 
 
 The format of the `/Error/n/Id` payload is as follows: "man:[ewi]-code".
