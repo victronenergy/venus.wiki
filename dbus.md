@@ -62,7 +62,7 @@ Index:
 See [[dbus-api]] for more details.
 
 ## Error codes
-__Note: This has not been implemented yet!__
+__Note: This is currently being developed and has not been implemented yet!__
 
 For Victron devices/services the `/ErrorCode` path should be used. Thirdparty devices should use the path `/Error/n/Id`. 
 
