@@ -40,6 +40,7 @@ Index:
 - [dcsystem](#dcsystem)
 - [dcload](#dcload)
 - [evcharger](#evcharger)
+- [heatpump](#heatpump)
 - [switch](#switch)
 - [rvc](#rvc-xxx)
 - [platform](#platform)
@@ -1441,6 +1442,15 @@ com.victronenergy.evcharger
                                12=undervoltage detected, 13=overvoltage detected,
                                14=overheating detected, 15-19=reserved,
                                20=charging limit
+```
+
+## Heatpump
+```
+/State             -> State of heat pump (enum to be decided later)
+/Temperature       -> Current water temperature (optional if no temperature reading available)
+/TargetTemperature -> Target water temperature (optional if not available)
+/Ac/Power          -> Power currently consumed
+/Ac/Energy/Forward -> Total energy consumed
 ```
 
 ## switch
