@@ -396,6 +396,21 @@ ctrl-C to stop the command.
 
     vreg -c socketcan:can0 -g 0x200 -r
 
+### 4.5 Changing the network address using dbus-spy (since VenusOS v3.50)
+
+Start dbus-spy and open de vecan (`com.victronenergy.vecan.canx`) service and find the device of interest.
+
+    Devices/400002002CC4CD21/CustomName           Lynx Smart BMS HQ2305MVWJY
+    Devices/400002002CC4CD21/DeviceInstance       2
+    Devices/400002002CC4CD21/FirmwareVersion      1.11
+    Devices/400002002CC4CD21/Manufacturer         358
+    Devices/400002002CC4CD21/ModelName            Lynx Smart BMS 500
+    Devices/400002002CC4CD21/N2kUniqueNumber      314657
+    Devices/400002002CC4CD21/Nad                  41
+    Devices/400002002CC4CD21/Serial               HQ2305MVWJY
+
+Then browse to the `Nad` item and press [Enter], followed by the new value and [Enter] again.
+
 ## 5. VE.Direct products
 
 ### 5.1 See connected devices
