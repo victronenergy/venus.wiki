@@ -22,6 +22,7 @@ Index:
 - [settings](#settings)
 - [vebus](#vebus-systems-multis-quattros-inverters)  (inverter/charger)
 - [multi](#multi-rs-and-other-future-new-inverterchargers) (Multi RS and other future inverter/chargers, including external transfer switch)
+- [acsystem](#acsystem) (Managing service for Multi-RS and other future inverter/chargers)
 - [inverter](#inverter) (VE.Direct inverters & Inverter RS)
 - [battery](#battery)
 - [solar chargers](#solar-chargers)
@@ -642,6 +643,64 @@ PV tracker information:
                                            that is voltage/current limited, but one or more trackers are on (so mpp tracking), then the overall state
                                            is MPP tracking.
 ```
+## Acsystem
+(managing service for Multi-RS and other inverter/chargers)
+
+Also see the project [README](https://github.com/victronenergy/dbus-acsystem/blob/master/README.md).
+
+### Mode and settings
+```
+com.victronenergy.acsystem
+
+/Ac/In/n/Type                     <--- Type of AC input configured in VictronConnect,
+                                       1=Grid, 2=Genset, 3=Shore.
+/Ac/In/n/CurrentLimit             <--- AC input current limit for input n
+/Ac/In/1/CurrentLimitIsAdjustable <--- Whether current limit can be adjusted.
+                                       All units must be adjustable otherwise
+                                       this will be 0.
+/Mode                             <--- Switch position. Sent to one RS only, the RSes sync this themselves
+/Ess/AcPowerSetpoint              <--- AC power setpoint
+/Ess/DisableFeedIn                <--- Disable grid feedin (at metering point)
+/Ess/UseInverterPowerSetpoint     <--- InverterPowerSetpoint is used instead of
+                                       AcPowerSetpoint. Used by DynamicEss.
+/Ess/InverterPowerSetpoint        <--- How much DC to convert from/to AC, positive
+                                       values charges the battery, negative
+                                       discharges the battery.
+/Settings/Ess/MinimumSocLimit     <--- Minimum SOC limit for ESS
+/Settings/Ess/Mode                <--- ESS mode
+                                   * 0 = Optimised with BatteryLife
+                                   * 1 = Optimised without BatteryLife
+                                   * 2 = Keep Batteries Charged
+                                   * 3 = External Control
+
+/Settings/AlarmLevel/...          <--- Disable, warn, or only alarm.
+```
+
+### Capabilities
+
+```
+/Capabilities/HasAcPassthroughSupport <--- All RS units support passthru
+/Capabilities/HasDynamicEssSupport    <--- DynamicEss is supported
+```
+
+### Data
+```
+/State                   <--- Summarised state of the system
+/Ac/ActiveIn/ActiveInput <--- Active AC input(s) on RS units. All units are
+                              expected to be the same, otherwise this will
+                              show invalid.
+/Ac/In/n/Lx/I            <--- Total current drawn on phase x, input n
+/Ac/In/n/Lx/P            <--- Total power drawn on phase x, input n
+/Ac/In/n/P               <--- Total power drawn over all phases
+/Ac/NumberOfAcInputs     <--- Number of AC inputs
+/Ac/NumberOfPhases       <--- Number of phases
+/Ac/Out/Lx/I             <--- Total current drawn on output
+/Ac/Out/Lx/P             <--- Total power drawn on output
+
+/Devices/x/Service     <--- List of service/instances that make up this service
+/Devices/x/Instance
+```
+
 ## Inverter
 (vedirect inverters & Inverter RS)
 ```
