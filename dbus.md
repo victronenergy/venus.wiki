@@ -88,7 +88,7 @@ Rules:
 
 **Venus-platform implementation proposal**
 1. An error is active as long as the `/Connected` path of the related service is equal to 1.
-2. To prevent the same error from reappearing and cluttering the history, a new state is introduced: "Unknown". An active notification will transition to this state when it was active when the triggering service is not available anymore. If the service comes up again, venus-platform attempts to match active error codes (see rules 2 and 8) with notifications in the "Unknown" state and the notification will transition either to "Active" or "Not active".
+2. To prevent the same error from reappearing and cluttering the history, a new state is introduced: "Unknown". An active notification will transition to this state when it was active when the triggering service is not available anymore. If the service comes up again, venus-platform attempts to match active error codes (see rules 2 and 7) with notifications in the "Unknown" state and the notification will transition either to "Active" or "Not active".
 3. While a service is unavailable, venus-platform should raise a "disconnected device" error. This error also explains to the user why the other notifications of the service are "Unknown".
 
 Examples:
