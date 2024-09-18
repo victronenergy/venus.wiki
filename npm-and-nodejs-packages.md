@@ -13,7 +13,7 @@ as mandatory packages.
 cd ./build/tmp-glibc/work/ekrano-ve-linux-gnueabi/signalk-server/2.8.3-r0/npm
 rm ./npm-shrinkwrap.json
 rm -rf ./node_modules
-npm install --production
+npm install --omit=dev
 npm shrinkwrap
 cp ./npm-shrinkwrap.json ../../../../../../../sources/meta-victronenergy/meta-third-party/recipes-extended/signalk-server/signalk-server/
 cd ../../../../../../../sources/meta-victronenergy/meta-third-party/recipes-extended/signalk-server/signalk-server/
