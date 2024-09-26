@@ -1418,16 +1418,17 @@ fuelcell is com.victronenergy.fuelcell
 ## motordrive
 
 ```
-This section defines the new N2K based motor drive paths, however com.victronenergy.motordrive has existed for a while although not very common, there is an existing profile, see vrmlogger datalist.py for example.
+This section defines the new N2K based motor drive paths, however com.victronenergy.motordrive has existed for a while although not very common, there is an existing profile, see vrmlogger datalist.py for example. Also DC meters, like the SmartShunt, configured to DC meter type "Electric Drive" uses com.victronenergy.motordrive.
 
 /Dc/0/Voltage              <-- V DC
 /Dc/0/Current              <-- A, can be negative and positive depending on if regeneration works.
 /Dc/0/Temperature          <-- Degrees centigrade, temperature of the motor
-/Controller/Temperature    <-- Temperature as reported by the controller
-/Coolant/Temperature       <-- Temperature of the coolant
-/Motor/Temperature         <-- Temperature as reported bu the motor 
-/Motor/RPM                 <-- Motor speed
-/Motor/Direction           <-- Direction the motor is spinning, forward or revrse
+
+/Controller/Temperature    <-- Temperature as reported by the controller (optional)
+/Coolant/Temperature       <-- Temperature of the coolant (optional)
+/Motor/Temperature         <-- Temperature as reported by the motor (optional)
+/Motor/RPM                 <-- Motor speed (optional)
+/Motor/Direction           <-- Direction the motor is spinning, forward or reverse (optional)
 ```
 
 
