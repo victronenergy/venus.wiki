@@ -1251,7 +1251,12 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 
 Presently two types of generator start/stop services are supported.
 - Relay 1 on a GX device
-- A Fischer Panda generator, see above.
+- Multiple models & types of connected gensets, both AC and DC gensets.
+  - DSE
+  - DEIF
+  - CRE
+  - Fisher Panda
+  - Hatz
 
 There can be multiple start/stop services. The service name starts with `com.victronenergy.generator`, and the fourth component will be `startstop0, startstop1` and so forth. Do not rely on the fourth component of the dbus name to identify the service. Most systems will only have one start/stop service, depending on whether the relay of the GX-device is used, or a FischerPanda generator is available on the CAN-bus.
 
@@ -1266,7 +1271,15 @@ com.victronenergy.generator
                                    (this could happen if after service autostart is not re-enabled)
 /Alarms/ServiceIntervalExceeded <- The generator is in need of a service: 0 = OK; 1 = Service required.
 /AutoStartEnabled               <- 0 = Auto stop/start disabled; 1 = Auto stop-start enabled
+/DigitalInput/Input             <- The digital input number that is signalling the startstop instance that the generator is running. 0 if no 
+                                   digital input is configured.
+/DigitalInput/Running           <- 0 / 1: The generator is not running / running according to the digital input.
+/Enabled                        <- 0 = Generator start/stop disabled; 1 = Generator start/stop enabled. Generator start/stop will only be 
+                                   disabled if there is a connected genset which requires a helper relay but the helper relay is not 
+                                   configured.
 /Error                          <- 0 = No error, 1 = Remote control disabled, 2 = Remote in fault condition
+/GensetService                  <- The genset service that this startstop instance is controlling
+/GensetServiceType              <- The type of genset service that this startstop instance is controlling: "genset" or "dcgenset"
 /ManualStart                    <- Generator manual start. 0 = Stop, 1 = Start
 /ManualStartTimer               <- Set it before a manual start to make the generator run for a fixed
                                          amount of seconds. Once the generator is started it indicates the
