@@ -581,7 +581,7 @@ AC Output measurements:
 /Ac/Out/Lx/*                            <- Same as Ac/In
 
 ActiveIn paths:
-/Ac/ActiveIn/ActiveInput                <- Active input: 0 = ACin-1, 1 = ACin-2,
+/Ac/ActiveIn/ActiveInput                <- Active input: 0 = ACin-1, 1 = AC in2, 240 = not connected. 
 
 Other AC paths:
 Ac/NumberOfPhases
