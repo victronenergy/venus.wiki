@@ -1204,14 +1204,17 @@ com.victronenergy.genset
 com.victronenergy.dcgenset
 
 Populated for AC generators:
-/Ac/L1/Current              <- A AC
-/Ac/L1/Frequency            <- Hz
-/Ac/L1/Power                <- W
-/Ac/L1/Voltage              <- V AC
-/Ac/L1/Energy/Forward       <- Total energy produced by genset
-/Ac/L2/*                    <- Same as /Ac/L1/*
-/Ac/L3/*                    <- Same as /Ac/L1/*
-/NrOfPhases                 <- 1, 2 or 3
+/Ac/Energy/Forward     <- kWh  - total energy produced by genset (optional)
+/Ac/Power              <- W    - total of all phases, real power (optional)
+/Ac/Frequency          <- Hz
+
+/Ac/L1/Current         <- A AC
+/Ac/L1/Power           <- W, real power
+/Ac/L1/Voltage         <- V AC
+/Ac/L2/*               <- same as L1
+/Ac/L3/*               <- same as L1
+
+/NrOfPhases            <- 1, 2 or 3
 
 Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 /Dc/0/Voltage               <- DC output voltage, V
