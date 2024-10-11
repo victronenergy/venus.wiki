@@ -1537,29 +1537,66 @@ com.victronenergy.evcharger
 com.victronenergy.switch
 
 Generic:
-
-/ShowCurrent    <-- ??
-/ShowVoltage    <-- ?? 
+/ShowCurrent    <-- ES uses this in the GUI to show current in their (custom) control page. 
+                    Stored on the SmartSwitch.
+/ShowVoltage    <-- ES uses this in the GUI to show voltage in their (custom) control page.
+                    Stored on the SmartSwitch.
 /NrOfChannels   <-- the number of channels
-/MinFuse        <-- ??
-/MaxFuse        <-- ??
-/State          <--
+/MinFuse        <-- Minimum fuse index supported by device, to be used in the GUI for configuration
+/MaxFuse        <-- Maximum fuse index supported by device, to be used in the GUI for configuration
+/State          <-- Current state of the whole module.
+                    Values offset by 0x100 to allow common state component in QML
+                    0x100 = Connected
+                    0x101 = Over temperature
+                    0x102 = Temperature warning
+                    0x103 = Channel fault
+                    0x104 = Channel Tripped
+                    0x105 = Under Voltage
 
-Mandatory paths per channel:
+Per channel:
+/Channel/x/CustomName     <-- the label; Stored on the SmartSwitch
+/Channel/x/Dimming        <-- 0 to 100%, read/write. Optional: only on d-bus for dimmable outputs. 
+/Channel/x/Function       <-- 0 = momentary, 1 = latching, 2 = dimmable; Stored on the SmartSwitch
+/Channel/x/State          <-- Requested on/off state of channel, separate from dimming.
+/Channel/x/Status         <-- Channel status
+                              0x00 = Off
+                              0x01 = Input active
+                              0x02 = Tripped
+                              0x04 = Over temperature
+                              0x08 = Active
+                              0x09 = One
+                              0x10 = Short fault
+                              0x20 = Disabled
 
-/Channel/x/CustomName     <-- the label
-/Channel/x/Dimming        <-- 0 to 100%, read/write. Optional: only on d-bus for dimmable outputs.
-/Channel/x/Function       <-- 0 = momentary, 1 = latching, 2 = dimmable
-/Channel/x/State          <-- ??
-/Channel/x/Status         <-- ??
+Optional channels:
+When the switch doesn't have these features, the path doesn't exist.
 
-Optional paths per channel:
-When the switch doesn't have these features, the path doesn't exist. In which case the UI has to hide the related element.
+/Channel/x/Fuse           <-- Channel trip rating; Stored on SmartSwitch.
+                              0 = Invalid
+                              1 = 1A
+                              2 = 2A
+                              3 = 3A
+                              4 = 4A
+                              5 = 5A
+                              6 = 6A
+                              7 = 7.5A
+                              8 = 10A
+                              9 = 15A
+                              10 = 20A
+                              11 = 30A
+/Channel/x/Temperature    <-- temperature of the switch,
+/Channel/x/Voltage        <-- voltage of its output
+/Channel/x/Current        <-- the current in amps. optional
 
-/Channel/x/Fuse           <-- ?? indicates if fuse is tripped or not?.
-/Channel/x/Temperature    <-- temperature of the switch.
-/Channel/x/Voltage        <-- voltage of its output.
-/Channel/x/Current        <-- the current in amps.
+
+Proposed changes:
+
+1. Use /Settings prefix for settings:
+/Channel/x/Settings/FuseRating     <-- user settable fuse rating
+
+2. Set the fuse level in Amps, with one decimal, instead of an enum
+
+
 ```
 
 
