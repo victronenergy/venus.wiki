@@ -1545,7 +1545,7 @@ Generic:
 /MaxFuse        <-- ??
 /State          <--
 
-Per channel:
+Mandatory paths per channel:
 
 /Channel/x/CustomName     <-- the label
 /Channel/x/Dimming        <-- 0 to 100%, read/write. Optional: only on d-bus for dimmable outputs.
@@ -1553,13 +1553,13 @@ Per channel:
 /Channel/x/State          <-- ??
 /Channel/x/Status         <-- ??
 
-Optional channels:
-When the switch doesn't have these features, the path doesn't exist.
+Optional paths per channel:
+When the switch doesn't have these features, the path doesn't exist. In which case the UI has to hide the related element.
 
-/Channel/x/Fuse           <-- ?? indicates if fuse is tripped or not?
-/Channel/x/Temperature    <-- temperature of the switch,
-/Channel/x/Voltage        <-- voltage of its output
-/Channel/x/Current        <-- the current in amps. optional
+/Channel/x/Fuse           <-- ?? indicates if fuse is tripped or not?.
+/Channel/x/Temperature    <-- temperature of the switch.
+/Channel/x/Voltage        <-- voltage of its output.
+/Channel/x/Current        <-- the current in amps.
 ```
 
 
