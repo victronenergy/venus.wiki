@@ -1542,8 +1542,8 @@ Generic:
 /ShowVoltage    <-- ES uses this in the GUI to show voltage in their (custom) control page.
                     Stored on the SmartSwitch.
 /NrOfChannels   <-- the number of channels
-/MinFuse        <-- Minimum fuse index supported by device, to be used in the GUI for configuration
-/MaxFuse        <-- Maximum fuse index supported by device, to be used in the GUI for configuration
+/MinFuse        <-- Minimum fuse index supported by device, to be used in the GUI for configuration - DEPRECATED? SEE BELOW
+/MaxFuse        <-- Maximum fuse index supported by device, to be used in the GUI for configuration - DEPRECATED? SEE BELOW
 /State          <-- Current state of the whole module.
                     Values offset by 0x100 to allow common state component in QML
                     0x100 = Connected
@@ -1553,9 +1553,9 @@ Generic:
                     0x104 = Channel Tripped
                     0x105 = Under Voltage
 
-Per channel:
+MANDATORY PATHS PER CHANNEL:
+
 /Channel/x/CustomName     <-- the label; Stored on the SmartSwitch
-/Channel/x/Dimming        <-- 0 to 100%, read/write. Optional: only on d-bus for dimmable outputs. 
 /Channel/x/Function       <-- 0 = momentary, 1 = latching, 2 = dimmable; Stored on the SmartSwitch
 /Channel/x/State          <-- Requested on/off state of channel, separate from dimming.
 /Channel/x/Status         <-- Channel status
@@ -1568,9 +1568,11 @@ Per channel:
                               0x10 = Short fault
                               0x20 = Disabled
 
-Optional channels:
+OPTIONAL PATHS PER CHANNEL:
+
 When the switch doesn't have these features, the path doesn't exist.
 
+/Channel/x/Dimming        <-- 0 to 100%, read/write. Optional: path is only on d-bus for dimmable outputs. 
 /Channel/x/Fuse           <-- Channel trip rating; Stored on SmartSwitch.
                               0 = Invalid
                               1 = 1A
@@ -1589,13 +1591,16 @@ When the switch doesn't have these features, the path doesn't exist.
 /Channel/x/Current        <-- the current in amps. optional
 
 
-Proposed changes:
+PROPOSED CHANGES:
 
 1. Use /Settings prefix for settings:
 /Channel/x/Settings/FuseRating     <-- user settable fuse rating
 
 2. Set the fuse level in Amps, with one decimal, instead of an enum
 
+3. Drop the min and max fuse paths, and instead use the min and max items in a dbus setting as per Victron standard.
+
+4. Drop the showvoltage and showcurrent paths? Not sure what this is for. At a minimum they should be optional; and feels like these are better taken as user settings for a gui; ie in a gui have a button that shows/hides these.. ? and is this per channel? or for the whole boat? or ? Or just design a UI that on its default pages don't show these things; and only when tapping an advanced button or something like that.
 
 ```
 
