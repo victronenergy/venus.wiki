@@ -1537,9 +1537,9 @@ com.victronenergy.evcharger
 com.victronenergy.switch
 
 Generic:
-/ShowCurrent    <-- ES uses this in the GUI to show current in their (custom) control page. 
+/ShowCurrent    <-- ES uses this in the GUI to show current in their (custom) control page. - DEPRECATED? SEE BELOW
                     Stored on the SmartSwitch.
-/ShowVoltage    <-- ES uses this in the GUI to show voltage in their (custom) control page.
+/ShowVoltage    <-- ES uses this in the GUI to show voltage in their (custom) control page. - DEPRECATED? SEE BELOW
                     Stored on the SmartSwitch.
 /NrOfChannels   <-- the number of channels
 /MinFuse        <-- Minimum fuse index supported by device, to be used in the GUI for configuration - DEPRECATED? SEE BELOW
