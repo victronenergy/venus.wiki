@@ -288,8 +288,9 @@ com.victronenergy.hub4
 /PvPowerLimiterActive        <- In the GUI this is visible as Fronius Zero-feed in active
 /MaxChargePower              <- Active maximum charge power limit 
 /MaxDischargePower           <- Active maximum discharge power limit
-/Overrides/ForceCharge       <- Used by scheduled charging to activate charging
-/Overrides/MaxDischargePower <- Used by scheduled charging to limit discharge if the target SOC is reached early
+/Overrides/ForceCharge       <- Used by scheduled charging and DynamicEss to activate charging
+/Overrides/MaxDischargePower <- Used by scheduled charging and DynamicEss to limit DC discharge power
+/Overrides/Setpoint          <- Used by DynamicEss to override the AC Power setpoint; Can also be used by users when DynamicEss is not used.
 
 Deprecated paths (use the same paths in .settings/Settings/CGWacs tree instead):
 /State
@@ -307,7 +308,7 @@ Below list only contains the ESS related settings. There are many more, log into
 ```
 com.victronenergy.settings
 
-/Settings/CGwacs/AcPowerSetPoint                  <- User setting: Grid set-point
+/Settings/CGwacs/AcPowerSetPoint                  <- User setting: Grid set-point; Also see com.victronenergy.hub/Overrides/Setpoint.
 /Settings/CGwacs/BatteryLife/DischargedSoc        <- Deprecated
 /Settings/CGwacs/BatteryLife/DischargedTime       <- Internal
 /Settings/CGwacs/BatteryLife/Flags                <- Internal
