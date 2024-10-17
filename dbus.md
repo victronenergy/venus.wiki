@@ -1206,7 +1206,7 @@ com.victronenergy.dcgenset
 
 Populated for AC generators:
 /Ac/Energy/Forward     <- kWh  - total energy produced by genset (optional)
-/Ac/Power              <- W    - total of all phases, real power (optional)
+/Ac/Power              <- W    - total of all phases, real power
 /Ac/Frequency          <- Hz
 
 /Ac/L1/Current         <- A AC
