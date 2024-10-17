@@ -1256,10 +1256,11 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 Presently two types of generator start/stop services are supported.
 - Relay 1 on a GX device
 - Multiple models & types of connected gensets, both AC and DC gensets.
-  - DSE
-  - DEIF
+  - ComAp
   - CRE
-  - Fisher Panda
+  - DEIF
+  - DSE
+  - Fischer Panda
   - Hatz
 
 There can be multiple start/stop services. The service name starts with `com.victronenergy.generator`, and the fourth component will be `startstop0, startstop1` and so forth. Do not rely on the fourth component of the dbus name to identify the service. Most systems will only have one start/stop service, depending on whether the relay of the GX-device is used, or a FischerPanda generator is available on the CAN-bus.
