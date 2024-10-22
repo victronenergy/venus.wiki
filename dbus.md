@@ -304,7 +304,33 @@ Deprecated paths (use the same paths in .settings/Settings/CGWacs tree instead):
 ## Settings
 See [localsettings](https://github.com/victronenergy/localsettings) for source.
 
-Below list only contains the ESS related settings. There are many more, log into a device to see them.
+Note that are many more settings than documented here.
+
+gui-v1/gui-v2 related settings:
+```
+com.victronenergy.settings
+
+Settings/Gui/RunningVersion:  the gui that the user has configured in the UI (Settings -> Display -> User Interface)
+                              1 = gui-v1, 2 = gui-v2.
+                              Note that in some situations a user might have configured to prefer X, but actually another version
+                              is running. For example because gui-v2 has not always been shipped in official releases, hence
+                              no matter what preference is here in the settings, gui-v1 will be running regardless. 
+                              Another situation is Cerbo GX without GX Touch: since gui-v2 cannot run without a framebuffer,
+                              gui-v1 is started on Cerbos without GX Touch display, even though user selected gui-v2. User will
+                              never notice that; and his preference for gui-v2 does help him elsewhere: Remote Console on LAN also
+                              looks at this same setting.
+                              For systems that need to know which gui is actually running, such as VRM, we have this second path on dbus:
+
+com.victronenergy.platform  Gui/RunningVersion
+                              This holds the actually running version on the GX itself. 1 = gui-v1 is running. 2 = gui-v2 is running.
+                              note that for devices where gui-v1 is needed (CCGX) this is always 1.
+
+                            Gui/OnScreenGuiv2Supported
+                              This allows the wasm version to determine if gui-v2 can be started on
+                              a screen or if only the remote console on LAN version is switched.
+```
+
+ESS related settings:
 ```
 com.victronenergy.settings
 
