@@ -60,7 +60,7 @@ For debugging purposes, a root console is available if you plug in a keyboard an
 
     ip addr ls dev eth0
 
-To make the GUI visible on the HDMI output port, remove the `/etc/venus/headless` file. Warning, you'll have to do that again after every firmware update - unless you make a script that does it for you. [See here](https://www.victronenergy.com/live/ccgx:root_access).
+To make the GUI visible on the HDMI output port, [change the read only rootfs to read/write](https://www.victronenergy.com/live/ccgx:root_access), and then remove the `/etc/venus/headless` file. Warning, you'll have to do that again after every firmware update - unless you make a script that does it for you. [See here](https://www.victronenergy.com/live/ccgx:root_access).
 
 When keeping the HDMI in Console mode, you might want to get rid of the logo, how to do that is explained here:
 - https://community.victronenergy.com/questions/67072/raspberry-pi-console-banner-how-to-remove.html
