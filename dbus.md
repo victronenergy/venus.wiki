@@ -1519,16 +1519,19 @@ com.victronenergy.evcharger
                                1=Charger autostart enabled
 /ChargingTime              <-- Total charging time (seconds)
 /Connected                 <-- 
-/Current                   <-- Charging current actual (A)
+/Current                   <-- Actual charging current (A). This value can be less than `/MaxCurrent` or `/SetCurrent` when the EV limits the 
+                               current.
 /EnableDisplay             <-- Control via display
                                0=control disabled, 1=control enabled
-/MaxCurrent                <-- Max current (A)
+/MaxCurrent                <-- The maximum current the EVCS is allowed to charge the EV with. This is an installer setting, not to be used 
+                               for any dynamic control loops.
 /Mode                      <-- 0=Manual
                                1=Auto
 /Model                     <-- Model, e.g. AC22E or AC22NS (for No Screen)
 /Position                  <-- 
 /Role                      <-- 
-/SetCurrent                <-- Charging current (A)
+/SetCurrent                <-- Charge current setpoint. The current setpoint can only be controlled in "Scheduled" and "Manual" mode. This 
+                               path corresponds to the slider on the LCD screen of the EVCS (for the model with LCD).
 /StartStop                 <-- 
 /Status                    <-- 0=disconnected, 1=connected, 2=charging, 3=charged,
                                4=waiting for sun, 5=waiting for RFID, 6=waiting for start,
