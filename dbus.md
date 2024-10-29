@@ -1519,8 +1519,9 @@ com.victronenergy.evcharger
                                1=Charger autostart enabled
 /ChargingTime              <-- Total charging time (seconds)
 /Connected                 <-- 
-/Current                   <-- Actual charging current (A). This value can be less than `/MaxCurrent` or `/SetCurrent` when the EV limits the 
-                               current.
+/Current                   <-- Actual charging current setpoint (A) calculated by the EVCS. This value can be lower than `/SetCurrent` 
+                               due to limitations such as overload / overheating protection or max EV cable current. If there are no 
+                               limitations, this value will be equal to `/SetCurrent`.
 /EnableDisplay             <-- Control via display
                                0=control disabled, 1=control enabled
 /MaxCurrent                <-- The maximum current (A) the EVCS is allowed to charge the EV with. This is an installer setting, not to be 
