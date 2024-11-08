@@ -1139,7 +1139,7 @@ These measurements originate from either the built-in wired temperature inputs o
 com.victronenergy.temperature
 
 /Temperature        degrees Celcius
-/TemperatureType    0=battery; 1=fridge; 2=generic
+/TemperatureType    0=battery; 1=fridge; 2=generic, 3=Room, 4=Outdoor, 5=WaterHeater, 6=Freezer
 /CustomName
 
 Wired inputs only:
