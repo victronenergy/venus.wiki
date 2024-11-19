@@ -790,7 +790,8 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/MidVoltage         <- Midpoint deviation, BMV only when configured to monitor
                               the midpoint.
 /Alarms/Contactor          <- Lynx Smart BMS
-/Alarms/BmsCable           <- Lynx Smart BMS; disabled in firmware
+/Alarms/BmsCable           <- Lynx Smart BMS; only used in Lynx Smart BMS NG, disabled in firmware (but still visible in dbus) for the 
+                              other version.
 /Alarms/HighInternalTemperature <- Lynx Smart BMS
 /Alarms/FuseBlown          <- Lynx Shunt VE.Can
 
