@@ -733,10 +733,13 @@ com.victronenergy.inverter
 /Ac/Out/L1/V              <- AC Output voltage
 /Ac/Out/L1/I              <- AC Output current
 /Ac/Out/L1/P              <- Not used on vedirect inverters 
-/Mode                     <- Switch position: 2=Inverter on; 4=Off; 5=Low Power/ECO
+/Mode                     <- Switch position: 1=Charger only,2=Inverter only;3=On;4=Off;5=Low Power/Eco;
+                                              251=Passthrough;252=Standby;253=Hibernate
 /State                    <- 0=Off; 1=Low Power; 2=Fault; 9=Inverting
 /Relay/0/State            <- Not used on vedirect inverters
 ```
+
+* Note on `/Mode`: A mppt is a charger only, so setting it to mode `1` will switch it on. A multi is both an inverter and a charger. Switching that to on requires setting it to mode `3`.
 
 ## Battery
 ```
