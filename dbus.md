@@ -837,6 +837,8 @@ Lynx Smart BMS & Lynx Ion Only:
 /System/NrOfCellsPerBattery
 /System/MinCellVoltage
 /System/MaxCellVoltage
+/System/MinCellTemperature
+/System/MaxCellTemperature
 /Diagnostics/ShutDownsDueError
 /Diagnostics/LastErrors/1/Error
 /Diagnostics/LastErrors/2/Error
