@@ -1675,7 +1675,7 @@ Different types of notifications:
 3) Error         -> example: calibration lost; or settings lost. When there is an error, Device has always shut down.
 4) Information   -> example: Information 66 - Incompatible device, from the mppt solar chargers.
 5) Notification  -> example: firmware update available, on a GX.
-                    note that this term is especially confusing since now we have a notification
+                    note that this term is confusing since now we have a notification
                     center and a notification type.
 ```
 Errors vs Alarms:
@@ -1701,7 +1701,7 @@ Alarm				<- 0: Visual and audible attention drawing is not needed. All entries a
                                       activated (if enabled) and the GUI will automatically switch to 
                                       the notifications page.
                                       - gui-v2 uses this to know if it should show a certain icon to the user.
-                                      - venus-platform egages buzzer and/or relay if this path is active.
+                                      - venus-platform engages buzzer and/or relay if this path is active.
 Alert				<- 0: Visual attention drawing not needed.
                                    1: Visual attention drawing needed: 
                                       One or more of the notifications is not acknowledged. Remains active 
