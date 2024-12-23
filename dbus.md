@@ -1678,6 +1678,8 @@ Different types of notifications:
                     note that this term is confusing since now we have a notification
                     center and a notification type.
 ```
+**NOTE: The notification types "Error" and "Notification" are currently not supported by venus-platform.**
+
 Errors vs Alarms:
 
 It is difficult to differentiate between errors and alarms. Alarms are critical situations arising during operation of which the system may be able to recover with or without user intervention. Any parameter which is outside safe operational limits should trigger an alarm, like high voltage, high temperature, etc.
