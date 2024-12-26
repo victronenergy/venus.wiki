@@ -777,6 +777,7 @@ For all alarms: 0=OK; 1=Warning; 2=Alarm
 /Alarms/Alarm              <- Generic alarm condition (deprecated; ignored by GUI & VRM)
 /Alarms/LowVoltage         <- BMV, BYD, Lynx BMS
 /Alarms/HighVoltage        <- BMV, BYD, Lynx BMS
+/Alarms/HighCellVoltage    <- BYD, Lynx BMS
 /Alarms/LowStarterVoltage  <- BMV-702 configured to read starter battery voltage only
 /Alarms/HighStarterVoltage <- BMV-702 configured to read starter battery voltage only
 /Alarms/LowSoc             <- BMV, Lynx BMS
