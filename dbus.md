@@ -45,6 +45,7 @@ Index:
 - [switch](#switch)
 - [rvc](#rvc-xxx)
 - [platform](#platform)
+- [gps](#gps)
 
 ## Generic paths
 ```
@@ -1731,4 +1732,19 @@ NumberOfNotifications 		<- Number of total notifications
                                    0: Warning
                                    1: Alarm
                                    2: Notification  <- THIS ONE NEEDS RENAMING AND WHAT ABOUT ERRORS?
+```
+
+## gps
+
+[dbus-gps](https://github.com/victronenergy/dbus_gps) makes a `com.victronenergy.gps` service. It can be used to expose the position, speed and course of the GX device. Typically the information gets retrieved in the NMEA0183 format.
+
+```
+com.victronenergy.gps
+Altitude                        <- The height in meters
+Course                          <- The direction the de device is going in degrees
+Fix                             <- If the gps can determine its position. 0: no fix, 1: fix
+NrOfSatellites                  <- The number of satellites in view
+Position/Latitude               <- The latitude in degrees
+Position/Longitude              <- The longitude in degrees
+Speed                           <- The speed the device is traveling in, in m/s
 ```
