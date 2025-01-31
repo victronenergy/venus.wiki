@@ -1697,6 +1697,10 @@ For attention drawing we have defined two levels:
 
 dbus paths
 ```
+com.victronenergy.platform/
+
+
+
 com.victronenergy.platform/Notifications/
 
 AcknowledgeAll			<- Send a 1 in here to acknowledge all the not yet acknowledged alarms
