@@ -1294,6 +1294,9 @@ com.victronenergy.generator
 /Alarms/NoGeneratorAtAcIn       <- If configured for it, the alarm will be triggered if the generator 
                                          is not detected at the Multi/Quattro AC Input. 
                                          0 = No alarm, 2 = Alarm
+/Alarms/NoGeneratorAtDcIn       <- Only for DC gensets. if configured for it, the alarm will be triggered if the current supplied by the DC 
+                                         genset has not reached at least 5A within the first 5 minutes after starting.
+                                         0 = No alarm, 2 = Alarm
 /Alarms/AutoStartDisabled       <- Autostart alarm is armed, but autostart is disabled: 0 = OK; 2 = Alarm
                                    (this could happen if after service autostart is not re-enabled)
 /Alarms/ServiceIntervalExceeded <- The generator is in need of a service: 0 = OK; 1 = Service required.
