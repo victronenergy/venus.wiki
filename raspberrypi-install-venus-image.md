@@ -26,6 +26,7 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 
 The `raspberrypi2` image supports:
 * Raspberry Pi 2.
+* Raspberry Pi 3A+.
 * Raspberry Pi 3 B.
 * Raspberry Pi 3 B+.
 * Raspberry Pi Zero 2W.
