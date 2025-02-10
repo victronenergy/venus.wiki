@@ -1697,48 +1697,62 @@ For attention drawing we have defined two levels:
 
 dbus paths
 ```
-com.victronenergy.platform/
-
-
-
-com.victronenergy.platform/Notifications/
-
-AcknowledgeAll			<- Send a 1 in here to acknowledge all the not yet acknowledged alarms
-Alarm				<- 0: Visual and audible attention drawing is not needed. All entries are 
-                                      either acknowledged or not of the type that requires audible attention.
-                                   1: Visual and audible attention drawing needed:
-                                      One of more of the notifications is an alarm that is active and not 
-                                      yet acknowledged. As long as this is the case, the buzzer/relay is 
-                                      activated (if enabled) and the GUI will automatically switch to 
-                                      the notifications page.
-                                      - gui-v2 uses this to know if it should show a certain icon to the user.
-                                      - venus-platform engages buzzer and/or relay if this path is active.
-Alert				<- 0: Visual attention drawing not needed.
-                                   1: Visual attention drawing needed: 
-                                      One or more of the notifications is not acknowledged. Remains active 
-                                      until all notifications are acknowledged, even if the alarm/warning 
-                                      condition is not active anymore.
-                                      If 1, the GUI shows the flashing notification triangle. The 
-                                      buzzer/relay will not be engaged and the GUI does not switch
-                                      to the notification page based on this path.
-NumberOfActiveNotifications	<- Number of active notifications
-NumberOfNotifications 		<- Number of total notifications
-[0-19]/Acknowledged		<- Acknowledged status
-                                   0: not yet acknowledged
-                                   1: acknowledged
-[0-19]/Active			<- Condition that triggered the notification is still active [1] or not [0] 
-[0-19]/AlarmValue		<- Value of the alarm item/trigger
-[0-19]/Value			<- Value that caused the alarm at the moment the it was triggered, for example,
-                                   the temperature on a high temperature alarm or the SOC on a low SOC alarm.
-[0-19]/DateTime			<- Notification creation date and time
-[0-19]/Description		<- Description of the alarm/notification, translated to the language selected 
-                                   in the GUI.
-[0-19]/Service			<- D-Bus Service name of the product/service that triggered the notification
-[0-19]/Trigger			<- D-Bus Path that triggered the notification
-[0-19]/Type			<- Type of notification
-                                   0: Warning
-                                   1: Alarm
-                                   2: Notification  <- THIS ONE NEEDS RENAMING AND WHAT ABOUT ERRORS?
+com.victronenergy.platform
+ModificationChecks/DataPartitionFreeSpace       <- Free data partition space in bytes
+ModificationChecks/FsModifiedState              <- 0: Root FS was not modified
+                                                   1: Root FS was modified
+ModificationChecks/SshKeyForRootPresent         <- authorized_keys for root user present
+ModificationChecks/StartCheck                   <- Send a 1 here to re-run the modification checks
+ModificationChecks/SystemHooksState             <- Bit 1 (decimal 1): /data/rc.local.disabled present; venus-platform renames the
+                                                   file to this name if
+                                                   com.victronenergy.settings/Settings/System/ModificationChecks/AllModificationsEnabled
+                                                   is set to 0 and back to rc.local if set to 1
+                                                   Bit 2 (decimal 2): /data/rcS.local.disabled present; venus-platform renames the
+                                                   file to this name if
+                                                   com.victronenergy.settings/Settings/System/ModificationChecks/AllModificationsEnabled
+                                                   is set to 0 and back to rc.local if set to 1
+                                                   Bit 3 (decimal 4): /data/rc.local present
+                                                   Bit 4 (decimal 8): /data/rcS.local present
+                                                   Bit 5 (decimal 16): /run/venus/custom-rc present
+Notifications/AcknowledgeAll                    <- Send a 1 in here to acknowledge all the not yet acknowledged alarms
+Notifications/Alarm                             <- 0: Visual and audible attention drawing is not needed. All entries are 
+                                                      either acknowledged or not of the type that requires audible attention.
+                                                   1: Visual and audible attention drawing needed:
+                                                      One of more of the notifications is an alarm that is active and not 
+                                                      yet acknowledged. As long as this is the case, the buzzer/relay is 
+                                                      activated (if enabled) and the GUI will automatically switch to 
+                                                      the notifications page.
+                                                      - gui-v2 uses this to know if it should show a certain icon to the user.
+                                                      - venus-platform engages buzzer and/or relay if this path is active.
+Notifications/Alert                             <- 0: Visual attention drawing not needed.
+                                                   1: Visual attention drawing needed: 
+                                                      One or more of the notifications is not acknowledged. Remains active 
+                                                      until all notifications are acknowledged, even if the alarm/warning 
+                                                      condition is not active anymore.
+                                                      If 1, the GUI shows the flashing notification triangle. The 
+                                                      buzzer/relay will not be engaged and the GUI does not switch
+                                                      to the notification page based on this path.
+Notifications/NumberOfActiveNotifications       <- Number of active notifications
+Notifications/NumberOfNotifications             <- Number of total notifications
+Notifications/[0-19]/Acknowledged               <- Acknowledged status
+                                                   0: not yet acknowledged
+                                                   1: acknowledged
+Notifications/[0-19]/Active                     <- Condition that triggered the notification is still active [1] or not [0] 
+Notifications/[0-19]/AlarmValue                 <- Value of the alarm item/trigger
+Notifications/[0-19]/Value                      <- Value that caused the alarm at the moment the it was triggered, for example,
+                                                   the temperature on a high temperature alarm or the SOC on a low SOC alarm.
+Notifications/[0-19]/DateTime                   <- Notification creation date and time
+Notifications/[0-19]/Description                <- Description of the alarm/notification, translated to the language selected 
+                                                   in the GUI.
+Notifications/[0-19]/Service                    <- D-Bus Service name of the product/service that triggered the notification
+Notifications/[0-19]/Trigger                    <- D-Bus Path that triggered the notification
+Notifications/[0-19]/Type                       <- Type of notification
+                                                   0: Warning
+                                                   1: Alarm
+                                                   2: Notification  <- THIS ONE NEEDS RENAMING AND WHAT ABOUT ERRORS?
+ProductName                                     <- Name of the product
+Security/Api                                    <- Handles security-related configuration changes and processes a JSON input 
+                                                   value to update the system's security settings.
 ```
 
 ## gps
