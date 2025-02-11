@@ -1604,9 +1604,9 @@ MANDATORY PATHS PER CHANNEL:
                                                              since they go on dbus as com.victronenergy.digitalinput
                               0x02 = Tripped
                               0x04 = Over temperature
-                              0x08 = Active               <- Indicates Channel is driven On but no valid output voltage is present: only 
-                                                             made visible in the Device list and not card view if not in dimming mode. As 
-                                                             output in dimming mode can drop below the valid voltage threshold.
+                              0x08 = Output fault         <- Indicates that the channel is "active" but sees no voltage. Not available when
+                                                             function is set to be dimmable, since then at low dimming levels its normal to
+                                                             do this.
                               0x10 = Short fault          <- a certain hardware error that the switch self-diagnoses
                               0x20 = Disabled             <- the hardware indicates this status in case for some reason the switch
                                                              is disabled. For example in case the whole module is in over temperature.
