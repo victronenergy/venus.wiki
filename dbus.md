@@ -1568,10 +1568,6 @@ com.victronenergy.evcharger
 com.victronenergy.switch
 
 Generic:
-/ShowCurrent    <-- ES uses this in the GUI to show current in their (custom) control page. - DEPRECATED? SEE BELOW
-                    Stored on the SmartSwitch.
-/ShowVoltage    <-- ES uses this in the GUI to show voltage in their (custom) control page. - DEPRECATED? SEE BELOW
-                    Stored on the SmartSwitch.
 /NrOfChannels   <-- the number of channels
 /MinFuse        <-- Minimum fuse index supported by device, to be used in the GUI for configuration - DEPRECATED? SEE BELOW
 /MaxFuse        <-- Maximum fuse index supported by device, to be used in the GUI for configuration - DEPRECATED? SEE BELOW
@@ -1586,52 +1582,39 @@ Generic:
 
 MANDATORY PATHS PER CHANNEL:
 
-/Channel/x/CustomName     <-- the label; Stored on the SmartSwitch
-/Channel/x/Function       <-- 0 = momentary, 1 = latching, 2 = dimmable; Stored on the SmartSwitch
-/Channel/x/State          <-- Requested on/off state of channel, separate from dimming.
-/Channel/x/Status         <-- Channel status
+/Channel/x/CustomName     <-- RW / the label; Stored on the SmartSwitch
+/Channel/x/Function       <-- RW / 0 = momentary, 1 = latching, 2 = dimmable; Stored on the SmartSwitch
+/Channel/x/ValidFunctions <-- R / binary field where each bit corresponds to the enum of xx/function
+/Channel/x/State          <-- RW / Requested on/off state of channel, separate from dimming.
+/Channel/x/Status         <-- R / Channel status
+
+                              Normal states, visible in the component itself:
                               0x00 = Off
-                              0x01 = Input active
+                              0x09 = On
+
+                              Exceptional states, made visible by a extra label in the UI:
+                              0x01 = Input active         <- not relevant, since we don't put digital inputs, nor analog inputs,
+                                                             since they go on dbus as com.victronenergy.digitalinput
                               0x02 = Tripped
                               0x04 = Over temperature
-                              0x08 = Active
-                              0x09 = One
-                              0x10 = Short fault
-                              0x20 = Disabled
+                              0x08 = Active               <- quite deep diagnostic: only made visible in the Device list.
+                              0x10 = Short fault          <- a certain hardware error that the switch self-diagnoses
+                              0x20 = Disabled             <- the hardware indicates this status in case for some reason the switch
+                                                             is disabled. For example in case the whole module is in over temperature.
 
 OPTIONAL PATHS PER CHANNEL:
 
 When the switch doesn't have these features, the path doesn't exist.
 
-/Channel/x/Dimming        <-- 0 to 100%, read/write. Optional: path is only on d-bus for dimmable outputs. 
-/Channel/x/Fuse           <-- Channel trip rating; Stored on SmartSwitch.
-                              0 = Invalid
-                              1 = 1A
-                              2 = 2A
-                              3 = 3A
-                              4 = 4A
-                              5 = 5A
-                              6 = 6A
-                              7 = 7.5A
-                              8 = 10A
-                              9 = 15A
-                              10 = 20A
-                              11 = 30A
-/Channel/x/Temperature    <-- temperature of the switch,
-/Channel/x/Voltage        <-- voltage of its output
-/Channel/x/Current        <-- the current in amps. optional
-
+/Channel/x/Dimming        <-- RW / 0 to 100%, read/write. Optional: path is only on d-bus for dimmable outputs. 
+/Channel/x/Settings/Fuse  <-- RW / Channel trip rating in amps; Stored on SmartSwitch. Min and max are part of the Dbus method
+/Channel/x/Temperature    <-- R / temperature of the switch,
+/Channel/x/Voltage        <-- R / voltage of its output
+/Channel/x/Current        <-- R / the current in amps. optional
 
 PROPOSED CHANGES:
 
-1. Use /Settings prefix for settings:
-/Channel/x/Settings/FuseRating     <-- user settable fuse rating
-
-2. Set the fuse level in Amps, with one decimal, instead of an enum
-
-3. Drop the min and max fuse paths, and instead use the min and max items in a dbus setting as per Victron standard.
-
-4. Drop the showvoltage and showcurrent paths? Not sure what this is for. At a minimum they should be optional; and feels like these are better taken as user settings for a gui; ie in a gui have a button that shows/hides these.. ? and is this per channel? or for the whole boat? or ? Or just design a UI that on its default pages don't show these things; and only when tapping an advanced button or something like that.
+1. Move Function & ValidFunction to /Channel/x/Settings/
 
 ```
 
