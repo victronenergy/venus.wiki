@@ -1596,14 +1596,17 @@ MANDATORY PATHS PER CHANNEL:
 
                               Normal states, visible in the component itself:
                               0x00 = Off
-                              0x09 = On
+                              0x09 = On                   <- Ored state of Active and Input Active.
 
                               Exceptional states, made visible by a extra label in the UI:
-                              0x01 = Input active         <- not relevant, since we don't put digital inputs, nor analog inputs,
+                              0x01 = Input active         <- Voltage present on the output of device not relevant, since we don't put digital 
+                                                             inputs, nor analog inputs,
                                                              since they go on dbus as com.victronenergy.digitalinput
                               0x02 = Tripped
                               0x04 = Over temperature
-                              0x08 = Active               <- quite deep diagnostic: only made visible in the Device list.
+                              0x08 = Output fault         <- Indicate Channel is driven On: quite deep diagnostic: only made visible in the 
+                                                             Device list. Description change from active to Output fault to better indicate 
+                                                             actual state 
                               0x10 = Short fault          <- a certain hardware error that the switch self-diagnoses
                               0x20 = Disabled             <- the hardware indicates this status in case for some reason the switch
                                                              is disabled. For example in case the whole module is in over temperature.
