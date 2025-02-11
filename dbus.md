@@ -1571,7 +1571,9 @@ Generic:
 /NrOfChannels   <-- the number of channels
 /MinFuse        <-- Minimum fuse index supported by device, to be used in the GUI for configuration - DEPRECATED? SEE BELOW
 /MaxFuse        <-- Maximum fuse index supported by device, to be used in the GUI for configuration - DEPRECATED? SEE BELOW
-/State          <-- Current state of the whole module.
+/State          <-- Current state of the whole module. Visible in the UI in de Device List -> SmartSwitch -> Settings. Not
+                    Visible on the switch card, also not necessary because in case of a module level problem, all channels
+                    will indicate disabled.
                     Values offset by 0x100 to allow common state component in QML
                     0x100 = Connected
                     0x101 = Over temperature
