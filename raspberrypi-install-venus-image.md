@@ -16,7 +16,7 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 * Raspberry Pi 1 A+: not supported
 * Raspberry Pi 1 B: not supported
 * Raspberry Pi 2: supported
-* Raspberry Pi 3A+: not supported
+* Raspberry Pi 3 A+: not supported
 * Raspberry Pi 3 B: supported, including on-board WiFi, and Bluetooth (use v2.70 or newer for Bluetooth)
 * Raspberry Pi 3 B+: supported. Same notes as the Rpi3 B.
 * Raspberry Pi 4 - board rev 1.2 and 1.3: Venus OS version v2.70 or newer.
