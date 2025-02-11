@@ -1582,6 +1582,9 @@ Generic:
 
 MANDATORY PATHS PER CHANNEL:
 
+/Channel/x/Group          <-- RW / 32 character long string, free input, used by the UI to group switches
+                              with the same group name onto the same card. When left blank (dbus-invalid),
+                              the UI falls back to grouping them by dbus service and thus physical SmartSwitch.
 /Channel/x/CustomName     <-- RW / the label; Stored on the SmartSwitch
 /Channel/x/Function       <-- RW / 0 = momentary, 1 = latching, 2 = dimmable; Stored on the SmartSwitch
 /Channel/x/ValidFunctions <-- R / binary field where each bit corresponds to the enum of xx/function
