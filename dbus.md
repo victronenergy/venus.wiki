@@ -1585,6 +1585,7 @@ MANDATORY PATHS PER CHANNEL:
 /Channel/x/CustomName     <-- RW / the label; Stored on the SmartSwitch
 /Channel/x/Function       <-- RW / 0 = momentary, 1 = latching, 2 = dimmable; Stored on the SmartSwitch
 /Channel/x/ValidFunctions <-- R / binary field where each bit corresponds to the enum of xx/function
+                                  indicates which options the UI should provide to the user.
 /Channel/x/State          <-- RW / Requested on/off state of channel, separate from dimming.
 /Channel/x/Status         <-- R / Channel status
 
