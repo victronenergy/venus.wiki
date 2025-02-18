@@ -1468,13 +1468,13 @@ uses com.victronenergy.motordrive.
 
 /Dc/0/Voltage              <-- V DC
 /Dc/0/Current              <-- A, can be negative and positive depending on if regeneration works.
-/Dc/0/Temperature          <-- Degrees centigrade, temperature of the motor
+/Dc/0/Temperature          <-- Temperature of the motor or controller (optional)
 
 /Controller/Temperature    <-- Temperature as reported by the controller (optional)
 /Coolant/Temperature       <-- Temperature of the coolant (optional)
 /Motor/Temperature         <-- Temperature as reported by the motor (optional)
 /Motor/RPM                 <-- Motor speed (optional)
-/Motor/Direction           <-- Direction the motor is spinning, forward or reverse (optional)
+/Motor/Direction           <-- Direction the motor is spinning: 0=neutral, 1=reverse, 2=forward (optional)
 ```
 
 
