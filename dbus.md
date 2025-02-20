@@ -1604,9 +1604,9 @@ MANDATORY PATHS PER CHANNEL:
                               0x04 = Over temperature
 
                               Exceptional states, made visible by a extra label in the UI:
-                              0x01 = Input active         <- Voltage present on the output of device not relevant, since we don't put digital 
-                                                             inputs, nor analog inputs,
-                                                             since they go on dbus as com.victronenergy.digitalinput
+                              0x01 = Powered               <- Voltage present on the Channels supply in the case where the channels are individually 
+                                                             supplied or if not and channel output is being back feed. In latter case query if 
+                                                             input/analog input and if they go on dbus as com.victronenergy.digitalinput
                               0x08 = Output fault         <- Indicates that the channel is "active" but sees no voltage. Not available when
                                                              function is set to be dimmable, since then at low dimming levels its normal to
                                                              do this.
