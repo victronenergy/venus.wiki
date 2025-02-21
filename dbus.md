@@ -1569,8 +1569,8 @@ com.victronenergy.switch
 
 Generic:
 /NrOfChannels   <-- the number of channels
-/MinFuse        <-- Minimum fuse index supported by device, to be used in the GUI for configuration - DEPRECATED? SEE BELOW
-/MaxFuse        <-- Maximum fuse index supported by device, to be used in the GUI for configuration - DEPRECATED? SEE BELOW
+/MinFuse        <-- Minimum fuse index supported by device, to be used in the GUI for configuration -  DEPRECATED? SEE BELOW
+/MaxFuse        <-- Maximum fuse index supported by device, to be used in the GUI for configuration -  DEPRECATED? SEE BELOW
 /State          <-- Current state of the whole module. Visible in the UI in de Device List -> SmartSwitch -> Settings. Not
                     Visible on the switch card, also not necessary because in case of a module level problem, all channels
                     will indicate disabled.
@@ -1619,15 +1619,16 @@ OPTIONAL PATHS PER CHANNEL:
 When the switch doesn't have these features, the path doesn't exist.
 
 /Channel/x/Dimming        <-- RW / 0 to 100%, read/write. Optional: path is only on d-bus for dimmable outputs. 
-/Channel/x/Settings/Fuse  <-- RW / Channel trip rating in amps; Stored on SmartSwitch. Min and max are part of the Dbus method
+/Channel/x/FuseRating  <-- RW / Channel trip rating in amps; Stored on SmartSwitch. Min and max are part of the Dbus method
 /Channel/x/Temperature    <-- R / temperature of the switch,
 /Channel/x/Voltage        <-- R / voltage of its output
 /Channel/x/Current        <-- R / the current in amps. optional
 
 PROPOSED CHANGES:
 
-1. Move Function & ValidFunction to /Channel/x/Settings/
-
+1. Move Function, ValidFunction & FuseRating  to /Channel/x/Settings/
+     This may not be possible as when they are placed in this path they seem to become read only 
+2. MinFuse, MaxFuse not used in GUI_V2 but still present on Dbus
 ```
 
 
