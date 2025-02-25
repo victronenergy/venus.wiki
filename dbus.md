@@ -1568,9 +1568,7 @@ com.victronenergy.evcharger
 com.victronenergy.switch
 
 Generic:
-/NrOfChannels   <-- the number of channels
-/MinFuse        <-- Minimum fuse index supported by device, to be used in the GUI for configuration -  DEPRECATED? SEE BELOW
-/MaxFuse        <-- Maximum fuse index supported by device, to be used in the GUI for configuration -  DEPRECATED? SEE BELOW
+/NrOfChannels   <-- the number of channels (optional?)
 /State          <-- Current state of the whole module. Visible in the UI in de Device List -> SmartSwitch -> Settings. Not
                     Visible on the switch card, also not necessary because in case of a module level problem, all channels
                     will indicate disabled.
@@ -1588,9 +1586,17 @@ MANDATORY PATHS PER CHANNEL:
                               with the same group name onto the same card. When left blank (dbus-invalid),
                               the UI falls back to grouping them by dbus service and thus physical SmartSwitch.
 /Channel/x/CustomName     <-- RW / the label; Stored on the SmartSwitch
-/Channel/x/Function       <-- RW / 0 = momentary, 1 = latching, 2 = dimmable; Stored on the SmartSwitch
+/Channel/x/Type           <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; Stored on the SmartSwitch
+/Channel/x/ValidTypes     <-- R / binary field where each bit corresponds to the enum of xx/type
+                                  indicates which options the UI should provide to the user.
+/Channel/x/Function       <-- RW / manual, alarm, generator, temperature etc.
+                              ES SmartSwitch: only manual
+                              GX: builtin relays all options, second relay at least manual, alarm (new) and temperature
+                              IO extender: only manual
+                              BMV, smartsolar, other: only manual (this is for the future, for now they remain under /Relay as they are)
 /Channel/x/ValidFunctions <-- R / binary field where each bit corresponds to the enum of xx/function
                                   indicates which options the UI should provide to the user.
+/Channel/x/ShowUIControl  <-- RW / boolean to indicate if the control is shown in the UI (for usage in Node-RED, but not in the gui)
 /Channel/x/State          <-- RW / Requested on/off state of channel, separate from dimming.
 /Channel/x/Status         <-- R / Channel status
 
