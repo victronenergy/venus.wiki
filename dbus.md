@@ -1585,21 +1585,7 @@ Generic:
                     0x105 = Under Voltage
 
 
-OPTIONAL PATHS PER CHANNEL:
-
-When the switch doesn't have these features, the path doesn't exist or is invalid.
-
-
-/SwitchableOutput/x/Dimming        <-- RW / 0 to 100%, read/write. Optional: path is only on 
-                                       d-bus for dimmable outputs. 
-/SwitchableOutput/x/Temperature    <-- R / temperature of the switch,
-/SwitchableOutput/x/Voltage        <-- R / voltage of its output
-/SwitchableOutput/x/Current        <-- R / the current in amps. optional
-
-
-MANDATORY PATHS PER CHANNEL:
-
-For each switchable output (channel), the following paths are present:
+OPERATIONAL PATHS PER CHANNEL:
 
 /SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
 /SwitchableOutput/x/Status            <-- R / Channel status
@@ -1626,6 +1612,18 @@ For each switchable output (channel), the following paths are present:
                        0x20 = Disabled     <- The hardware indicates this status in case for some 
                                               reason the switch is disabled. For example in case
                                               the whole module is in over temperature.
+
+/SwitchableOutput/x/Dimming        <-- RW / 0 to 100%, read/write.
+                                       Optional: required only for dimmable outputs, otherwise invalid or doesn't exist.
+/SwitchableOutput/x/Temperature    <-- R / temperature of the switch,
+                                       Optional: not all output types will feature temp. measurement.
+/SwitchableOutput/x/Voltage        <-- R / voltage of its output
+                                       Optional: not all output types will feature voltage measurement.
+/SwitchableOutput/x/Current        <-- R / the current in amps. optional
+                                       Optional: not all output types will feature current measurement.
+
+
+
 SETTINGS:
 /SwitchableOutput/x/Settings/Group             <-- RW / 32 character long string, free input, used by the 
                                                    UI to group switches with the same group name onto 
