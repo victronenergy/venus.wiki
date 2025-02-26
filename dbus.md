@@ -1564,6 +1564,10 @@ com.victronenergy.evcharger
 ```
 
 ## switch
+**Note: This service is under development.**
+
+Service created for the Energy Solutions (ES) smartswitch, but also for some Victron products like the GX IO extender and more to follow. In addition, devices which contain switchable outputs will also list them in their service with the same structure as given below. E.g., a `com.victronenergy.solarcharger` will also create the paths `/SwitchableOutput/0/...` to list the MPPT relay. The UI and other services (node-red) pick this up to list/control the output. 
+
 ```
 com.victronenergy.switch
 
