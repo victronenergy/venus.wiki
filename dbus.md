@@ -1593,7 +1593,7 @@ For each switchable output (channel), the following paths are present:
 /Group             <-- RW / 32 character long string, free input, used by the UI to group switches
                        with the same group name onto the same card. When left blank (dbus-invalid),
                        the UI falls back to grouping them by dbus service and thus physical SmartSwitch.
-/CustomName        <-- RW / the label; Stored on the SmartSwitch
+/CustomName        <-- RW / the label; Preferably stored on the device itself.
 /Type              <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; Stored on the SmartSwitch
 /ValidTypes        <-- R / binary field where each bit corresponds to the enum of xx/type
                        indicates which options the UI should provide to the user.
@@ -1634,7 +1634,7 @@ For each switchable output (channel), the following paths are present:
 
 OPTIONAL PATHS PER CHANNEL:
 
-When the switch doesn't have these features, the path doesn't exist.
+When the switch doesn't have these features, the path doesn't exist or is invalid.
 /SwitchableOutput/x:
 
 /Dimming        <-- RW / 0 to 100%, read/write. Optional: path is only on d-bus for dimmable outputs. 
