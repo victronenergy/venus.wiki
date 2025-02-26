@@ -1637,10 +1637,12 @@ SETTINGS:
                                                    Preferably stored on the device itself
 /SwitchableOutput/x/Settings/ValidTypes        <-- R / binary field where each bit corresponds to the enum of xx/type
                                                    indicates which options the UI should provide to the user.
-/SwitchableOutput/x/Settings/Function          <-- RW / manual, alarm, generator, temperature etc.
+/SwitchableOutput/x/Settings/Function          <-- RW / 0 = Alarm, 1 = Generator start/stop, 2 = Manual, 
+                                                   3 = Tank pump, 4 = Temperature, 5 = Genset helper relay
+
                                                    ES SmartSwitch: only manual
                                                    GX: builtin relays all options, second relay at 
-                                                   least manual, alarm (**new**) and temperature
+                                                   least manual, alarm (new) and temperature
                                                    IO extender: only manual
                                                    BMV, smartsolar, other: only manual 
                                                    (this is for the future, for now they remain under /Relay as they are)
