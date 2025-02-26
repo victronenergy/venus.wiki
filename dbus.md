@@ -1569,9 +1569,9 @@ com.victronenergy.switch
 
 Generic:
 /NrOfChannels   <-- the number of channels (optional?)
-/State          <-- Current state of the whole module. Visible in the UI in the 
-                    Device List -> SmartSwitch -> Settings. Not visible on the switch card, also not
-                    necessary because in case of a module level problem, all channels will indicate disabled.
+/State          <-- Current state of the whole module. Visible in the UI in the Device List -> 
+                    SmartSwitch -> Settings. Not visible on the switch card, also not necessary
+                    because in case of a module level problem, all channels will indicate disabled.
                     Values offset by 0x100 to allow common state component in QML
                     0x100 = Connected
                     0x101 = Over temperature
@@ -1595,7 +1595,8 @@ For each switchable output (channel), the following paths are present:
                        indicates which options the UI should provide to the user.
 /Function          <-- RW / manual, alarm, generator, temperature etc.
                        ES SmartSwitch: only manual
-                       GX: builtin relays all options, second relay at least manual, alarm (new) and temperature
+                       GX: builtin relays all options, second relay at least manual, alarm (**new**) 
+                       and temperature
                        IO extender: only manual
                        BMV, smartsolar, other: only manual 
                        (this is for the future, for now they remain under /Relay as they are)
@@ -1615,16 +1616,17 @@ For each switchable output (channel), the following paths are present:
                        0x04 = Over temperature
 
                        Exceptional states, made visible by a extra label in the UI:
-                       0x01 = Powered <- Voltage present on the Channels supply in the case where the channels are 
-                                         individually supplied or if not and channel output is being back feed. 
-                                         In latter case query if input/analog input and if they go on dbus as 
-                                         com.victronenergy.digitalinput
+                       0x01 = Powered <- Voltage present on the Channels supply in the case where the 
+                                         channels are individually supplied or if not and channel output
+                                         is being back fed. In latter case query if input/analog input 
+                                         and if they go on dbus as com.victronenergy.digitalinput
                        0x08 = Output fault <- Indicates that the channel is "active" but sees no voltage. 
-                                              Not available when function is set to be dimmable, since then at 
-                                              low dimming levels its normal to do this.
-                       0x10 = Short fault  <- a certain hardware error that the switch self-diagnoses
-                       0x20 = Disabled     <- the hardware indicates this status in case for some reason the switch
-                                              is disabled. For example in case the whole module is in over temperature.
+                                              Not available when function is set to be dimmable, since 
+                                              then at low dimming levels its normal to do this.
+                       0x10 = Short fault  <- A certain hardware error that the switch self-diagnoses
+                       0x20 = Disabled     <- The hardware indicates this status in case for some 
+                                              reason the switch is disabled. For example in case
+                                              the whole module is in over temperature.
 
 OPTIONAL PATHS PER CHANNEL:
 
