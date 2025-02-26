@@ -1590,7 +1590,8 @@ OPTIONAL PATHS PER CHANNEL:
 When the switch doesn't have these features, the path doesn't exist or is invalid.
 
 
-/SwitchableOutput/x/Dimming        <-- RW / 0 to 100%, read/write. Optional: path is only on d-bus for dimmable outputs. 
+/SwitchableOutput/x/Dimming        <-- RW / 0 to 100%, read/write. Optional: path is only on 
+                                       d-bus for dimmable outputs. 
 /SwitchableOutput/x/Temperature    <-- R / temperature of the switch,
 /SwitchableOutput/x/Voltage        <-- R / voltage of its output
 /SwitchableOutput/x/Current        <-- R / the current in amps. optional
@@ -1627,16 +1628,17 @@ For each switchable output (channel), the following paths are present:
                                               the whole module is in over temperature.
 SETTINGS:
 /SwitchableOutput/x/Settings/Group             <-- RW / 32 character long string, free input, used by the 
-                                                   UI to group switches with the same group name onto the same card. 
-                                                   When left blank (dbus-invalid), the UI falls back to grouping 
-                                                   them by dbus service and thus physical SmartSwitch.
+                                                   UI to group switches with the same group name onto 
+                                                   the same card. When left blank (dbus-invalid), the UI 
+                                                   falls back to grouping them by dbus service.
 /SwitchableOutput/x/Settings/CustomName        <-- RW / the label; Preferably stored on the device itself.
-/SwitchableOutput/x/Settings/ShowUIControl     <-- RW / boolean to indicate if the control is shown in the UI 
-                                                   (for usage in Node-RED, but not in the gui)
+/SwitchableOutput/x/Settings/ShowUIControl     <-- RW / boolean to indicate if the control is shown 
+                                                   in the UI (for usage in Node-RED, but not in the gui)
 /SwitchableOutput/x/Settings/Type              <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; 
                                                    Preferably stored on the device itself
-/SwitchableOutput/x/Settings/ValidTypes        <-- R / binary field where each bit corresponds to the enum of xx/type
-                                                   indicates which options the UI should provide to the user.
+/SwitchableOutput/x/Settings/ValidTypes        <-- R / binary field where each bit corresponds to the 
+                                                   enum of xx/type indicates which options the UI should 
+                                                   provide to the user.
 /SwitchableOutput/x/Settings/Function          <-- RW / 0 = Alarm, 1 = Generator start/stop, 2 = Manual, 
                                                    3 = Tank pump, 4 = Temperature, 5 = Genset helper relay
 
