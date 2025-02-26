@@ -1572,7 +1572,6 @@ Service created for the Energy Solutions (ES) smartswitch, but also for some Vic
 com.victronenergy.switch
 
 Generic:
-/NrOfChannels   <-- the number of channels (optional?)
 /State          <-- Current state of the whole module. Visible in the UI in the Device List -> 
                     SmartSwitch -> Settings. Not visible on the switch card, also not necessary
                     because in case of a module level problem, all channels will indicate disabled.
