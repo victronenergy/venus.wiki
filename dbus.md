@@ -1647,10 +1647,6 @@ When the switch doesn't have these features, the path doesn't exist or is invali
 /Voltage        <-- R / voltage of its output
 /Current        <-- R / the current in amps. optional
 
-PROPOSED CHANGES:
-
-1. Move Function, ValidFunction & FuseRating  to /Channel/x/Settings/
-     This may not be possible as when they are placed in this path they seem to become read only 
 ```
 
 
