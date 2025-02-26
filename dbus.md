@@ -1540,7 +1540,7 @@ com.victronenergy.evcharger
 /Mode                      <-- 0=Manual
                                1=Auto
 /Model                     <-- Model, e.g. AC22E or AC22NS (for No Screen)
-/Position                  <-- 
+/Position                  <-- 0=AC Output, 1=AC Input
 /Role                      <-- 
 /SetCurrent                <-- Charge current setpoint (A). The current setpoint can only be controlled in "Manual" mode. 
                                This path corresponds to the slider on the LCD screen of the EVCS (for the model with LCD).
