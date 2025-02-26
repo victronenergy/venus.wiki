@@ -1588,6 +1588,10 @@ Generic:
 OPERATIONAL PATHS PER CHANNEL:
 
 /SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
+/SwitchableOutput/x/Dimming           <-- RW / 0 to 100%, read/write.
+                                          Optional: required only for dimmable outputs, otherwise invalid or
+                                          doesn't exist.
+
 /SwitchableOutput/x/Status            <-- R / Channel status
 
 
@@ -1613,8 +1617,6 @@ OPERATIONAL PATHS PER CHANNEL:
                                               reason the switch is disabled. For example in case
                                               the whole module is in over temperature.
 
-/SwitchableOutput/x/Dimming        <-- RW / 0 to 100%, read/write.
-                                       Optional: required only for dimmable outputs, otherwise invalid or doesn't exist.
 /SwitchableOutput/x/Temperature    <-- R / temperature of the switch,
                                        Optional: not all output types will feature temp. measurement.
 /SwitchableOutput/x/Voltage        <-- R / voltage of its output
