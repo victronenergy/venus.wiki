@@ -1594,18 +1594,6 @@ For each switchable output (channel), the following paths are present:
                        with the same group name onto the same card. When left blank (dbus-invalid),
                        the UI falls back to grouping them by dbus service and thus physical SmartSwitch.
 /CustomName        <-- RW / the label; Preferably stored on the device itself.
-/Type              <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; Stored on the SmartSwitch
-/ValidTypes        <-- R / binary field where each bit corresponds to the enum of xx/type
-                       indicates which options the UI should provide to the user.
-/Function          <-- RW / manual, alarm, generator, temperature etc.
-                       ES SmartSwitch: only manual
-                       GX: builtin relays all options, second relay at least manual, alarm (**new**) 
-                       and temperature
-                       IO extender: only manual
-                       BMV, smartsolar, other: only manual 
-                       (this is for the future, for now they remain under /Relay as they are)
-/ValidFunctions    <-- R / binary field where each bit corresponds to the enum of xx/function
-                       indicates which options the UI should provide to the user.
 /ShowUIControl     <-- RW / boolean to indicate if the control is shown in the UI 
                        (for usage in Node-RED, but not in the gui)
 /State             <-- RW / Requested on/off state of channel, separate from dimming.
@@ -1631,6 +1619,23 @@ For each switchable output (channel), the following paths are present:
                        0x20 = Disabled     <- The hardware indicates this status in case for some 
                                               reason the switch is disabled. For example in case
                                               the whole module is in over temperature.
+SETTINGS:
+
+/SwitchableOutput/x/Settings:
+/Type              <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; Stored on the SmartSwitch
+/ValidTypes        <-- R / binary field where each bit corresponds to the enum of xx/type
+                       indicates which options the UI should provide to the user.
+/Function          <-- RW / manual, alarm, generator, temperature etc.
+                       ES SmartSwitch: only manual
+                       GX: builtin relays all options, second relay at least manual, alarm (**new**) 
+                       and temperature
+                       IO extender: only manual
+                       BMV, smartsolar, other: only manual 
+                       (this is for the future, for now they remain under /Relay as they are)
+/ValidFunctions    <-- R / binary field where each bit corresponds to the enum of xx/function
+                       indicates which options the UI should provide to the user.
+/FuseRating        <-- RW (optional) Channel trip rating in amps; Stored on SmartSwitch. 
+                       GetMin and GetMax are implemented to get the limits.
 
 OPTIONAL PATHS PER CHANNEL:
 
@@ -1638,7 +1643,6 @@ When the switch doesn't have these features, the path doesn't exist or is invali
 /SwitchableOutput/x:
 
 /Dimming        <-- RW / 0 to 100%, read/write. Optional: path is only on d-bus for dimmable outputs. 
-/FuseRating     <-- RW / Channel trip rating in amps; Stored on SmartSwitch. Min and max are part of the Dbus method
 /Temperature    <-- R / temperature of the switch,
 /Voltage        <-- R / voltage of its output
 /Current        <-- R / the current in amps. optional
