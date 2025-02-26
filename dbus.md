@@ -1582,59 +1582,61 @@ Generic:
 
 MANDATORY PATHS PER CHANNEL:
 
-/Channel/x/Group          <-- RW / 32 character long string, free input, used by the UI to group switches
-                              with the same group name onto the same card. When left blank (dbus-invalid),
-                              the UI falls back to grouping them by dbus service and thus physical SmartSwitch.
-/Channel/x/CustomName     <-- RW / the label; Stored on the SmartSwitch
-/Channel/x/Type           <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; Stored on the SmartSwitch
-/Channel/x/ValidTypes     <-- R / binary field where each bit corresponds to the enum of xx/type
-                                  indicates which options the UI should provide to the user.
-/Channel/x/Function       <-- RW / manual, alarm, generator, temperature etc.
-                              ES SmartSwitch: only manual
-                              GX: builtin relays all options, second relay at least manual, alarm (new) and temperature
-                              IO extender: only manual
-                              BMV, smartsolar, other: only manual (this is for the future, for now they remain under /Relay as they are)
-/Channel/x/ValidFunctions <-- R / binary field where each bit corresponds to the enum of xx/function
-                                  indicates which options the UI should provide to the user.
-/Channel/x/ShowUIControl  <-- RW / boolean to indicate if the control is shown in the UI (for usage in Node-RED, but not in the gui)
-/Channel/x/State          <-- RW / Requested on/off state of channel, separate from dimming.
-/Channel/x/Status         <-- R / Channel status
+/SwitchableOutput/x/Group             <-- RW / 32 character long string, free input, used by the UI to group switches
+                                          with the same group name onto the same card. When left blank (dbus-invalid),
+                                          the UI falls back to grouping them by dbus service and thus physical SmartSwitch.
+/SwitchableOutput/x/CustomName        <-- RW / the label; Stored on the SmartSwitch
+/SwitchableOutput/x/Type              <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; Stored on the SmartSwitch
+/SwitchableOutput/x/ValidTypes        <-- R / binary field where each bit corresponds to the enum of xx/type
+                                          indicates which options the UI should provide to the user.
+/SwitchableOutput/x/Function          <-- RW / manual, alarm, generator, temperature etc.
+                                          ES SmartSwitch: only manual
+                                          GX: builtin relays all options, second relay at least manual, alarm (new) and temperature
+                                          IO extender: only manual
+                                          BMV, smartsolar, other: only manual 
+                                          (this is for the future, for now they remain under /Relay as they are)
+/SwitchableOutput/x/ValidFunctions    <-- R / binary field where each bit corresponds to the enum of xx/function
+                                          indicates which options the UI should provide to the user.
+/SwitchableOutput/x/ShowUIControl     <-- RW / boolean to indicate if the control is shown in the UI 
+                                          (for usage in Node-RED, but not in the gui)
+/SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
+/SwitchableOutput/x/Status            <-- R / Channel status
 
-                              Normal states, visible in the component itself:
-                              0x00 = Off
-                              0x09 = On                   <- Ored state of Active and Input Active.
+                                          Normal states, visible in the component itself:
+                                          0x00 = Off
+                                          0x09 = On <- Ored state of Active and Input Active.
 
-                             Exceptional states visible in the component itself
+                                          Exceptional states visible in the component itself
 
-                              0x02 = Tripped
-                              0x04 = Over temperature
+                                          0x02 = Tripped
+                                          0x04 = Over temperature
 
-                              Exceptional states, made visible by a extra label in the UI:
-                              0x01 = Powered               <- Voltage present on the Channels supply in the case where the channels are individually 
-                                                             supplied or if not and channel output is being back feed. In latter case query if 
-                                                             input/analog input and if they go on dbus as com.victronenergy.digitalinput
-                              0x08 = Output fault         <- Indicates that the channel is "active" but sees no voltage. Not available when
-                                                             function is set to be dimmable, since then at low dimming levels its normal to
-                                                             do this.
-                              0x10 = Short fault          <- a certain hardware error that the switch self-diagnoses
-                              0x20 = Disabled             <- the hardware indicates this status in case for some reason the switch
-                                                             is disabled. For example in case the whole module is in over temperature.
+                                          Exceptional states, made visible by a extra label in the UI:
+                                          0x01 = Powered <- Voltage present on the Channels supply in the case where the channels are 
+                                                            individually supplied or if not and channel output is being back feed. 
+                                                            In latter case query if input/analog input and if they go on dbus as 
+                                                            com.victronenergy.digitalinput
+                                          0x08 = Output fault <- Indicates that the channel is "active" but sees no voltage. 
+                                                                 Not available when function is set to be dimmable, since then at 
+                                                                 low dimming levels its normal to do this.
+                                          0x10 = Short fault  <- a certain hardware error that the switch self-diagnoses
+                                          0x20 = Disabled     <- the hardware indicates this status in case for some reason the switch
+                                                                 is disabled. For example in case the whole module is in over temperature.
 
 OPTIONAL PATHS PER CHANNEL:
 
 When the switch doesn't have these features, the path doesn't exist.
 
-/Channel/x/Dimming        <-- RW / 0 to 100%, read/write. Optional: path is only on d-bus for dimmable outputs. 
-/Channel/x/FuseRating  <-- RW / Channel trip rating in amps; Stored on SmartSwitch. Min and max are part of the Dbus method
-/Channel/x/Temperature    <-- R / temperature of the switch,
-/Channel/x/Voltage        <-- R / voltage of its output
-/Channel/x/Current        <-- R / the current in amps. optional
+/SwitchableOutput/x/Dimming        <-- RW / 0 to 100%, read/write. Optional: path is only on d-bus for dimmable outputs. 
+/SwitchableOutput/x/FuseRating     <-- RW / Channel trip rating in amps; Stored on SmartSwitch. Min and max are part of the Dbus method
+/SwitchableOutput/x/Temperature    <-- R / temperature of the switch,
+/SwitchableOutput/x/Voltage        <-- R / voltage of its output
+/SwitchableOutput/x/Current        <-- R / the current in amps. optional
 
 PROPOSED CHANGES:
 
 1. Move Function, ValidFunction & FuseRating  to /Channel/x/Settings/
      This may not be possible as when they are placed in this path they seem to become read only 
-2. MinFuse, MaxFuse not used in GUI_V2 but still present on Dbus
 ```
 
 
