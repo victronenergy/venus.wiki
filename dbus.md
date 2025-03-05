@@ -1585,6 +1585,7 @@ Generic:
 
 
 OPERATIONAL PATHS PER CHANNEL:
+Note that <x> should be a clear label of the output channel, not necessarily an integer. <x> can be used in the UI to display the output when /SwitchableOutput/x/Settings/CustomName is not set or not valid.
 
 /SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
 /SwitchableOutput/x/Dimming           <-- RW / 0 to 100%, read/write.
