@@ -1467,7 +1467,8 @@ for example. Also DC meters, like the SmartShunt, configured to DC meter type "E
 uses com.victronenergy.motordrive.
 
 /Dc/0/Voltage              <-- V DC
-/Dc/0/Current              <-- A, can be negative and positive depending on if regeneration works.
+/Dc/0/Current              <-- A, can be positive and also negative, depending on if regeneration works.
+/Dc/0/Power                <-- W, can be positive and also negative, depending on if regeneration works.
 /Dc/0/Temperature          <-- Temperature of the motor or controller (optional)
 
 /Controller/Temperature    <-- Temperature as reported by the controller (optional)
