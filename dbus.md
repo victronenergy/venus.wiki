@@ -1754,27 +1754,33 @@ Notifications/Alert                             <- 0: Visual attention drawing n
                                                       If 1, the GUI shows the flashing notification triangle. The 
                                                       buzzer/relay will not be engaged and the GUI does not switch
                                                       to the notification page based on this path.
-Notifications/NumberOfActiveNotifications       <- Number of active notifications
-Notifications/NumberOfNotifications             <- Number of total notifications
-Notifications/[0-19]/Acknowledged               <- Acknowledged status
-                                                   0: not yet acknowledged
-                                                   1: acknowledged
-Notifications/[0-19]/Active                     <- Condition that triggered the notification is still active [1] or not [0] 
-Notifications/[0-19]/AlarmValue                 <- Value of the alarm item/trigger
-Notifications/[0-19]/Value                      <- Value that caused the alarm at the moment the it was triggered, for example,
+Notifications/NumberOfActiveNotifications          <- Number of active notifications
+Notifications/NumberOfNotifications                <- Number of total notifications
+Notifications/NumberOfActiveAlarms                 <- Number of active alarms. Acknowledged or not.
+Notifications/NumberOfActiveWarnings               <- Number of active warnings. Acknowledged or not.
+Notifications/NumberOfActiveInformations           <- Number of active informations. Acknowledged or not.
+Notifications/NumberOfUnacknowledgedAlarms         <- Number of unacknowledged alarms. Active or not.
+Notifications/NumberOfUnacknowledgedWarnings       <- Number of unacknowledged warnings. Active or not.
+Notifications/NumberOfUnacknowledgedInformations   <- Number of unacknowledged informations. Active or not.
+Notifications/[0-19]/Acknowledged                  <- Acknowledged status
+                                                      0: not yet acknowledged
+                                                      1: acknowledged
+Notifications/[0-19]/Active                        <- Condition that triggered the notification is still active [1] or not [0] 
+Notifications/[0-19]/AlarmValue                    <- Value of the alarm item/trigger
+Notifications/[0-19]/Value                         <- Value that caused the alarm at the moment the it was triggered, for example,
                                                    the temperature on a high temperature alarm or the SOC on a low SOC alarm.
-Notifications/[0-19]/DateTime                   <- Notification creation date and time
-Notifications/[0-19]/Description                <- Description of the alarm/notification, translated to the language selected 
+Notifications/[0-19]/DateTime                      <- Notification creation date and time
+Notifications/[0-19]/Description                   <- Description of the alarm/notification, translated to the language selected 
                                                    in the GUI.
-Notifications/[0-19]/Service                    <- D-Bus Service name of the product/service that triggered the notification
-Notifications/[0-19]/Trigger                    <- D-Bus Path that triggered the notification
-Notifications/[0-19]/Type                       <- Type of notification
-                                                   0: Warning
-                                                   1: Alarm
-                                                   2: Notification  <- THIS ONE NEEDS RENAMING AND WHAT ABOUT ERRORS?
-ProductName                                     <- Name of the product
-Security/Api                                    <- Handles security-related configuration changes and processes a JSON input 
-                                                   value to update the system's security settings.
+Notifications/[0-19]/Service                       <- D-Bus Service name of the product/service that triggered the notification
+Notifications/[0-19]/Trigger                       <- D-Bus Path that triggered the notification
+Notifications/[0-19]/Type                          <- Type of notification
+                                                      0: Warning
+                                                      1: Alarm
+                                                      2: Notification  <- THIS ONE NEEDS RENAMING AND WHAT ABOUT ERRORS?
+ProductName                                        <- Name of the product
+Security/Api                                       <- Handles security-related configuration changes and processes a JSON input 
+                                                      value to update the system's security settings.
 ```
 
 ## gps
