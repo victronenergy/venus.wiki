@@ -1760,9 +1760,9 @@ Notifications/NumberOfNotifications                <- Number of total notificati
 Notifications/NumberOfActiveAlarms                 <- Number of active alarms. Acknowledged or not.
 Notifications/NumberOfActiveWarnings               <- Number of active warnings. Acknowledged or not.
 Notifications/NumberOfActiveInformations           <- Number of active informations. Acknowledged or not.
-Notifications/NumberOfUnacknowledgedAlarms         <- Number of unacknowledged alarms. Active or not.
-Notifications/NumberOfUnacknowledgedWarnings       <- Number of unacknowledged warnings. Active or not.
-Notifications/NumberOfUnacknowledgedInformations   <- Number of unacknowledged informations. Active or not.
+Notifications/NumberOfUnAcknowledgedAlarms         <- Number of unacknowledged alarms. Active or not.
+Notifications/NumberOfUnAcknowledgedWarnings       <- Number of unacknowledged warnings. Active or not.
+Notifications/NumberOfUnAcknowledgedInformations   <- Number of unacknowledged informations. Active or not.
 Notifications/[0-19]/Acknowledged                  <- Acknowledged status
                                                       0: not yet acknowledged
                                                       1: acknowledged
