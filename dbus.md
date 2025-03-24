@@ -1051,6 +1051,7 @@ com.victronenergy.pvinverter
 /StatusCode            <- 0=Startup 0; 1=Startup 1; 2=Startup 2; 3=Startup
                           3; 4=Startup 4; 5=Startup 5; 6=Startup 6; 7=Running;
                           8=Standby; 9=Boot loading; 10=Error
+/IsGenericEnergyMeter  <- PV inverter service is provided by a generic energy meter (no power limiting available)
 ```
 
 ## AC chargers
@@ -1138,6 +1139,8 @@ com.victronenergy.genset (when used to measure a genset)
 /Ac/L3/*               <- same as L1
 /DeviceType
 /ErrorCode
+
+/IsGenericEnergyMeter  <- When an energy meter masquarades as a genset, this is set to 1.
 ```
 
 ## Temperatures
@@ -1553,6 +1556,7 @@ com.victronenergy.evcharger
                                12=undervoltage detected, 13=overvoltage detected,
                                14=overheating detected, 15-19=reserved,
                                20=charging limit
+/IsGenericEnergyMeter      <-- The device measuring the EVSE is a generic energy meter (lacks EVSE specific functions such as StartStop)
 ```
 
 ## Heatpump
