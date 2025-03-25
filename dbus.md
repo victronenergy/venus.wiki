@@ -46,6 +46,7 @@ Index:
 - [rvc](#rvc-xxx)
 - [platform](#platform)
 - [gps](#gps)
+- [ble](#ble)
 
 ## Generic paths
 ```
@@ -1803,4 +1804,23 @@ NrOfSatellites                  <- The number of satellites in view
 Position/Latitude               <- The latitude in degrees
 Position/Longitude              <- The longitude in degrees
 Speed                           <- The speed the device is traveling in, in m/s
+```
+
+## ble
+
+[dbus-ble-sensors](https://github.com/victronenergy/dbus-ble-sensors) provides the `com.victronenergy.ble` service, indicating the used hardware and found BLE devices.
+
+Typically the found BLE device will also create a [temperature](#temperature), [meteo](#meteo) or [tank](#tank) service, containing the sensor data.
+
+```
+com.victronenergy.ble
+
+ContinuousScan                  <- Should the system scan for BLE devices continuously
+
+The X contains the device type (e.g. ruuvi_ or solarsense_) prepended with the hardware address.
+Devices/X/Enabled               <- If advertisements of the devices are propagated into the seperate service
+Devices/X/Name                  <- The custom name of the found BLE sensor
+
+Interfaces/hci[0-9]/Address     <- The MAC address of the bluetooth interface
+
 ```
