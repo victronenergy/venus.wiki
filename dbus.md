@@ -1790,6 +1790,77 @@ ProductName                                        <- Name of the product
 Security/Api                                       <- Handles security-related configuration changes and processes a JSON input 
                                                       value to update the system's security settings.
 ```
+### VE.Bus Backup&Restore
+
+Venus platform exposes an interface for backup and restore of VE.Bus settings. The actual backup and restore action is executed through mk2vsc.
+ 
+Note: Backup files are VE.Bus firmware version specific and can only be used to restore settings on products with matching firmware versions.
+
+dbus paths
+```
+com.victronenergy.platform
+Vebus/Interface/tty##/Action                      <- Start backup/restore action
+                                                     0: idle
+                                                     1: backup
+                                                     2: restore
+                                                     3: delete backup file
+Vebus/Interface/tty##/AvailableBackups            <- Lists available firmware compatible backup files in JSON format
+                                                     ["MyQuatroNew-ttyS2.rvsc", "MyQuattroOld-ttyS2.rvsc"]
+Vebus/Interface/tty##/Error                       <- mk2vsc error code 
+                                                     30: MK2/MK3 communication error
+                                                     31: Product address not reachable
+                                                     32: Incompatible MK2 firmware version
+                                                     33: No VE.Bus product was found
+                                                     34: Too many devices on the VE.Bus
+                                                     35: Timed out
+                                                     36: Wrong password
+                                                     40: Malloc error
+                                                     45: Uploaded file does not contain settings data for the connected unit
+                                                     46: Uploaded file does not match model and/or installed firmware version
+                                                     47: More than one unknown unit detected
+                                                     48: Updating a single unit with another unit's settings is not possible (Should not occur)
+                                                     49: The number of units in file does not match the number of units discovered
+                                                     50: File open error
+                                                     51: File write error
+                                                     52: File read error
+                                                     53: File checksum error
+                                                     54: File incompatible version number
+                                                     55: File section not found
+                                                     56: File format error
+                                                     57: Product number does not match file
+                                                     58: File expired
+                                                     59: Wrong file format
+                                                     60: VE.Bus write of assistant enable/disable setting failed
+                                                     61: Incompatible VE.Bus system configuration. Writing system configuration failed
+                                                     62: Cannot read settings. VE.Bus system not properly configured
+                                                     70: Assistants write failed
+                                                     71: Assistants read failed
+                                                     72: Grid info read failed
+                                                     100: OSerror, unknown application
+                                                     201: Failed to open com port(no response)
+Vebus/Interface/tty##/File                        <- File name for backup/restore
+Vebus/Interface/tty##/FirmwareIncompatibleBackups <- List firmware incompatible backup files (Same format as AvailableBackups)
+Vebus/Interface/tty##/Info                        <- mk2vsc status messages
+                                                     10: init
+                                                     11: query products
+                                                     12: done
+                                                     21: read setting data
+                                                     22: read assistants
+                                                     23: read vebus configuration
+                                                     24: read grid info
+                                                     30: write settings info
+                                                     31: write settings data
+                                                     32: write assistants
+                                                     33: write vebus configuration
+                                                     40: resetting vebus products
+Vebus/Interface/ttyS2/Notify                     <-  Backup&Restore action result
+                                                     1: backup successful
+                                                     2: restore successful
+                                                     3: file delete successful
+                                                     101: backup process unexpedly closed
+                                                     102: restore process unexpedly closed
+                                                     103: file delete failed
+```
 
 ## gps
 
