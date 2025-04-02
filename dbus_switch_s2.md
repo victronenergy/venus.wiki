@@ -255,3 +255,13 @@ In case of a dimmable output, the power and fill rate range of the "On" operatio
 }
 ```
 
+### Dbus paths for S2
+
+```
+/S2/ResourceManagerName
+/S2/ResourceManagerStatus
+/S2/InstructionToRM
+/S2/InstructionFromRm
+
+
+```
