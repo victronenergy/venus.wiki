@@ -106,3 +106,152 @@ In FRBC, the RM needs to inform the CEM about:
 The actuator that is used to affect the fill level of the buffer (e.g. a heating rod) must be modeled with a statemachine in order for the CEM to be able to utilize it. The statemachine contains two states: 'On' and 'Off'. We use the power range property of the 'On'state to specify the power usage of the connected heating device. 
 
 For a switchable output without dimming capability, the power range min and max are both equal to the device rated power. For a switchable output with dimming capability, the power range corresponds to the power at the minimum and maximum dim level of the output. Typically the range will go from 0 to the rated power linearly with the dim level. 
+
+
+### S2 messages
+
+Example FRBC messages [here](https://github.com/flexiblepower/s2-ws-json/wiki/Example_EV)
+
+The handshake process is omitted for now since the RM will connect to the CEM locally
+
+#### RM -> CEM: ResourceManagerDetails
+```json
+{
+  "message_type": "ResourceManagerDetails",
+  "message_id": "xxx",
+  "resource_id": "switchable_output_x",
+  "name": "Switchable Output x",
+  "roles": [
+    {
+      "role": "ENERGY_CONSUMER",
+      "commodity": "ELECTRICITY"
+    }
+  ],
+  "manufacturer": "Victron Energy",
+  "model": "GX IO Extender 150",
+  "serial_number": "HQxxxx",
+  "firmware_version": "vx.x",
+  "instruction_processing_delay": 1000,
+  "available_control_types": [
+    "FILL_RATE_BASED_CONTROL"
+  ],
+  "provides_forecast": false,
+  "provides_power_measurement_types": [
+    "ELECTRIC.POWER.L1"
+  ]
+}
+```
+
+#### CEM -> RM: SelectControlType
+```json 
+{
+  "message_type": "SelectControlType",
+  "message_id": "xxx",
+  "control_type": "FILL_RATE_BASED_CONTROL"
+}
+```
+#### RM -> CEM: FRBC.SystemDescription
+
+A switchable output with heating rod specifies two operation modes: "On" and "Off". In the Off state, the heating device is turned off, so the fill rate and the power range are set to 0. In the "On" mode, heating device consumes its rated power continuously (assuming no dimming capability), so the power range min and max are both set to the rated power. The fill rate describes the rate the fill level increases in seconds at the start and end of the power range, so that is also set to a static value. So a value of 0.0001 means the fill level increases by 0.0001% each second the device is consuming the associated power.
+
+In case of a dimmable output, the power and fill rate range of the "On" operation mode must be set to go from 0 to the rated power / corresponding fill rate instead. 
+
+```json
+{
+  "message_type": "FRBC.SystemDescription",
+  "message_id": "xxx",
+  "valid_from": "2019-08-24T14:15:22Z",
+  "actuators": [
+    {
+  "id": "actuator1",
+  "diagnostic_label": "Heating rod",
+  "supported_commodities": [
+    "ELECTRICITY"
+  ],
+  "operation_modes": [
+    {
+      "id": "om1",
+      "diagnostic_label": "Off",
+      "elements": [
+        {
+          "fill_level_range": {
+            "start_of_range": 0,
+            "end_of_range": 100
+          },
+          "fill_rate": {
+            "start_of_range": 0,
+            "end_of_range": 0
+          },
+          "power_ranges": [
+            {
+              "start_of_range": 0,
+              "end_of_range": 0,
+              "commodity_quantity": "ELECTRIC.POWER.L1"
+            }
+          ]
+        }
+      ],
+      "abnormal_condition_only": true
+    },
+    {
+      "id": "om2",
+      "diagnostic_label": "On",
+      "elements": [
+        {
+          "fill_level_range": {
+            "start_of_range": 0,
+            "end_of_range": 100
+          },
+          "fill_rate": {
+            "start_of_range": 0.0001,
+            "end_of_range": 0.0001
+          },
+          "power_ranges": [
+            {
+              "start_of_range": 1000,
+              "end_of_range": 1000,
+              "commodity_quantity": "ELECTRIC.POWER.L1"
+            }
+          ]
+        }
+      ],
+      "abnormal_condition_only": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "transition1",
+      "from": "om1",
+      "to": "om2",
+      "start_timers": [],
+      "blocking_timers": [],
+      "transition_duration": 3000,
+      "abnormal_condition_only": true
+    },
+    {
+      "id": "transition2",
+      "from": "om2",
+      "to": "om1",
+      "start_timers": [],
+      "blocking_timers": [],
+      "transition_duration": 3000,
+      "abnormal_condition_only": true
+    }
+  ],
+  "timers": []
+}
+  ],
+  "storage":   {
+    "diagnostic_label": "Heat buffer",
+    "fill_level_label": "Heat buffer fill level",
+    "provides_leakage_behaviour": false,
+    "provides_fill_level_target_profile": true,
+    "provides_usage_forecast": false,
+    "fill_level_range": {
+      "start_of_range": 0,
+      "end_of_range": 100
+    }
+  }
+}
+```
+
