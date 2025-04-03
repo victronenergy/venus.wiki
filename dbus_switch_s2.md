@@ -256,12 +256,11 @@ In case of a dimmable output, the power and fill rate range of the "On" operatio
 ```
 
 ### Dbus paths for S2
+Since every individual output can be a resource, the following paths are added to the `/SwitchableOutput/x/` path whenever there is a resource manager available for it:
 
 ```
-/S2/ResourceManagerName
-/S2/ResourceManagerStatus
-/S2/InstructionToRM
-/S2/InstructionFromRm
-
-
+/SwitchableOutput/x/S2/ResourceManagerName
+/SwitchableOutput/x/S2/ResourceManagerStatus
+/SwitchableOutput/x/S2/InstructionToRM
+/SwitchableOutput/x/S2/InstructionFromRm
 ```
