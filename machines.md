@@ -13,10 +13,10 @@
 
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
 
-Note (1): Some units might actually have 8GB, because thats what is used when the supply of 4GB ICs is short.
-Node (2): SIN-H3 has 4GB Flash and 1GB RAM, and can on request be extended to 8GB Flash and 2GB RAM; but we didn't do that for Ekrano GX production.
+- Note (1): Some units might actually have 8GB, because thats what is used when the supply of 4GB ICs is short.
+- Note (2): SIN-H3 has 4GB Flash and 1GB RAM, and can on request be extended to 8GB Flash and 2GB RAM; but we didn't do that for Ekrano GX production.
 See also the public [GX Product overview page](https://www.victronenergy.com/live/venus-os:start).
-Node (3): Early 2025, produced confirmed us that all Einsteins are produced with 4GB.
+- Note (3): Early 2025, produced confirmed us that all Einsteins are produced with 4GB.
 
 ### Flash size & partitioning
 
