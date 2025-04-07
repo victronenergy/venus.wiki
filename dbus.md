@@ -1607,7 +1607,7 @@ Note that <x> should be a clear label of the output channel, not necessarily an 
 /SwitchableOutput/x/Dimming           <-- RW / 0 to 100%, read/write.
                                           Optional: required only for dimmable outputs, otherwise invalid or
                                           doesn't exist.
-
+/SwitchableOutput/x/Name              <-- R / Channel default name, must be set by the driver and is not writable.
 /SwitchableOutput/x/Status            <-- R / Channel status
 
 
