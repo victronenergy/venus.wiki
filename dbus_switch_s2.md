@@ -259,10 +259,11 @@ In case of a dimmable output, the power and fill rate range of the "On" operatio
 Since every individual output can be a resource, the following paths are added to the `/SwitchableOutput/x/` path whenever there is a resource manager available for it:
 
 ```
-/SwitchableOutput/x/S2/ResourceManagerName        <- Resource manager name. Should include the switch SN and output nr to be as unique as 
-                                                     possible.
+/SwitchableOutput/x/S2/ResourceManagerName        <- Resource manager name. Should include the switch SN 
+                                                     and output nr to be as unique as possible.
 /SwitchableOutput/x/S2/ResourceManagerStatus      <- Status indication:
-                                                     idle: Not connected to any CEM and ready to start a S2 session
+                                                     idle: Not connected to any CEM and ready to start 
+                                                     an S2 session
                                                      connected: Connected to a CEM in an active S2 session
 /SwitchableOutput/x/S2/Heartbeat                  <- Timestamp populated by RM at least every x seconds indicating activity. 
 /SwitchableOutput/x/S2/InstructionToRM            <- CEM -> RM S2 message
@@ -270,3 +271,22 @@ Since every individual output can be a resource, the following paths are added t
 ```
 
 The connection can be initiated from the CEM to the RM if the RM is currently idle. The CEM should write a CEM->RM S2 handshake message to `/InstructionToRM` to start the session. If the RM accepts, the `/ResourceManagerStatus` changes from idle to connected.
+
+
+#### Settings
+How to handle user configuration like the power of the heating rod, the capacity of the buffer tank, the temperature limits of the buffer tank. We also need to specify what temperature measurement service to use for the measurement to be fed back to the CEM.
+
+```
+/SwitchableOutput/x/S2/Settings/MaxPower
+/SwitchableOutput/x/S2/Settings/TankCapacity
+/SwitchableOutput/x/S2/Settings/TankUpperLimit
+/SwitchableOutput/x/S2/Settings/TankLowerLimit
+/SwitchableOutput/x/S2/Settings/TemperatureService
+
+```
+
+With these settings, the RM can calculate the fill rate in degrees celsius per second with:
+Q = mc*delta t
+which can be reworked to
+delta T / s = P / mc
+which gives the fill rate in temperature change per second.
