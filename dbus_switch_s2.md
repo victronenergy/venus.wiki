@@ -259,8 +259,14 @@ In case of a dimmable output, the power and fill rate range of the "On" operatio
 Since every individual output can be a resource, the following paths are added to the `/SwitchableOutput/x/` path whenever there is a resource manager available for it:
 
 ```
-/SwitchableOutput/x/S2/ResourceManagerName
-/SwitchableOutput/x/S2/ResourceManagerStatus
-/SwitchableOutput/x/S2/InstructionToRM
-/SwitchableOutput/x/S2/InstructionFromRm
+/SwitchableOutput/x/S2/ResourceManagerName        <- Resource manager name. Should include the switch SN and output nr to be as unique as 
+                                                     possible.
+/SwitchableOutput/x/S2/ResourceManagerStatus      <- Status indication:
+                                                     idle: Not connected to any CEM and ready to start a S2 session
+                                                     connected: Connected to a CEM in an active S2 session
+/SwitchableOutput/x/S2/Heartbeat                  <- Timestamp populated by RM at least every x seconds indicating activity. 
+/SwitchableOutput/x/S2/InstructionToRM            <- CEM -> RM S2 message
+/SwitchableOutput/x/S2/InstructionFromRm          <- RM -> CEM S2 message
 ```
+
+The connection can be initiated from the CEM to the RM if the RM is currently idle. The CEM should write a CEM->RM S2 handshake message to `/InstructionToRM` to start the session. If the RM accepts, the `/ResourceManagerStatus` changes from idle to connected.
