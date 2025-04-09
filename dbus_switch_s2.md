@@ -261,17 +261,8 @@ Since every individual output can be a resource, the following paths are added t
 ```
 /SwitchableOutput/x/S2/ResourceManagerName        <- Resource manager name. Should include the switch SN 
                                                      and output nr to be as unique as possible.
-/SwitchableOutput/x/S2/ResourceManagerStatus      <- Status indication:
-                                                     idle: Not connected to any CEM and ready to start 
-                                                     an S2 session
-                                                     connected: Connected to a CEM in an active S2 session
-/SwitchableOutput/x/S2/Heartbeat                  <- Timestamp populated by RM at least every x seconds indicating activity. 
-/SwitchableOutput/x/S2/InstructionToRM            <- CEM -> RM S2 message
-/SwitchableOutput/x/S2/InstructionFromRm          <- RM -> CEM S2 message
+/SwitchableOutput/x/S2/S2Link                     <- S2 Link with the dbus methods and signal for S2.
 ```
-
-The connection can be initiated from the CEM to the RM if the RM is currently idle. The CEM should write a CEM->RM S2 handshake message to `/InstructionToRM` to start the session. If the RM accepts, the `/ResourceManagerStatus` changes from idle to connected.
-
 
 #### Settings
 How to handle user configuration like the power of the heating rod, the capacity of the buffer tank, the temperature limits of the buffer tank. We also need to specify what temperature measurement service to use for the measurement to be fed back to the CEM.
