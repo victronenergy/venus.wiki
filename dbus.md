@@ -1128,10 +1128,11 @@ com.victronenergy.charger
 /Alarms/HighVoltage    <- 0=Inactive; 1=Active
 ```
 
-## Grid (and genset) meter
+## Grid (and acload and genset) meter
 ```
 com.victronenergy.grid
-com.victronenergy.genset (when used to measure a genset)
+com.victronenergy.acload (when used as consumer to measure an acload)
+com.victronenergy.genset (when used as producer to measure a genset)
 
 /Ac/Energy/Forward     <- kWh  - bought energy (total of all phases)
 /Ac/Energy/Reverse     <- kWh  - sold energy (total of all phases)
@@ -1152,7 +1153,7 @@ com.victronenergy.genset (when used to measure a genset)
 /DeviceType
 /ErrorCode
 
-/IsGenericEnergyMeter  <- When an energy meter masquarades as a genset, this is set to 1.
+A/IsGenericEnergyMeter  <- When an energy meter masquarades as a genset or acload, this is set to 1.
 ```
 
 ## Temperatures
@@ -1575,6 +1576,7 @@ com.victronenergy.evcharger
 ```
 
 ## Heatpump
+**Note: This service is under development.**
 ```
 /State             -> State of heat pump (enum to be decided later)
 /Temperature       -> Current water temperature (optional if no temperature reading available)
