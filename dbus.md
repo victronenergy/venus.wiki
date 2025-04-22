@@ -1056,6 +1056,7 @@ com.victronenergy.pvinverter
 /ErrorCode             <- 0=No Error
 /FroniusDeviceType     <- Fronius specific product id list
 /Position              <- 0=AC input 1; 1=AC output; 2=AC input 2
+/PositionIsAdjustable  <- 0=Position is not adjustable; 1=Position is adjustable (optional)
 /StatusCode            <- 0=Startup 0; 1=Startup 1; 2=Startup 2; 3=Startup
                           3; 4=Startup 4; 5=Startup 5; 6=Startup 6; 7=Running;
                           8=Standby; 9=Boot loading; 10=Error
@@ -1135,6 +1136,7 @@ com.victronenergy.genset (when used to measure a genset)
 /Ac/Energy/Forward     <- kWh  - bought energy (total of all phases)
 /Ac/Energy/Reverse     <- kWh  - sold energy (total of all phases)
 /Ac/Power              <- W    - total of all phases, real power
+/Ac/PowerFactor        <-      - total power factor
 
 /Ac/Current            <- A AC - Deprecated
 /Ac/Voltage            <- V AC - Deprecated
@@ -1143,6 +1145,7 @@ com.victronenergy.genset (when used to measure a genset)
 /Ac/L1/Energy/Forward  <- kWh  - bought
 /Ac/L1/Energy/Reverse  <- kWh  - sold
 /Ac/L1/Power           <- W, real power
+/Ac/L1/PowerFactor     <- power factor
 /Ac/L1/Voltage         <- V AC
 /Ac/L2/*               <- same as L1
 /Ac/L3/*               <- same as L1
@@ -1555,6 +1558,7 @@ com.victronenergy.evcharger
                                1=Auto
 /Model                     <-- Model, e.g. AC22E or AC22NS (for No Screen)
 /Position                  <-- 0=AC Output, 1=AC Input
+/PositionIsAdjustable      <-- 0=Position is not adjustable, 1=Position is adjustable (optional)
 /Role                      <-- 
 /SetCurrent                <-- Charge current setpoint (A). The current setpoint can only be controlled in "Manual" mode. 
                                This path corresponds to the slider on the LCD screen of the EVCS (for the model with LCD).
