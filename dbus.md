@@ -693,6 +693,9 @@ com.victronenergy.acsystem
 /Settings/AlarmLevel/...          <--- Disable, warn, or only alarm.
 ```
 
+`/Ess/UseInverterPowerSetpoint` toggles between `/Ess/InverterPowerSetpoint` and `/Ess/AcPowerSetpoint` as there can only be one active setpoint. If `/Ess/InverterPowerSetpoint` times out `/Ess/UseInverterPowerSetpoint` is cleared automatically. As long as you keep /Ess/InverterPowerSetpoint active, the /Ess/InverterPowerSetpoint won't clear
+
+
 ### Capabilities
 
 ```
@@ -1052,6 +1055,7 @@ com.victronenergy.pvinverter
 /Ac/PowerLimit         <- Used by the Fronius Zero-feedin feature, see ESS manual.
                           Path must be invalid or non-existent for PV Inverters
                           that do not implement Zero Feed-in power control. ( returns back to fallback value within 60 seconds )
+                          The lowest value is used. So if the user configures a lower limit in VictronConnect you cannot raise the level above this limit
 
 /ErrorCode             <- 0=No Error
 /FroniusDeviceType     <- Fronius specific product id list
@@ -1063,6 +1067,7 @@ com.victronenergy.pvinverter
 /IsGenericEnergyMeter  <- PV inverter service is provided by a generic energy meter
                           (no power limiting available)
 ```
+
 
 ## AC chargers
 ```
