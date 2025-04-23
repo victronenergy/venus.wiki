@@ -676,13 +676,13 @@ com.victronenergy.acsystem
                                        All units must be adjustable otherwise
                                        this will be 0.
 /Mode                             <--- Switch position. Sent to one RS only, the RSes sync this themselves
-/Ess/AcPowerSetpoint              <--- AC power setpoint
+/Ess/AcPowerSetpoint              <--- AC power setpoint ( returns back to fallback value from RS settings within 60 seconds )
 /Ess/DisableFeedIn                <--- Disable grid feedin (at metering point)
 /Ess/UseInverterPowerSetpoint     <--- InverterPowerSetpoint is used instead of
                                        AcPowerSetpoint. Used by DynamicEss.
 /Ess/InverterPowerSetpoint        <--- How much DC to convert from/to AC, positive
                                        values charges the battery, negative
-                                       discharges the battery.
+                                       discharges the battery. ( returns back to fallback value from RS settings within 60 seconds )
 /Settings/Ess/MinimumSocLimit     <--- Minimum SOC limit for ESS
 /Settings/Ess/Mode                <--- ESS mode
                                    * 0 = Optimised with BatteryLife
@@ -1051,7 +1051,7 @@ com.victronenergy.pvinverter
 /Ac/MaxPower           <- Max rated power (in Watts) of the inverter
 /Ac/PowerLimit         <- Used by the Fronius Zero-feedin feature, see ESS manual.
                           Path must be invalid or non-existent for PV Inverters
-                          that do not implement Zero Feed-in power control.
+                          that do not implement Zero Feed-in power control. ( returns back to fallback value within 60 seconds )
 
 /ErrorCode             <- 0=No Error
 /FroniusDeviceType     <- Fronius specific product id list
