@@ -132,6 +132,10 @@ grep -h -i "ERROR" /log/*/current | tai64nlocal
 for file in `ls /log/*/current`; do echo "cleared log at `date`" > $file; done
 ```
 
+```
+cat /data/log/swupdate/* | tai64nlocal | grep -A2 -e Starting -e switching
+```
+
 ### Analyzing logfiles quickly
 Configure the ipaddress:
 ```bash
