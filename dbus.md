@@ -1153,7 +1153,7 @@ com.victronenergy.genset (when used as producer to measure a genset)
 /DeviceType
 /ErrorCode
 
-A/IsGenericEnergyMeter  <- When an energy meter masquarades as a genset or acload, this is set to 1.
+/IsGenericEnergyMeter  <- When an energy meter masquarades as a genset or acload, this is set to 1.
 ```
 
 ## Temperatures
