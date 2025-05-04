@@ -42,7 +42,7 @@ Index:
 - [dcload](#dcload)
 - [evcharger](#evcharger)
 - [heatpump](#heatpump)
-- [switch](#switch)
+- [switch](#switch) and `/SwitchableOutput` API
 - [rvc](#rvc-xxx)
 - [platform](#platform)
 - [gps](#gps)
