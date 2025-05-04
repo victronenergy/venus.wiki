@@ -1591,8 +1591,6 @@ com.victronenergy.evcharger
 ```
 
 ## switch
-**Note: This service is under development.**
-
 Intially developed for the Victron GX IO Extender, Node-RED virtual switch, as well as Energy Solutions (ES) DC Smart Switch, this API is the basis for controlling lights, and other outputs using Venus OS.
 
 Note that the interface here is listed under com.victronenergy.switch, which is the D-Bus service name to be used for dedicated switching hardware. But all UI and other higher level applications have been made such to support the `/SwitchableOutput/0/...` under any D-Bus service. Not necessarily using `com.victronenergy.switch`. So later we'll be working towards:
