@@ -1,11 +1,10 @@
-# D-Bus API definition
+# Venus OS D-Bus API definition
 
 ## Introduction
 
-D-Bus is used as the main data exchange, to share values such as voltages, as well as settings and other data, between all the processes running on the CCGX. D-Bus is a common linux inter process communication mechanism, see google and the [D-Bus page on wikipedia](http://en.wikipedia.org/wiki/D-Bus) for more information. 
+Within Venus OS, D-Bus is used as the main data exchange, to share values such as voltages, as well as settings and other data, between all the processes running on the CCGX. D-Bus is a common linux inter process communication mechanism, see google and the [D-Bus page on wikipedia](http://en.wikipedia.org/wiki/D-Bus) for more information. 
 
-Below diagram gives a good overview on the CCGX:
-
+Below diagram gives a good overview of the Venus OS internals:
 
 [[images/dbus_overview.png]]
 
