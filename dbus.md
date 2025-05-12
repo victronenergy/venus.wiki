@@ -1662,8 +1662,9 @@ SETTINGS:
                                                    the same card. When left blank (dbus-invalid), the UI 
                                                    falls back to grouping them by dbus service.
 /SwitchableOutput/x/Settings/CustomName        <-- RW / the label; Preferably stored on the device itself.
-/SwitchableOutput/x/Settings/ShowUIControl     <-- RW / boolean to indicate if the control is shown 
-                                                   in the UI (for usage in Node-RED, but not in the gui)
+/SwitchableOutput/x/Settings/ShowUIControl     <-- RW / boolean 
+                                                   (optional) Indicate if the control is shown in the UI 
+                                                   (for usage in Node-RED, but not in the gui)
 /SwitchableOutput/x/Settings/Type              <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; 
                                                    Preferably stored on the device itself
 /SwitchableOutput/x/Settings/ValidTypes        <-- R / binary field where each bit corresponds to the 
