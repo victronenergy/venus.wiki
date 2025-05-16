@@ -126,7 +126,7 @@ tail -F /log/logscript/current | tai64nlocal
 more /log/mk2/current | tai64nlocal
 tail /log/*/current | tai64nlocal
 dmesg
-cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal
+cat /data/log/messages.5 /data/log/messages.4 /data/log/messages.3 /data/log/messages.2 /data/log/messages.1 /data/log/messages.0 /data/log/messages
 logread
 grep -h -i "ERROR" /log/*/current | tai64nlocal
 for file in `ls /log/*/current`; do echo "cleared log at `date`" > $file; done
