@@ -1627,7 +1627,7 @@ Note that <x> should be a clear label of the output channel, not necessarily an 
 
                        Normal states, visible in the component itself:
                        0x00 = Off
-                       0x09 = On <- Ored state of Active and Input Active.
+                       0x09 = On <- OR-ed state of Active and Input Active.
 
                        Exceptional states visible in the component itself
 
