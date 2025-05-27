@@ -1666,7 +1666,10 @@ SETTINGS:
                                                    (optional) Indicate if the control is shown in the UI 
                                                    (for usage in Node-RED, but not in the gui)
 /SwitchableOutput/x/Settings/Type              <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; 
-                                                   Preferably stored on the device itself
+                                                   Preferably stored on the device itself. 
+                                                   The device should reset the output to its inactive state when the type is changed to 
+                                                   momentary to prevent the output being in the active state while the user 
+                                                   is not pressing the button.
 /SwitchableOutput/x/Settings/ValidTypes        <-- R / binary field where each bit corresponds to the 
                                                    enum of xx/type indicates which options the UI should 
                                                    provide to the user.
