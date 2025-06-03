@@ -1264,6 +1264,7 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 /Dc/0/Voltage               <- DC output voltage, V
 /Dc/0/Current               <- DC output current, A
 /HeatsinkTemperature        <- °C
+/History/EnergyOut          <- (Optional) Total energy generated
 
 /RemoteStartModeEnabled     <- 0=Disabled; 1=Enabled (read-only) (Was `AutoStart` in Venus 3.40 and earlier)
                                Needs to be 1 in order to start generator using the /Start path.
