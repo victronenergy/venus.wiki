@@ -127,4 +127,6 @@ tmpfs                   515220       276    514944   0% /var/volatile
 /dev/mmcblk1p5          499656      4132    458828   1% /data
 /dev/mmcblk1p6          682080       712    631696   0% /scratch
 root@einstein:~# 
+
+Old one, since scratch is there which isn’t there anymore after approx v2.50
 ```
