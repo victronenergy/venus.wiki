@@ -23,6 +23,7 @@ See also the public [GX Product overview page](https://www.victronenergy.com/liv
 - the CCGX has compressed ubifs.
 - the filesystem size not always uses the full partion. See /opt/victronenergy/swupdate/resize2fs.sh, and the [relating commit](https://github.com/victronenergy/meta-victronenergy/commit/e23104476881b999808c0312a0180422527968d6) for details.
 - per approx. v2.50, there is a script that at boot removes the scratch partition and repurposes the space to other partitions
+- v3.70 changes: https://github.com/victronenergy/venus-private/issues/499
 
 Venus GX - first partition layout (small rootfs-es, small data and a scratch)
 ```
