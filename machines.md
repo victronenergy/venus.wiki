@@ -1,6 +1,6 @@
 # Comparison of machines
 
-| name in OE       | products   | flash     | RAM         | Speed |  SoC           | Arch.          | Module                 |
+| name in OE       | products   | flash     | RAM         | CPU Freq. |  SoC           | Arch.          | Module                 |
 |--------------|:----------:|:---------:|:-----------:|:--------:|:-------------:|:--------------:|:----------------------:|
 | ccgx         | CCGX       | ~512MB    | 256MB       |   | ti            | cortexa8hf     | TAM3517                |
 | beaglebone   | Venus_GX   | 4GB (1)   | 512MB       |   | ti335x        | cortexa8hf     | bbe                    |
