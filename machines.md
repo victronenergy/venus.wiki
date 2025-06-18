@@ -1,15 +1,16 @@
 # Comparison of machines
 
-| name in OE       | products   | flash     | RAM         | SoC           | Arch.          | Module                 |
-|--------------|:----------:|:---------:|:-----------:|:-------------:|:--------------:|:----------------------:|
-| ccgx         | CCGX       | ~512MB    | 256MB       | ti            | cortexa8hf     | TAM3517                |
-| beaglebone   | Venus_GX   | 4GB (1)   | 512MB       | ti335x        | cortexa8hf     | bbe                    |
-| beaglebone   | Octo GX    | 4GB (1)   | 512MB       | ti335x        | cortexa8hf     | BEAGLECORE BCM1.STR    |
-| canvu500     | CANvu GX   | 256MB     | 256MB       | imx6sx i.MX_6SoloX       | a9 single core |                        |
-| raspberrypi2 | rpi2 and rpi3  |           |             |               | cortexa7hf     |                        |       
-| nanopi        | GX Card in MP-II, ES-II & SHS 400 PAYG. Maxi GX | 4GB or 8GB   | 256MB or 512MB | Allwinner H3  | cortexa7hf quad core   | NanoPi Neo Core-LTS    |
-| einstein     | Cerbo GX incl. -S and MK2 | 4GB/8GB (3)        | 1GB         | Allwinner A20 | cortexa7hf dual core | CubieTech Einstein A20 |
-| SIN-H3         | Ekrano GX | 4GB  (2)   | 1 GB (2)   | Allwinner H3 | cortexa7hf quad core | SIN-H3 |
+| name in OE       | products   | flash     | RAM         | Speed |  SoC           | Arch.          | Module                 |
+|--------------|:----------:|:---------:|:-----------:|:--------:|:-------------:|:--------------:|:----------------------:|
+| ccgx         | CCGX       | ~512MB    | 256MB       |   | ti            | cortexa8hf     | TAM3517                |
+| beaglebone   | Venus_GX   | 4GB (1)   | 512MB       |   | ti335x        | cortexa8hf     | bbe                    |
+| beaglebone   | Octo GX    | 4GB (1)   | 512MB       |   | ti335x        | cortexa8hf     | BEAGLECORE BCM1.STR    |
+| canvu500     | CANvu GX   | 256MB     | 256MB       |    |imx6sx i.MX_6SoloX       | a9 single core |                        |
+| raspberrypi2 | rpi2 and rpi3  |           |             |   |               | cortexa7hf     |                        |       
+| nanopi       | GX Card in MP-II, ES-II & SHS 400 PAYG. Maxi GX  |   | 4GB or 8GB   | 256MB or 512MB | Allwinner H3  | cortexa7hf quad core   | NanoPi Neo Core-LTS    |
+| einstein     | Cerbo GX incl. -S and MK2 | 4GB/8GB (3)       |   | 1GB         | Allwinner A20 | cortexa7hf dual core | CubieTech Einstein A20 |
+| SIN-H3       | Ekrano GX | 4GB  (2)   | 1 GB (2)   | 1.2 Ghz    |  Allwinner H3 | cortexa7hf quad core | SIN-H3 |
+| rockchip    |         |      |         |    2.0 Ghz  |     |   |  |
 
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
 
@@ -17,6 +18,7 @@
 - Note (2): SIN-H3 has 4GB Flash and 1GB RAM, and can on request be extended to 8GB Flash and 2GB RAM; but we didn't do that for Ekrano GX production.
 See also the public [GX Product overview page](https://www.victronenergy.com/live/venus-os:start).
 - Note (3): Early 2025, produced confirmed us that all Einsteins are produced with 4GB.
+- Note (4): We run everything at max speed, not using governors. One reason is to prevent latency in switching up, and the other is that canbusses can have issues.
 
 ### Flash size & partitioning
 
