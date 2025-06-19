@@ -7,10 +7,10 @@
 | beaglebone   | Octo GX    | 4GB (1)   | 512MB       |   | ti335x        | cortexa8hf     | BEAGLECORE BCM1.STR    |
 | canvu500     | CANvu GX   | 256MB     | 256MB       |    |imx6sx i.MX_6SoloX       | a9 single core |                        |
 | raspberrypi2 | rpi2 and rpi3  |           |             |   |               | cortexa7hf     |                        |       
-| nanopi       | GX Card in MP-II, ES-II & SHS 400 PAYG. Maxi GX  |   4GB or 8GB   | 256MB or 512MB |  | Allwinner H3  | cortexa7hf quad core   | NanoPi Neo Core-LTS    |
-| einstein     | Cerbo GX incl. -S and MK2 | 4GB/8GB (3)  | 1GB         | | Allwinner A20 | cortexa7hf dual core | CubieTech Einstein A20 |
-| SIN-H3       | Ekrano GX, Nucleo GX, Tiger GX | 4GB  (2)   | 1 GB (2)   | 1.2 Ghz    |  Allwinner H3 | cortexa7hf quad core | SIN-H3 |
-| tbd|         |      |         |    2.0 Ghz  |  Rockchip RK3568 |    |     |
+| nanopi       | GX Card in MP-II, ES-II & SHS 400 PAYG. Maxi GX  |   4GB or 8GB   | 256MB or 512MB | 1.2 GHz| Allwinner H3  | cortexa7hf quad core   | NanoPi Neo Core-LTS    |
+| einstein     | Cerbo GX incl. -S and MK2 | 4GB/8GB (3)  | 1GB         | 1.2 GHz  | Allwinner A20 | cortexa7hf dual core | CubieTech Einstein A20 |
+| SIN-H3       | Ekrano GX, Nucleo GX, Tiger GX | 4GB  (2)   | 1 GB (2)   | 1.2 GHz    |  Allwinner H3 | cortexa7hf quad core | SIN-H3 |
+| tbd|         |      |         |    2.0 GHz  |  Rockchip RK3568 |    |     |
 
 [meta-victronenergy/meta-bsp/conf/machines](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine)
 
