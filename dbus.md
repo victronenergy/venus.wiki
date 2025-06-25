@@ -1669,7 +1669,7 @@ SETTINGS:
                                                    (optional) Indicate if the control is shown in the UI
                                                    If used, set to 1 by default.
                                                    (for usage in Node-RED, but not in the gui)
-/SwitchableOutput/x/Settings/Type              <-- RW / 0 = momentary, 1 = latching/relay, 2 = dimmable/pwm; 
+/SwitchableOutput/x/Settings/Type              <-- RW / 0 = momentary, 1 = toggle, 2 = dimmable (pwm); 
                                                    Preferably stored on the device itself. 
                                                    The device should reset the output to its inactive state when the type is changed to 
                                                    momentary to prevent the output being in the active state while the user 
