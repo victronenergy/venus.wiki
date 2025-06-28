@@ -2,6 +2,14 @@ Main document for running  Venus OS on a RaspberryPi is [here](https://github.co
 
 On a raspberrypi running Venus OS, CAN-bus interfaces will be automatically recognized and used.
 
+Before reading on to the list of accessories and methods that are known to result in a working CAN-bus port, first be aware of these notes:
+
+1. **Connecting multiple CAN interfaces to a Pi will not work reliably**: the Linux kernel will number the interfaces in the order it found them, don't be surprised if they change after a reboot. An udev rule is needed to assign a fixed name. Venus OS only does that for onboard CAN-devices, but there isn't one on a Raspberry PI. 
+
+2. **Don’t use products that use SLCAN**. The slcan protocol is the onterfave that the hardware and the linux kernel use to communicate. Any product using slcan: reprogram them to a firmware that uses gsusb or don't use them. While the rpi hardware in itself is already unsupported - but works quite well in many cases - the slcan protocol is next level: it is not supported because it doesn't work for VE.Can / NMEA2000 and/or similar higher load and more complex CAN protocols.
+
+## List of products that add CAN to a Pi
+
 ### [CANable](https://www.canable.io)
   make sure to use the Candelight software, see https://github.com/candle-usb/candleLight_fw or visit https://canable.io/updater/
 
@@ -50,10 +58,3 @@ To activate edit the file /u-boot/config.txt and add the following lines at the 
     dtoverlay=spi-bcm2835-overlay
 
 (Omit "...can1..."  line if single port HAT is begin used)
-
-### Multiple CAN interfaces
-   Linux will simply number the interfaces in the order it found them, don't be surprised if they change after a reboot. An udev rule is needed to assign a fixed name. Venus OS only does that for onboard CAN-devices, but there isn't one on a Raspberry PI. 
-
-### SLCAN
-
-Reprogram them to use gsusb or don't use them. While the rpi hardware in itself is already unsupported - but works quite well in many cases - the slcan protocol is next level: it is not supported because it doesn't work for VE.Can / NMEA2000 and/or similar higher load and more complex CAN protocols.
