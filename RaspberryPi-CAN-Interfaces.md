@@ -1,6 +1,6 @@
 Main document for running  Venus OS on a RaspberryPi is [here](https://github.com/victronenergy/venus/wiki/raspberrypi-install-venus-image).
 
-Since Venus v2.90 CAN-bus interfaces will be automatically recognized and services are created for them. There is no longer a need to set them up manually.
+On a raspberrypi running Venus OS, CAN-bus interfaces will be automatically recognized and used.
 
 ### [CANable](https://www.canable.io)
   make sure to use the Candelight software, see https://github.com/candle-usb/candleLight_fw or visit https://canable.io/updater/
