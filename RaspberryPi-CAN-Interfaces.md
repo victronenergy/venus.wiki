@@ -6,7 +6,7 @@ Before reading on to the list of accessories and methods that are known to resul
 
 1. **Connecting multiple CAN interfaces to a Pi will not work reliably**: the Linux kernel will number the interfaces in the order it found them, don't be surprised if they change after a reboot. An udev rule is needed to assign a fixed name. Venus OS only does that for onboard CAN-devices, but there isn't one on a Raspberry PI. 
 
-2. **Don’t use products that use SLCAN**. The slcan protocol is the interface that the usb accessory and the linux kernel use to communicate. Any product using slcan: reprogram them to a firmware that uses gsusb or don't use them. While the rpi hardware in itself is already unsupported - but works quite well in many cases - the slcan protocol is next level: it is not supported because it doesn't work for VE.Can / NMEA2000 and/or similar higher load and more complex CAN protocols.
+2. **Don’t use products that use SLCAN**. The slcan protocol is the interface that the usb accessory and the linux kernel use to communicate. Any product using slcan: reprogram them to a firmware that uses gsusb or don't use them. While the rpi hardware in itself is already unsupported - but works quite well in many cases - the slcan protocol is next level: it is not supported because it doesn't work for VE.Can / NMEA2000 and/or similar higher load and more complex CAN protocols. Both slcan and gsusb are protocols that can be used over cq. on top of USB.
 
 ## List of products that add CAN to a Pi
 
