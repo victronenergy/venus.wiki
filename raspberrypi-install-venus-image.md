@@ -77,19 +77,21 @@ DO NOT USE THE 5V SUPPLY TO POWER THE VE.DIRECT CABLE!
 
 Alternative to our VE.Direct cable are the Adafruit and other common cables.
 
-### Possible Annoyances 
-
-  * The library of prebuilt optional to install packages is smaller than what Raspbian offers. To see the packages that are available, see the information about _opkg_ in one of the two Venus OS Commandline manuals. Or simply google on _opkg_. And, _opkg_ is the package manager. There is no _apt-get_. More info [here](https://community.victronenergy.com/questions/80598/venusos-other-package-managers-other-than-opkg-pos.html).
-
 ### Generic
 
 * The software provided by this image is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
 * [Victron Live open source page - CCGX & Venus](https://www.victronenergy.com/live/open_source:start#color_control_gx_venus)
 * For any questions or issues, use the [Modifications section on Community](https://community.victronenergy.com/spaces/31/mods.html). Note that the Raspberry Pi image is not supported like our commercial products, do not contact our service department or sales managers with questions about it.
 
-### Enabling SSH (developer feature)
+### Enabling SSH (developer feature) and other command line shell details
 
-Follow instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
+To get root access, follow the instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
+
+Note that Venus OS is not the same as raspbian or debian. It is much more minimalistic. Therefore:
+
+  * The library of prebuilt optional to install packages is smaller than what Raspbian offers. To see the packages that are available, see the information about _opkg_ in one of the two Venus OS Commandline manuals. Or simply google on _opkg_. And, _opkg_ is the package manager. There is no _apt-get_. More info [here](https://community.victronenergy.com/questions/80598/venusos-other-package-managers-other-than-opkg-pos.html).
+  * Operational command line manual for Venus OS: https://github.com/victronenergy/venus/wiki/commandline---operational
+  * DEvelopmentment command line manual for Venus OS: https://github.com/victronenergy/venus/wiki/commandline---development
 
 ### Rooting the image without a network connection
 
