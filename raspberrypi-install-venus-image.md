@@ -33,7 +33,8 @@ The `raspberrypi2` image supports:
 
 The `raspberrypi4` image supports:
 * Raspberry Pi 4.
-* Raspberry PI CM4.
+* Raspberry Pi CM4.
+* Raspberry Pi 400.
 
 ## Getting started:
 
