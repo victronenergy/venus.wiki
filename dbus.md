@@ -1538,6 +1538,15 @@ com.victronenergy.dcload
 /Alarms/HighStarterVoltage <-- High voltage secondary battery (if configured)
 /Alarms/LowTemperature     <-- Low temperature alarm
 /Alarms/HighTemperature    <-- High temperature alarm
+/Settings/MonitorMode      <-- Specifies type of DC load
+                                1=Generic load
+                                2=Electric Drive
+                                3=Fridge
+                                4=Water Pump
+                                5=Bilge Pump
+                                6=DC System
+                                7=Inverter
+                                8=Water Heater
 ```
 
 ## evcharger
