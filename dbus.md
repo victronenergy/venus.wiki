@@ -1632,7 +1632,9 @@ Note that <x> should be a clear label of the output channel, not necessarily an 
 /SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
 /SwitchableOutput/x/Dimming           <-- RW / 0 to 100%, read/write.
                                           Optional: required only for dimmable outputs, otherwise invalid or
-                                          doesn't exist.
+                                          doesn't exist. 
+                                          `GetMin` and `GetMax` is used to get the limits of the slider. If not implemented, the default 
+                                          limits 0 and 100 are used.
 /SwitchableOutput/x/Name              <-- R / Channel default name, must be set by the driver and is not writable.
 /SwitchableOutput/x/Status            <-- R / Channel status
 
@@ -1678,7 +1680,9 @@ SETTINGS:
                                                    (optional) Indicate if the control is shown in the UI
                                                    If used, set to 1 by default.
                                                    (for usage in Node-RED, but not in the gui)
-/SwitchableOutput/x/Settings/Type              <-- RW / 0 = momentary, 1 = toggle, 2 = dimmable (pwm); 
+/SwitchableOutput/x/Settings/Type              <-- RW / 0 = momentary, 1 = toggle, 2 = dimmable (pwm)
+                                                   3 = Temperature setpoint, 4 = Multi-step, 5 = Multi-option, 6 = Slider (needs a better 
+                                                   name)
                                                    Preferably stored on the device itself. 
                                                    The device should reset the output to its inactive state when the type is changed to 
                                                    momentary to prevent the output being in the active state while the user 
@@ -1701,6 +1705,8 @@ SETTINGS:
 /SwitchableOutput/x/Settings/FuseRating        <-- RW (optional) Channel trip rating in amps; 
                                                    Preferably stored on the device. 
                                                    GetMin and GetMax are implemented to get the limits.
+/SwitchableOutput/x/Settings/StepSize          <-- RW (optional) Only used for dimmable outputs. Defines the stepsize of the output. If not 
+                                                   present, a stepsize of 1 should be used.
 
 ```
 
