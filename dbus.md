@@ -1395,7 +1395,7 @@ dcsource is com.victronenergy.dcsource
 
 DC meter:
 /Settings/MonitorMode        <- Specifies type of DC source
-                                -1=DC Generator
+                                -1=Generic Source
                                 -2=AC Charger
                                 -3=DC/DC Charger
                                 -4=Water Generator
