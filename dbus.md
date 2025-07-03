@@ -1601,6 +1601,7 @@ com.victronenergy.evcharger
 /TargetTemperature -> Target water temperature (optional if not available)
 /Ac/Power          -> Power currently consumed
 /Ac/Energy/Forward -> Total energy consumed
+/Position
 ```
 
 ## switch
