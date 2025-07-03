@@ -281,6 +281,7 @@ com.victronenergy.hub4
 /Overrides/ForceCharge       <- Used by scheduled charging and DynamicEss to activate charging
 /Overrides/MaxDischargePower <- Used by scheduled charging and DynamicEss to limit DC discharge power
 /Overrides/Setpoint          <- Used by DynamicEss to override the AC Power setpoint; Can also be used by users when DynamicEss is not used.
+/Pv/Disable                  <- Disable all PV-inverters controlled by hub4control
 
 Deprecated paths (use the same paths in .settings/Settings/CGWacs tree instead):
 /State
@@ -649,6 +650,7 @@ PV tracker information:
 /Pv/x/MppOperationMode                  <- Operating mode of tracker no. x+1 (See /MppOperationMode below, since v3.??)
 /Pv/0/Name                              <- Custom name of the 1st tracker
 /Pv/x/Name                              <- Custom name tracker no. x+1
+/Pv/Disable                             <- Disable all PV generation
 /Yield/Power                            <- PV array power (Watts)
 /Yield/User                             <- Total kWh produced (user resettable)
 /Yield/System                           <- Total kWh produced (not resettable)
@@ -676,6 +678,7 @@ com.victronenergy.acsystem
                                        All units must be adjustable otherwise
                                        this will be 0.
 /Mode                             <--- Switch position. Sent to one RS only, the RSes sync this themselves
+/Pv/Disable                       <--- Disable PV generation on all units in the system
 /Ess/AcPowerSetpoint              <--- AC power setpoint ( returns back to fallback value from RS settings within 60 seconds )
 /Ess/DisableFeedIn                <--- Disable grid feedin (at metering point)
 /Ess/UseInverterPowerSetpoint     <--- InverterPowerSetpoint is used instead of
