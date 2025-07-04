@@ -47,6 +47,8 @@ Most important to know, is that this is how its installed:
 
 That excludes any dev dependencies, and also excludes any optional dependencies.
 
+Or maybe it doesn't exclude optional dependencies, see here: https://github.com/victronenergy/venus/issues/1304
+
 ### npm-shrinkwrap.json
 
 Each recipe should contain an npm-shrinkwrap.json.
