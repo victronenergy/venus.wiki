@@ -4,20 +4,21 @@ It applies to any recipe using the [npm-online-install](https://github.com/victr
 
 ### How to update npm-shrinkwrap
 
-Here is a copy & paste recipe. Do make sure that patches are applied, in case of signal-server,
-that is best done by opening packages.json and checking that the venus and ais package are there
-as mandatory packages.
+Here is a copy & paste recipe. Do make sure that patches we have in OE are applied before doing this.
 
-(the rm -rf ./node_modules is actually not necessary when taking a fresh folder, but nice if you need to do this multiple times somehow)
+For example, signalk-server has a few, see [here](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-third-party/recipes-extended/signalk-server).
+
 ```
 cd ./build/tmp-glibc/work/ekrano-ve-linux-gnueabi/signalk-server/2.8.3-r0/npm
 rm ./npm-shrinkwrap.json
 rm -rf ./node_modules
-npm install --omit=dev
+npm install --omit=dev --omit=optional
 npm shrinkwrap
 cp ./npm-shrinkwrap.json ../../../../../../../sources/meta-victronenergy/meta-third-party/recipes-extended/signalk-server/signalk-server/
 cd ../../../../../../../sources/meta-victronenergy/meta-third-party/recipes-extended/signalk-server/signalk-server/
 ```
+
+(the rm -rf ./node_modules is actually not necessary when taking a fresh folder, but nice if you need to do this multiple times somehow)
 
 A nice tool to check the up to dateness of all is:
 
