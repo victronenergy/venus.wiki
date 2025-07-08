@@ -1,6 +1,6 @@
 This page contains various details on how the Venus OS build system handles npm and nodejs recipes, and especially the shrinkwrap file.
 
-Everything described here applies to all recipes using the [npm-online-install](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-third-party/classes/npm-online-install.bbclass). At this moment, these are:
+Everything described here applies to all recipes using the [npm-online-install.bbclass](https://github.com/victronenergy/meta-victronenergy/blob/master/meta-third-party/classes/npm-online-install.bbclass). At this moment, these are:
 
 - node-red
 - node-red-contrib-victron
