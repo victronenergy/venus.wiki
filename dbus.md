@@ -1684,9 +1684,15 @@ SETTINGS:
                                                    (optional) Indicate if the control is shown in the UI
                                                    If used, set to 1 by default.
                                                    (for usage in Node-RED, but not in the gui)
-/SwitchableOutput/x/Settings/Type              <-- RW / 0 = momentary, 1 = toggle, 2 = dimmable (pwm)
-                                                   3 = Temperature setpoint, 4 = Multi-step, 5 = Multi-option, 6 = Slider (needs a better 
-                                                   name)
+/SwitchableOutput/x/Settings/Type              <-- RW / Specifies the output type:
+                                                       0 = momentary
+                                                       1 = toggle
+                                                       2 = dimmable (pwm)
+                                                       3 = Temperature setpoint
+                                                       4 = Stepped switch
+                                                       5 = Dropdown
+                                                       6 = Basic slider
+                                                       7 = Unranged setpoint
                                                    Preferably stored on the device itself. 
                                                    The device should reset the output to its inactive state when the type is changed to 
                                                    momentary to prevent the output being in the active state while the user 
