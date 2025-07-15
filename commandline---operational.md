@@ -452,11 +452,11 @@ and when done, release the tty back to the serial-starter:
 
 ### 5.3 Changing settings & other remote commands
 
-See here: <https://github.com/victronenergy/venus/wiki/dbus-api>.
+Each VE.Direct connected device is represented on the D-Bus as a service. Each of those D-Bus services exposes a VregLink API, which can be used to write individual settings, by means of VREGs.
 
-That API allows to read and write VREGs. See MPPT, BMV and other HEX
-Protocol documents on our white paper section on the website for more
-information.
+For more information on the D-Bus VregLink API, as well as pointers on how to access that remotely over internet/MQTT, see here: https://github.com/victronenergy/venus/wiki/dbus-api#the-vreglink-interface.
+
+For more information on the available VREGs for MPPTs, BMVs and and other devices, see the relevant VE.Direct Protocol information on our website.
 
 For example, its possible to reset a BMV with a command like this: "dbus -y
 com.victronenergy.battery.ttyO1 \[find the right path\] SetVreg \[VREG\]
