@@ -1740,11 +1740,23 @@ SETTINGS:
                                                    0: Output off
                                                    1: Output on
                                                    2: Restore from memory (default)
-/SwitchableOutput/x/Settings/StartupDimState   <-- RW (optional) Defines the dim level of a dimmable output
+/SwitchableOutput/x/Settings/StartupDimLevel   <-- RW (optional) Defines the dim level of a dimmable output
                                                    when the device is powered on.
 
                                                    0-100: Fixed value to be written at startup
                                                    101: Restore from memory (default)
+/SwitchableOutput/x/Settings/FuseDetection     <-- RW (optional) Set fuse detection mode on the DC Distribution board
+                                                   0: Disabled
+                                                   1: Enabled
+                                                   2: Only when the output is off
+/SwitchableOutput/x/Settings/Labels            <-- RW (optional) Define the labels of the multi-option switch.
+                                                   For a multi-option switch, the `min` of the `/Dimming` path must be 0.
+                                                   The `max` of the `/Dimming` path then defines the number of options.
+                                                   The `../Labels/` path defines the labels of the presented options 
+                                                   as a json description:
+                                                   `{'0':'Label 1', '1':'Label 1'}` etc., up to `max`.
+                                                   
+
 
 
 ```
