@@ -1674,7 +1674,6 @@ is not set or not valid.
                                        Optional: not all output types will feature current measurement.
 
 
-
 SETTINGS:
 /SwitchableOutput/x/Settings/Group             <-- RW / 32 character long string, free input, used by the 
                                                    UI to group switches with the same group name onto 
@@ -1737,17 +1736,16 @@ SETTINGS:
                                                    this path is not present.
 /SwitchableOutput/x/Settings/StartupState      <-- RW (optional) Defines the state of the output when the 
                                                    device is powered on.
+
                                                    0: Output off
                                                    1: Output on
                                                    2: Restore from memory (default)
-                                                   When this field is not present, the output state will be 
-                                                   restored from memory.
 /SwitchableOutput/x/Settings/StartupDimState   <-- RW (optional) Defines the dim level of a dimmable output
                                                    when the device is powered on.
+
                                                    0-100: Fixed value to be written at startup
                                                    101: Restore from memory (default)
-                                                   When this field is not present, the dimlevel will be 
-                                                   restored from memory.
+
 
 ```
 
