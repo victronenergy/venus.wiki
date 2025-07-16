@@ -1631,17 +1631,18 @@ Generic:
 
 
 OPERATIONAL PATHS PER CHANNEL:
-Note that <x> should be a clear label of the output channel, not necessarily an integer. <x> can be used in the UI to display the output when /SwitchableOutput/x/Settings/CustomName is not set or not valid.
+Note that <x> should be a clear label of the output channel, not necessarily an integer. 
+<x> can be used in the UI to display the output when /SwitchableOutput/x/Settings/CustomName 
+is not set or not valid.
 
 /SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
 /SwitchableOutput/x/Dimming           <-- RW / 0 to 100%, read/write.
                                           Optional: required only for dimmable outputs, otherwise invalid or
                                           doesn't exist. 
-                                          `GetMin` and `GetMax` is used to get the limits of the slider. If not implemented, the default 
-                                          limits 0 and 100 are used.
+                                          `GetMin` and `GetMax` is used to get the limits of the slider. 
+                                          If not implemented, the default limits 0 and 100 are used.
 /SwitchableOutput/x/Name              <-- R / Channel default name, must be set by the driver and is not writable.
 /SwitchableOutput/x/Status            <-- R / Channel status
-
 
                        Normal states, visible in the component itself:
                        0x00 = Off
@@ -1694,13 +1695,21 @@ SETTINGS:
                                                        6 = Basic slider
                                                        7 = Unranged setpoint
                                                    Preferably stored on the device itself. 
-                                                   The device should reset the output to its inactive state when the type is changed to 
-                                                   momentary to prevent the output being in the active state while the user 
-                                                   is not pressing the button.
+                                                   The device should reset the output to its inactive state
+                                                   when the type is changed to momentary to prevent the 
+                                                   output being in the active state while the user is not 
+                                                   pressing the button.
 /SwitchableOutput/x/Settings/ValidTypes        <-- R / binary field where each bit corresponds to the 
                                                    enum of xx/type indicates which options the UI should 
                                                    provide to the user.
-/SwitchableOutput/x/Settings/Function          <-- RW / 0 = Alarm, 1 = Generator start/stop, 2 = Manual, 
+/SwitchableOutput/x/Settings/Function          <-- RW / Set the function of the digital output. The function is
+                                                   currently only used with digital outputs (of type "toggle"),
+                                                   so not with dimmable outputs.
+
+                                                   Note that currently only the GX internal relays support
+                                                   functions other than "Manual".
+
+                                                   0 = Alarm, 1 = Generator start/stop, 2 = Manual, 
                                                    3 = Tank pump, 4 = Temperature, 5 = Genset helper relay
 
                                                    ES SmartSwitch: only manual
@@ -1717,6 +1726,18 @@ SETTINGS:
                                                    GetMin and GetMax are implemented to get the limits.
 /SwitchableOutput/x/Settings/StepSize          <-- RW (optional) Only used for dimmable outputs. Defines the stepsize of the output. If not 
                                                    present, a stepsize of 1 should be used.
+/SwitchableOutput/x/Settings/Invert            <-- RW (optional) If set to 1, the output state is inverted,
+                                                   so writing 0 to `/State` will enable the output and vice versa.
+                                                   Default value is 0, and the output is not inverted when this path is not present.
+/SwitchableOutput/x/Settings/StartupState      <-- RW (optional) Defines the state of the output when the device is powered on.
+                                                   0: Output off
+                                                   1: Output on
+                                                   2: Restore from memory (default)
+                                                   When this field is not present, the output state will be restored from memory.
+/SwitchableOutput/x/Settings/StartupDimState   <-- RW (optional) Defines the dim level of a dimmable output when the device is powered on.
+                                                   0-100: Fixed value to be written at startup
+                                                   101: Restore from memory (default)
+                                                   When this field is not present, the dimlevel will be restored from memory.
 
 ```
 
