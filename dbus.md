@@ -1709,35 +1709,45 @@ SETTINGS:
                                                    Note that currently only the GX internal relays support
                                                    functions other than "Manual".
 
-                                                   0 = Alarm, 1 = Generator start/stop, 2 = Manual, 
-                                                   3 = Tank pump, 4 = Temperature, 5 = Genset helper relay
+                                                   0: Alarm
+                                                   1: Generator start/stop
+                                                   2: Manual, 
+                                                   3: Tank pump
+                                                   4: Temperature
+                                                   5: Genset helper relay
 
                                                    ES SmartSwitch: only manual
                                                    GX: builtin relays all options, second relay at 
                                                    least manual, alarm (new) and temperature
                                                    IO extender: only manual
                                                    BMV, smartsolar, other: only manual 
-                                                   (this is for the future, for now they remain under /Relay as they are)
+                                                   
 /SwitchableOutput/x/Settings/ValidFunctions    <-- R / binary field where each bit corresponds 
                                                    to the enum of xx/function indicates which options the UI 
                                                    should provide to the user.
 /SwitchableOutput/x/Settings/FuseRating        <-- RW (optional) Channel trip rating in amps; 
                                                    Preferably stored on the device. 
                                                    GetMin and GetMax are implemented to get the limits.
-/SwitchableOutput/x/Settings/StepSize          <-- RW (optional) Only used for dimmable outputs. Defines the stepsize of the output. If not 
-                                                   present, a stepsize of 1 should be used.
+/SwitchableOutput/x/Settings/StepSize          <-- RW (optional) Only used for dimmable outputs. Defines 
+                                                   the stepsize of the output. If not present, 
+                                                   a stepsize of 1 should be used.
 /SwitchableOutput/x/Settings/Invert            <-- RW (optional) If set to 1, the output state is inverted,
-                                                   so writing 0 to `/State` will enable the output and vice versa.
-                                                   Default value is 0, and the output is not inverted when this path is not present.
-/SwitchableOutput/x/Settings/StartupState      <-- RW (optional) Defines the state of the output when the device is powered on.
+                                                   Writing 0 to `/State` will enable the output and vice versa.
+                                                   Default value is 0, and the output is not inverted when
+                                                   this path is not present.
+/SwitchableOutput/x/Settings/StartupState      <-- RW (optional) Defines the state of the output when the 
+                                                   device is powered on.
                                                    0: Output off
                                                    1: Output on
                                                    2: Restore from memory (default)
-                                                   When this field is not present, the output state will be restored from memory.
-/SwitchableOutput/x/Settings/StartupDimState   <-- RW (optional) Defines the dim level of a dimmable output when the device is powered on.
+                                                   When this field is not present, the output state will be 
+                                                   restored from memory.
+/SwitchableOutput/x/Settings/StartupDimState   <-- RW (optional) Defines the dim level of a dimmable output
+                                                   when the device is powered on.
                                                    0-100: Fixed value to be written at startup
                                                    101: Restore from memory (default)
-                                                   When this field is not present, the dimlevel will be restored from memory.
+                                                   When this field is not present, the dimlevel will be 
+                                                   restored from memory.
 
 ```
 
