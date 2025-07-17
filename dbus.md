@@ -1639,8 +1639,6 @@ is not set or not valid.
 /SwitchableOutput/x/Dimming           <-- RW / 0 to 100%, read/write.
                                           Optional: required only for dimmable outputs, otherwise invalid or
                                           doesn't exist. 
-                                          `GetMin` and `GetMax` is used to get the limits of the slider. 
-                                          If not implemented, the default limits 0 and 100 are used.
 /SwitchableOutput/x/Name              <-- R / Channel default name, must be set by the driver and is not writable.
 /SwitchableOutput/x/Status            <-- R / Channel status
 
