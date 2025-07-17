@@ -1663,7 +1663,9 @@ is not set or not valid.
                        0x20 = Disabled     <- The hardware indicates this status in case for some 
                                               reason the switch is disabled. For example in case
                                               the whole module is in over temperature.
-
+/SwitchableOutput/x/Auto           <-- RW (optional) Used by the three-state switch. When set, 
+                                       the driver or another service will control `/State`, and 
+                                       the user cannot control the state from the UI.
 /SwitchableOutput/x/Temperature    <-- R / temperature of the switch,
                                        Optional: not all output types will feature temp. measurement.
 /SwitchableOutput/x/Voltage        <-- R / voltage of its output
