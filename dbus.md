@@ -1693,6 +1693,7 @@ SETTINGS:
                                                        5 = Dropdown
                                                        6 = Basic slider
                                                        7 = Unranged setpoint
+                                                       8 = Three-state switch
                                                    Preferably stored on the device itself. 
                                                    The device should reset the output to its inactive state
                                                    when the type is changed to momentary to prevent the 
