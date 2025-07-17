@@ -1727,6 +1727,10 @@ SETTINGS:
 /SwitchableOutput/x/Settings/FuseRating        <-- RW (optional) Channel trip rating in amps; 
                                                    Preferably stored on the device. 
                                                    GetMin and GetMax are implemented to get the limits.
+/SwitchableOutput/x/Settings/DimmingMin        <-- RW (optional) Only used for dimmable outputs. Defines
+                                                   the minimum dimvalue. 0 will be used if omitted.
+/SwitchableOutput/x/Settings/DimmingMax        <-- RW (optional) Only used for dimmable outputs. Defines
+                                                   the maximum dimvalue. 100 will be used if omitted.
 /SwitchableOutput/x/Settings/StepSize          <-- RW (optional) Only used for dimmable outputs. Defines 
                                                    the stepsize of the output. If not present, 
                                                    a stepsize of 1 should be used.
