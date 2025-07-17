@@ -1666,6 +1666,8 @@ is not set or not valid.
 /SwitchableOutput/x/Auto           <-- RW (optional) Used by the three-state switch. When set, 
                                        the driver or another service will control `/State`, and 
                                        the user cannot control the state from the UI.
+                                       0: Manual mode, user can control the output from the UI. (default)
+                                       1: Auto mode, user cannot control the output from the UI.
 /SwitchableOutput/x/Temperature    <-- R / temperature of the switch,
                                        Optional: not all output types will feature temp. measurement.
 /SwitchableOutput/x/Voltage        <-- R / voltage of its output
