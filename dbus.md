@@ -1692,10 +1692,11 @@ SETTINGS:
                                                        2 = dimmable (pwm)
                                                        3 = Temperature setpoint
                                                        4 = Stepped switch
-                                                       5 = Dropdown
-                                                       6 = Basic slider
-                                                       7 = Unranged setpoint
-                                                       8 = Three-state switch
+                                                       5 = Slave mode (ES Smartswitch only)
+                                                       6 = Dropdown
+                                                       7 = Basic slider
+                                                       8 = Unranged setpoint
+                                                       9 = Three-state switch
                                                    Preferably stored on the device itself. 
                                                    The device should reset the output to its inactive state
                                                    when the type is changed to momentary to prevent the 
