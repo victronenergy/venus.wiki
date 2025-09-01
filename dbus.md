@@ -1199,7 +1199,7 @@ com.victronenergy.tank
 GENERIC
 /Level              0 to 100%
 /Remaining          m3
-/Status             0=Ok; 1=Disconnected; 2=Short circuited; 3=Unknown
+/Status             0=Ok; 1=Disconnected; 2=Short circuited; 3=Unknown; 4=Calculation error
 /Capacity           m3
 /FluidType          0=Fuel; 1=Fresh water; 2=Waste water; 3=Live well; 4=Oil; 5=Black water (sewage)
                     6=Gasoline; 7=Diesel; 8=Liquid  Petroleum Gas (LPG); 9=Liquid Natural Gas (LNG)
