@@ -1739,7 +1739,7 @@ SETTINGS:
                                                    the stepsize of the output. If not present, 
                                                    a stepsize of 1 should be used.
 /SwitchableOutput/x/Settings/Unit              <-- RW (optional) Text field with the unit to display.
-                                                   Only applicable to type 6.
+                                                   Only applicable to the Basic Slider (type 7).
 /SwitchableOutput/x/Settings/Invert            <-- RW (optional) If set to 1, the output state is inverted,
                                                    Writing 0 to `/State` will enable the output and vice versa.
                                                    Default value is 0, and the output is not inverted when
