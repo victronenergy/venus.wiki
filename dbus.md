@@ -1705,6 +1705,8 @@ SETTINGS:
 /SwitchableOutput/x/Settings/ValidTypes        <-- R / binary field where each bit corresponds to the 
                                                    enum of xx/type indicates which options the UI should 
                                                    provide to the user.
+
+                                                   In case the output is not controllable, set /ValidTypes to 0 and invalidate /Type.
 /SwitchableOutput/x/Settings/Function          <-- RW / Set the function of the digital output. The function is
                                                    currently only used with digital outputs (of type "toggle"),
                                                    so not with dimmable outputs.
