@@ -1663,8 +1663,8 @@ is not set or not valid.
                        0x20 = Disabled     <- The hardware indicates this status in case for some 
                                               reason the switch is disabled. For example in case
                                               the whole module is in over temperature.
-/SwitchableOutput/x/Auto           <-- RW (optional) Used by the three-state switch. When set, 
-                                       the driver or another service will control `/State`, and 
+/SwitchableOutput/x/Auto           <-- RW (optional) Used by the three-state switch (9) and bilge pump control (10). 
+                                       When set, the driver or another service will control `/State`, and 
                                        the user cannot control the state from the UI.
                                        0: Manual mode, user can control the output from the UI. (default)
                                        1: Auto mode, user cannot control the output from the UI.
@@ -1697,6 +1697,7 @@ SETTINGS:
                                                        7 = Basic slider
                                                        8 = Unranged setpoint
                                                        9 = Three-state switch
+                                                       10 = Bilge pump control
                                                    Preferably stored on the device itself. 
                                                    The device should reset the output to its inactive state
                                                    when the type is changed to momentary to prevent the 
