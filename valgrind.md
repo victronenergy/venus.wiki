@@ -50,6 +50,6 @@ root@ekrano:~# valgrind ./leak
 
 Valgrind has a lot of options that can be set.
 Example:  
-`valgrind -v --num-callers=50 --track-origins=yes --leak-check=full ./leak
+`valgrind -v --num-callers=50 --track-origins=yes --leak-check=full ./leak`
 
 
