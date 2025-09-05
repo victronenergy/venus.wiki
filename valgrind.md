@@ -1,3 +1,4 @@
+**Note:** available since Venus OS v3.70 as working ipk
 # Valgrind
 ## What is it
 Valgrind is a programming tool for memory debugging, memory leak detection, and profiling.
