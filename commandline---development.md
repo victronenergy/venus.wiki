@@ -160,8 +160,8 @@ ssh root@$CURRENTIP "sort /var/log/mk2/* | tai64nlocal"
 ssh root@$CURRENTIP "sort /var/log/dbus-pvinverter-vebus/* | tai64nlocal"
 ssh root@$CURRENTIP "sort /var/log/dbus-systemcalc-py/* | tai64nlocal"
 ssh root@$CURRENTIP "sort /var/log/vecan/* | tai64nlocal"    (note, starting message is not in the logs)
-ssh root@$CURRENTIP "cat /var/log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal"
-ssh root@$CURRENTIP "cat /var/log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal | grep Aligment"
+ssh root@$CURRENTIP "cat /var/log/messages.2 /var/log/messages.1 /var/log/messages.0 /var/log/messages | tai64nlocal"
+ssh root@$CURRENTIP "cat /var/log/messages.2 /var/log/messages.1 /var/log/messages.0 /var/log/messages | tai64nlocal | grep Aligment"
 ```
 
 ### Opkg
