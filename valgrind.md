@@ -4,30 +4,52 @@ Valgrind is a programming tool for memory debugging, memory leak detection, and 
 [Homepage](http://valgrind.org/)
 [Wikipedia](https://en.wikipedia.org/wiki/Valgrind)
 
-## How to get it
-Download the sources: [v3.11.00](http://valgrind.org/downloads/valgrind-3.11.0.tar.bz2)  
-Open a shell  
-```
-#Go to the valgrind source directory:
-cd valgrind_source_dir
-#Source the environment setup script of the venus SDK:
-source /opt/venus/current/environment-setup-armv7a-vfp-neon-ve-linux-gnueabi
-#Configure the valgrind build:
-./configure --host=armv7-ve-linux-gnueabi --prefix=$PWD/../valgrind_install
-#Build:
-make
-#Install to local disk (../valgrind_install):
-make install
-#Copy to the target:
-scp -r ../valgrind_install/* my_target:/
+## install required package
+First make sure [opkg](https://github.com/victronenergy/venus/wiki/commandline---development#opkg) is setup correctly.
+There after install valgrind (and a compiler for testing).
+
+```opkg install valgring packagegroup-core-buildessential```
+
+##
+leak.c
+```c
+#include <stdlib.h>
+
+int main() {
+	char *p = malloc(100);
+	return 0;
+}
 ```
 
+```gcc leak.c -o leak```
+
 ## How to use it
-Start your program using valgrind:  
-`valgrind my_program_to_debug the_arguments_for_my_program`
+```console
+root@ekrano:~# valgrind ./leak
+==14959== Memcheck, a memory error detector
+==14959== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==14959== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==14959== Command: ./leak
+==14959== 
+==14959== 
+==14959== HEAP SUMMARY:
+==14959==     in use at exit: 100 bytes in 1 blocks
+==14959==   total heap usage: 1 allocs, 0 frees, 100 bytes allocated
+==14959== 
+==14959== LEAK SUMMARY:
+==14959==    definitely lost: 100 bytes in 1 blocks
+==14959==    indirectly lost: 0 bytes in 0 blocks
+==14959==      possibly lost: 0 bytes in 0 blocks
+==14959==    still reachable: 0 bytes in 0 blocks
+==14959==         suppressed: 0 bytes in 0 blocks
+==14959== Rerun with --leak-check=full to see details of leaked memory
+==14959== 
+==14959== For lists of detected and suppressed errors, rerun with: -s
+==14959== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+```
 
 Valgrind has a lot of options that can be set.
 Example:  
-`valgrind -v --num-callers=50 --track-origins=yes --leak-check=full /opt/color-control/vedirect-interface -v --log-before 25 --log-after 25 -t 3 --banner -s /dev/ttyUSB0`
+`valgrind -v --num-callers=50 --track-origins=yes --leak-check=full ./leak
 
 
