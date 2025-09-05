@@ -154,14 +154,14 @@ ssh root@$CURRENTIP "ifconfig"
 
 Then copy past below lines.
 ```bash
-ssh root@$CURRENTIP "sort /log/vrmlogger/* | tai64nlocal"
-ssh root@$CURRENTIP "sort /log/vrmpubnub/* | tai64nlocal"
-ssh root@$CURRENTIP "sort /log/mk2/* | tai64nlocal"
-ssh root@$CURRENTIP "sort /log/dbus-pvinverter-vebus/* | tai64nlocal"
-ssh root@$CURRENTIP "sort /log/dbus-systemcalc-py/* | tai64nlocal"
-ssh root@$CURRENTIP "sort /log/vecan/* | tai64nlocal"    (note, starting message is not in the logs)
-ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal"
-ssh root@$CURRENTIP "cat /log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal | grep Aligment"
+ssh root@$CURRENTIP "sort /var/log/vrmlogger/* | tai64nlocal"
+ssh root@$CURRENTIP "sort /var/log/vrmpubnub/* | tai64nlocal"
+ssh root@$CURRENTIP "sort /var/log/mk2/* | tai64nlocal"
+ssh root@$CURRENTIP "sort /var/log/dbus-pvinverter-vebus/* | tai64nlocal"
+ssh root@$CURRENTIP "sort /var/log/dbus-systemcalc-py/* | tai64nlocal"
+ssh root@$CURRENTIP "sort /var/log/vecan/* | tai64nlocal"    (note, starting message is not in the logs)
+ssh root@$CURRENTIP "cat /var/log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal"
+ssh root@$CURRENTIP "cat /var/log/messages.2 /log/messages.1 /log/messages.0 /log/messages | tai64nlocal | grep Aligment"
 ```
 
 ### Opkg
