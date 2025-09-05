@@ -52,4 +52,8 @@ Valgrind has a lot of options that can be set.
 Example:  
 `valgrind -v --num-callers=50 --track-origins=yes --leak-check=full ./leak`
 
-
+## plugins
+Optional plugins are available as ipks, see for example
+- valgrind-cachegrind
+- valgrind-callgrind
+- valgrind-massif
