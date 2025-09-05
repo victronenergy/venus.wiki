@@ -58,3 +58,6 @@ Optional plugins are available as ipks, see for example
 - valgrind-cachegrind
 - valgrind-callgrind
 - valgrind-massif
+
+## Qt program
+**note:** At the moment, September 2025, valgrind has problems correctly tracking Qt program
