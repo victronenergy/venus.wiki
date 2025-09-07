@@ -74,4 +74,4 @@ Not going to repeat the gdb help here, just search the internet, but some useful
 ### tui mode
 Instead of using list etc, tui mode can be entered with `layout next` or start gdb with -tui. One [Key binding](https://sourceware.org/gdb/current/onlinedocs/gdb.html/TUI-Keys.html) is important `ctrl-x o` to move focus back to the control window.
 
-<img width="1810" height="836" alt="image" src="https://github.com/user-attachments/assets/1b2047dc-dfd6-4497-be6f-1033b3da6d41" />
+<img alt="image" src="https://github.com/user-attachments/assets/1b2047dc-dfd6-4497-be6f-1033b3da6d41" />
