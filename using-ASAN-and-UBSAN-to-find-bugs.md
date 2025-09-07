@@ -99,10 +99,9 @@ Just for testing, nobody in his right mind does this normally like this.
 
 test.c
 ```c
-int test() {
+void test(void) {
 	char a[10];
 	a[20] = 'a';
-	return 0;
 }
 ```
 
