@@ -176,6 +176,8 @@ Warning: for something to be opkg-installable, it needs to be pre-built by us an
 
 Note that Venus updates are image based, therefore (a) anything you install using `opkg` will be gone after a firmware update and (b) we do not used `opkg` to install updates. See the root access instruction for more information.
 
+**note:** after an image update above needs to be redone again.
+
 #### Steps
 
 To use it, first set the right feed. It must match the location from which you installed the
