@@ -22,7 +22,7 @@ int main() {
 and compile it with ```gcc -g hello.c -o hello```. Mind the **-g** for debugging.
 
 ### start gdb
-Note that after start the symbols for the shared libraries should also be loaded.
+Note that after `start` the symbols for the shared libraries should also be loaded.
 ```
 root@ekrano:~# gdb hello
 GNU gdb (GDB) 14.2
@@ -55,7 +55,7 @@ From        To          Syms Read   Shared Object Library
 0xb6e88ec0  0xb6fa30c0  Yes         /lib/libc.so.6
 ```
 
-Not going to repeat the gdb help here, just search the internet, but some useful commands are list / step / stepi / next / nexti / break / run / backtrace and info registers. e.g.:
+Not going to repeat the gdb help here, just search the internet, but some useful commands are `list` / `step` / `stepi` / `next` / `nexti` / `break` / `run` / `backtrace` and `info registers`. e.g.:
 
 ```
 (gdb) list
