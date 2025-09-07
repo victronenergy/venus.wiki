@@ -168,7 +168,7 @@ ssh root@$CURRENTIP "cat /var/log/messages.2 /var/log/messages.1 /var/log/messag
 
 #### Introduction
 
-`opkg` is the package manager we use in Venus OS, and consists of two parts: the `opkg` tools in Venus OS itself, and the available precompiled package repository online. Its similar to `apt-get`.
+`opkg` is the package manager used in Venus OS, and consists of two parts: the `opkg` tools in Venus OS itself, and the available precompiled package repository online. Its similar to `apt-get`.
 
 Use the package manager to install optional extra features.
 
@@ -179,7 +179,7 @@ Note that Venus updates are image based, therefore (a) anything you install usin
 #### Steps
 
 To use it, first set the right feed. It must match the location from which you installed the
-image. Typically thats `release` for official releases. And `candidate` for beta versions:
+image. Typically that is `release` for official releases. And `candidate` for beta versions:
 
 ```bash
 # when running a beta version:
