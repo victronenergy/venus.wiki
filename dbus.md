@@ -1656,10 +1656,8 @@ is not set or not valid.
                                          channels are individually supplied or if not and channel output
                                          is being back fed. In latter case query if input/analog input 
                                          and if they go on dbus as com.victronenergy.digitalinput
-                       0x08 = Output fault <- Indicates that the channel is "active" but sees no voltage. 
-                                              Not available when function is set to be dimmable, since 
-                                              then at low dimming levels its normal to do this.
-                       0x10 = Short fault  <- A certain hardware error that the switch self-diagnoses
+                       0x08 = Output fault <- Generic output fault
+                       0x10 = Short fault  <- A certain hardware error that the switch self-diagnoses (ES Smart switch specific)
                        0x20 = Disabled     <- The hardware indicates this status in case for some 
                                               reason the switch is disabled. For example in case
                                               the whole module is in over temperature.
