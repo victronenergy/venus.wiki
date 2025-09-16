@@ -1693,7 +1693,7 @@ SETTINGS:
                                                        5 = Slave mode (ES Smartswitch only)
                                                        6 = Dropdown
                                                        7 = Basic slider
-                                                       8 = Unranged setpoint
+                                                       8 = Numeric input box
                                                        9 = Three-state switch
                                                        10 = Bilge pump control
                                                    Preferably stored on the device itself. 
