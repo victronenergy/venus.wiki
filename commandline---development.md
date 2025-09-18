@@ -164,6 +164,27 @@ ssh root@$CURRENTIP "cat /var/log/messages.2 /var/log/messages.1 /var/log/messag
 ssh root@$CURRENTIP "cat /var/log/messages.2 /var/log/messages.1 /var/log/messages.0 /var/log/messages | tai64nlocal | grep Aligment"
 ```
 
+### Logs of crashing processes:
+
+Since Venus OS v3.70, a line is logged everytime a process crashes. Here is how to see it:
+
+```
+root@einstein:/var/log/crash-logger# cat current | tai64nlocal
+2025-09-16 17:34:54.740157500 *** Venus OS v3.70~35 booted (0) ***
+2025-09-16 17:37:15.762336500 *** Venus OS v3.70~35 booted (0) ***
+2025-09-16 22:52:16.398650500 Process 2464 (dbus-ble-sensor) terminated with signal 11 (SEGV)
+2025-09-17 06:41:49.769770500 *** Venus OS v3.70~35 booted (0) ***
+2025-09-17 06:44:12.792722500 *** Venus OS v3.70~35 booted (0) ***
+2025-09-17 07:42:42.088301500 Process 2466 (dbus-ble-sensor) terminated with signal 11 (SEGV)
+2025-09-17 09:05:09.949644500 Process 13555 (dbus-ble-sensor) terminated with signal 11 (SEGV)
+```
+
+If gdp is installed on the GX device, then a core dump will be added to that log file every time a process crashes.
+
+To install gdb, see the opkg commands below. And once done there run `opkg install gdb`.
+
+For more details on how the logging works, see the [commit](https://github.com/victronenergy/meta-victronenergy/commit/74b74e5af7cf91078c4f777fe1a9b5fd9d587e57) where the functionality was added.
+
 ### Opkg
 
 #### Introduction
