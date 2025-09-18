@@ -183,6 +183,8 @@ If gdp is installed on the GX device, then a core dump will be added to that log
 
 To install gdb, see the opkg commands below. And once done there run `opkg install gdb`.
 
+To emulate a crash and see what happens, run `kill -11 [PID HERE]`.
+
 For more details on how the logging works, see the [commit](https://github.com/victronenergy/meta-victronenergy/commit/74b74e5af7cf91078c4f777fe1a9b5fd9d587e57) where the functionality was added.
 
 ### Opkg
