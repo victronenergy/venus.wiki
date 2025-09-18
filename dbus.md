@@ -268,6 +268,7 @@ Other:
 /AutoSelectedBatteryMeasurement   -> The service used for battery voltage measurements and V-sense synchronisation.
 /GpsService                       -> The auto selected "best" GPS service, being the one with lowest device
                                      instance and still a fix [1]. Used by the gui-v2 boat page [2].
+                                     It contains the full service name, for example: com.victronenergy.gps.ve_ttyUSB0
 /GpsSpeed                         -> The speed of the best GPS
 ```
 
