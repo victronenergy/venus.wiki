@@ -266,7 +266,11 @@ Other:
 /VebusService                     -> Returns the service name of the vebus service
 /PvInvertersProductIds            -> Returns a list of product ids for connected PV-inverters
 /AutoSelectedBatteryMeasurement   -> The service used for battery voltage measurements and V-sense synchronisation.
+/GpsService                       -> The auto selected "best" GPS service, being the one with lowest device instance and still a fix [1]
+/GpsSpeed                         -> The speed of the best GPS
 ```
+
+[1] https://github.com/victronenergy/dbus-systemcalc-py/blob/master/delegates/gps.py
 
 ## ESS (formerly called Hub-4)
 When writing functions that manipulate ESS, make sure to study the ESS manual and the Advanced ESS manual which documents mode 2 & 3.
