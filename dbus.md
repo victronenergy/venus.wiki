@@ -1772,8 +1772,8 @@ SETTINGS:
                                                    For a multi-option switch, the `min` of the `/Dimming` path must be 0.
                                                    The `max` of the `/Dimming` path then defines the number of options.
                                                    The `../Labels/` path defines the labels of the presented options 
-                                                   as a json description:
-                                                   `{'0':'Label 1', '1':'Label 1'}` etc., up to `max`.
+                                                   as a string array:
+                                                   ['Label 1','Label 2', 'Label 3']
                                                    
 
 
