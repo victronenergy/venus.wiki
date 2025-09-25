@@ -1673,6 +1673,7 @@ is not set or not valid.
                        0x20 = Disabled     <- The hardware indicates this status in case for some 
                                               reason the switch is disabled. For example in case
                                               the whole module is in over temperature.
+                       0x20 = Bypassed     <- The switching circuit is bypassed, so the channel is permanently on.
 /SwitchableOutput/x/Auto           <-- RW (optional) Used by the three-state switch (9) and bilge pump control (10). 
                                        When set, the driver or another service will control `/State`, and 
                                        the user cannot control the state from the UI.
