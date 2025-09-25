@@ -1749,6 +1749,29 @@ SETTINGS:
                                                    a stepsize of 1 should be used.
 /SwitchableOutput/x/Settings/Unit              <-- RW (optional) Text field with the unit to display.
                                                    Only applicable to the Basic Slider (type 7).
+
+                                                   PROPOSAL FOR USER CONFIGURABLE UNITS:
+                                                   There are three units configurable by the user in Venus OS:
+                                                   Speed (Knots, km/h, ..), Temperature (Celcius, Fahrenheit),
+                                                   Volume (Litres, m3, ... ).
+
+                                                   To all switches/node-red and so forth systems to have controls
+                                                   in the units that are configured system wide by the user, we
+                                                   introduce special texts that the UI control will recognise
+                                                   and when used it will use the user configured unit:
+
+                                                   Speed: "/S". Temperature "/T", Volume "/T".
+
+                                                   The data (dimming, min, max, stepsize, actual value) is then to
+                                                   be sent in the corresponding base unit.
+
+                                                   For other use cases, when its not wanted, then there is still the
+                                                   freedom that we had: path is set to which ever string/unit, and
+                                                   data is sent is in the same unit.
+
+                                                   Note that the temperature slider is already doing this, and doesn't
+                                                   have this Settings/Unit path.
+
 /SwitchableOutput/x/Settings/Invert            <-- RW (optional) If set to 1, the output state is inverted,
                                                    Writing 0 to `/State` will enable the output and vice versa.
                                                    Default value is 0, and the output is not inverted when
