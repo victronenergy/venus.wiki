@@ -1644,9 +1644,13 @@ Note that <x> should be a clear label of the output channel, not necessarily an 
 is not set or not valid.
 
 /SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
-/SwitchableOutput/x/Dimming           <-- RW / 0 to 100%, read/write.
+/SwitchableOutput/x/Dimming           <-- RW (optional) / 0 to 100%, read/write.
                                           Optional: required only for dimmable outputs, otherwise invalid or
                                           doesn't exist. 
+/SwitchableOutput/x/Measurement       <-- R (optional) / Measured value of the actuator that is controlled by /Dimming. 
+                                          e.g. for a temperature setpoint slider, /Dimming holds the setpoint value and
+                                          /Measurement holds the measured temperature, if available.
+                                          GUI will display the measured value if this path is populated. 
 /SwitchableOutput/x/Name              <-- R / Channel default name, must be set by the driver and is not writable.
 /SwitchableOutput/x/Status            <-- R / Channel status
 
@@ -1748,7 +1752,7 @@ SETTINGS:
                                                    the stepsize of the output. If not present, 
                                                    a stepsize of 1 should be used.
 /SwitchableOutput/x/Settings/Unit              <-- RW (optional) Text field with the unit to display.
-                                                   Only applicable to the Basic Slider (type 7).
+                                                   Only applicable to the Basic Slider (7) and Numeric input (8).
 
                                                    PROPOSAL FOR USER CONFIGURABLE UNITS:
                                                    There are three units configurable by the user in Venus OS:
