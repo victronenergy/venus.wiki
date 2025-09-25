@@ -1928,9 +1928,31 @@ ProductName                                        <- Name of the product
 Security/Api                                       <- Handles security-related configuration changes and processes a JSON input 
                                                       value to update the system's security settings.
 ```
+### Networking
+Venus-platform handles the networking of the GX and exposes paths for controlling and monitoring its interfaces
+
+dbus paths
+```
+com.victronenergy.platform
+Network/ConfigChanged                        <- Used by the security API to initiate a reconnect / re-authentication 
+                                                when the security profile changes.
+Network/Ethernet/LinkLocalIpAddress          <- Link local address of the ethernet interface
+Network/HasBluetoothSupport                  <- 1: Bluetooth support, 0: No bluetooth support
+Network/Services                             <- Available services on the ethernet and wifi interface.
+                                                This is a JSON description. E.g.:
+                                                {"ethernet":{"Wired":{<properties>}},"wifi":{<AP name>:{<properties>}}}
+Network/SetValue                             <- Entry point to control the API. The value passed to this path is 
+                                                the command to execute, in JSON. Used by the GUI to connect/disconnect 
+                                                and change service properties.
+Network/Wifi/Scan                            <- 1: Start wifi scan.
+Network/Wifi/SignalStrength                  <- Normalized value of the wifi signal strength. Value is between 0 and 100.
+                                                Will be set to 0 if the wifi service is not available at the time of fetching the strength.
+Network/Wifi/State                           <- Wifi state: "ready", "online", "idle", "association" or "configuration"
+
+```
 ### VE.Bus Backup&Restore
 
-Venus platform exposes an interface for backup and restore of VE.Bus settings. The actual backup and restore action is executed through mk2vsc.
+Venus-platform exposes an interface for backup and restore of VE.Bus settings. The actual backup and restore action is executed through mk2vsc.
  
 Note: Backup files are VE.Bus firmware version specific and can only be used to restore settings on products with matching firmware versions.
 
