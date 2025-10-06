@@ -1645,6 +1645,15 @@ is not set or not valid.
 
 /SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
 /SwitchableOutput/x/Dimming           <-- RW (optional) / 0 to 100%, read/write.
+                                          In case of multi-channel dimmers (types 11, 12, 13), this is 
+                                          an array of double with the following values:
+                                          0 | Hue               | 0 - 360 degrees
+                                          1 | Saturation        | 0 - 100 %
+                                          2 | Brightness        | 0 - 100 %
+                                          3 | White             | 0 - 100 %
+                                          4 | Color temperature | 0 - 6500 K
+                                          Producers should change the parameters relevant for their type (check /Type)
+                                          Do not set the unused parameters to invalid or NULL.
                                           Optional: required only for dimmable outputs, otherwise invalid or
                                           doesn't exist. 
 /SwitchableOutput/x/Measurement       <-- R (optional) / Measured value of the actuator that is controlled by /Dimming. 
@@ -1709,6 +1718,9 @@ SETTINGS:
                                                        8 = Numeric input box
                                                        9 = Three-state switch
                                                        10 = Bilge pump control
+                                                       11 = RGB color wheel
+                                                       12 = CCT color wheel
+                                                       13 = RGBW color wheel
                                                    Preferably stored on the device itself. 
                                                    The device should reset the output to its inactive state
                                                    when the type is changed to momentary to prevent the 
