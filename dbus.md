@@ -1612,6 +1612,7 @@ com.victronenergy.evcharger
 /Position
 ```
 
+
 ## switch
 Intially developed for the Victron GX IO Extender, Node-RED virtual switch, as well as Energy Solutions (ES) DC Smart Switch, this API is the basis for controlling lights, providing flexible controls for automation, and other outputs using Venus OS.
 
@@ -1644,6 +1645,8 @@ Note that <x> should be a clear label of the output channel, not necessarily an 
 is not set or not valid.
 
 /SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
+                                          In rare cases, state can be invalid. If this is the case, the 
+                                          UI element in the switch pane should not be shown.
 /SwitchableOutput/x/Dimming           <-- RW (optional) / 0 to 100%, read/write.
                                           Optional: required only for dimmable outputs, otherwise invalid or
                                           doesn't exist. 
@@ -1794,6 +1797,9 @@ SETTINGS:
                                                    Writing 0 to `/State` will enable the output and vice versa.
                                                    Default value is 0, and the output is not inverted when
                                                    this path is not present.
+/SwitchableOutput/x/Settings/Polarity          <-- RW (optional) Polarity of the output.
+                                                     0: Active high / Normally open
+                                                     1: Active low / Normally closed
 /SwitchableOutput/x/Settings/StartupState      <-- RW (optional) Defines the state of the output when the 
                                                    device is powered on.
 
@@ -1805,6 +1811,15 @@ SETTINGS:
 
                                                    0-100: Fixed value to be written at startup
                                                    101: Restore from memory (default)
+/SwitchableOutput/x/Settings/StartupState          RW (optional): Defines the initial state of the output
+                                                   0: off
+                                                   1: on
+                                                   2: restore last state from memory
+/SwitchableOutput/x/Settings/DimCurve              RW (optional): Defines the dimming curve
+                                                   0: Linear
+                                                   1: Optical
+/SwitchableOutput/x/Settings/OutputLimitMin        RW (optional): PWM value at 0% dim level. Value between 0 and 65535?
+/SwitchableOutput/x/Settings/OutputLimitMax        RW (optional): PWM value at 100% dim level. Value between 0 and 65535?
 /SwitchableOutput/x/Settings/FuseDetection     <-- RW (optional) Set fuse detection mode on the DC Distribution board
                                                    0: Disabled
                                                    1: Enabled
@@ -1819,6 +1834,77 @@ SETTINGS:
 
 
 
+```
+
+### Generic input API
+
+**Under development**
+
+To support all sorts of inputs (digital, analog, virtual, etc.) in the same structure as the switchable output API. This is used to display read-only values on the switching pane on the GX device.
+Input devices (digital inputs, sensors, etc.) can report their values in this API so they can be shown in the switching pane. Similar to the Switchable Output API, the GUI will scan all services for /GenericInput/x entries
+
+```
+/GenericInput/x/Value                          <-- R: Value of the input. Can be an integer or a double or invalid.
+                                                   This path can be invalid when the input is stateless but reports events.
+                                                   If invalid, no UI element can be displayed in the switching pane.
+
+/GenericInput/x/Event                          <-- R: Last event. Used by digital inputs that detect events. 
+                                                   Supported events:
+                                                   0: None
+                                                   1: Single tap
+                                                   2: Double tap
+                                                   3: Swipe up
+                                                   <more to come>
+                                                      
+                                                   The value of the path holds the event. When the same event is 
+                                                   emitted repeatedly, the value will not change, but the service
+                                                   will force-send an itemschanged dbus event.
+                                                      
+/GenericInput/x/Status                         <-- R: Status of the input / sensor
+                                                   0x00: OK
+                                                   0x02: Fault
+                                                   0x04: Sensor battery low (Useful?)
+/SwitchableOutput/x/Name                       <-- R / Channel default name, must be set by the driver and is not writable.
+
+/SwitchableOutput/x/Settings/Group             <-- RW / 32 character long string, free input, used by the 
+                                                   UI to group switches with the same group name onto 
+                                                   the same card. When left blank (dbus-invalid), the UI 
+                                                   falls back to grouping them by dbus service.
+/SwitchableOutput/x/Settings/CustomName        <-- RW / the label; Preferably stored on the device itself.
+/SwitchableOutput/x/Settings/ShowUIIndicator   <-- RW / boolean 
+                                                   (optional) Indicate if the indicator is shown in the UI
+                                                   If used, set to 1 by default.
+                                                   (for usage in Node-RED, but not in the gui)
+/SwitchableOutput/x/Settings/Type              <-- R / Specifies the output type:
+                                                   0: Discrete value indicator
+                                                   1: Continuous value indicator without range
+                                                   2: Continuous value indicator with range
+                                                   3: Temperature indicator (with range)
+
+/GenericInput/x/Settings/Unit                  <-- R (optional) Text field with the unit to display.
+                                                   For the Discrete indicator, this holds a translation
+                                                   from the discrete values to the labels to display.
+                                                   Specify the labels corresponding to the values, separated with
+                                                   the pipe symbol ('|') e.g. For a discrete indicator with 
+                                                   two values 0, and 1, specify "off|on" to show "off" when the value is 0,
+                                                   and "on" when the value is 1.
+
+                                                   For the continuous indicators, specify the unit directly, 
+                                                   or a reserved keyword in order to use GX-wide unit for a 
+                                                   quantity (see /SwitchableOutput/x/Settings/Unit)
+/GenericInput/x/Settings/RangeMax              <-- R (optional) Specifies the maximum of the range, only used for types with a range.
+/GenericInput/x/Settings/RangeMin              <-- R (optional) Specifies the minimum of the range, only used for types with a range.
+/GenericInput/x/Settings/Decimals              <-- R (optional) Specifies the number of decimals to display a value in. 
+                                                   Not used for the Discrete value indicator.
+/GenericInput/x/Settings/Polarity              <-- RW (optional) Polarity of the input. Only used for the discrete input type:
+                                                   0: Active high / Normally open
+                                                   1: Active low / Normally closed
+/GenericInput/x/Settings/DigitalInputMode      <-- RW Specify the mode of the digital input:
+                                                   0: Disabled
+                                                   1: Digitalinpput
+                                                   2: Toggle switch
+                                                   3: Press button
+                                                   4: Press and hold button
 ```
 
 
