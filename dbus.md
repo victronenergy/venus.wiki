@@ -269,7 +269,7 @@ Other:
 /GpsService                       -> The auto selected "best" GPS service, being the one with lowest device
                                      instance and still a fix [1]. Used by the gui-v2 boat page [2].
                                      It contains the full service name, for example: com.victronenergy.gps.ve_ttyUSB0
-/GpsSpeed                         -> The speed of the best GPS
+/GpsSpeed                         -> The speed of the best GPS in m/s
 ```
 
 [1] https://github.com/victronenergy/dbus-systemcalc-py/blob/master/delegates/gps.py
