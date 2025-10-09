@@ -1197,6 +1197,14 @@ Ruuvis only:
 /SeqNo              <- 17640
 /TxPower            <- example: 4.0
 
+Ruuvi Air only:
+/PM25               <- PM2.5 particulate matter concentration in µg/m³ (range: 0-1000.0)
+/CO2                <- CO₂ concentration in ppm (range: 0-40000)
+/VOC                <- Volatile Organic Compounds index (unitless, 100 = average) (range: 0-500)
+/NOX                <- Nitrogen Oxides index (unitless, 1 = baseline) (range: 0-500)
+/Luminosity         <- Light level in lux (range: 0-144284.0)
+/Flags              <- Status flag (bit 0: calibration in progress)
+
 Warning! We might still remove or dampen some of the above extra paths. While they are nice, for us they're only nice to have. And they create a load on the system since they update regularly, especially SeqNo and the Accelx,y,z. And then with for example 5 sensors its suddenly quite the extra load; reducing maximum number of installable solar chargers, for example.
 ```
 
