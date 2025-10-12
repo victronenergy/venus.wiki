@@ -7,9 +7,17 @@ Everything described here applies to all recipes using the [npm-online-install.b
 - signalk-server
 - victron-vrm-api
 
-List can always be updated by a simple grep over a Venus OS build system tree.
+A complete list can always be updated by a simple grep over a Venus OS build system tree.
 
-### How to update npm-shrinkwrap
+### How to udpate npm-shrinkwrap - automatically
+
+There is a special bitbake task for it, its used like this:
+
+bitbake -c update_shrinkwrap node-red
+
+This was added [here](https://github.com/victronenergy/meta-victronenergy/commit/0168a5b63adaf145b16ef97b60ddbb93be294d5a)
+
+### How to update npm-shrinkwrap - manually
 
 Use the method here:
 https://github.com/victronenergy/meta-victronenergy/commits/matthijs/npm-shrinkwrap/.
