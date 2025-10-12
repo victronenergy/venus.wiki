@@ -9,28 +9,18 @@ Everything described here applies to all recipes using the [npm-online-install.b
 
 A complete list can always be updated by a simple grep over a Venus OS build system tree.
 
-### How to udpate npm-shrinkwrap - automatically
+### How to udpate npm-shrinkwrap
 
 There is a special bitbake task for it, its used like this:
 ```
 bitbake -c update_shrinkwrap node-red
 ```
+
 This was added [here](https://github.com/victronenergy/meta-victronenergy/commit/0168a5b63adaf145b16ef97b60ddbb93be294d5a)
 
-### How to update npm-shrinkwrap - manually
+### Caveats about npm and shrinkwrap and such
 
-Use the method here:
-https://github.com/victronenergy/meta-victronenergy/commits/matthijs/npm-shrinkwrap/.
-
-That commit is not in master yet, so you'll need to cherry pick it.
-
-A nice tool to check the up to dateness of all packages is:
-
-```
-npm outdated
-```
-
-### Don't clone from github to make npm-shrinkwraps!
+1) Don't clone from github to make npm-shrinkwraps!
 
 Beware that cloning the signalk repo from github and then installing and making the npm-shrinkwrap doesn't work and results in issues when building Venus in OE and or only thereafter: signalk-server doesn't run, complaining of missing `server-api` package and more.
 
@@ -38,6 +28,9 @@ Cloning from github and npm installing results in symlinking to the modules unde
 
 For further info, see also this issue: https://github.com/victronenergy/venus/issues/1298.
 
+2) When making shrinkwraps by hand, do it in the OE build.
+
+Why? Because for example, different versions of npm result in different layouts of npm-shrinkwrap.json
 
 ### how does Venus OS build an npm package?
 
@@ -46,7 +39,8 @@ https://github.com/victronenergy/meta-victronenergy/blob/master/meta-third-party
 
 So, any recipe using that class, is built using the code in that file.
 
-### npm-shrinkwrap.json
+
+### npm-shrinkwrap.json and package.json
 
 Each recipe should contain an npm-shrinkwrap.json.
 
