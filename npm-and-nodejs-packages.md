@@ -12,9 +12,9 @@ A complete list can always be updated by a simple grep over a Venus OS build sys
 ### How to udpate npm-shrinkwrap - automatically
 
 There is a special bitbake task for it, its used like this:
-
+```
 bitbake -c update_shrinkwrap node-red
-
+```
 This was added [here](https://github.com/victronenergy/meta-victronenergy/commit/0168a5b63adaf145b16ef97b60ddbb93be294d5a)
 
 ### How to update npm-shrinkwrap - manually
