@@ -1781,17 +1781,18 @@ SETTINGS:
 /SwitchableOutput/x/Settings/Unit              <-- RW (optional) Text field with the unit to display.
                                                    Only applicable to the Basic Slider (7) and Numeric input (8).
 
-                                                   PROPOSAL FOR USER CONFIGURABLE UNITS:
                                                    There are three units configurable by the user in Venus OS:
                                                    Speed (Knots, km/h, ..), Temperature (Celcius, Fahrenheit),
                                                    Volume (Litres, m3, ... ).
 
                                                    To all switches/node-red and so forth systems to have controls
                                                    in the units that are configured system wide by the user, we
-                                                   introduce special texts that the UI control will recognise
+                                                   introduce special texts that the UI control will recognize
                                                    and when used it will use the user configured unit:
 
-                                                   Speed: "/S". Temperature "/T", Volume "/T".
+                                                   1. Speed: keyword: "/Speed", base unit: m/s
+                                                   2. Temperature: keyword: "/Temperature", base unit: Degrees Celsius
+                                                   3. Volume: keyword: "/Volume", base unit: m3
 
                                                    The data (dimming, min, max, stepsize, actual value) is then to
                                                    be sent in the corresponding base unit.
