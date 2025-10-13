@@ -9,7 +9,7 @@ Everything described here applies to all recipes using the [npm-online-install.b
 
 A complete list can always be updated by a simple grep over a Venus OS build system tree.
 
-### How to udpate npm-shrinkwrap
+### How to update npm-shrinkwrap
 
 There is a special bitbake task for it, its used like this:
 ```
@@ -17,6 +17,17 @@ bitbake -c update_shrinkwrap node-red
 ```
 
 This was added [here](https://github.com/victronenergy/meta-victronenergy/commit/0168a5b63adaf145b16ef97b60ddbb93be294d5a)
+
+Note that for signalk-server, because there are patches in the recipe, a small work-around is needed:
+
+```
+[first update the recipe, patches, whatever]
+bitbake -c cleanall
+bitbake signalk-server    <- this one likely errors out, but is here for purpose of applying patches that are in the recipe 
+bitbake -c update_shrinkwrap signalk-server
+bitbake signalk-server
+[now double check installed versions]
+```
 
 ### Caveats about npm and shrinkwrap and such
 
