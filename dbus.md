@@ -1697,6 +1697,8 @@ is not set or not valid.
                                               reason the switch is disabled. For example in case
                                               the whole module is in over temperature.
                        0x40 = Bypassed     <- The switching circuit is bypassed, so the channel is permanently on.
+                       0x80 = Ext. control <- The switching circuit is externally controlled and dimming/value might not be valid. 
+                                              For example for a RGB light that is in sound mode, it is not needed to continuously update the color.
 /SwitchableOutput/x/Auto           <-- RW (optional) Used by the three-state switch (9) and bilge pump control (10). 
                                        When set, the driver or another service will control `/State`, and 
                                        the user cannot control the state from the UI.
