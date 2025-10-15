@@ -114,6 +114,8 @@ AC related paths:
                                    1: Excess PV (either AC- or DC-coupled) will be fed into the grid
                                    Note: This is a summary of the ESS settings for VE.Bus systems, or the config of a Multi-RS, so that
                                    there is a single place where this information can always be found.
+/Ac/HasAcSystem                 <- 0: There are no inverters or inverter/chargers available
+                                   1: One or more inverters of inverter/chargers are available
 /Ac/Consumption/L1/Power        <- DEPRECATED. Total of /ConsumptionOnInput & 
                                    /ConsumptionOnOutput
 /Ac/Consumption/L2/Power
