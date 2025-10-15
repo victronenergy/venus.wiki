@@ -29,6 +29,30 @@ bitbake signalk-server
 [now double check installed versions]
 ```
 
+A simple way to check up to dateness of all dependencies is by this tool:
+
+```
+/usr/lib/node_modules/signalk-server# npm outdated
+Package                     Current   Wanted  Latest  Location                                 Depended by
+@signalk/streams              5.0.6    5.0.6   5.1.1  node_modules/@signalk/streams            signalk-server
+baconjs                       1.0.1    1.0.1  3.0.23  node_modules/baconjs                     signalk-server
+bcryptjs                      2.4.3    2.4.3   3.0.2  node_modules/bcryptjs                    signalk-server
+body-parser                  1.20.3   1.20.3   2.2.0  node_modules/body-parser                 signalk-server
+chalk                         3.0.0    3.0.0   5.6.2  node_modules/chalk                       signalk-server
+cookie                        0.4.2    0.4.2   1.0.2  node_modules/cookie                      signalk-server
+express                      4.21.2   4.21.2   5.1.0  node_modules/express                     signalk-server
+file-timestamp-stream         2.2.4    2.2.4   3.0.0  node_modules/file-timestamp-stream       signalk-server
+geolib                        3.2.2    3.2.2   3.3.4  node_modules/geolib                      signalk-server
+primus                        7.3.5    7.3.5   8.0.9  node_modules/primus                      signalk-server
+selfsigned                    2.4.1    2.4.1   3.0.1  node_modules/selfsigned                  signalk-server
+serialport                   11.0.1   11.0.1  13.0.0  node_modules/serialport                  signalk-server
+signalk-n2kais-to-nmea0183    1.5.0    1.5.0   2.0.3  node_modules/signalk-n2kais-to-nmea0183  signalk-server
+swagger-ui-express            4.6.3    4.6.3   5.0.1  node_modules/swagger-ui-express          signalk-server
+unzipper                    0.10.14  0.10.14  0.12.3  node_modules/unzipper                    signalk-server
+uuid                          8.3.2    8.3.2  13.0.0  node_modules/uuid                        signalk-server
+ws                           7.5.10   7.5.10  8.18.3  node_modules/ws                          signalk-server
+```
+
 ### Caveats about npm and shrinkwrap and such
 
 1) Don't clone from github to make npm-shrinkwraps!
