@@ -18,7 +18,7 @@ bitbake -c update_shrinkwrap node-red
 
 This was added [here](https://github.com/victronenergy/meta-victronenergy/commit/0168a5b63adaf145b16ef97b60ddbb93be294d5a)
 
-Note that for signalk-server, because there are patches in the recipe, a small work-around is needed:
+Note that for signalk-server, because there are patches in the recipe, a small work-around is (or was) needed. To know if its no longer needed, just try without building it before running update_shrinkwrap:
 
 ```
 [first update the recipe, patches, whatever]
