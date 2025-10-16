@@ -1782,6 +1782,9 @@ SETTINGS:
 /SwitchableOutput/x/Settings/StepSize          <-- RW (optional) Only used for dimmable outputs. Defines 
                                                    the stepsize of the output. If not present, 
                                                    a stepsize of 1 should be used.
+/SwitchableOutput/x/Settings/Decimals          <-- RW (optional) Only used for dimmable outputs. Defines the number 
+                                                   of decimals to use when the GUI cannot accurately determine 
+                                                   it from the stepsize path. Set this to enforce the number of decimals.
 /SwitchableOutput/x/Settings/Unit              <-- RW (optional) Text field with the unit to display.
                                                    Only applicable to the Basic Slider (7) and Numeric input (8).
 
