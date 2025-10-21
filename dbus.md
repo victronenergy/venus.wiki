@@ -65,29 +65,6 @@ Index:
 
 See [[dbus-api]] for more details.
 
-## Error codes
-__Note: This is currently being developed and has not been implemented yet!__
-
-For Victron devices/services the `/ErrorCode` path should be used. Thirdparty devices should use the path `/Error/n/Id`. 
-
-The format of the `/Error/n/Id` payload is as follows: "man:[ewi]-code".
-Where man is the manufacturer, [ewi] is used to indicate the level of the alarm (e=error, w=warning, i=informational), and code is the device specific error code/id as found in the manual or on a display of the third party device. If the manufacturer does not provide an error code, define a unique number per error.
-
-Translating the code into a human readable string is done by venus-platform. It uses the library in veutil for that. See for example this file: https://github.com/victronenergy/veutil/blob/master/src/qt/genset_error.cpp.
-
-- venus-platform parses the errorcode to populate the notifications, used to trigger alarms on the GX.
-
-Rules:
-
-1. There will only be one consumer: `venus-platform`. All other services should use the `/Notification/n` paths of [`venus-platform`](#platform) and not access the error path of the dbus services directly. Venus-platform starts parsing at slot 0 and continues until it finds the first empty slot.
-2. The service must claim and initially populate all error paths before setting `/Connected` to 1.
-3. Always fill all parts of the payload: man, [ewi], and code.
-4. A service may publish up to 8 (n=7) error paths. The amount of paths published should be fixed. So if a device supports 8 or more different errors/warnings/infos, claim all 8. If only `m` (<=8) errors are supported simultaneously, claim `m` paths. A service may also claim 0 error paths when error reporting is not supported on the third party device. This will be considered as no active errors.
-5. An error slot must be set to an empty string if it does not hold an active notification.
-6. Always fill the slots in order of severity: First all `e`'s, followed by all `w`'s and then all `i`'s. 
-7. When the error condition is resolved, rearrange all slots to satisfy requirements 5 and 6. Make sure not to clear an error slot in-between to prevent parsing errors, see rule 1.
-
-
 ## System
 The system service is published by the [dbus-systemcalc-py](https://github.com/victronenergy/dbus-systemcalc-py) process. It takes the various readings like SOC, Battery voltages and other things from other processes, and then republishes these readings on the D-Bus. The System service is also where the System Overview pages in the GUI, and the VRM Dashboard get their data.
 
