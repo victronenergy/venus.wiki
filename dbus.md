@@ -1552,14 +1552,16 @@ com.victronenergy.dcload
 ```
 com.victronenergy.evcharger
 
-/Ac/Energy/Forward         <-- 
+/Ac/Energy/Forward         <-- Total energy (kWh)
 /Ac/L1/Power               <-- L1 Power used (W)
 /Ac/L2/Power               <-- L2 Power used (W) 
 /Ac/L3/Power               <-- L3 Power used (W)
 /Ac/Power                  <-- AC Power (W)
 /AutoStart                 <-- 0=Charger autostart disabled
                                1=Charger autostart enabled
-/ChargingTime              <-- Total charging time (seconds)
+/ChargingTime              <-- Session charging time (seconds) - DEPRECATED
+/Session/Time              <-- Session charging time (seconds)
+/Session/Energy            <-- Session charging energy (kWh)
 /Connected                 <-- 
 /Current                   <-- Actual charging current setpoint (A) calculated by the EVCS. This value can be lower than `/SetCurrent` 
                                due to limitations such as overload / overheating protection or max EV cable current. If there are no 
