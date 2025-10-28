@@ -1702,13 +1702,18 @@ SETTINGS:
 /SwitchableOutput/x/Settings/ShowUIControl     <-- RW / integer
 
                                                    (optional) Indicate if the control is shown in the local  and in the remote UI
-                                                   If used, set to 3 by default.
+                                                   If used, set to 1 by default.
                                                    (for usage in Node-RED, but not in the gui)
  
-                                                   0x00: Do not show the control item
-                                                   0x01: Show in the local UI
-                                                   0x02: Show in all remote UI's
-                                                   0x03: Show in all UI's
+                                                   0b000: Do not show the control item
+                                                   0bxx1: Show in all UI's
+                                                   0bx10: Only show in the local UI
+                                                   0b1x0: Show in all remote UI's
+
+                                                   Note: This scheme is a bit complex but ensures backwards capability 
+                                                   with the previous version where 0 means hide in all UI's and 1 means
+                                                   show in all UI's. And this scheme still allows for scaling with 
+                                                   more UI types later on.
 
 /SwitchableOutput/x/Settings/Type              <-- RW / Specifies the output type:
                                                        0 = momentary
