@@ -1699,12 +1699,17 @@ SETTINGS:
                                                    the same card. When left blank (dbus-invalid), the UI 
                                                    falls back to grouping them by dbus service.
 /SwitchableOutput/x/Settings/CustomName        <-- RW / the label; max 32 bytes utf8 long string. Preferably stored on the device itself.
-/SwitchableOutput/x/Settings/ShowUIControl     <-- RW / boolean 
+/SwitchableOutput/x/Settings/ShowUIControl     <-- RW / integer
 
-                                                   UPDATE this one
-                                                   (optional) Indicate if the control is shown in the UI
-                                                   If used, set to 1 by default.
+                                                   (optional) Indicate if the control is shown in the local  and in the remote UI
+                                                   If used, set to 3 by default.
                                                    (for usage in Node-RED, but not in the gui)
+ 
+                                                   0x00: Do not show the control item
+                                                   0x01: Show in the local UI
+                                                   0x02: Show in all remote UI's
+                                                   0x03: Show in all UI's
+
 /SwitchableOutput/x/Settings/Type              <-- RW / Specifies the output type:
                                                        0 = momentary
                                                        1 = toggle
@@ -1867,10 +1872,15 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    the same card. When left blank (dbus-invalid), the UI 
                                                    falls back to grouping them by dbus service.
 /GenericInput/x/Settings/CustomName        <-- RW / the label; max 32 bytes utf8 long string. Preferably stored on the device itself.
-/GenericInput/x/Settings/ShowUIIndicator   <-- RW / boolean
-                                                   (optional) Indicate if the indicator is shown in the UI
-                                                   If used, set to 1 by default.
+/GenericInput/x/Settings/ShowUIIndicator   <-- RW / integer (optional) Indicate if the indicator 
+                                                   is shown in the local  and in the remote UI
+                                                   If used, set to 3 by default.
                                                    (for usage in Node-RED, but not in the gui)
+ 
+                                                   0x00: Do not show the control item
+                                                   0x01: Show in the local UI
+                                                   0x02: Show in all remote UI's
+                                                   0x03: Show in all UI's
 /GenericInput/x/Settings/Type              <-- RW / Specifies the output type:
                                                    0: Boolean indicator
                                                    1: Discrete value indicator
