@@ -1635,8 +1635,8 @@ Note that <x> should be a clear label of the output channel, not necessarily an 
 <x> can be used in the UI to display the output when /SwitchableOutput/x/Settings/CustomName 
 is not set or not valid.
 
-/SwitchableOutput/x/State             <-- RW / Requested on/off state of channel, separate from dimming.
-                                          In rare cases, state can be invalid. If this is the case, the 
+/SwitchableOutput/x/State             <-- RW (optional) / Requested on/off state of channel, separate from dimming.
+                                          In rare cases, state can be absent/invalid. If this is the case, the 
                                           UI element in the switch pane should not be shown.
 /SwitchableOutput/x/Dimming           <-- RW (optional) / 0 to 100%, read/write.
                                           Optional: required only for dimmable outputs, otherwise invalid or
@@ -1694,12 +1694,14 @@ is not set or not valid.
 
 
 SETTINGS:
-/SwitchableOutput/x/Settings/Group             <-- RW / 32 character long string, free input, used by the 
+/SwitchableOutput/x/Settings/Group             <-- RW / max 32 bytes utf8 long string, free input, used by the 
                                                    UI to group switches with the same group name onto 
                                                    the same card. When left blank (dbus-invalid), the UI 
                                                    falls back to grouping them by dbus service.
-/SwitchableOutput/x/Settings/CustomName        <-- RW / the label; Preferably stored on the device itself.
+/SwitchableOutput/x/Settings/CustomName        <-- RW / the label; max 32 bytes utf8 long string. Preferably stored on the device itself.
 /SwitchableOutput/x/Settings/ShowUIControl     <-- RW / boolean 
+
+                                                   UPDATE this one
                                                    (optional) Indicate if the control is shown in the UI
                                                    If used, set to 1 by default.
                                                    (for usage in Node-RED, but not in the gui)
@@ -1789,11 +1791,6 @@ SETTINGS:
 
                                                    Note that the temperature slider is already doing this, and doesn't
                                                    have this Settings/Unit path.
-
-/SwitchableOutput/x/Settings/Invert            <-- RW (optional) If set to 1, the output state is inverted,
-                                                   Writing 0 to `/State` will enable the output and vice versa.
-                                                   Default value is 0, and the output is not inverted when
-                                                   this path is not present.
 /SwitchableOutput/x/Settings/Polarity          <-- RW (optional) Polarity of the output.
                                                      0: Active high / Normally open
                                                      1: Active low / Normally closed
@@ -1807,16 +1804,18 @@ SETTINGS:
                                                    when the device is powered on.
 
                                                    0-100: Fixed value to be written at startup
-                                                   101: Restore from memory (default)
+                                                   -1: Restore from memory (default)
 /SwitchableOutput/x/Settings/StartupState          RW (optional): Defines the initial state of the output
                                                    0: off
                                                    1: on
-                                                   2: restore last state from memory
+                                                   -1: restore last state from memory
 /SwitchableOutput/x/Settings/DimCurve              RW (optional): Defines the dimming curve
                                                    0: Linear
                                                    1: Optical
-/SwitchableOutput/x/Settings/OutputLimitMin        RW (optional): PWM value at 0% dim level. Value between 0 and 65535?
-/SwitchableOutput/x/Settings/OutputLimitMax        RW (optional): PWM value at 100% dim level. Value between 0 and 65535?
+/SwitchableOutput/x/Settings/OutputLimitMin        RW (optional): Float value between 0 and 100%. 4
+                                                   PWM duty-cycle corresponding to 0% dimlevel
+/SwitchableOutput/x/Settings/OutputLimitMax        RW (optional): Float value between 0 and 100%. 
+                                                   PWM duty-cycle corresponding to 100% dimlevel
 /SwitchableOutput/x/Settings/FuseDetection     <-- RW (optional) Set fuse detection mode on the DC Distribution board
                                                    0: Disabled
                                                    1: Enabled
@@ -1849,9 +1848,9 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    Supported events:
                                                    0: None
                                                    1: Single tap
+                                                   Future expansion, e.g.:
                                                    2: Double tap
                                                    3: Swipe up
-                                                   <more to come>
                                                       
                                                    The value of the path holds the event. When the same event is 
                                                    emitted repeatedly, the value will not change, but the service
@@ -1859,26 +1858,31 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                       
 /GenericInput/x/Status                         <-- R: Status of the input / sensor
                                                    0x00: OK
-                                                   0x02: Fault
-                                                   0x04: Sensor battery low (Useful?)
-/SwitchableOutput/x/Name                       <-- R / Channel default name, must be set by the driver and is not writable.
+                                                   0x01: Fault
+                                                   0x02: Sensor battery low (Useful?)
+/GenericInput/x/Name                       <-- R / Channel default name, must be set by the driver and is not writable.
 
-/SwitchableOutput/x/Settings/Group             <-- RW / 32 character long string, free input, used by the 
+/GenericInput/x/Settings/Group             <-- RW / max 32 bytes utf8 long string, free input, used by the 
                                                    UI to group switches with the same group name onto 
                                                    the same card. When left blank (dbus-invalid), the UI 
                                                    falls back to grouping them by dbus service.
-/SwitchableOutput/x/Settings/CustomName        <-- RW / the label; Preferably stored on the device itself.
-/SwitchableOutput/x/Settings/ShowUIIndicator   <-- RW / boolean 
+/GenericInput/x/Settings/CustomName        <-- RW / the label; max 32 bytes utf8 long string. Preferably stored on the device itself.
+/GenericInput/x/Settings/ShowUIIndicator   <-- RW / boolean
                                                    (optional) Indicate if the indicator is shown in the UI
                                                    If used, set to 1 by default.
                                                    (for usage in Node-RED, but not in the gui)
-/SwitchableOutput/x/Settings/Type              <-- R / Specifies the output type:
-                                                   0: Discrete value indicator
-                                                   1: Continuous value indicator without range
-                                                   2: Continuous value indicator with range
-                                                   3: Temperature indicator (with range)
+/GenericInput/x/Settings/Type              <-- RW / Specifies the output type:
+                                                   0: Boolean indicator
+                                                   1: Discrete value indicator
+                                                   2: Continuous value indicator without range
+                                                   3: Continuous value indicator with range
+                                                   4: Temperature indicator (with range)
+/GenericInput/x/Settings/ValidTypes        <-- R / binary field where each bit corresponds to the 
+                                                   enum of xx/type indicates which options the UI should 
+                                                   provide to the user.
 
-/GenericInput/x/Settings/Unit                  <-- R (optional) Text field with the unit to display.
+                                                   In case the output is not controllable, set /ValidTypes to 0 and invalidate /Type.
+/GenericInput/x/Settings/Unit                  <-- RW (optional) Text field with the unit to display.
                                                    For the Discrete indicator, this holds a translation
                                                    from the discrete values to the labels to display.
                                                    Specify the labels corresponding to the values, separated with
@@ -1886,19 +1890,19 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    two values 0, and 1, specify "off|on" to show "off" when the value is 0,
                                                    and "on" when the value is 1.
 
-                                                   For the continuous indicators, specify the unit directly, 
+                                                   For the continuous value indicators, specify the unit directly, 
                                                    or a reserved keyword in order to use GX-wide unit for a 
                                                    quantity (see /SwitchableOutput/x/Settings/Unit)
 /GenericInput/x/Settings/RangeMax              <-- R (optional) Specifies the maximum of the range, only used for types with a range.
 /GenericInput/x/Settings/RangeMin              <-- R (optional) Specifies the minimum of the range, only used for types with a range.
 /GenericInput/x/Settings/Decimals              <-- R (optional) Specifies the number of decimals to display a value in. 
                                                    Not used for the Discrete value indicator.
-/GenericInput/x/Settings/Polarity              <-- RW (optional) Polarity of the input. Only used for the discrete input type:
-                                                   0: Active high / Normally open
-                                                   1: Active low / Normally closed
-/GenericInput/x/Settings/DigitalInputMode      <-- RW Specify the mode of the digital input:
+/GenericInput/x/Settings/Invert                <-- RW (optional) Invert the input. Only used for the discrete input type:
+                                                   0: Normal
+                                                   1: Inverted
+/GenericInput/x/Settings/DigitalInputMode      <-- RW (optional) Specify the mode of the digital input:
                                                    0: Disabled
-                                                   1: Digitalinpput
+                                                   1: Digitalinput
                                                    2: Toggle switch
                                                    3: Press button
                                                    4: Press and hold button
