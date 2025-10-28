@@ -1707,7 +1707,7 @@ SETTINGS:
  
                                                    0b000: Do not show the control item
                                                    0bxx1: Show in all UI's
-                                                   0bx10: Only show in the local UI
+                                                   0bx10: Show in the local UI
                                                    0b1x0: Show in all remote UI's
 
                                                    Note: This scheme is a bit complex but ensures backwards capability 
