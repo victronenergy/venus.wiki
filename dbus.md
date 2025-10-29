@@ -1704,17 +1704,19 @@ SETTINGS:
                                                    (optional) Indicate if the control is shown in the local  and in the remote UI
                                                    If used, set to 1 by default.
                                                    (for usage in Node-RED, but not in the gui)
- 
-                                                   0b000: Do not show the control item
-                                                   0bxx1: Show in all UI's
-                                                   0bx10: Show in the local UI
-                                                   0b1x0: Show in all remote UI's
 
-                                                   Note: This scheme is a bit complex but ensures backwards capability 
-                                                   with the previous version where 0 means hide in all UI's and 1 means
-                                                   show in all UI's. And this scheme still allows for scaling with 
-                                                   more UI types later on.
+                                                   Note: This is the legacy method of defining the visibility of the UI element.
+                                                   There was a need for a bit more granular control so the new method was defined.
+                                                   This path is still used for backwards compatibility.
+/SwitchableOutput/x/Settings/Visibility/Local  <-- RW / Indicate if the control is shown in the local UI. 
+                                                   Local means the native GUI running on the GX display, 
+                                                   and WASM builds connected to the GX on the local LAN.
 
+                                                   1: Show control, 0: hide control
+/SwitchableOutput/x/Settings/Visibility/Remote <-- RW / Indicate if the control is shown in the remote UI's 
+                                                   (VRM remote console and VRM switch pane)
+
+                                                   1: Show control, 0: hide control
 /SwitchableOutput/x/Settings/Type              <-- RW / Specifies the output type:
                                                        0 = momentary
                                                        1 = toggle
