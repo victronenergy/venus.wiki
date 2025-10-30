@@ -1180,7 +1180,11 @@ Ruuvi Air only:
 /PM25               <- PM2.5 particulate matter concentration in µg/m³ (range: 0-1000.0)
 /CO2                <- CO₂ concentration in ppm (range: 0-40000)
 /VOC                <- Volatile Organic Compounds index (unitless, 100 = average) (range: 0-500)
+                       For VOC the index average is 100, i.e. values under 100 mean the air quality is improving
+                       and values over 100 mean the air quality is getting worse.
 /NOX                <- Nitrogen Oxides index (unitless, 1 = baseline) (range: 0-500)
+                       Nox index has base value of 1, values higher than 1 meaning there's more nitrogen oxides in
+                       the air than usual.
 /Luminosity         <- Light level in lux (range: 0-144284.0)
 /Flags              <- Status flag (bit 0: calibration in progress)
 
