@@ -1807,7 +1807,7 @@ SETTINGS:
                                                    0: Output off
                                                    1: Output on
                                                    2: Restore from memory (default)
-/SwitchableOutput/x/Settings/StartupDimLevel   <-- RW (optional) Defines the dim level of a dimmable output
+/SwitchableOutput/x/Settings/StartupDimming    <-- RW (optional) Defines the dim level of a dimmable output
                                                    when the device is powered on.
 
                                                    0-100: Fixed value to be written at startup
