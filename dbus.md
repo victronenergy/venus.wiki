@@ -1705,18 +1705,12 @@ SETTINGS:
                                                    If used, set to 1 by default.
                                                    (for usage in Node-RED, but not in the gui)
 
-                                                   Note: This is the legacy method of defining the visibility of the UI element.
-                                                   There was a need for a bit more granular control so the new method was defined.
-                                                   This path is still used for backwards compatibility.
-/SwitchableOutput/x/Settings/Visibility/Local  <-- RW / Indicate if the control is shown in the local UI. 
-                                                   Local means the native GUI running on the GX display, 
-                                                   and WASM builds connected to the GX on the local LAN.
+                                                   Values:
+                                                   0bxx1: Show control in all UI's
+                                                   0bxx0: Hide in all UI's
+                                                   0bx10: Show only in local UI's (GUI running natively on GX, MFD and WASM over local LAN)
+                                                   0b1x0: Show only in remote UI's (VRM remote console and VRM switch pane)
 
-                                                   1: Show control, 0: hide control
-/SwitchableOutput/x/Settings/Visibility/Remote <-- RW / Indicate if the control is shown in the remote UI's 
-                                                   (VRM remote console and VRM switch pane)
-
-                                                   1: Show control, 0: hide control
 /SwitchableOutput/x/Settings/Type              <-- RW / Specifies the output type:
                                                        0 = momentary
                                                        1 = toggle
