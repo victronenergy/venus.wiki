@@ -1736,12 +1736,13 @@ SETTINGS:
                                                    provide to the user.
 
                                                    In case the output is not controllable, set /ValidTypes to 0 and invalidate /Type.
-/SwitchableOutput/x/Settings/Function          <-- RW / Set the function of the digital output. The function is
+/SwitchableOutput/x/Settings/Function          <-- RW (optional) / Set the function of the digital output. The function is
                                                    currently only used with digital outputs (of type "toggle"),
                                                    so not with dimmable outputs.
 
                                                    Note that currently only the GX internal relays support
                                                    functions other than "Manual".
+                                                   When the path is invalid or absent, the function is set to manual
 
                                                    0: Alarm
                                                    1: Generator start/stop
