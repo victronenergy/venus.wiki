@@ -18,7 +18,7 @@ Each physical device is already represented on Venus OS as a D-Bus service, see 
 ```
 S2/0/Rm                        <- mandatory, the D-Bus S2 interface (com.victronenergy.S2)
 S2/0/Active                    <- mandatory, read-only flag, shows if any S2 control type except NO_CONTROL was activated
-S2/0/Priority                  <- mandatory, set to invalid on default, controlled by CEM, persisted in localsettings by the service itself
+S2/0/Priority                  <- mandatory, set to invalid on default, controlled by Venus OS, persisted in localsettings by the service itself
 
 S2/0/RmSettings/OffHysteresis  <- optional, in seconds, for internal use of the RM
 S2/0/RmSettings/OnHysteresis   <- optional, in seconds, for internal use of the RM
