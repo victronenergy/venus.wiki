@@ -43,7 +43,7 @@ This layer maintains persistent session awareness between the CEM and each RM th
 4. **KeepAlive** – CEM periodically calls `KeepAlive` to ensure the connection remains valid.
 5. **Messaging** – Both sides exchange S2-formatted message strings using the `Message` method and signal.
 
-When the CEM stops sending KeepAlive messages, or `Disconnect` occurs, the session is considered closed and needs to be re-established.
+When the CEM stops sending `KeepAlive` messages, or a `Disconnect` is sent from the CEM or RM for another reason, the session is considered closed and needs to be re-established.
 
 ## D-Bus Interface Definition
 
