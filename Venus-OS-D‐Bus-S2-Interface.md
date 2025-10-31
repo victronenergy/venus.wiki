@@ -33,14 +33,14 @@ This D-Bus based discovery avoids the need for any explicit network discovery pr
 
 While D-Bus makes discovery easy, it does not provide a stateful connection between components. The `com.victronenergy.S2` D-Bus Interface therefore introduces a set of D-Bus Methods and Signals, which enable to implmement a small state layer.
 
-This layer maintains persistent session awareness between the CEM and each RM through explicit connect/disconnect calls and heartbeat signals.
+This layer maintains persistent session awareness between the CEM and each RM through explicit connect/disconnect calls and keep-alive signals.
 
 ### Connection Flow
 
 1. **Discovery** – CEM detects a new D-Bus service that includes `/S2/0/Rm` and checks for the S2 D-Bus interface via the `Discover` method
 2. **Connect** – CEM calls the `Connect` method on `/S2/0/Rm`, passing its unique `cem_id` and a `keep_alive_interval` (in seconds).
 3. **Subscription** – CEM subscribes to the `Message` and `Disconnect` signals of the RM.
-4. **Heartbeat** – CEM periodically calls `KeepAlive` to ensure the connection remains valid.
+4. **KeepAlive** – CEM periodically calls `KeepAlive` to ensure the connection remains valid.
 5. **Messaging** – Both sides exchange S2-formatted message strings using the `Message` method and signal.
 
 When the CEM stops sending KeepAlive messages, or `Disconnect` occurs, the session is considered closed and needs to be re-established.
