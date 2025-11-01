@@ -112,7 +112,7 @@ In this sense, the D-Bus S2 Interface described above is (only) the "transport p
 
 For the data models, we refer to the official S2 documentation: https://docs.s2standard.org/
 
-During implementation, some additional assumptions and definitions regarding the interaction between CEM and RM had to be made, which are not clearly stated in the official documentation. Therefore, the following documents how we solved them so far:
+During implementation, some additional assumptions and definitions regarding the interaction between CEM and RM had to be made, which are not clearly stated in the official documentation. Therefore, the following documents how we solved them:
 
 ### How to deal with unresponsiveness or unexpected behaviour
 
