@@ -100,7 +100,7 @@ Emitted by the RM when a session is terminated or an invalid client interacts.
 - The KeepAlive mechanism is crucial for maintaining the logical link, since D-Bus does not preserve connection state
 - Disconnect reasons are free-form strings
 
-## The difference between the D-Bus S2 Interface and further details about S2 messaging
+## Beyond the D-Bus S2 Interface and further details about S2 messaging
 
 From the S2 documentation:
 
