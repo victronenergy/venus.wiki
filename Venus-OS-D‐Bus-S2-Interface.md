@@ -108,7 +108,7 @@ From the S2 documentation:
 
 Source: [S2 Documentation, chapter "Communication Layer: Introduction"](https://docs.s2standard.org/docs/communication-layer/introduction/)
 
-In this sense, the D-Bus S2 Interface described above is (only) the "transport protocol", which just enables to exchange S2 messages in a stateful/session-based manner between CEM and RM. For data encoding, we decided on JSON string encoded messages, as it allows to reuse large parts of the S2 protocol definition for WebSockets [s2-ws-json](https://github.com/flexiblepower/s2-ws-json) as well as its reference implementation in Python [s2-python](https://github.com/flexiblepower/s2-python).
+In this sense, the D-Bus S2 Interface described above is (only) the "transport protocol", which enables to exchange S2 messages in a stateful/session-based manner between CEM and RM. For data encoding, we decided on JSON string encoded messages, as it allows to reuse large parts of the S2 protocol definition for WebSockets [s2-ws-json](https://github.com/flexiblepower/s2-ws-json) as well as its reference implementation in Python [s2-python](https://github.com/flexiblepower/s2-python).
 
 Therefore, for the data models we also refer to the official S2 documentation: https://docs.s2standard.org/
 
