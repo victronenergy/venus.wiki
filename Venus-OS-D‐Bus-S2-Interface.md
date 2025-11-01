@@ -96,6 +96,28 @@ Emitted by the RM when a session is terminated or an invalid client interacts.
 
 - Each **RM** (device driver) implements the S2 D-Bus methods and emits signals
 - Each **CEM** maintains a registry of active RMs and their connection states
-- S2 message payloads are plain strings containing serialized S2 JSON messages, cf. [docs.s2standard.org](https://docs.s2standard.org/)
+- S2 message payloads are plain strings containing serialised S2 JSON messages, cf. [docs.s2standard.org](https://docs.s2standard.org/)
 - The KeepAlive mechanism is crucial for maintaining the logical link, since D-Bus does not preserve connection state
 - Disconnect reasons are free-form strings
+
+## The difference between the D-Bus S2 Interface and further details about S2 messaging
+
+From the S2 documentation:
+
+> S2 was designed as a semantic protocol, which can have multiple, mutually compatible, implementing protocols. Different devices might prefer a different form of communication. For example, you can have a version of S2 which uses bluetooth, and another version which uses KNX. These versions differ in the transport protocol they use, but typically also in the way they encode data. Since both protocols are based upon the same S2 specification, one S2 implementing protocol can easily be translated into the other version using a simple software adapter.
+
+Source: [S2 Documentation, chapter "Communication Layer: Introduction"](https://docs.s2standard.org/docs/communication-layer/introduction/)
+
+In this sense, the D-Bus S2 Interface described above is (only) the "transport protocol", which just enables to exchange S2 messages in a stateful/session-based manner between CEM and RM. For data encoding, we decided on JSON string encoded messages, as it allows to reuse large parts of the S2 protocol definition for WebSockets [s2-ws-json](https://github.com/flexiblepower/s2-ws-json) as well as its reference implementation in Python [s2-python](https://github.com/flexiblepower/s2-python).
+
+Therefore, for the data models we also refer to the official S2 documentation: https://docs.s2standard.org/
+
+During implementation, some additional assumptions and definitions regarding the interaction between CEM and RM had to be made, which are not clearly stated in the official documentation. Therefore, the following documents how we solved them so far:
+
+### How to deal with unresponsiveness or unexpected behaviour
+
+- The CEM uses several mechanisms to detect an RM becoming unresponsive or derailing from active instructions. In such situations the CEM
+may disconnect the RM via the D-Bus `Disconnect` method and retry re-connecting periodically. 
+- It is the duty of the RM to return its controlled consumer into an energy neutral state or whatever is the desired situation after an (unexpected) disconnect sent by the CEM. The same rules applies if the RM detects absence of the periodic `KeepAlive` sent by the CEM.
+- An RM is considered unresponsive if for example - but not limited to - a successful state-transition is not reported within 30 seconds after instructions were first send. The CEM will repeat the desired instructions for a maximum of six times within that period.
+- It is the RM's responsibility at all times to ensure the connectivity and operational conditions of the controlled device. If either connectivity or conditions (i.e. overheating) do not allow operation, the RM changes its ControlType to "NO_CONTROL" until regular operation can be resumed.
