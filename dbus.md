@@ -1710,9 +1710,9 @@ SETTINGS:
 
                                                    Values:
                                                    0bxx1: Show control in all UI's
-                                                   0bxx0: Hide in all UI's
-                                                   0bx10: Show only in local UI's (GUI running natively on GX, MFD and WASM over local LAN)
-                                                   0b1x0: Show only in remote UI's (VRM remote console and VRM switch pane)
+                                                   0b000: Hide in all UI's
+                                                   0b010: Show only in local UI's (GUI running natively on GX, MFD and WASM over local LAN)
+                                                   0b100: Show only in remote UI's (VRM remote console and VRM switch pane)
 
 /SwitchableOutput/x/Settings/Type              <-- RW / Specifies the output type:
                                                        0 = momentary
