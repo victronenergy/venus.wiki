@@ -130,7 +130,8 @@ Ac/In/1/Source         -> The source connected to the second input, 0=not used, 
 DC & main battery related paths:
 ```
 /Dc/Battery/Alarms/CircuitBreakerTripped   <- Something special
-/Dc/Battery/Capacity           <- The total battery capacity published by the selected battery monitor, in Ah.
+/Dc/Battery/Capacity           <- The total battery capacity published by the selected battery monitor,
+                                  measured in Ah.
 /Dc/Battery/ConsumedAmphours
 /Dc/Battery/Current
 /Dc/Battery/Power
