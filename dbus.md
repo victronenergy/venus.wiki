@@ -91,8 +91,9 @@ AC related paths:
                                    1: Excess PV (either AC- or DC-coupled) will be fed into the grid
                                    Note: This is a summary of the ESS settings for VE.Bus systems, or the config of a Multi-RS, so that
                                    there is a single place where this information can always be found.
-/Ac/HasAcSystem                 <- 0: There are no inverters or inverter/chargers available
-                                   1: One or more inverters of inverter/chargers are available
+/Ac/HasAcLoads                  <- 0: No known AC loads, probably a DC-only system. User interfaces can hide part of the display.
+                                   1: One or more AC loads might be present (an inverter or inverter/charger is present, or 
+                                      a measured acload, evcharger or heatpump is present. User interfaces should display loads.
 /Ac/Consumption/L1/Power        <- DEPRECATED. Total of /ConsumptionOnInput & 
                                    /ConsumptionOnOutput
 /Ac/Consumption/L2/Power
@@ -129,6 +130,7 @@ Ac/In/1/Source         -> The source connected to the second input, 0=not used, 
 DC & main battery related paths:
 ```
 /Dc/Battery/Alarms/CircuitBreakerTripped   <- Something special
+/Dc/Battery/Capacity           <- The total battery capacity published by the selected battery monitor, in Ah.
 /Dc/Battery/ConsumedAmphours
 /Dc/Battery/Current
 /Dc/Battery/Power
