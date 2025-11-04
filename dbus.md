@@ -1565,6 +1565,8 @@ com.victronenergy.evcharger
 /ChargingTime              <-- Session charging time (seconds) - DEPRECATED
 /Session/Time              <-- Session charging time (seconds)
 /Session/Energy            <-- Session charging energy (kWh)
+/Session/Cost              <-- Session cost (no currency)
+/Session/SavedCost         <-- Optional: Session saved cost (no currency)
 /Connected                 <-- 
 /Current                   <-- Actual charging current setpoint (A) calculated by the EVCS. This value can be lower than `/SetCurrent` 
                                due to limitations such as overload / overheating protection or max EV cable current. If there are no 
