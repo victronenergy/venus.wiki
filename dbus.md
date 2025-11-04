@@ -1583,7 +1583,7 @@ com.victronenergy.evcharger
 /Role                      <-- 
 /SetCurrent                <-- Charge current setpoint (A). The current setpoint can only be controlled in "Manual" mode. 
                                This path corresponds to the slider on the LCD screen of the EVCS (for the model with LCD).
-/StartStop                 <-- 
+/StartStop                 <-- Starting and stopping charging sessions, will be automatically engaged if /AutoStart is 1
 /Status                    <-- 0=disconnected, 1=connected, 2=charging, 3=charged,
                                4=waiting for sun, 5=waiting for RFID, 6=waiting for start,
                                7=low SOC, 8=ground test error, 9=welded contacts error,
