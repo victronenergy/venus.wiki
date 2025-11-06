@@ -31,6 +31,7 @@ Index:
 - [ac chargers](#ac-chargers)
 - [grid (and genset) meter](#grid-and-genset-meter)
 - [temperatures](#temperatures)
+- [meteo](#meteo)
 - [tank levels](#tank-levels)
 - [(diesel) generator](#generator-data)
 - [generator start/stop](#generator-startstop)
@@ -1191,6 +1192,21 @@ Ruuvi Air only:
 /Flags              <- Status flag (bit 0: calibration in progress)
 
 Warning! We might still remove or dampen some of the above extra paths. While they are nice, for us they're only nice to have. And they create a load on the system since they update regularly, especially SeqNo and the Accelx,y,z. And then with for example 5 sensors its suddenly quite the extra load; reducing maximum number of installable solar chargers, for example.
+```
+
+## Meteo
+
+```
+com.victronenergy.meteo
+
+/CellTemperature.     <-- Internal Panel temperature in Celsius
+/ExternalTemperature  <-- External temperature in Celsius
+/ErrorCode            <-- Bitwise ve reg warnings / alarms
+/Irradiance           <-- Current irradiance in W/m2
+/TodaysYield          <-- The yield that was recorded for today (since sunrise) in kWh
+                          Calculated based on the set capacity of the system (via VictronConnect)
+/WindDirection        <-- The wind direction in degrees (0-360)
+/WindSpeed            <-- The wind speed in m/s
 ```
 
 ## Tank levels
