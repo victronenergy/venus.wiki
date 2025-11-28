@@ -1519,6 +1519,7 @@ uses com.victronenergy.motordrive.
 /Motor/Temperature         <-- Temperature as reported by the motor (optional)
 /Motor/RPM                 <-- Motor speed (optional)
 /Motor/Direction           <-- Direction the motor is spinning: 0=neutral, 1=reverse, 2=forward (optional)
+/Motor/Torque              <-- Optional
 ```
 
 
