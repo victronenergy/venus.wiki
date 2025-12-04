@@ -1002,7 +1002,7 @@ Other paths:
 ```
 
 ## DCDC converters
-This includes the Orion XS non-isolated DC/DC charger. The Orion XS can be configured as Power Supply or as Charger. When it is configured as Charger, /Settings/OutputBattery will be 1 to indicate that the input is connected to the main battery and the output connected to some auxiliary battery.
+This includes the Orion XS non-isolated DC/DC charger. The Orion XS can be configured as Power Supply (showing up as `com.victronenergy.dcdc`) or as Charger (showing up as `com.victronenergy.alternator`). When it is configured as Charger, /Settings/OutputBattery will be 1 to indicate that the input is connected to the main battery and the output connected to some auxiliary battery.
 
 ```
 com.victronenergy.dcdc
