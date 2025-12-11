@@ -1876,17 +1876,15 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    This path can be invalid when the input is stateless but reports events.
                                                    If invalid, no UI element can be displayed in the switching pane.
 
-/GenericInput/x/Event                          <-- R: Last event. Used by digital inputs that detect events. 
+/GenericInput/x/Event                          <-- R: Last event. Used by digital inputs that detect events.
+                                                   The least significant is a toggle bit, with every event this bit gets inverted.
                                                    Supported events:
                                                    0: None
-                                                   1: Single tap
+                                                   1: Reserved
+                                                   2 and 3: Single tap
                                                    Future expansion, e.g.:
-                                                   2: Double tap
-                                                   3: Swipe up
-                                                      
-                                                   The value of the path holds the event. When the same event is 
-                                                   emitted repeatedly, the value will not change, but the service
-                                                   will force-send an itemschanged dbus event.
+                                                   4 and 5: Double tap
+                                                   6 and 7: Swipe up
                                                       
 /GenericInput/x/Status                         <-- R: Status of the input / sensor
                                                    0x00: OK
