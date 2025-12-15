@@ -1872,12 +1872,12 @@ To support all sorts of inputs (digital, analog, virtual, etc.) in the same stru
 Input devices (digital inputs, sensors, etc.) can report their values in this API so they can be shown in the switching pane. Similar to the Switchable Output API, the GUI will scan all services for /GenericInput/x entries
 
 ```
-/GenericInput/x/Value                          <-- R: Value of the input. Can be an integer or a double or invalid.
+/GenericInput/x/Value                          <-- R (Optional): Value of the input. Can be an integer or a double or invalid.
                                                    This path can be invalid when the input is stateless but reports events.
                                                    If invalid, no UI element can be displayed in the switching pane.
 
-/GenericInput/x/Event                          <-- R: Last event. Used by digital inputs that detect events.
-                                                   The least significant is a toggle bit, with every event this bit gets inverted.
+/GenericInput/x/Event                          <-- R (Optional): Last event. Used by digital inputs that detect events.
+                                                   The least significant is a toggle bit that gets inverted with every new event.
                                                    Supported events:
                                                    0: None
                                                    1: Reserved
