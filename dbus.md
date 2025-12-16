@@ -1775,6 +1775,7 @@ SETTINGS:
                                                    3: Tank pump
                                                    4: Temperature
                                                    5: Genset helper relay
+                                                   6: Opportunity load
 
                                                    ES SmartSwitch: only manual
                                                    GX: builtin relays all options, second relay at 
