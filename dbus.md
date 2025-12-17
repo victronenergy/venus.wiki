@@ -1668,7 +1668,7 @@ is not set or not valid.
                                           doesn't exist. 
 /SwitchableOutput/x/LightControls     <-- RW (optional) 
                                           Used for multi-channel dimmers (types 11, 12, 13), this is 
-                                          an array of double with the following values:
+                                          an array of ints with the following values:
                                           0 | Hue               | 0 - 360 degrees
                                           1 | Saturation        | 0 - 100 %
                                           2 | Brightness        | 0 - 100 %
