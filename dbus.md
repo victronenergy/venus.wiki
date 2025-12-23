@@ -700,6 +700,7 @@ com.victronenergy.acsystem
 ### Data
 ```
 /State                   <--- Summarised state of the system
+/Soc                     <--- SOC of the system
 /Ac/ActiveIn/ActiveInput <--- Active AC input(s) on RS units. All units are
                               expected to be the same, otherwise this will
                               show invalid.
@@ -713,6 +714,9 @@ com.victronenergy.acsystem
 
 /Devices/x/Service     <--- List of service/instances that make up this service
 /Devices/x/Instance
+/Dc/0/Current
+/Dc/0/Power
+/Dc/0/Voltage
 ```
 
 ## Inverter
