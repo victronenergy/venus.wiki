@@ -1622,12 +1622,12 @@ com.victronenergy.evcharger
 ## Heatpump
 **Note: This service is under development.**
 ```
-/State             -> State of heat pump (enum to be decided later)
-/Temperature       -> Current water temperature (optional if no temperature reading available)
-/TargetTemperature -> Target water temperature (optional if not available)
-/Ac/Power          -> Power currently consumed
-/Ac/Energy/Forward -> Total energy consumed
-/Position
+/State                        <-- State of heat pump (enum to be decided later)
+/Temperature                  <-- Current water temperature (optional if no temperature reading available)
+/TargetTemperature            <-- Target water temperature (optional if not available)
+/Ac/Power                     <-- Power currently consumed
+/Ac/Energy/Forward            <-- Total energy consumed
+/Position                     <-- 0=AC Output, 1=AC Input
 ```
 
 
