@@ -1902,7 +1902,7 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    the same card. When left blank (dbus-invalid), the UI 
                                                    falls back to grouping them by dbus service.
 /GenericInput/x/Settings/CustomName        <-- RW / the label; max 32 bytes utf8 long string. Preferably stored on the device itself.
-/GenericInput/x/Settings/ShowInput         <-- RW / integer (optional) Indicate if the input 
+/GenericInput/x/Settings/ShowUIInput         <-- RW / integer (optional) Indicate if the input 
                                                    is shown in the local  and in the remote UI
                                                    If used, set to 3 by default.
                                                    (for usage in Node-RED, but not in the gui)
