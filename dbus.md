@@ -1912,27 +1912,47 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    0x02: Show in all remote UI's
                                                    0x03: Show in all UI's
 /GenericInput/x/Settings/Type              <-- RW / Specifies the output type:
-                                                   0: Boolean indicator
-                                                   1: Discrete value indicator
-                                                   2: Continuous value indicator without range
-                                                   3: Continuous value indicator with range
-                                                   4: Temperature indicator (with range)
+                                                   0: Discrete value indicator (0/1, but also more integers)
+                                                   1: Value indicator without range
+                                                   2: Value indicator with range
+                                                   3: Temperature indicator (with range)
+
+                                                   Note: generic inputs with only discrete values (integers) can be 
+                                                   visualized with type 2 or 3. If this is the case, /Value should hold an integer.
 /GenericInput/x/Settings/ValidTypes        <-- R / binary field where each bit corresponds to the 
                                                    enum of xx/type indicates which options the UI should 
                                                    provide to the user.
 
                                                    In case the output is not controllable, set /ValidTypes to 0 and invalidate /Type.
 /GenericInput/x/Settings/Unit                  <-- RW (optional) Text field with the unit to display.
-                                                   For the Discrete indicator, this holds a translation
+                                                   For the Discrete indicator, this holds a mapping
                                                    from the discrete values to the labels to display.
-                                                   Specify the labels corresponding to the values, separated with
-                                                   the pipe symbol ('|') e.g. For a discrete indicator with 
-                                                   two values 0, and 1, specify "off|on" to show "off" when the value is 0,
-                                                   and "on" when the value is 1.
 
-                                                   For the continuous value indicators, specify the unit directly, 
+                                                   There are some reserved keywords available for this type 
+                                                   for standard labels which will be translated as well. 
+                                                   The available reserved keyword are:
+
+                                                   - "/low-high" -> 0: Low, 1: High
+                                                   - "/off-on" -> 0: off, 1: on
+                                                   - "/no-yes" -> 0: no, 1: yes
+                                                   - "/open-closed" -> 0: open, 1: closed
+                                                   - "/ok-alarm" -> 0: ok, 1: alarm
+                                                   - "/stopped-running" -> 0: stopped, 1: running
+
+                                                   Custom labels for any number of values can also be 
+                                                   defined with the following syntax:
+
+                                                   ../Unit = "<label 0>|<label1>|<label 2>" etc.
+                                                   e.g. for the power setting of an AC, the unit could be:
+                                                   "off|eco|auto" --> 0: "off", 1: "eco", 2:"auto"
+                                                   
+                                                   For the value indicators, specify the unit directly, 
                                                    or a reserved keyword in order to use GX-wide unit for a 
                                                    quantity (see /SwitchableOutput/x/Settings/Unit)
+
+                                                   If unit is not set or the value has no mapping (for the discrete type indicator),
+                                                   The value will just be shown without unit/mapping.
+
 /GenericInput/x/Settings/RangeMax              <-- R (optional) Specifies the maximum of the range, only used for types with a range.
 /GenericInput/x/Settings/RangeMin              <-- R (optional) Specifies the minimum of the range, only used for types with a range.
 /GenericInput/x/Settings/Decimals              <-- R (optional) Specifies the number of decimals to display a value in. 
