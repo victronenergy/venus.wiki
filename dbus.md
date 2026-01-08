@@ -1882,7 +1882,7 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    If invalid, no UI element can be displayed in the switching pane.
 
 /GenericInput/x/Event                          <-- R (Optional): Last event. Used by digital inputs that detect events.
-                                                   The least significant is a toggle bit that gets inverted with every new event.
+                                                   The least significant bit is a toggle bit that gets inverted with every new event.
                                                    Supported events:
                                                    0: None
                                                    1: Reserved
@@ -1902,7 +1902,7 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    the same card. When left blank (dbus-invalid), the UI 
                                                    falls back to grouping them by dbus service.
 /GenericInput/x/Settings/CustomName        <-- RW / the label; max 32 bytes utf8 long string. Preferably stored on the device itself.
-/GenericInput/x/Settings/ShowUIIndicator   <-- RW / integer (optional) Indicate if the indicator 
+/GenericInput/x/Settings/ShowInput         <-- RW / integer (optional) Indicate if the input 
                                                    is shown in the local  and in the remote UI
                                                    If used, set to 3 by default.
                                                    (for usage in Node-RED, but not in the gui)
