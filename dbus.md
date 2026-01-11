@@ -29,7 +29,7 @@ Index:
 - [DCDC converters](#dcdc-converters)
 - [pvinverters](#pv-inverters)
 - [ac chargers](#ac-chargers)
-- [grid (and genset) meter](#grid-and-genset-meter)
+- [grid (and genset) meter](#grid-and-acload-and-genset-meter)
 - [temperatures](#temperatures)
 - [meteo](#meteo)
 - [tank levels](#tank-levels)
