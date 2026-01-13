@@ -1883,13 +1883,15 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
 
 /GenericInput/x/Event                          <-- R (Optional): Last event. Used by digital inputs that detect events.
                                                    The least significant bit is a toggle bit that gets inverted with every new event.
+                                                   The other bits define the type of event. So when the value changes, 
+                                                   there has been an event, and the type of event 
+                                                   can be extracted by a bit mask.
                                                    Supported events:
-                                                   0: None
-                                                   1: Reserved
-                                                   2 and 3: Single tap
+                                                   Bit 0: The toggling bit
+                                                   Bit 1 (values `0x02`/`0x03`): Single tap
                                                    Future expansion, e.g.:
-                                                   4 and 5: Double tap
-                                                   6 and 7: Swipe up
+                                                   Bit 2 (values `0x04`/`0x05`): Double tap
+                                                   Bit 3 (values `0x06`/`0x07`): Swipe up
                                                       
 /GenericInput/x/Status                         <-- R: Status of the input / sensor
                                                    0x00: OK
