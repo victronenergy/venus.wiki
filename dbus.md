@@ -1891,7 +1891,7 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    Bit 1 (values `0x02`/`0x03`): Single tap
                                                    Future expansion, e.g.:
                                                    Bit 2 (values `0x04`/`0x05`): Double tap
-                                                   Bit 3 (values `0x06`/`0x07`): Swipe up
+                                                   Bit 3 (values `0x08`/`0x09`): Swipe up
                                                       
 /GenericInput/x/Status                         <-- R: Status of the input / sensor
                                                    0x00: OK
