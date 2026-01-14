@@ -1925,7 +1925,6 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    enum of xx/type indicates which options the UI should 
                                                    provide to the user.
 
-                                                   In case the output is not controllable, set /ValidTypes to 0 and invalidate /Type.
 /GenericInput/x/Settings/Unit                  <-- RW (optional) Text field with the unit to display.
                                                    For the Discrete indicator, this holds a mapping
                                                    from the discrete values to the labels to display.
