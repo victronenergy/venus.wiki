@@ -1904,15 +1904,16 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    the same card. When left blank (dbus-invalid), the UI 
                                                    falls back to grouping them by dbus service.
 /GenericInput/x/Settings/CustomName        <-- RW / the label; max 32 bytes utf8 long string. Preferably stored on the device itself.
-/GenericInput/x/Settings/ShowUIInput         <-- RW / integer (optional) Indicate if the input 
+/GenericInput/x/Settings/ShowUIInput       <-- RW / integer (optional) Indicate if the input 
                                                    is shown in the local  and in the remote UI
-                                                   If used, set to 3 by default.
+                                                   If used, set to 6 (`0b110`) by default.
                                                    (for usage in Node-RED, but not in the gui)
  
-                                                   0x00: Do not show the control item
-                                                   0x01: Show in the local UI
-                                                   0x02: Show in all remote UI's
-                                                   0x03: Show in all UI's
+                                                   Values:
+                                                   0bxx1: Show control in all UI's
+                                                   0b000: Hide in all UI's
+                                                   0bx10: Show in local UI's (GUI running natively on GX, MFD and WASM over local LAN)
+                                                   0b1x0: Show in remote UI's (VRM remote console and VRM switch pane)
 /GenericInput/x/Settings/Type              <-- RW / Specifies the output type:
                                                    0: Discrete value indicator (0/1, but also more integers)
                                                    1: Value indicator without range
