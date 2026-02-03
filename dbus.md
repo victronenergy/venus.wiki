@@ -1664,7 +1664,7 @@ itself as a switchable output or as a generic input. For this, the following pat
 Make sure the same channel index ('x') is used both here and in the 
 switchable output or generic input API. 
 
-/Channel/x/Direction                 <-- RW (optional) Set the channel direction. 0: output, 1: input
+/Channel/x/Direction                 <-- RW (optional) Set the channel direction. 0: output, 1: input, -1: not defined (yet)
 
 OPERATIONAL PATHS PER CHANNEL:
 Note that <x> should be a clear label of the output channel, not necessarily an integer. 
