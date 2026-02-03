@@ -1658,6 +1658,13 @@ Generic:
                     0x104 = Channel Tripped
                     0x105 = Under Voltage
 
+CONFIGURATION PATHS PER CHANNEL:
+There may be channel wide configuration which must be set before the channel can identify 
+itself as a switchable output or as a generic input. For this, the following paths can be used. 
+Make sure the same channel index ('x') is used both here and in the 
+switchable output or generic input API. 
+
+/Channel/x/Direction                 <-- RW (optional) Set the channel direction. 0: output, 1: input
 
 OPERATIONAL PATHS PER CHANNEL:
 Note that <x> should be a clear label of the output channel, not necessarily an integer. 
