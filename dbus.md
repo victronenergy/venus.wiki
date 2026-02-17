@@ -1730,6 +1730,11 @@ is not set or not valid.
 
 
 SETTINGS:
+/SwitchableOutput/x/Settings/Adjustable        <-- R (optional) / Indicates if ALL settings are writable / adjustable or not. 
+                                                   Setting the path explicitly to 0 makes all settings read-only.
+                                                   0: Settings are not adjustable
+                                                   1 / any other value / not present / invalid: Settings are adjustable
+
 /SwitchableOutput/x/Settings/Group             <-- RW / max 32 bytes utf8 long string, free input, used by the 
                                                    UI to group switches with the same group name onto 
                                                    the same card. When left blank (dbus-invalid), the UI 
