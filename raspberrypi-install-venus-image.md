@@ -22,6 +22,7 @@ And for an easy read about all this, make sure to check the [Victron's Venus OS 
 * Raspberry Pi 4 - board rev 1.2 and 1.3: Venus OS version v2.70 or newer.
 * Raspberry Pi 4 - board rev 1.4 and 1.5: Venus OS v2.90 or newer. 
 * Raspberry PI CM4: supported as per RPI4 rev 1.4/1.5. Tested on a Waveshare CM4-IO-BASE-A, with CM4 (WiFi / 4GB / 32 GB) with image written to eMMC
+* Raspberry Pi 5 - supported from v3.70 onwards
 
 ### Image Support
 
@@ -35,6 +36,9 @@ The `raspberrypi4` image supports:
 * Raspberry Pi 4.
 * Raspberry Pi CM4.
 * Raspberry Pi 400.
+
+The `raspberrypi5` image supports:
+* Raspberry Pi 5.
 
 ## Getting started:
 
