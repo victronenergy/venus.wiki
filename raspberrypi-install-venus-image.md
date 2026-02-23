@@ -111,6 +111,8 @@ If you don't have a wired network connection available, you will not be able to 
 
     passwd
 
+**NOTE:** The Raspberry PI 5 uses a dedicated debug UART for this. See [Raspberry Pi Debug Probe](https://www.raspberrypi.com/documentation/microcontrollers/debug-probe.html)
+
 ### Connecting to SSH remotely
 
 There are many ways to do that, and one is written up here:
