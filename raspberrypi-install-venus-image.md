@@ -60,7 +60,7 @@ The `raspberrypi5` image supports:
 
 To later update the now installed Venus OS, see last chapter of this document.
 
-### Root console on HDMI
+### Root console on HDMI (before Venus OS v3.70)
 
 For debugging purposes, a root console is available if you plug in a keyboard and a monitor. You can also obtain the IP address here, by typing:
 
@@ -70,6 +70,10 @@ To make the GUI visible on the HDMI output port, [change the read only rootfs to
 
 When keeping the HDMI in Console mode, you might want to get rid of the logo, how to do that is explained here:
 - https://community.victronenergy.com/questions/67072/raspberry-pi-console-banner-how-to-remove.html
+
+### Root console on HDMI (since OS v3.70)
+
+The Raspberry Pis no longer look for the `/etc/venus/headless` file, but will boot to the UI by default instead. The terminal is now available in the Classic UI (at the moment not in the New UI) instead, by pressing `ALT` `F2`. `ALT` `F1` will switch back to the UI. Note this is only available on a physical display and if the Access Level is Superuser. `CTRL` `+` and `CTRL` `-` will increment / decrement the font size respectively. `Scroll Lock` (depends on the keyboard) can be used to scroll back with page up/down or the arrow keys (or use a pager, like `less`). `CTRL` `d` will close the terminal.
 
 ### Serial console
 
