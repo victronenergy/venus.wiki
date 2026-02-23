@@ -107,7 +107,7 @@ Note that Venus OS is not the same as Raspbian or Debian. It is much more minima
 
 If you don't have a wired network connection available, you will not be able to access the console and set a root password. You can however still set the password manually using the debug console.
 
-1. Attach either a serial connection to the relevant GPIO pins as explained above, or attach a monitor and a keyboard to gain access to the debug console.
+1. Attach either a serial connection to the relevant GPIO pins or debug UART as explained above, or attach a monitor and a keyboard to gain access to the debug console.
 
 2. Now set the password using the `passwd` command:
 
