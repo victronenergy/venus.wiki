@@ -85,6 +85,8 @@ DO NOT USE THE 5V SUPPLY TO POWER THE VE.DIRECT CABLE!
 
 Alternative to our VE.Direct cable are the Adafruit and other common cables.
 
+**NOTE:** The Raspberry PI 5 uses a dedicated debug UART for this, instead of the GPIO pins. See [Raspberry Pi Debug Probe](https://www.raspberrypi.com/documentation/microcontrollers/debug-probe.html)
+
 ### Generic
 
 * The software provided by this image is the same as what runs on the Color Control GX, see [CCGX User manual](https://www.victronenergy.com/live/ccgx:start)
@@ -110,8 +112,6 @@ If you don't have a wired network connection available, you will not be able to 
 2. Now set the password using the `passwd` command:
 
     passwd
-
-**NOTE:** The Raspberry PI 5 uses a dedicated debug UART for this. See [Raspberry Pi Debug Probe](https://www.raspberrypi.com/documentation/microcontrollers/debug-probe.html)
 
 ### Connecting to SSH remotely
 
