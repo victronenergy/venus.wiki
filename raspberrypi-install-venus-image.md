@@ -98,8 +98,8 @@ To get root access, follow the instructions [here](https://www.victronenergy.com
 Note that Venus OS is not the same as Raspbian or Debian. It is much more minimalistic. Therefore:
 
   * The library of prebuilt optional to install packages is smaller than what Raspbian offers. To see the packages that are available, see the information about _opkg_ in one of the two Venus OS Commandline manuals. Or simply google on _opkg_. And, _opkg_ is the package manager. There is no _apt-get_. More info [here](https://community.victronenergy.com/questions/80598/venusos-other-package-managers-other-than-opkg-pos.html).
-  * Operational command line manual for Venus OS: https://github.com/victronenergy/venus/wiki/commandline---operational
-  * Development command line manual for Venus OS: https://github.com/victronenergy/venus/wiki/commandline---development
+  * Operational command line manual for Venus OS: [commandline operational](https://github.com/victronenergy/venus/wiki/commandline---operational)
+  * Development command line manual for Venus OS: [commandline development](https://github.com/victronenergy/venus/wiki/commandline---development)
 
 ### Rooting the image without a network connection
 
