@@ -1,6 +1,6 @@
 # Intro & where to get help
 
-This page explains how to install the Victron Energy Venus OS onto a RaspberryPi.
+This page explains how to install the Victron Energy Venus OS onto a Raspberry Pi.
 
 Note that the Raspberry Pi image is a community effort: do not contact our service department or sales managers with questions about it. Also don't make any issues on GitHub. Instead, for any questions or issues, use the [Modifications section on Community](https://community.victronenergy.com/c/modifications/5).
 
@@ -95,11 +95,11 @@ Alternative to our VE.Direct cable are the Adafruit and other common cables.
 
 To get root access, follow the instructions [here](https://www.victronenergy.com/live/ccgx:root_access).
 
-Note that Venus OS is not the same as raspbian or debian. It is much more minimalistic. Therefore:
+Note that Venus OS is not the same as Raspbian or Debian. It is much more minimalistic. Therefore:
 
   * The library of prebuilt optional to install packages is smaller than what Raspbian offers. To see the packages that are available, see the information about _opkg_ in one of the two Venus OS Commandline manuals. Or simply google on _opkg_. And, _opkg_ is the package manager. There is no _apt-get_. More info [here](https://community.victronenergy.com/questions/80598/venusos-other-package-managers-other-than-opkg-pos.html).
   * Operational command line manual for Venus OS: https://github.com/victronenergy/venus/wiki/commandline---operational
-  * DEvelopmentment command line manual for Venus OS: https://github.com/victronenergy/venus/wiki/commandline---development
+  * Development command line manual for Venus OS: https://github.com/victronenergy/venus/wiki/commandline---development
 
 ### Rooting the image without a network connection
 
@@ -122,7 +122,7 @@ There are many ways to do that, and one is written up here:
 
 See Settings -> Wifi. Note that not all WiFi USB sticks are supported. See [CCGX Manual internet section](https://www.victronenergy.com/live/ccgx:start#internet_connectivity) for the two that we do support.
 
-If you need to enable WiFi but you lack an ethernet connection and cannot access the GUI, you can use `connmanctl` to enable it. Follow [these instructions](https://wiki.archlinux.org/index.php/Connman#Wi-Fi).
+If you need to enable WiFi but you lack an Ethernet connection and cannot access the GUI, you can use `connmanctl` to enable it. Follow [these instructions](https://wiki.archlinux.org/index.php/Connman#Wi-Fi).
 
 ### Connecting products
 
