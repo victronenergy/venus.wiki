@@ -54,7 +54,7 @@ The `raspberrypi5` image supports:
   - Use VictronConnect App; it will scan your network, and, assuming your phone is on the same LAN/Wifi network as the Raspberry Pi, it will find your device.
   - Use VictronConnect App; scan via Bluetooth; to see IP settings for both LAN and WiFi.
   - Type http://venus.local in your browser.
-  - In case you do have a display and see the terminal prompt, type `ifconfig` to see its IP configuration.
+  - In case you do have a display and see the terminal prompt, type `ip addr` to see its IP configuration.
 10. Open a browser, and navigate to the IP address, for example http://192.168.52.3. If all went well, you would see the Remote Console page loading, and will be able to browse the menus.
 11. The VRM Portal ID is derived from the Ethernet LAN MAC address, stripped from its _colons_ and in lower case. When in doubt, login to Remote Console, then Settings -> VRM Portal. The ID is shown in that menu.
 
