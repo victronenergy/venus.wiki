@@ -1938,11 +1938,24 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    enum of xx/type indicates which options the UI should 
                                                    provide to the user.
 
-/GenericInput/x/Settings/Unit                  <-- RW (optional) Text field with the unit to display.
-                                                   For the Discrete indicator, this holds a mapping
-                                                   from the discrete values to the labels to display.
+/GenericInput/x/Settings/Unit                  <-- R (optional) Text field with the unit to display.
+                                                   
+                                                   
+                                                   Only used for value indicators. Specify the unit directly, 
+                                                   or set it to a reserved keyword in order to use GX-wide unit for a 
+                                                   quantity (see /SwitchableOutput/x/Settings/Unit)
 
-                                                   There are some reserved keywords available for this type 
+                                                   If unit is not set, the value will just be shown without unit/mapping.
+
+/GenericInput/x/Settings/Labels                <-- R (optional) 
+                                                   Holds a mapping from the discrete values to the labels to display.
+                                            
+                                                   The path holds a JSON list of strings where each label corresponds
+                                                   to a value of the discrete input. 
+                                                   E.g. ['eco', 'off', 'on'] will display the following: 
+                                                   0: "off", 1: "eco", 2:"auto"
+
+                                                   There are also some reserved keywords available for this type 
                                                    for standard labels which will be translated as well. 
                                                    The available reserved keyword are:
 
@@ -1953,19 +1966,14 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    - "/ok-alarm" -> 0: ok, 1: alarm
                                                    - "/stopped-running" -> 0: stopped, 1: running
 
-                                                   Custom labels for any number of values can also be 
-                                                   defined with the following syntax:
+                                                   In case of a reserved keyword, do not write a JSON list to the path.
 
-                                                   ../Unit = "<label 0>|<label1>|<label 2>" etc.
-                                                   e.g. for the power setting of an AC, the unit could be:
-                                                   "off|eco|auto" --> 0: "off", 1: "eco", 2:"auto"
-                                                   
-                                                   For the value indicators, specify the unit directly, 
-                                                   or a reserved keyword in order to use GX-wide unit for a 
-                                                   quantity (see /SwitchableOutput/x/Settings/Unit)
+/GenericInput/x/Settings/PrimaryLabel          <-- R (optional) Specify the text to display as the primary label of a generic input.
+                                                   In case of a sensor, this is usually the quantity that is measured.
 
-                                                   If unit is not set or the value has no mapping (for the discrete type indicator),
-                                                   The value will just be shown without unit/mapping.
+                                                   If not present, the text "state" or "value" is displayed for 
+                                                   the discrete input and value indicator without range, respectively.
+                                                   For the other types, there is no primary label.
 
 /GenericInput/x/Settings/RangeMax              <-- R (optional) Specifies the maximum of the range, only used for types with a range.
 /GenericInput/x/Settings/RangeMin              <-- R (optional) Specifies the minimum of the range, only used for types with a range.
