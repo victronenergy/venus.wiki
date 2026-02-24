@@ -43,7 +43,7 @@ Index:
 - [dcload](#dcload)
 - [evcharger](#evcharger)
 - [heatpump](#heatpump)
-- [switch](#switch) and `/SwitchableOutput` API
+- [switch](#switch) `/SwitchableOutput` API and [`/GenericInput`](#generic-input-api) API
 - [rvc](#rvc-xxx)
 - [platform](#platform)
 - [gps](#gps)
@@ -1966,7 +1966,8 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    - "/ok-alarm" -> 0: ok, 1: alarm
                                                    - "/stopped-running" -> 0: stopped, 1: running
 
-                                                   In case of a reserved keyword, do not write a JSON list to the path.
+                                                   In case of a reserved keyword, write a string with the reserved keyword
+                                                   (with leading /) to the path instead of a JSON list.
 
 /GenericInput/x/Settings/PrimaryLabel          <-- R (optional) Specify the text to display as the primary label of a generic input.
                                                    In case of a sensor, this is usually the quantity that is measured.
