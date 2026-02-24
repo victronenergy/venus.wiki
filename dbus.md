@@ -1874,7 +1874,7 @@ SETTINGS:
                                                    The `max` of the `/Dimming` path then defines the number of options.
                                                    The `../Labels/` path defines the labels of the presented options 
                                                    as a string array:
-                                                   ['Label 1','Label 2', 'Label 3']
+                                                   ["Label 1","Label 2", "Label 3"]
                                                    
 
 
@@ -1952,7 +1952,7 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                             
                                                    The path holds a JSON list of strings where each label corresponds
                                                    to a value of the discrete input. 
-                                                   E.g. ['off', 'eco', 'on'] will display the following: 
+                                                   E.g. ["off", "eco", "on"] will display the following: 
                                                    0: "off", 1: "eco", 2:"on"
 
                                                    There are also some reserved keywords available for this type 
