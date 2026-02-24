@@ -1952,8 +1952,8 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                             
                                                    The path holds a JSON list of strings where each label corresponds
                                                    to a value of the discrete input. 
-                                                   E.g. ['eco', 'off', 'on'] will display the following: 
-                                                   0: "off", 1: "eco", 2:"auto"
+                                                   E.g. ['off', 'eco', 'on'] will display the following: 
+                                                   0: "off", 1: "eco", 2:"on"
 
                                                    There are also some reserved keywords available for this type 
                                                    for standard labels which will be translated as well. 
