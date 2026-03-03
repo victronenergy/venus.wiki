@@ -1972,8 +1972,15 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
 /GenericInput/x/Settings/PrimaryLabel          <-- R (optional) Specify the text to display as the primary label of a generic input.
                                                    In case of a sensor, this is usually the quantity that is measured.
 
-                                                   If not present, the text "state" or "value" is displayed for 
-                                                   the discrete input and value indicator without range, respectively.
+                                                   If not present, and the type is 'value indicator without range', 
+                                                   and there is a reserved keyword used for the /Unit, the text shown 
+                                                   as primary label should be derived from that. So if the /Unit is '/Temperature',
+                                                   display 'Temperature' as label, instead of 'value'. 
+
+                                                   If the unit is not set to a reserved keyword, 'state' and 'value are
+                                                   used as labels for the discrete value indicator and continuous value indicator
+                                                   without range, respectively.               
+
                                                    For the other types, there is no primary label.
 
 /GenericInput/x/Settings/RangeMax              <-- R (optional) Specifies the maximum of the range, only used for types with a range.
