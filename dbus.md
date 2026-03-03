@@ -1959,15 +1959,18 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    for standard labels which will be translated as well. 
                                                    The available reserved keyword are:
 
-                                                   - "/low-high" -> 0: Low, 1: High
-                                                   - "/off-on" -> 0: off, 1: on
-                                                   - "/no-yes" -> 0: no, 1: yes
-                                                   - "/open-closed" -> 0: open, 1: closed
-                                                   - "/ok-alarm" -> 0: ok, 1: alarm
-                                                   - "/stopped-running" -> 0: stopped, 1: running
+                                                   "/low", "/high", "/off", "/on", "/open", "/closed",
+                                                   "/ok", "/alarm"/, "/stopped", "/running"
 
-                                                   In case of a reserved keyword, write a string with the reserved keyword
-                                                   (with leading /) to the path instead of a JSON list.
+                                                   In case reserved keywords are to be used for a value, write it to the JSON list
+                                                   at the correct index. So to use the "/off" and "/on" keywords, write 
+                                                   the following to the path:
+
+                                                   ["/off", "/on"]
+
+                                                   With this mechanism, all keywords can be combined with 
+                                                   each-other and also with custom labels.
+                                                   
 
 /GenericInput/x/Settings/PrimaryLabel          <-- R (optional) Specify the text to display as the primary label of a generic input.
                                                    In case of a sensor, this is usually the quantity that is measured.
