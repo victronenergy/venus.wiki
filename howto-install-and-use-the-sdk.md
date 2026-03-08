@@ -294,7 +294,7 @@ Use `fusermount -u PATH` to unmount it again. or just reboot your machine.
 
 Developing, running, debugging a module on your (Linux) PC is often much faster than first having it uploaded to the CCGX everytime you want to run it. And the good news is that it is perfectly possible.
 
-Most of our modules will run perfectly on a pc: localsettings, dbus_gps, dbus_modbustcp, dbus_fronius, etcetera. Even the gui runs on a pc, but that is a bit more difficult since it needs [some changes which we made to the qt libraries](https://github.com/victronenergy/qt/commits/4.8.3_ve).
+Most of our modules will run perfectly on a pc: localsettings, dbus_gps, dbus_modbustcp, dbus_fronius, etcetera. Even the guis runs on a pc.
 
 Most -perhaps even all- of our D-Bus implementations (C, Cpp, Python, etc) automatically choose the Session D-Bus instead of the System D-Bus which is used on the ccgx. This is done at either compile- or run-time. To see what is going on on the D-Bus, use the [DBusCli](http://code.google.com/p/dbus-tools/wiki/DBusCli) command-line tool. Make sure to omit the `-y` commandline parameter. Tips and tricks for [command line D-Bus access](https://github.com/victronenergy/venus/wiki/commandline-introduction).
 For some modules you'll need to run localsettings on your pc. Github repo including explanation of what it is [is here](https://github.com/victronenergy/localsettings). Look for localsettings on [this page](https://www.victronenergy.com/live/open_source:ccgx:installing_ccgx_func_on_raspberry_pi) for instructions on setting it up. Note that it shouldn't be necessary to change the dbus config files! Since it will be using the (open) session dbus, and not the system dbus which is usually locked down.
