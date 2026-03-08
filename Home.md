@@ -53,8 +53,6 @@ Before starting to write code, we recommend to outline what you want to do and w
 #### Machines
 Venus can be built for multiple different hardware. The different machines conf files are in [meta-victronenergy/meta-bsp/conf/machine](https://github.com/victronenergy/meta-victronenergy/tree/master/meta-bsp/conf/machine). More info in [[ machines ]].
 
-Besides building a full images for the machines above, we also build some Debian and Raspbian packages out of the recipes in Venus. See [[install-venus-packages-on-Debian]].
-
 #### Open Embedded version (Rocko), branches and repos
 
 See here: [[ repos and their branches ]]
