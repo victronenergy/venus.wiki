@@ -1299,16 +1299,6 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
                                For Fischer Panda the remote start mode feature can only be enabled from fpControl panel.
 /EnableRemoteStartMode      <- (Optional) Engage genset controller mode, which enables remote start/stop; Write 1 to enable
                                The path is only available for genset controllers, that support that functionality.
-/DisableRemoteStartMode     <- (Optional) Request to disable the remote start mode. Write 1 to this path to disable remote start mode.
-                               When 1 is written to this path and to /EnableRemoteStartMode at the same time, 
-                               remote start mode will be disabled.
-                               
-                               Note: A new path is created for this functionality deliberately 
-                               (instead of allowing writing 0 to /EnableRemoteStartMode) to make sure that 
-                               when two services are trying to enable and disable remote start mode at 
-                               the same time, disabling it will win. If the same path would be used to 
-                               enable and disable remote start mode, the services would be writing 1 and 0 
-                               to the same path continuously, resulting in unwanted behavior.
 
 /Error/0/Id                 <- ""=No error (see error codes section on the top of this page for more details)
                                "fischerpanda:e-": Fischer Panda error codes
