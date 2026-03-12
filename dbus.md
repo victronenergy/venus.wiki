@@ -1710,7 +1710,7 @@ is not set or not valid.
 
                        Normal states, visible in the component itself:
                        0x00 = Off
-                       0x09 = On <- OR-ed state of Active and Input Active.
+                       0x09 = On <- OR-ed state of Active and Input Active. Note that the 0x8 output fault bit is set in normal operation.
 
                        Exceptional states visible in the component itself
 
@@ -1722,7 +1722,7 @@ is not set or not valid.
                                          channels are individually supplied or if not and channel output
                                          is being back fed. In latter case query if input/analog input 
                                          and if they go on dbus as com.victronenergy.digitalinput
-                       0x08 = Output fault <- Generic output fault
+                       0x08 = Output fault <- Generic output fault.
                        0x10 = Short fault  <- A certain hardware error that the switch self-diagnoses (ES Smart switch specific)
                        0x20 = Disabled     <- The hardware indicates this status in case for some 
                                               reason the switch is disabled. For example in case
