@@ -1065,7 +1065,7 @@ com.victronenergy.pvinverter
 /PositionIsAdjustable  <- 0=Position is not adjustable; 1=Position is adjustable (optional)
 /StatusCode            <- 0=Startup 0; 1=Startup 1; 2=Startup 2; 3=Startup
                           3; 4=Startup 4; 5=Startup 5; 6=Startup 6; 7=Running;
-                          8=Standby; 9=Boot loading; 10=Error
+                          8=Standby; 9=Boot loading; 10=Error; 99=Not supported
 /IsGenericEnergyMeter  <- PV inverter service is provided by a generic energy meter
                           (no power limiting available)
 ```
