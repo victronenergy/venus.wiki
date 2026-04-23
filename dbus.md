@@ -1207,10 +1207,13 @@ Warning! We might still remove or dampen some of the above extra paths. While th
 ```
 com.victronenergy.meteo
 
+/BatteryVoltage       <- Sensor battery voltage
 /CellTemperature.     <-- Internal Panel temperature in Celsius
 /ExternalTemperature  <-- External temperature in Celsius
 /ErrorCode            <-- Bitwise ve reg warnings / alarms
 /Irradiance           <-- Current irradiance in W/m2
+/InstallationPower    <-- Installation power in W
+/TimeSinceLastSun     <-- Minutes since sunset
 /TodaysYield          <-- The yield that was recorded for today (since sunrise) in kWh
                           Calculated based on the set capacity of the system (via VictronConnect)
 /WindDirection        <-- The wind direction in degrees (0-360)
