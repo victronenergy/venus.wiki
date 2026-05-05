@@ -1967,7 +1967,8 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    The available reserved keyword are:
 
                                                    "/low", "/high", "/off", "/on", "/open", "/closed",
-                                                   "/ok", "/alarm"/, "/stopped", "/running"
+                                                   "/ok", "/alarm"/, "/stopped", "/running", 
+                                                   "/released", "/pressed", "/holding"
 
                                                    In case reserved keywords are to be used for a value, write it to the JSON list
                                                    at the correct index. So to use the "/off" and "/on" keywords, write 
@@ -2002,9 +2003,10 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
 /GenericInput/x/Settings/DigitalInputMode      <-- RW (optional) Specify the mode of the digital input:
                                                    0: Disabled
                                                    1: Digitalinput
-                                                   2: Toggle switch
-                                                   3: Press button
-                                                   4: Press and hold button
+                                                   2: On/Off switch
+                                                   3: Toggle switch
+                                                   4: Push button on/off
+                                                   5: Push button dimmer
 ```
 
 
