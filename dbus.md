@@ -2003,7 +2003,7 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
 /GenericInput/x/Settings/DigitalInputMode      <-- RW (optional) Specify the mode of the digital input:
                                                    0: Disabled
                                                    1: Digitalinput
-                                                   2: On/Off switch
+                                                   2: On/off switch
                                                    3: Toggle switch
                                                    4: Push button on/off
                                                    5: Push button dimmer
