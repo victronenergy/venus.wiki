@@ -2275,41 +2275,11 @@ The `Mgmt/Connection` is used to indicate which EVCS the EV is plugged into. E.g
 ```
 com.victronenergy.ev
 
-/Ac/Energy/Forward           Total amount of energy that went from the system to the EV in kWh
-/Ac/Energy/Reverse           Total amount of energy that went from the EV to the site in kWh (v2g)
-
-                             Depending on the type of charger (AC/DC), either /Ac/* or /Dc/* will
-                             be populated. For AC charging, the info from the voltage can be used
-                             to determine the NrOfPhases that are in use for the charging session.
-                             So the fields are all in use for the onboard charger of the EV.
-
-/Dc/Power                    The amount of energy for the charging session in W
-/Dc/Voltage                  The DC voltage of the charging session in V
-/Dc/Current                  The DC current of the charging session in A
-/Ac/Power                    The amount of energy for the charging session in W
-/Ac/Voltage                  The AC voltage of the charging session in V
-/Ac/Current                  The AC current of the charging session in A
-/Ac/NrOfPhases               The nr of active AC phases for this charging session (0-3)
-
-/Ac/MinChargeCurrent         The minimum required charge current for charging the EV in A
-/Ac/MaxChargeCurrent         The maximum current the EV can charge with in A
-/Ac/MinDischargeCurrent      The minimum current that is required for v2g in A (probably 0)
-/Ac/MaxDischargeCurrent      The maximum current that can be drawn from the EV in A
-
 /Soc                         The last known state of charge in %
 /TargetSoc                   The target state of charge in %
 /VIN                         The unique 17 digit hexadecimal Vehicle Identification Number
-/Capabilities                Bitwise indication of the capabilities of the EV
-                             bit 1: v2l (vehicle to load) (sometimes called v2d (device))
-                             bit 2: v2g (vehicle to grid)
-                             bit 3: v2h (vehicle to home) (sometimes called v2b as well)
-                             bit 4: 1-phase AC charging
-                             bit 5: 2-phase AC charging
-                             bit 6: 3-phase AC charging
 
 /BatteryCapacity             The battery capacity of the EV in kWh
-/BatteryTemperature          Temperature of the battery in degrees. This can be used to determine if
-                             pre-heating the EV is required or not
 /ChargingState               Enum field for the current state of what the EV is doing at the EVCS.
                              This is following a state diagram to switch from connected to charging etc.
                              259:	Scheduled charging
@@ -2319,8 +2289,6 @@ com.victronenergy.ev
                              3: 	Charging
                              1: 	Low power mode
                              0: 	Not charging
-
-/ChargingStarted             timestamp when the EV started (dis)charging
 
 /Odometer                    The distance the EV has traveled thus far in km
 /RangeToGo                   The (estimated) distance the EV can travel with the current SOC
@@ -2333,8 +2301,32 @@ com.victronenergy.ev
                              - get the info from the evcs that has the EV connected.
                              0: not at the site where this service is running
                              1: at the site where this service is running
-/Alarms/StarterBatteryLow    A lot of API calls can drain the starter battery of the EV. This field
+
+/LastEvContact               Unix timestamp (UTC) when the car (or cloud service) was last contacted
+
+
+/Ac/Energy/Forward           Optional: Total amount of energy that went from the system to the EV in kWh
+/Ac/Power                    Optional: The amount of energy for the charging session in W
+/Ac/Voltage                  Optional: The AC voltage of the charging session in V
+/Ac/Current                  Optional: The AC current of the charging session in A
+/Ac/NrOfPhases               Optional: The nr of active AC phases for this charging session (0-3)
+/Ac/MinChargeCurrent         Optional: The minimum required charge current for charging the EV in A
+/Ac/MaxChargeCurrent         Optional: The maximum current the EV can charge with in A
+
+/Dc/Power                    Optional: The amount of energy for the charging session in W
+/Dc/Voltage                  Optional: The DC voltage of the charging session in V
+/Dc/Current                  Optional: The DC current of the charging session in A
+
+/ChargingStarted             Optional: timestamp when the EV started (dis)charging
+/Capabilities                Optional: Bitwise indication of the capabilities of the EV
+                             bit 1: v2l (vehicle to load) (sometimes called v2d (device))
+                             bit 2: v2g (vehicle to grid)
+                             bit 3: v2h (vehicle to home) (sometimes called v2b as well)
+                             bit 4: 1-phase AC charging
+                             bit 5: 2-phase AC charging
+                             bit 6: 3-phase AC charging
+/Alarms/StarterBatteryLow    Optional: A lot of API calls can drain the starter battery of the EV. This field
                              is to be used as an indication to reduce (or stop) further API calls
                              0: no alarm, 1: alarm (battery low)
-/LastEvContact               Unix timestamp (UTC) when the car (or cloud service) was last contacted
+
 ```
