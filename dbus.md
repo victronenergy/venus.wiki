@@ -2283,6 +2283,8 @@ com.victronenergy.ev
                              This is following a state diagram to switch from connected to charging etc.
                              259:	Scheduled charging
                              256:	Discharging
+                             255:	Unavailable
+                             250:	Blocked
                              245:	Wake up
                              244:	Sustain
                              3: 	Charging
