@@ -2302,9 +2302,6 @@ com.victronenergy.ev
                              1: at the site where this service is running
 /Heartbeat                   Unix timestamp (UTC) when the data was last refreshed (used for UI visibility)
 
-/LastEvContact               Unix timestamp (UTC) when the car (or cloud service) was last contacted
-
-
 /Ac/Energy/Forward           Optional: Total amount of energy that went from the system to the EV in kWh
 /Ac/Power                    Optional: The amount of energy for the charging session in W
 /Ac/Voltage                  Optional: The AC voltage of the charging session in V
@@ -2326,4 +2323,10 @@ com.victronenergy.ev
 /Alarms/StarterBatteryLow    Optional: A lot of API calls can drain the starter battery of the EV. This field
                              is to be used as an indication to reduce (or stop) further API calls
                              0: no alarm, 1: alarm (battery low)
+
+Optional:
+LastUpdated/Position         Unix timestamp (UTC) when the position of the EV was last updated (long/lat/atsite)
+LastUpdated/ChargingStarted  Unix timestamp (UTC) for when the charging (session) started
+LastUpdated/ProviderContact  Unix timestamp (UTC) for the last provider contact (E-node / Node-RED)
+LastUpdated/EvContact        Unix timestamp (UTC) when the car was last contacted
 ```
