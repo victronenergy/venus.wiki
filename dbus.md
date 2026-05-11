@@ -2300,7 +2300,7 @@ com.victronenergy.ev
                              - get the info from the evcs that has the EV connected.
                              0: not at the site where this service is running
                              1: at the site where this service is running
-/Hearbeat                    Unix timestamp (UTC) when the data was last refreshed (used for UI visibility)
+/Heartbeat                   Unix timestamp (UTC) when the data was last refreshed (used for UI visibility)
 
 /LastEvContact               Unix timestamp (UTC) when the car (or cloud service) was last contacted
 
