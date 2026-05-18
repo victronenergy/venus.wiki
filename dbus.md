@@ -2325,8 +2325,7 @@ com.victronenergy.ev
                              0: no alarm, 1: alarm (battery low)
 
 Optional:
-LastUpdated/Position         Unix timestamp (UTC) when the position of the EV was last updated (long/lat/atsite)
-LastUpdated/ChargingStarted  Unix timestamp (UTC) for when the charging (session) started
-LastUpdated/ProviderContact  Unix timestamp (UTC) for the last provider contact (E-node / Node-RED)
+LastUpdated/Location         Unix timestamp (UTC) when the location/position of the EV was last updated (long/lat/atsite)
+LastUpdated/Charging         Unix timestamp (UTC) for when the charging (session) state of the EV changed
 LastUpdated/EvContact        Unix timestamp (UTC) when the car was last contacted
 ```
