@@ -470,6 +470,10 @@ Ac state information:
 /Ac/State/IgnoreAcIn2             <- 0 = AcIn2 is not ignored; 1 = AcIn2 is being ignored.
                                      NOTE: AcIn can be ignored by "/Ac/Control/IgnoreAcIn#, Grid code, BMS control, Assistants and Virtual Switch 
 
+/Ac/Control/RemoteGeneratorSelected <- 0 = not selected, 1 = selected 
+                                       Used by Venus to indicate to the Multi that a generator is selected. 
+                                       When 1 PreferRenewableEnergy will be overruled   
+
 Ac/State/SplitPhaseL2L1OutSummed  <- 0 = L1 and L2 output power values seperately available; 1 = L1+L2 power values summed together.
                                      NOTE: is available only in the 120V versions for the North American markets.
                                            On some models L2 output power can not be reported separately when not in Passthru
@@ -507,6 +511,10 @@ DC/Battery related information:
 /Dc/0/Voltage                           <- Battery Voltage
 /Dc/0/Current                           <- Battery current in Ampere, positive when charging
 /Dc/0/Power                             <- Battery power in Watts, positive when charging
+/Dc/0/PreferRenewableEnergy             <- Can be used to temporarily disable PreferRenewableEnergy (to force a full charge cycle) 
+                                           0 = overruled, 1 = active, 2 = overridden by generator 
+                                           NOTE: When manually overruled the PreferRenewableEnergy will be-reenabled after a full charge cycle. 
+                                           Also 0 when /Ac/State/RemoteGeneratorSelected is 1.    
 /Dc/0/Temperature                       <- Battery temperature in degrees Celsius
 
 /Mode                                   <- Position of the switch.
