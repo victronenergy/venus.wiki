@@ -261,7 +261,7 @@ Other:
     case it will be fixed soon.
 
 ## ESS (formerly called Hub-4)
-When writing functions that manipulate ESS, make sure to study the ESS manual and the Advanced ESS manual which documents mode 2 & 3.
+When writing functions that manipulate ESS, make sure to study the ESS manual and the Advanced ESS manual which documents mode 2 & 3. (https://www.victronenergy.com/media/pg/Energy_Storage_System/en/index-en.html and https://www.victronenergy.com/live/ess:ess_mode_2_and_3)
 
 In addition to these operational paths, also see the ESS related paths in [settings](#settings).
 ```
