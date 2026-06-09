@@ -2241,7 +2241,7 @@ Vebus/Interface/ttyS2/Notify                     <-  Backup&Restore action resul
 
 [dbus-gps](https://github.com/victronenergy/dbus_gps) makes a `com.victronenergy.gps.vettyUSB1` service. It can be used to expose the position, speed and course of the GX device. Typically the information gets retrieved in the NMEA0183 format.
 
-Also there is the vecan-dbus driver, which when found on  the N2K network, puts GPS data on dbus as com.victronenergy.gps services.
+Also there is the vecan-dbus driver, which when found on the N2K network, puts GPS data on dbus as com.victronenergy.gps services.
 
 Note that dbus-systemcalc monitors the dbus for all gps services, and makes the most suitable one available under `/GpsService` and `/GpsSpeed`.
 Details of that are in [/delegates/gps.py](https://github.com/victronenergy/dbus-systemcalc-py/blob/master/delegates/gps.py).
@@ -2255,6 +2255,7 @@ NrOfSatellites                  <- The number of satellites in view
 Position/Latitude               <- The latitude in degrees
 Position/Longitude              <- The longitude in degrees
 Speed                           <- The speed the device is traveling in, in m/s
+/UtcTime                        <- UTC time as milliseconds since midnight
 ```
 
 ## ble
