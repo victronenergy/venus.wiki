@@ -1170,6 +1170,7 @@ com.victronenergy.genset (when used as producer to measure a genset)
 /ErrorCode
 
 /Position              <- 0=AC output; 1=AC input (only valid for acload)
+/PhaseSetting          <- Used phase (1-3) (only valid for acload)
 ```
 
 ## Temperatures
