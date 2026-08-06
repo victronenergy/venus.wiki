@@ -1676,6 +1676,7 @@ Generic:
                     0x104 = Channel Tripped
                     0x105 = Under Voltage
 
+/ModuleVoltage  <-- The supply voltage of the whole module.
 CONFIGURATION PATHS PER CHANNEL:
 There may be channel wide configuration which must be set before the channel can identify 
 itself as a switchable output or as a generic input. For this, the following paths can be used. 
