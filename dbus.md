@@ -1598,44 +1598,111 @@ com.victronenergy.dcload
 ```
 com.victronenergy.evcharger
 
-/Ac/Energy/Forward         <-- Total energy (kWh)
-/Ac/L1/Power               <-- L1 Power used (W)
-/Ac/L2/Power               <-- L2 Power used (W) 
-/Ac/L3/Power               <-- L3 Power used (W)
-/Ac/Power                  <-- AC Power (W)
-/AutoStart                 <-- 0=Charger autostart disabled
-                               1=Charger autostart enabled
-/ChargingTime              <-- Session charging time (seconds) - DEPRECATED
-/Session/Time              <-- Session charging time (seconds)
-/Session/Energy            <-- Session charging energy (kWh)
-/Session/Cost              <-- Session cost (no currency)
-/Session/SavedCost         <-- Optional: Session saved cost (no currency)
-/Connected                 <-- 
-/Current                   <-- Actual charging current setpoint (A) calculated by the EVCS. This value can be lower than `/SetCurrent` 
-                               due to limitations such as overload / overheating protection or max EV cable current. If there are no 
-                               limitations, this value will be equal to `/SetCurrent`.
-/EnableDisplay             <-- Control via display
-                               0=control disabled, 1=control enabled
-/MaxCurrent                <-- The maximum current (A) the EVCS is allowed to charge the EV with. This is an installer setting, not to be 
-                               used for any dynamic control loops.
-/Mode                      <-- 0=Manual
+AC measurements:
+/Ac/Energy/Forward         <-- Total energy (kWh) [EM, Modbus, MQTT]
+/Ac/Power                  <-- Total AC power (W) [EM, Modbus, MQTT]
+/Ac/Lx/Power               <-- L1 power (W) [EM, Modbus, MQTT]
+/Ac/Lx/Voltage             <-- L1 voltage (V) [EM, MQTT]
+/Ac/Lx/Current             <-- L1 current (A) [EM, MQTT]
+/Ac/Lx/PowerFactor         <-- L1 power factor [EM, MQTT]
+/Ac/Frequency              <-- AC frequency (Hz) [EM, MQTT]
+
+Position and role:
+/Position                  <-- 0=AC Output, 1=AC Input [EM, Modbus (R/W), MQTT (R/W)]
+/PositionIsAdjustable      <-- 0=Position is not adjustable, 1=Position is adjustable [EM]
+/Role                      <-- Role of the service [EM, MQTT]
+/IsGenericEnergyMeter      <-- 1 if the EVCS is represented by a generic energy meter
+                               (lacks EVSE-specific control such as StartStop) [EM]
+
+Device info:
+/Serial                    <-- Serial number [Modbus, MQTT]
+/FirmwareVersion           <-- Firmware version [Modbus, MQTT]
+/CustomName                <-- Custom name (R/W) [Modbus (R/W), MQTT (R/W)]
+/Model                     <-- Model name, e.g. AC22E, EVCS 32A V2 [MQTT]
+/NrOfPhases                <-- Number of active phases [MQTT]
+
+Charging control:
+/Mode                      <-- Charging mode (R/W) [Modbus, MQTT]
+                               0=Manual
                                1=Auto
-/Model                     <-- Model, e.g. AC22E or AC22NS (for No Screen)
-/Position                  <-- 0=AC Output, 1=AC Input
-/PositionIsAdjustable      <-- 0=Position is not adjustable, 1=Position is adjustable (optional)
-/Role                      <-- 
-/SetCurrent                <-- Charge current setpoint (A). The current setpoint can only be controlled in "Manual" mode. 
-                               This path corresponds to the slider on the LCD screen of the EVCS (for the model with LCD).
-/StartStop                 <-- Starting and stopping charging sessions, will be automatically engaged if /AutoStart is 1
-/Status                    <-- 0=disconnected, 1=connected, 2=charging, 3=charged,
-                               4=waiting for sun, 5=waiting for RFID, 6=waiting for start,
-                               7=low SOC, 8=ground test error, 9=welded contacts error,
-                               10=CP input test error (shorted), 11=residual current detected,
-                               12=undervoltage detected, 13=overvoltage detected,
-                               14=overheating detected, 15-19=reserved,
-                               20=charging limit
-/IsGenericEnergyMeter      <-- The device measuring the EVSE is a generic energy meter (lacks 
-                               EVSE specific functions such as StartStop)
+                               2=Scheduled
+/StartStop                 <-- Start/stop charging (R/W) [Modbus, MQTT]
+                               0=Stop
+                               1=Start
+/AutoStart                 <-- Charger autostart (R/W) [Modbus, MQTT]
+                               0=Disabled
+                               1=Enabled
+/EnableDisplay             <-- Control via display (R/W) [Modbus (display models only), MQTT]
+                               0=Control disabled
+                               1=Control enabled
+
+Current control:
+/Current                   <-- Actual charging current (A), calculated by the EVCS.
+                               Can be lower than /SetCurrent due to limitations such as
+                               overload/overheating protection or max EV cable current.
+                               [Modbus, MQTT]
+/SetCurrent                <-- Charge current setpoint (A, R/W). Only controllable in
+                               "Manual" mode. [Modbus, MQTT]
+/MinCurrent                <-- Minimum current (A, R/W) [Modbus (fw >= 1.22~2), MQTT]
+/MaxCurrent                <-- Maximum current (A, R/W). Installer setting, not for
+                               dynamic control loops. [Modbus, MQTT]
+
+/Status                    <-- Charger status [Modbus, MQTT]
+                               0=Disconnected
+                               1=Connected
+                               2=Charging
+                               3=Charged
+                               4=Waiting for sun
+                               5=Waiting for RFID
+                               6=Waiting for start
+                               7=Low SOC
+                               8=Ground test error
+                               9=Welded contacts error
+                               10=CP input test error (shorted)
+                               11=Residual current detected
+                               12=Undervoltage detected
+                               13=Overvoltage detected
+                               14=Overheating detected
+                               15-20=Reserved
+                               21=Starting to charge
+                               22=Switching to 3-phase
+                               23=Switching to 1-phase
+                               24=Stopping charging
+
+Session data:
+/ChargingTime              <-- Session charging time (seconds) - DEPRECATED, use /Session/Time
+                               [Modbus]
+/Session/Time              <-- Session charging time (seconds) [Modbus, MQTT]
+/Session/Energy            <-- Session charging energy (kWh) [Modbus, MQTT]
+/Session/Cost              <-- Session cost (no currency) [Modbus, MQTT]
+/Session/SavedCost         <-- Session saved cost (no currency) [MQTT]
+/Session/UserId            <-- Session user ID [MQTT]
+/Session/UserIdType        <-- Session user ID type [MQTT]
+                               0=Unknown
+                               1=BLE
+
+Alarms (0=OK; 2=Alarm):
+/Alarms/GNDNotPresent              [MQTT]
+/Alarms/WeldedContacts             [MQTT]
+/Alarms/CPInputShortCircuit        [MQTT]
+/Alarms/ResidualCurrent            [MQTT]
+/Alarms/OverTemperature            [MQTT]
+/Alarms/LightSensorICFault         [MQTT]
+/Alarms/TamperDetected             [MQTT]
+
+Warnings (0=OK; 1=Warning):
+/Alarms/SetupNeeded                [MQTT]
+/Alarms/BlockedWarning             [MQTT]
+/Alarms/HighTempWarning            [MQTT]
+/Alarms/GxCommWarning              [MQTT]
+/Alarms/OverloadDetected           [MQTT]
+/Alarms/OverloadActive             [MQTT]
+/Alarms/TimeSyncIssue              [MQTT]
+/Alarms/ExternalCurrentLimit       [MQTT]
+/Alarms/SystemCausedCurrentLimit   [MQTT]
+/Alarms/DisplayFWUpdateFailure1    [MQTT]
+/Alarms/DisplayFWUpdateFailure2    [MQTT]
+/Alarms/DisplayFWUpdateInProgress  [MQTT]
 ```
 
 
