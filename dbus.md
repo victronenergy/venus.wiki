@@ -1148,7 +1148,7 @@ com.victronenergy.charger
 com.victronenergy.grid
 com.victronenergy.genset (when used as producer to measure a genset)
 com.victronenergy.acload (when used as consumer to measure an AC load)
-com.victronenergy.acload (when used as consumer to measure a heat pump)
+com.victronenergy.heatpump (when used as consumer to measure a heat pump)
 
 /Ac/Energy/Forward     <- kWh  - bought energy (total of all phases)
 /Ac/Energy/Reverse     <- kWh  - sold energy (total of all phases)
