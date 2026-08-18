@@ -2348,9 +2348,11 @@ com.victronenergy.ev
 /TargetSoc                   The target state of charge in %
 /VIN                         The unique 17 digit hexadecimal Vehicle Identification Number
 /BatteryCapacity             The battery capacity of the EV in kWh
+/Brand                       The brand of the EV
+/Model                       The model of the EV
 /ChargingState               Enum field for the current state of what the EV is doing at the EVCS.
                              This is following a state diagram to switch from connected to charging etc.
-                             259:	Scheduled charging
+                             257:	Scheduled charging
                              256:	Discharging
                              255:	Unavailable
                              250:	Blocked
@@ -2369,7 +2371,10 @@ com.victronenergy.ev
                              - get the info from the evcs that has the EV connected.
                              0: not at the site where this service is running
                              1: at the site where this service is running
-/Heartbeat                   Unix timestamp (UTC) when the data was last refreshed (used for UI visibility)
+
+LastUpdated/Location         Unix timestamp (UTC) when the location/position of the EV was last updated (long/lat/atsite)
+LastUpdated/Charging         Unix timestamp (UTC) for when the charging (session) state of the EV changed
+LastUpdated/EvContact        Unix timestamp (UTC) when the car was last contacted
 
 /Ac/Energy/Forward           Optional: Total amount of energy that went from the system to the EV in kWh
 /Ac/Power                    Optional: The amount of energy for the charging session in W
@@ -2381,7 +2386,6 @@ com.victronenergy.ev
 /Dc/Power                    Optional: The amount of energy for the charging session in W
 /Dc/Voltage                  Optional: The DC voltage of the charging session in V
 /Dc/Current                  Optional: The DC current of the charging session in A
-/ChargingStarted             Optional: timestamp when the EV started (dis)charging
 /Capabilities                Optional: Bitwise indication of the capabilities of the EV
                                  bit 1: v2l (vehicle to load) (sometimes called v2d (device))
                                  bit 2: v2g (vehicle to grid)
@@ -2392,9 +2396,4 @@ com.victronenergy.ev
 /Alarms/StarterBatteryLow    Optional: A lot of API calls can drain the starter battery of the EV. This field
                              is to be used as an indication to reduce (or stop) further API calls
                              0: no alarm, 1: alarm (battery low)
-
-Optional:
-LastUpdated/Location         Unix timestamp (UTC) when the location/position of the EV was last updated (long/lat/atsite)
-LastUpdated/Charging         Unix timestamp (UTC) for when the charging (session) state of the EV changed
-LastUpdated/EvContact        Unix timestamp (UTC) when the car was last contacted
 ```
