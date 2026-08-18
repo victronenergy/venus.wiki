@@ -1144,11 +1144,12 @@ com.victronenergy.charger
 /Alarms/HighVoltage    <- 0=Inactive; 1=Active
 ```
 
-## Grid (and acload and genset) meter
+## Grid (and genset and acload and heatpump) meter
 ```
 com.victronenergy.grid
-com.victronenergy.acload (when used as consumer to measure an acload)
 com.victronenergy.genset (when used as producer to measure a genset)
+com.victronenergy.acload (when used as consumer to measure an AC load)
+com.victronenergy.acload (when used as consumer to measure a heat pump)
 
 /Ac/Energy/Forward     <- kWh  - bought energy (total of all phases)
 /Ac/Energy/Reverse     <- kWh  - sold energy (total of all phases)
@@ -1635,17 +1636,6 @@ com.victronenergy.evcharger
                                20=charging limit
 /IsGenericEnergyMeter      <-- The device measuring the EVSE is a generic energy meter (lacks 
                                EVSE specific functions such as StartStop)
-```
-
-## Heatpump
-**Note: This service is under development.**
-```
-/State                        <-- State of heat pump (enum to be decided later)
-/Temperature                  <-- Current water temperature (optional if no temperature reading available)
-/TargetTemperature            <-- Target water temperature (optional if not available)
-/Ac/Power                     <-- Power currently consumed
-/Ac/Energy/Forward            <-- Total energy consumed
-/Position                     <-- 0=AC Output, 1=AC Input
 ```
 
 
