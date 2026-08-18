@@ -29,7 +29,7 @@ Index:
 - [DCDC converters](#dcdc-converters)
 - [pvinverters](#pv-inverters)
 - [ac chargers](#ac-chargers)
-- [grid (and genset) meter](#grid-and-acload-and-genset-meter)
+- [grid (and genset and acload and heatpump) meter](#grid-and-genset-and-acload-and-heatpump-meter)
 - [temperatures](#temperatures)
 - [meteo](#meteo)
 - [tank levels](#tank-levels)
@@ -42,7 +42,6 @@ Index:
 - [dcsystem](#dcsystem)
 - [dcload](#dcload)
 - [evcharger](#evcharger)
-- [heatpump](#heatpump)
 - [switch](#switch) `/SwitchableOutput` API and [`/GenericInput`](#generic-input-api) API
 - [rvc](#rvc-xxx)
 - [platform](#platform)
