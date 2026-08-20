@@ -1169,8 +1169,8 @@ com.victronenergy.heatpump (when used as consumer to measure a heat pump)
 /DeviceType
 /ErrorCode
 
-/Position              <- 0=AC output; 1=AC input (only valid for acload)
-/PhaseSetting          <- Used phase (1-3) (only valid for acload)
+/Position              <- 0=AC output; 1=AC input (only valid for acload and heatpump)
+/PhaseSetting          <- Used phase (1-3) (only valid for acload and heatpump)
 /IsGenericEnergyMeter  <- The device measuring is a generic energy meter
 ```
 
