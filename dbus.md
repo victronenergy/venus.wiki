@@ -1741,6 +1741,22 @@ switchable output or generic input API.
 
 /Channel/x/Direction                 <-- RW (optional) Set the channel direction. 0: output, 1: input, -1: not defined (yet)
 
+CAPABILITIES OF THE MODULE
+/SwitchableOutput/Capabilities       <-- R (optional) Indicates the capabilities of the module.
+                                         Used to handle producer/consumer having different levels of protocol support.
+                                         Note that this path sets capabilities for the module and hence does not include 
+                                         the channel index/label. This path also applies to capabilities of generic inputs.
+
+                                         If this path is absent, the consumer can assume none of the capabilities
+                                         defined by this path are supported.
+
+                                         The path is prepended with /SwitchableOutput deliberately to prevent conflicts
+                                         with the /Capabilities path used in other services (since switchable outputs
+                                         can be added to other service types as well).
+                                         
+                                         The capabilities path is a bitfield with the following flags:
+                                         0x01: Support watch app show UI control / show UI indicator.
+
 OPERATIONAL PATHS PER CHANNEL:
 Note that <x> should be a clear label of the output channel, not necessarily an integer. 
 <x> can be used in the UI to display the output when /SwitchableOutput/x/Settings/CustomName 
@@ -1822,10 +1838,11 @@ SETTINGS:
                                                    (for usage in Node-RED, but not in the gui)
 
                                                    Values:
-                                                   0bxx1: Show control in all UI's
-                                                   0b000: Hide in all UI's
-                                                   0bx10: Show in local UI's (GUI running natively on GX, MFD and WASM over local LAN)
-                                                   0b1x0: Show in remote UI's (VRM remote console and VRM switch pane)
+                                                   0bxxx1: Show control in all UI's
+                                                   0b0000: Hide in all UI's
+                                                   0bxx10: Show in local UI's (GUI running natively on GX, MFD and WASM over local LAN)
+                                                   0bx1x0: Show in remote UI's (VRM remote console and VRM switch pane)
+                                                   0b1xx0: Show in watch app UI's (see /SwitchableOutput/Capabilities)
 
 /SwitchableOutput/x/Settings/Type              <-- RW / Specifies the output type:
                                                        0 = momentary
@@ -1958,8 +1975,6 @@ SETTINGS:
 
 ### Generic input API
 
-**Under development**
-
 To support all sorts of inputs (digital, analog, virtual, etc.) in the same structure as the switchable output API. This is used to display read-only values on the switching pane on the GX device.
 Input devices (digital inputs, sensors, etc.) can report their values in this API so they can be shown in the switching pane. Similar to the Switchable Output API, the GUI will scan all services for /GenericInput/x entries
 
@@ -1997,10 +2012,12 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
                                                    (for usage in Node-RED, but not in the gui)
  
                                                    Values:
-                                                   0bxx1: Show control in all UI's
-                                                   0b000: Hide in all UI's
-                                                   0bx10: Show in local UI's (GUI running natively on GX, MFD and WASM over local LAN)
-                                                   0b1x0: Show in remote UI's (VRM remote console and VRM switch pane)
+                                                   0bxxx1: Show control in all UI's
+                                                   0b0000: Hide in all UI's
+                                                   0bxx10: Show in local UI's (GUI running natively on GX, MFD and WASM over local LAN)
+                                                   0bx1x0: Show in remote UI's (VRM remote console and VRM switch pane)
+                                                   0b1xx0: Show in watch app UI's (see /SwitchableOutput/Capabilities)
+
 /GenericInput/x/Settings/Type              <-- RW / Specifies the output type:
                                                    0: Discrete value indicator (0/1, but also more integers)
                                                    1: Value indicator without range
