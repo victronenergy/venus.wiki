@@ -15,7 +15,7 @@ iptables -t nat -A POSTROUTING -o wifi0 -j MASQUERADE
 
 ### Enable DNS request on the access point
 `nano /etc/dnsmasq.ap.conf`<BR>
-change the no-resolve line to #no-resolve<BR>
+change the no-resolv line to #no-resolv<BR>
 add resolv-file=/run/resolv.conf<BR>
 Save and then run: `/etc/init.d/dnsmasq.ap restart`
 
