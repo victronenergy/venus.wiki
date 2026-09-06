@@ -1,6 +1,6 @@
 In supported firmware the access point on GX devices is intended to connect to device itself, not to act as a router. That doesn't mean it can't route though, but it is simply not officially supported. So here we go, at your own risk...
 
-# To set it up once
+## To set it up once
 
 Make the rootfs writable and resize it
 `/opt/victronenergy/swupdate-scripts/resize2fs.sh`
@@ -18,7 +18,7 @@ iptables -t nat -A POSTROUTING -o wifi0 -j MASQUERADE
 change the no-resolv line to #no-resolv<BR>
 Save and then run: `/etc/init.d/dnsmasq.ap restart`
 
-# To set it up automatically
+## To set it up automatically
 This script can be run multiple times and can e.g. be run from rc.local.
 ```
 #!/bin/sh
