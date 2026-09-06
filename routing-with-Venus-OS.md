@@ -34,8 +34,8 @@ if ! iptables -C FORWARD -i ap0 -o "$FORWARD_IFACE" -j ACCEPT 2>/dev/null; then
     iptables -A FORWARD -i ap0 -o "$FORWARD_IFACE" -j ACCEPT
 fi
 
-if ! iptables -C FORWARD -i wlan0 -o ap0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT 2>/dev/null; then
-    iptables -A FORWARD -i wlan0 -o ap0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+if ! iptables -C FORWARD -i "$FORWARD_IFACE" -o ap0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT 2>/dev/null; then
+    iptables -A FORWARD -i "$FORWARD_IFACE" -o ap0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 fi
 
 if ! iptables -t nat -C POSTROUTING -o "$FORWARD_IFACE" -j MASQUERADE 2>/dev/null; then
