@@ -1946,20 +1946,20 @@ SETTINGS:
 
                                                    0-100: Fixed value to be written at startup
                                                    -1: Restore from memory (default)
-/SwitchableOutput/x/Settings/StartupState          RW (optional): Defines the initial state of the output
+/SwitchableOutput/x/Settings/StartupState      <-- RW (optional): Defines the initial state of the output
                                                    0: off
                                                    1: on
                                                    -1: restore last state from memory
-/SwitchableOutput/x/Settings/DimCurve              RW (optional): Defines the dimming curve
+/SwitchableOutput/x/Settings/DimCurve          <-- RW (optional): Defines the dimming curve
                                                    0: Linear
                                                    1: Optical
-/SwitchableOutput/x/Settings/Circuit               RW (optional): the circuit configures autonomous control.
+/SwitchableOutput/x/Settings/Circuit           <-- RW (optional): the circuit configures autonomous control.
                                                    A SwitchableOutput is controlled by GenericInputs (on the same device) with the same Circuit number
                                                    0-254: the circuit number
                                                    -1: autonomous control disabled
-/SwitchableOutput/x/Settings/OutputLimitMin        RW (optional): Float value between 0 and 100%. 4
+/SwitchableOutput/x/Settings/OutputLimitMin    <-- RW (optional): Float value between 0 and 100%. 4
                                                    PWM duty-cycle corresponding to 0% dimlevel
-/SwitchableOutput/x/Settings/OutputLimitMax        RW (optional): Float value between 0 and 100%. 
+/SwitchableOutput/x/Settings/OutputLimitMax    <-- RW (optional): Float value between 0 and 100%. 
                                                    PWM duty-cycle corresponding to 100% dimlevel
 /SwitchableOutput/x/Settings/FuseDetection     <-- RW (optional) Set fuse detection mode on the DC Distribution board
                                                    0: Disabled
