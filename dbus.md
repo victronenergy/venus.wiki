@@ -1953,6 +1953,10 @@ SETTINGS:
 /SwitchableOutput/x/Settings/DimCurve              RW (optional): Defines the dimming curve
                                                    0: Linear
                                                    1: Optical
+/SwitchableOutput/x/Settings/Circuit               RW (optional): the circuit configures autonomous control.
+                                                   A SwitchableOutput is controlled by GenericInputs (on the same device) with the same Circuit number
+                                                   0-254: the circuit number
+                                                   -1: autonomous control disabled
 /SwitchableOutput/x/Settings/OutputLimitMin        RW (optional): Float value between 0 and 100%. 4
                                                    PWM duty-cycle corresponding to 0% dimlevel
 /SwitchableOutput/x/Settings/OutputLimitMax        RW (optional): Float value between 0 and 100%. 
@@ -2085,6 +2089,10 @@ Input devices (digital inputs, sensors, etc.) can report their values in this AP
 /GenericInput/x/Settings/Invert                <-- RW (optional) Invert the input. Only used for the discrete input type:
                                                    0: Normal
                                                    1: Inverted
+/GenericInput/x/Settings/Circuit               <-- RW (optional): the circuit configures autonomous control.
+                                                   A SwitchableOutput is controlled by GenericInputs (on the same device) with the same Circuit number
+                                                   0-254: the circuit number
+                                                   -1: autonomous control disabled
 /GenericInput/x/Settings/DigitalInputMode      <-- RW (optional) Specify the mode of the digital input:
                                                    0: Disabled
                                                    1: Digitalinput
