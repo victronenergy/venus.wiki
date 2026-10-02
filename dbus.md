@@ -1018,7 +1018,7 @@ Other paths:
 ```
 
 ## DCDC converters
-This includes the Orion XS non-isolated DC/DC charger. The Orion XS can be configured as Power Supply (showing up as `com.victronenergy.dcdc`) or as Charger (showing up as `com.victronenergy.alternator`). When it is configured as Charger, /Settings/OutputBattery will be 1 to indicate that the input is connected to the main battery and the output connected to some auxiliary battery.
+This includes the Orion XS non-isolated DC/DC charger. The Orion XS can be configured as Power Supply (showing up as `com.victronenergy.dcdc`) or as Charger (showing up as `com.victronenergy.alternator` or `com.victronenergy.dcdc`). When it is configured as Charger, /Settings/OutputBattery will be 1 to indicate that the input is connected to the main battery and the output connected to some auxiliary battery.
 
 ```
 com.victronenergy.dcdc
@@ -1030,6 +1030,14 @@ com.victronenergy.dcdc
 /Dc/In/P                     <- Input power
 /Dc/In/V                     <- Input voltage
 /DeviceOffReason             <- Reason why device is off; See solar charger section
+/EmergencyCharge/Control           <- Emergency reverse charging status and control
+                                      0=Not possible,
+                                      2=Possible but not started,
+                                      3=Possible and started
+                                      Write 1 or 3 to start, write 0 or 2 to stop. Writing 1 or 3 when the value is 0 does nothing.
+                                      When reverse charging is in the blocked state, this will have the value 3
+/EmergencyCharge/ChargingCountdown <- Seconds remaining in the reverse charging state
+/EmergencyCharge/BlockedCountdown  <- Seconds remaining in the reverse charging blocked state
 /ErrorCode                   <- Error code; See solar charger section
 /Mode                        <- 1=On; 4=Off
 /Settings/DeviceFunction     <- 0=Charger(=Alternator), 1=PSU(=dcdc)
@@ -1468,6 +1476,14 @@ OrionXS:
 /Dc/In/I                     <- Input current
 /Dc/In/P                     <- Input power
 /DeviceOffReason             <- Reason why device is off; See solar charger section
+/EmergencyCharge/Control           <- Emergency reverse charging status and control
+                                      0=Not possible,
+                                      2=Possible but not started,
+                                      3=Possible and started
+                                      Write 1 or 3 to start, write 0 or 2 to stop. Writing 1 or 3 when the value is 0 does nothing.
+                                      When reverse charging is in the blocked state, this will have the value 3
+/EmergencyCharge/ChargingCountdown <- Seconds remaining in the reverse charging state
+/EmergencyCharge/BlockedCountdown  <- Seconds remaining in the reverse charging blocked state
 /ErrorCode                   <- Error code; See solar charger section
 /History/*                   <- Contains information about the charging cycles
 /Link/BatteryCurrent         <- When SCS is enabled on the GX device, the battery current is written here to improve tail-current detection
