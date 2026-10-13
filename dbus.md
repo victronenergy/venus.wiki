@@ -1335,7 +1335,7 @@ Populated for DC generators, i.e. Fischer Panda AGT and Hatz:
 /StatusCode                 <- 0=Standby; 1..7=Startup; 8=Running; 9=Stopping; 10=Error
 
 /Engine/CoolantTemperature  <- °C
-/Engine/ExaustTemperature   <- °C
+/Engine/ExhaustTemperature  <- °C
 /Engine/Load                <- 0 to 100%
 /Engine/OilPressure         <- kPa
 /Engine/OilTemperature      <- °C
