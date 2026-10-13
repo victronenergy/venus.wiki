@@ -1668,7 +1668,7 @@ Current control:
                                2=Charging
                                3=Charged
                                4=Waiting for sun
-                               5=Waiting for RFID
+                               5=Waiting for Tag
                                6=Waiting for start
                                7=Low SOC
                                8=Ground test error
