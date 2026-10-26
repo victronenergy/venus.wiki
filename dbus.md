@@ -1683,6 +1683,7 @@ Current control:
                                22=Switching to 3-phase
                                23=Switching to 1-phase
                                24=Stopping charging
+                               25=Standby
 
 Session data:
 /ChargingTime              <-- Session charging time (seconds) - DEPRECATED, use /Session/Time
