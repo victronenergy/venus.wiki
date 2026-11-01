@@ -18,16 +18,7 @@ bitbake -c update_shrinkwrap node-red
 
 This was added [here](https://github.com/victronenergy/meta-victronenergy/commit/0168a5b63adaf145b16ef97b60ddbb93be294d5a)
 
-Note that for signalk-server, because there are patches in the recipe, a small work-around is (or was) needed. To know if its no longer needed, just try without building it before running update_shrinkwrap:
-
-```
-[first update the recipe, patches, whatever]
-bitbake -c cleanall
-bitbake signalk-server    <- this one likely errors out, but is here for purpose of applying patches that are in the recipe 
-bitbake -c update_shrinkwrap signalk-server
-bitbake signalk-server
-[now double check installed versions]
-```
+Further improvements were done in a75f68ff, "npm: run update_shrinkwrap after do_patch".
 
 A simple way to check up to dateness of all dependencies is by this tool:
 
