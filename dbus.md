@@ -1407,9 +1407,28 @@ com.victronenergy.generator
 ```
 ## vecan-xxx
 
-Vecan-dbus makes a com.victronenergy.vecan service. It can be used to (a) see the list of devices found on the canbus (NMT) and update for example their instances. Also (b) the service provides paths that can be used to broadcast data onto the canbus:
+Aside from a service per device/system on the canbus, vecan-dbus also makes a com.victronenergy.vecan service per CAN interface. It can be used to (a) see the list of devices found on the canbus (NMT) and update for example their instances. Also (b) the service provides paths that can be used to broadcast data onto the canbus.
 
-Broadcast paths:
+```
+com.victronenergy.vecan.<interface>
+
+/Identifier                     <- the CAN interface, e.g. vecan0
+/Devices/<id>/N2kUniqueNumber   <- NMEA 2000 unique number of a device on this interface
+/Devices/<id>/Manufacturer      <- NMEA 2000 manufacturer code
+/Devices/<id>/DeviceInstance    <- NMEA 2000 device instance
+/Devices/<id>/ModelName
+/Devices/<id>/Nad               <- current source address
+/Devices/<id>/Serial
+/Devices/<id>/FirmwareVersion
+/Devices/<id>/CustomName
+/Devices/<id>/Connected
+
+<id> is an opaque key, don't parse it. Match a device service to its
+interface through /N2kUniqueNumber and /N2kDeviceInstance of that service.
+```
+
+Paths to use when wanting to broadcast on the CAN bus:
+
 ```
 Single shot (per v2.80~32 or later):
 /Link/Soc
@@ -1426,6 +1445,7 @@ Repeated on interval with time-out:
 Above paths are being written to by Systemcalc. They’re part of ESS and DVCC.
 
 Note for the above broadcast-paths: the device instance as configured for the gx device is used. And that instance is used by the solar chargers and other devices on the bus to either ignore or use such broadcasted data.
+
 
 ## alternator-and-dcsource
 
