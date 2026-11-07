@@ -187,7 +187,7 @@ Value 0 = not-connected, Value 1 = connected.
 __/Serial__\
 String, containing one serialnumber. In a system with multiple units, the one from the master is shown.
 
-__/N2KUniqueNumber__\
+__/N2kUniqueNumber__\
 Int, containing the N2K unique number. In a system with multiple units, the one from the master is shown.
 
 __/CustomName__\
