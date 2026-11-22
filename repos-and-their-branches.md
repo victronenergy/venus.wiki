@@ -4,7 +4,7 @@ The main repro is venus:
 
 Repros that contain Victron conf files, recipes and bbappend files:
 * [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy): publicly hosted Victron packages
-* [meta-victronenergy-private](https://git.victronenergy.com/ccgx/meta-victronenergy-private): privately hosted Victron packages
+* [meta-victronenergy-private](https://github.com/victronenergy/meta-victronenergy-private): privately hosted Victron packages
 
 In most of above repos the main branch is master. Anything you'll find in other branches is either work in progress, abandoned work, or work pending to be included in master. 
 
