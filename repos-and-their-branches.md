@@ -3,6 +3,8 @@
 
 The main repo is [venus](https://github.com/victronenergy/venus): checkout, build and convenience scripts. `make fetch-all` clones the repos below into `./sources`.
 
+Table is a snapshot per 2026-11-24. See below where to find the actuals.
+
 | Repo | What it holds | Upstream | Branch for master | Branch for v3.8x |
 |-|-|-|-|-|
 | [venus](https://github.com/victronenergy/venus) | Build scripts and the configs | - | master | b3.80 |
@@ -24,7 +26,7 @@ The main repo is [venus](https://github.com/victronenergy/venus): checkout, buil
 * The forks of upstream repos (openembedded-core, meta-openembedded, bitbake, meta-swupdate, meta-qt6 and the two mixins) should only contain commits from upstream. Only by exception do they carry a commit of ours, when there is no way to put the change in meta-victronenergy. Their Venus branches are named after the OE version, such as `scarthgap_venus_6`, and are updated from upstream regularly, also with `push -f`.
 * The default branch that GitHub shows for some of these repos is not the one Venus builds from. Go by `repos.conf`.
 
-### Where to find the truth
+### Where to find the actuals
 
 The repos and branches that a build uses are listed in one file in the venus repo, `repos.conf`. That file is always right; the table below is a copy for reading, made on 22 November 2026.
 
