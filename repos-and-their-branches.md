@@ -28,7 +28,7 @@ Table is a snapshot per 2026-11-24. See below where to find the actuals.
 
 ### Where to find the actuals
 
-The repos and branches that a build uses are listed in one file in the venus repo, `repos.conf`. That file is always right; the table below is a copy for reading, made on 22 November 2026.
+The repos and branches that a build uses are listed in one file in the venus repo, `repos.conf`. 
 
 * master: [configs/scarthgap/repos.conf](https://github.com/victronenergy/venus/blob/master/configs/scarthgap/repos.conf)
 * a maintenance branch, such as v3.8x: [the same file on b3.80](https://github.com/victronenergy/venus/blob/b3.80/configs/scarthgap/repos.conf)
