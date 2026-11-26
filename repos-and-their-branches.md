@@ -21,7 +21,7 @@ Table is a snapshot per 2026-11-24. See below where to find the actuals.
 ### Branches
 
 * Every repo in the table has a maintenance branch per major release, named `b<major.minor>`, such as `b3.80` for v3.81, v3.82 and so on. A fix goes into master first and is then backported to the maintenance branch. See [Maintenance releases](https://github.com/victronenergy/venus/blob/master/README.md#maintenance-releases) in the README of venus.
-* * The forks of upstream repos (openembedded-core, meta-openembedded, bitbake, meta-swupdate, meta-qt6 and the two mixins) should only contain commits from upstream. Only by exception do they carry a commit of ours, when there is no way to put the change in meta-victronenergy (bbappends) or meta-venus-backports (changes we need that are only in newer OE branches). The Venus branches of the upstream repos are named after the upstream version, such as `scarthgap_venus_6`, and are updated from upstream regularly, when needed with `push -f`.
+* The forks of upstream repos (openembedded-core, meta-openembedded, bitbake, meta-swupdate, meta-qt6 and the two mixins) should only contain commits from upstream. Only by exception do they carry a commit of ours, when there is no way to put the change in meta-victronenergy (bbappends) or meta-venus-backports (changes we need that are only in newer OE branches). The Venus branches of the upstream repos are named after the upstream version, such as `scarthgap_venus_6`, and are updated from upstream regularly, when needed with `push -f`.
 * The default branch that GitHub shows for some of these repos is not the one Venus builds from. Go by `repos.conf`.
 
 ### meta-venus-backports
