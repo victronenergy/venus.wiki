@@ -18,8 +18,6 @@ Table is a snapshot per 2026-11-24. See below where to find the actuals.
 | [meta-lts-mixins-go](https://github.com/victronenergy/meta-lts-mixins-go) | Newer Go compiler | meta-lts-mixins, scarthgap/go | scarthgap/go |
 | [meta-lts-mixins-rust](https://github.com/victronenergy/meta-lts-mixins-rust) | Newer Rust compiler | meta-lts-mixins, scarthgap/rust | scarthgap/rust |
 
-The branch for v3.8x is `b3.80` in every repo. The two mixins are cloned as `sources/meta-lts-mixin-go` and `sources/meta-lts-mixin-rust`.
-
 ### Branches
 
 * In venus, meta-victronenergy and meta-victronenergy-private the main branch is master. Other branches there are work in progress, abandoned work, or work waiting to go into master.
