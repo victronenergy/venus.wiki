@@ -1,23 +1,24 @@
-
 ### Repositories
 
 The main repo is [venus](https://github.com/victronenergy/venus): checkout, build and convenience scripts. `make fetch-all` clones the repos below into `./sources`.
 
 Table is a snapshot per 2026-11-24. See below where to find the actuals.
 
-| Repo | What it holds | Upstream | Branch for master | Branch for v3.8x |
-|-|-|-|-|-|
-| [venus](https://github.com/victronenergy/venus) | Build scripts and the configs | - | master | b3.80 |
-| [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy) | Victron conf files, recipes and bbappends; public | - | master | b3.80 |
-| [meta-victronenergy-private](https://github.com/victronenergy/meta-victronenergy-private) | The same, for the packages that are not public | - | master | b3.80 |
-| [meta-venus-backports](https://github.com/victronenergy/meta-venus-backports) | Newer versions of certain recipes than the OE version has, such as Node.js | - | scarthgap | b3.80 |
-| [openembedded-core](https://github.com/victronenergy/openembedded-core) | Fork of OpenEmbedded-Core | openembedded/openembedded-core, scarthgap | scarthgap_venus_6 | b3.80 |
-| [meta-openembedded](https://github.com/victronenergy/meta-openembedded) | Fork of meta-openembedded | openembedded/meta-openembedded, scarthgap | scarthgap_venus_6 | b3.80 |
-| [bitbake](https://github.com/victronenergy/bitbake) | Fork of bitbake | openembedded/bitbake, 2.8 | scarthgap_venus2 | b3.80 |
-| [meta-qt6](https://github.com/victronenergy/meta-qt6) | Qt 6 | code.qt.io/yocto/meta-qt6, 6.8.3 | 6.8.3-venus | b3.80 |
-| [meta-swupdate](https://github.com/victronenergy/meta-swupdate) | Fork of meta-swupdate | sbabic/meta-swupdate, scarthgap | scarthgap_venus | b3.80 |
-| [meta-lts-mixins-go](https://github.com/victronenergy/meta-lts-mixins-go) | Newer Go compiler; cloned as `sources/meta-lts-mixin-go` | git.yoctoproject.org/meta-lts-mixins, scarthgap/go | scarthgap/go | b3.80 |
-| [meta-lts-mixins-rust](https://github.com/victronenergy/meta-lts-mixins-rust) | Newer Rust compiler; cloned as `sources/meta-lts-mixin-rust` | git.yoctoproject.org/meta-lts-mixins, scarthgap/rust | scarthgap/rust | b3.80 |
+| Repo | What it holds | Upstream | Branch for master |
+|-|-|-|-|
+| [venus](https://github.com/victronenergy/venus) | Build scripts and the configs | - | master |
+| [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy) | Victron conf files, recipes and bbappends; public | - | master |
+| [meta-victronenergy-private](https://github.com/victronenergy/meta-victronenergy-private) | The same, for the packages that are not public | - | master |
+| [meta-venus-backports](https://github.com/victronenergy/meta-venus-backports) | Newer versions of certain recipes than the OE version has, such as Node.js | - | scarthgap |
+| [openembedded-core](https://github.com/victronenergy/openembedded-core) | Fork | openembedded, scarthgap | scarthgap_venus_6 |
+| [meta-openembedded](https://github.com/victronenergy/meta-openembedded) | Fork | openembedded, scarthgap | scarthgap_venus_6 |
+| [bitbake](https://github.com/victronenergy/bitbake) | Fork | openembedded, 2.8 | scarthgap_venus2 |
+| [meta-qt6](https://github.com/victronenergy/meta-qt6) | Qt 6 | code.qt.io, 6.8.3 | 6.8.3-venus |
+| [meta-swupdate](https://github.com/victronenergy/meta-swupdate) | Fork | sbabic, scarthgap | scarthgap_venus |
+| [meta-lts-mixins-go](https://github.com/victronenergy/meta-lts-mixins-go) | Newer Go compiler | meta-lts-mixins, scarthgap/go | scarthgap/go |
+| [meta-lts-mixins-rust](https://github.com/victronenergy/meta-lts-mixins-rust) | Newer Rust compiler | meta-lts-mixins, scarthgap/rust | scarthgap/rust |
+
+The branch for v3.8x is `b3.80` in every repo. The two mixins are cloned as `sources/meta-lts-mixin-go` and `sources/meta-lts-mixin-rust`.
 
 ### Branches
 
@@ -25,6 +26,15 @@ Table is a snapshot per 2026-11-24. See below where to find the actuals.
 * Every repo in the table has a maintenance branch per major release, named `b<major.minor>`, such as `b3.80` for v3.81, v3.82 and so on. A fix goes into master first and is then backported to the maintenance branch. See [Maintenance releases](https://github.com/victronenergy/venus/blob/master/README.md#maintenance-releases) in the README of venus.
 * The forks of upstream repos (openembedded-core, meta-openembedded, bitbake, meta-swupdate, meta-qt6 and the two mixins) should only contain commits from upstream. Only by exception do they carry a commit of ours, when there is no way to put the change in meta-victronenergy. Their Venus branches are named after the OE version, such as `scarthgap_venus_6`, and are updated from upstream regularly, also with `push -f`.
 * The default branch that GitHub shows for some of these repos is not the one Venus builds from. Go by `repos.conf`.
+
+### meta-venus-backports
+
+Backports of recipes from newer versions of the layers that Venus OS uses.
+
+* Note that when Venus OS moves to a newer OE version, the layer gets a new branch, named after that version, such as `scarthgap`. Check then which backports to keep: each one that is newer than what that OE version has.
+* When the next LTS lacks a fix that Venus OS needs, send the fix upstream where possible, so that the backport need not be kept.
+* Node.js, and the dependencies it needs newer, will mostly have to be kept: a Node.js LTS line ends long before an OE LTS does.
+* A backport is a cherry-pick of the upstream commit, with its hash in an `Upstream-Hash` line.
 
 ### Where to find the actuals
 
