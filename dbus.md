@@ -1102,6 +1102,8 @@ com.victronenergy.charger
 /Dc/1/...              <- Same as /Dc/0/...
 /Dc/2/...              <- Same as /Dc/0/...
 
+/History/EnergyOut     <- Energy charged to battery (not presently supported by any Victron product)
+
 /State                 <- 0=Off
                           2=Fault
                           3=Bulk
