@@ -10,7 +10,7 @@ Official releases have a clean version number, ie v2.06, or v2.10.
 
 Version with a tilde in their version number, are either internal test versions, or beta versions.
 
-For example, v2.06\~12 is test version number 12 of version v2.06. The next build will be v2.06\~13, and so forth. When releasing the final version of v2.06, the tilde and test number are removed, and the firmware is officially released as v2.06.
+For example, v2.90\~beta12 is test version number 12 of version v2.90. The next build will be v2.90\~beta13, and so forth. When releasing the final version of v2.90, the tilde and test number are removed, and the firmware is officially released as v2.90.
 
 ## Release early in the week
 
