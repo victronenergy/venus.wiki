@@ -62,6 +62,7 @@ Attempts to establish a session for cem_id.
 - Succeeds (true) only if no CEM is currently connected.
 - On success, the RM records cem_id, the keep_alive_interval (seconds), and starts a keep-alive monitor with a leeway
 - If another CEM is already connected, returns false (no takeover).
+  This is deliberate: a system has only one optimizer, so which CEM controls an RM is decided by the system's configuration, not by the CEMs. A CEM never takes an RM from another CEM, and CEMs don't arbitrate among themselves.
 
 *(Void) Disconnect(String cem_id)*
 
