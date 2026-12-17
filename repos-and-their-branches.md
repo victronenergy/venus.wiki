@@ -9,7 +9,7 @@ Table is a snapshot per 2026-11-24. See below where to find the actuals.
 | [venus](https://github.com/victronenergy/venus) | Build scripts and the configs | - | master |
 | [meta-victronenergy](https://github.com/victronenergy/meta-victronenergy) | Victron conf files, recipes and bbappends; public | - | master |
 | [meta-victronenergy-private](https://github.com/victronenergy/meta-victronenergy-private) | The same, for the packages that are not public | - | master |
-| [meta-venus-backports](https://github.com/victronenergy/meta-venus-backports) | Newer versions of certain recipes than the OE version has, such as Node.js | - | scarthgap |
+| [meta-venus-backports](https://github.com/victronenergy/meta-venus-backports) | Recipes backported from newer OE branches | - | scarthgap |
 | [openembedded-core](https://github.com/victronenergy/openembedded-core) | Fork | openembedded, scarthgap | scarthgap_venus_6 |
 | [meta-openembedded](https://github.com/victronenergy/meta-openembedded) | Fork | openembedded, scarthgap | scarthgap_venus_6 |
 | [bitbake](https://github.com/victronenergy/bitbake) | Fork | openembedded, 2.8 | scarthgap_venus2 |
@@ -26,14 +26,14 @@ Table is a snapshot per 2026-11-24. See below where to find the actuals.
 
 ### meta-venus-backports
 
-Backports of recipes from newer versions of the layers that Venus OS uses.
+Backports of recipes from newer versions of OE.
 
-* Note that when Venus OS moves to a newer OE version, the layer gets a new branch, named after that version, such as `scarthgap`. Check then which backports to keep: each one that is newer than what that OE version has.
-* When the next LTS lacks a fix that Venus OS needs, send the fix upstream where possible, so that the backport need not be kept.
-* Node.js, and the dependencies it needs newer, will mostly have to be kept: a Node.js LTS line ends long before an OE LTS does.
-* A backport is a cherry-pick of the upstream commit, with its hash in an `Upstream-Hash` line.
+* Only versions that a branch of openembedded-core or meta-openembedded has. Any other version, such as a newer release of a line that OE has left, goes in `meta-alternatives` of meta-victronenergy. For example, the Node.js 24 recipe moved there when meta-oe master moved to 26, whilst we wanted the newest v24.
+* Note that when Venus OS moves to a newer OE version, the layer gets a new branch, named after that version, such as `scarthgap`. Check then which backports to keep: only those that are newer than what that new OE version has.
+* When the next LTS lacks a fix that Venus OS needs, send the fix upstream where possible.
+* A backport is a cherry-pick of the upstream commit, with its hash in an `Upstream-Hash` line. `./backport.py <recipe>` in the venus repo makes them.
 
-### Where to find the actuals
+### Where to find the branches now in use
 
 The repos and branches that a build uses are listed in one file in the venus repo, `repos.conf`. 
 
