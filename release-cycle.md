@@ -39,7 +39,7 @@ Once completed; they inform the Venus-maintainer, and he then pushes it onward, 
 
 #### Candidate:
 
-This is also known as the beta-testing feed. A few hundred customer systems are configured to automatically update to this feed. More information about the beta-testing program is [here](https://www.victronenergy.com/live/ccgx:beta-testing).
+This is also known as the beta-testing feed. Over 12.000 customer systems are configured to automatically update to this feed. More information about the beta-testing program is [here](https://www.victronenergy.com/live/ccgx:beta-testing).
 
 [https://updates.victronenergy.com/feeds/venus/candidate/](https://updates.victronenergy.com/feeds/venus/candidate/)
 
