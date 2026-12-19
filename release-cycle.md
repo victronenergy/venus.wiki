@@ -14,7 +14,7 @@ For example, v2.90-beta12 is test version number 12 of version v2.90. The next b
 
 Early in the week (Monday or Tuesday) and in the morning. Note that this requires the building & last verification to be done latest in the prior evening.
 
-## The feeds: develop, testing, candidate and release
+## The feeds: develop, testing, candidate, extra betas and release 
 
 The feeds are where Venus OS downloads a new version. You can also manually download the installer as well as update (`.swu`) files there.
 
