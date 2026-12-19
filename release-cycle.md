@@ -45,8 +45,6 @@ This is also known as the beta-testing feed. Over 12.000 customer systems are co
 
 #### Extra beta feeds:
 
-#### Extra beta feeds:
-
 Depending on the phase of the release cycle, getting a new feature into the regular beta can take long. For those situations there are extra beta feeds.
 
 On Beta release, users choose in the "Beta release feed" setting between the regular beta and the other open beta feeds.
