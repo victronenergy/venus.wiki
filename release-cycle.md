@@ -45,40 +45,13 @@ This is also known as the beta-testing feed. Over 12.000 customer systems are co
 
 #### Extra beta feeds:
 
+#### Extra beta feeds:
+
 Depending on the phase of the release cycle, getting a new feature into the regular beta can take long. For those situations there are extra beta feeds.
 
 On Beta release, users choose in the "Beta release feed" setting between the regular beta and the other open beta feeds.
 
 The regular beta is built from the master branches. An extra beta feed can be built from any combination of branches.
-
-To make a version available as an extra beta feed:
-- Get it built with the CI build method, see [howto use do_ci_build.sh](https://github.com/victronenergy/venus-private/wiki/howto-use-do_ci_build.sh). On a devbox that is set up properly, Claude can take care of configuring the branches and start such a build.
-- Give it a version number of its own, in `DISTRO_VERSION` in `meta-venus/conf/distro/venus.conf`, such as `v3.90-beta19-xmas2`: the second xmas build, based on v3.90-beta19. The number after the name counts the builds of this feed. Don't reset it to 1 when you rebase onto a newer regular beta.
-- Write its `feed.json`: a name, a description, and optionally a link, such as to a post on Community that announces the feed.
-- Ask Matthijs or Jeroen to review the work and to put the build in `feeds/venus/beta-<name>/`.
-
-##### On the server
-
-- A beta feed is a folder `feeds/venus/beta-<name>/` on updates.victronenergy.com, with the same layout as `candidate/` (images, packages, sdk).
-- Each beta folder, and `candidate/`, has a `feed.json`:
-  ```json
-  {
-    "name": "Extra beta test 1",
-    "description": "Description of extra beta test 1",
-    "link": "https://community.victronenergy.com/"
-  }
-  ```
-  `link` is optional. All texts are English only.
-- A script on the server joins them into `feeds/venus/feeds.json`, under `"beta-feeds"`, keyed by folder name.
-- To close a feed, add `"closed": "<reason>"` to its `feed.json`, or remove the folder.
-
-##### On the GX
-
-- Settings → General → Firmware → Online updates → Update feed → Beta release shows the setting Beta release feed. It lists the regular beta (candidate) and every open beta feed that has an image for this GX, each with its version, description and a More info button when it has a link.
-- The choice is stored in `/Settings/System/BetaFeed`; empty means candidate.
-- `check-updates.sh` reads `feeds.json` on each update check on Beta release, writes the list for the GUI, and updates from the chosen feed. Which build is newer is decided by build date.
-- When the chosen feed is closed, or no longer in `feeds.json`, the GX switches back to candidate and shows a notification with the reason, if one is given. With "Check and update", it then installs the regular beta as soon as there is a newer build.
-- `set-feed.sh beta-<name>` also switches the package feed, as for the other feeds.
 
 #### Release:
 
