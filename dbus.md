@@ -632,7 +632,7 @@ Generic alarms:
                                            8=Passthrough
                                            9=Inverting
                                            245=Wake-up
-                                           25-=Blocked
+                                           250=Blocked
                                            252=External control
 /Soc                                    <- State of charge of internal battery monitor
 /ErrorCode
@@ -867,16 +867,26 @@ Lynx Smart BMS & Lynx Ion Only:
 /History/MaximumCellVoltage
 
 Lynx Smart BMS:
-/NrOfDistributors                    <= Number of connected distributors (up to 8)
+/DeviceState                         <- Charging state
+                                           0=Off
+                                           2=Fault
+                                           3=Bulk
+                                           4=Absorption
+                                           5=Float
+                                           6=Storage
+                                           7=Equalize
+                                           245=Wake-up
+                                           250=Blocked
+/NrOfDistributors                    <- Number of connected distributors (up to 8)
                                         Note that this does not reflect which distributors are connected, 
                                         i.e. B & D can be present whithout A & B being present
-/Distributor/A/Status                <= 0=Not available, 1=Connected, 2=No bus power, 3=Communications Lost
-/Distributor/A/Alarms/ConnectionLost <= 0=Ok, 2=Alarm
-/Distributor/A/Fuse/0/Name           <= UTF-8 string, limited to 16 bytes in firmware
-/Distributor/A/Fuse/0/Status         <= 0=Not available, 1=Not used, 2=Ok, 3=Blown
-/Distributor/A/Fuse/0/Alarms/Blown   <= 0=Ok, 2=Alarm
-/Distributor/A/Fuse/n/*              <= Repeat for every fuse in the distributor
-/Distributor/B/...                   <= Repeat for every distributor (A-E)
+/Distributor/A/Status                <- 0=Not available, 1=Connected, 2=No bus power, 3=Communications Lost
+/Distributor/A/Alarms/ConnectionLost <- 0=Ok, 2=Alarm
+/Distributor/A/Fuse/0/Name           <- UTF-8 string, limited to 16 bytes in firmware
+/Distributor/A/Fuse/0/Status         <- 0=Not available, 1=Not used, 2=Ok, 3=Blown
+/Distributor/A/Fuse/0/Alarms/Blown   <- 0=Ok, 2=Alarm
+/Distributor/A/Fuse/n/*              <- Repeat for every fuse in the distributor
+/Distributor/B/...                   <- Repeat for every distributor (A-E)
 ...
 /Distributor/E/...
 ``` 
